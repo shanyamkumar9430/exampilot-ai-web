@@ -1,6 +1,6 @@
 # ExamPilot AI
 
-Prepare smarter. Practice better. Score higher.
+Prepare smarter. Practice better.
 
 ExamPilot AI is a simple web app I built for Indian students who are getting ready for competitive exams. It helps you practise questions, take mock tests, and keep track of how you are doing, all in one place.
 
@@ -14,12 +14,20 @@ ExamPilot AI is a simple web app I built for Indian students who are getting rea
 - AI Tutor to clear doubts and explain topics
 - Analytics to see your strong and weak areas
 - Study planner to plan your daily practice
+- Daily Free Quiz - a new free quiz every day
+- Leaderboard - see how you rank with other students
+- Hindi interface - use the app in Hindi or English
+- PYQ-style practice - practise questions in the style of previous year questions
+- Referral - invite your friends to try the app
+- Study Coins and Badges - earn coins and badges as you practise
+- Exam Countdown - see how many days are left for your exam
+- Toppers Tips - simple tips from toppers to help you study better
 
 ## How to use it
 
 1. Open the live site link above.
 2. Pick your exam track.
-3. Practise MCQs or start a mock test.
+3. Practise MCQs, try the Daily Free Quiz, or start a mock test.
 4. Check your analytics and plan your next study session.
 
 ## Note
