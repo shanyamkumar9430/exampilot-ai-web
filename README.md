@@ -35,28 +35,36 @@ One place for your daily study work:
 - Study Coins and Badges - earn coins and badges as you practise
 - Toppers Tips - simple tips to help you study better
 
+### Excellent Tools (new update)
+I added these tools because only giving mock tests was not enough. I also wanted help with revision, and with understanding my own mistakes. So these are the new Excellent Tools:
+
+- **Voice Revision** - listen and revise by voice when you cannot sit and read, like while travelling or walking
+- **Mistake Notebook** - the questions you get wrong are saved in one notebook, so you can revise your own mistakes again instead of repeating them in the next test
+- **Rank and Cutoff Predictor** - enter your score and get a rough idea of where you may stand and what the cutoff may look like. Please remember, this is only an estimate, not your real rank or the official cutoff
+- **Exam Hall Simulator with OMR sheet** - practise in an exam-hall-like setup and fill an OMR sheet, so the real exam day does not feel totally new
+- **One-Page Revision Sheet** - the most important points of a topic on one page, very useful for last-day and last-hour revision
+- **Smart Attempt Analysis** - after a test, see how you attempted the paper, where you lost marks, and what you should fix in your next attempt
+
 ### More useful things
 - **Leaderboard** - see how you rank with other students
 - **Hindi switch** - use the app in Hindi or English, whichever is easy for you
 - **Referral** - invite your friends to try the app
 - **Premium** - extra features for students who want more practice and deeper tracking
-- **Install / Add to Home Screen** - add ExamPilot AI to your phone's home screen and open it like an app, no need to search for the link every time
+- **Install / Add to Home Screen** - add ExamPilot AI to your phone's home screen and open it like an app
 - **WhatsApp sharing** - share your quiz, score or study plan with friends on WhatsApp in one tap
 
 ## How to use it
-
 1. Open the live site link above.
 2. Pick your exam track and make your personalised plan.
-3. Start your day from the Study Hub - check the syllabus tracker, revise formula notes and revision cards, and study with the Pomodoro timer.
+3. Start your day from the Study Hub - check the syllabus tracker, revise formula notes and revision cards.
 4. Practise MCQs, try the Daily Quiz, learn today's Daily Vocabulary words, or start a PYQ-Based Mock.
-5. Check your analytics and weak-topic plan, then fix those topics in your next session.
-6. Add it to your home screen so it is always one tap away.
+5. Try the Excellent Tools - revise with Voice Revision and the One-Page Revision Sheet, check your Mistake Notebook, practise in the Exam Hall Simulator, and use Smart Attempt Analysis and the Rank and Cutoff Predictor after a test.
+6. Check your analytics and weak-topic plan, then fix those topics in your next session.
+7. Add it to your home screen so it is always one tap away.
 
 ## Please note (disclaimer)
-
-- **Original questions only.** All questions in ExamPilot AI are original practice questions written for this app.
-- **PYQ-style disclaimer:** "PYQ-Based" or "PYQ-style" only means the questions follow the style, pattern and topics of previous year questions. They are not copied from real previous year papers and they are not official exam questions.
-- **No official affiliation:** ExamPilot AI is not affiliated with SSC, Railways, NEET, JEE or any other exam body, board or government organisation. It is an independent student-made project. Always check the official website and notification of your exam for correct dates, syllabus and rules.
-- **No guarantee:** This app is only a practice and learning tool. It does not guarantee exam success, selection, rank or marks. Your result depends on your own hard work and preparation.
-
-Made by a student, for students. All the best for your exam!
+- **Original questions only.** All questions in ExamPilot AI are original practice questions written for this app. They are not copied from any official exam paper.
+- **PYQ-style disclaimer:** "PYQ-Based" or "PYQ-style" only means the questions follow the style, pattern and level of previous year questions. They are not the actual previous year questions.
+- **Rank and cutoff is only an estimate.** The Rank and Cutoff Predictor gives only a rough estimate to help you plan your preparation. Your real rank and the official cutoff can be very different from this estimate.
+- **No official affiliation:** ExamPilot AI is not affiliated with SSC, Railways, NEET, JEE or any other exam body or government organisation.
+- **No guarantee:** This app is only a practice and learning tool. It does not guarantee exam success, selection, rank or marks. Your result depends on your own preparation and hard work.
