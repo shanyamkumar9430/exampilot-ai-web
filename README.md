@@ -15,6 +15,7 @@ ExamPilot AI is a simple web app I built for Indian students who are getting rea
 - Analytics to see your strong and weak areas
 - Study planner to plan your daily practice
 - Daily Free Quiz - a new free quiz every day
+- Daily Vocabulary - learn 100 new words every day with Hindi meanings, then take a 150-question mock
 - Leaderboard - see how you rank with other students
 - Hindi interface - use the app in Hindi or English
 - PYQ-style practice - practise questions in the style of previous year questions
@@ -23,11 +24,15 @@ ExamPilot AI is a simple web app I built for Indian students who are getting rea
 - Exam Countdown - see how many days are left for your exam
 - Toppers Tips - simple tips from toppers to help you study better
 
+## Daily Vocabulary
+
+I added this because vocabulary is easy to forget if you only read it once. Every day you get 100 words with Hindi meanings. First learn today's words properly, then start the mock. The mock has 150 questions - 100 from today and 50 from previous days, so old words also keep coming back for revision. It is a simple way to build your word power a little every day.
+
 ## How to use it
 
 1. Open the live site link above.
 2. Pick your exam track.
-3. Practise MCQs, try the Daily Free Quiz, or start a mock test.
+3. Practise MCQs, try the Daily Free Quiz, learn today's Daily Vocabulary words, or start a mock test.
 4. Check your analytics and plan your next study session.
 
 ## Note
