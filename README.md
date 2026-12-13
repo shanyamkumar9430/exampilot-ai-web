@@ -204,3 +204,10 @@ Copyright (c) 2026 Shanyam Kumar. All rights reserved.
 ExamPilot AI now works like an app with 6 simple tabs at the bottom: **Home, Practice, Mock, Daily, Study, and Premium**. Each tab shows only the content related to that tab, so students can find things easily. The language is kept simple for students.
 
 Copyright (c) 2026 Shanyam Kumar. All content is original. ExamPilot AI has no official affiliation with any exam board or authority, and it does not guarantee success in any exam.
+
+
+## Login-first compact home
+
+ExamPilot AI now opens with a simple **Login / Register welcome screen** first. Students can log in, make a free account, or continue as a **guest**. After that, the home screen is short and advanced, without long descriptions, with 6 simple tabs: **Home, Practice, Mock, Daily, Study, and Premium**. The language is kept simple for students.
+
+Copyright (c) 2026 Shanyam Kumar. All content is original. ExamPilot AI has no official affiliation with any exam board or authority, and it does not guarantee success in any exam.
