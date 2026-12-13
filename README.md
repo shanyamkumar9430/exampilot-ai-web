@@ -127,3 +127,73 @@ A few clear points from my side:
 Thank you for trying ExamPilot AI. I am still learning and will keep improving it with student feedback.
 
 Copyright (c) 2026 Shanyam Kumar. All rights reserved.
+
+
+## New update: Premium + Login/Register + SEO
+
+ExamPilot AI now has a new **Premium + Login/Register + SEO** version. The language is kept simple, so every student can understand it easily.
+
+**Live site:** https://shanyamkumar9430.github.io/exampilot-ai-web/
+
+### Login / Register
+
+- Tap **Login / Register** on the site to make a free account or log in.
+- In this web version, your account is a **browser-saved account** — it is saved only in your own browser on this device, not on a server.
+- So the same account will not open on another phone or browser yet. Please remember this before you register.
+- You can also start practice for free without an account.
+
+### Free vs Premium
+
+**Free (Rs 0):**
+
+- 8 exam tracks with topic-wise MCQ practice
+- Daily Free Quiz (10 questions every day)
+- Daily Vocabulary — 100 words + 150-question mock
+- PYQ-Based Mock (basic attempt)
+- AI Doubt Solver (basic) and Notes Library (preview)
+- Daily Current Affairs and 60-Second Speed Challenge
+- Hindi / Hinglish switch, Dark Mode, Install (Add to Home Screen) and WhatsApp sharing
+
+**Premium:**
+
+- Everything in Free, plus all the Premium facilities below
+- Premium facilities show a **Premium lock** on the site. Tap a locked facility to see the Premium plans.
+
+### Premium facilities
+
+- Personal Plan, Study Planner and Weak-Topic Plan
+- Study Hub — Syllabus Tracker, Formula Notes, Revision Cards and Focus Timer
+- Adaptive Practice (questions change with your level)
+- 21-Day Challenge and Daily Revision Card
+- State Special Packs
+- Lite Mode + Offline Study Packs
+- Parent Progress Report
+- Voice Revision (listen and revise)
+- Mistake Notebook
+- Exam Hall Simulator
+- Rank & Cutoff Predictor (only an estimate, not a guarantee)
+- One-Page Revision Sheet
+- Leaderboard & Rank, Study Coins, Level and Badges
+- Performance Analytics and Bookmarks
+
+### Premium price and demo checkout
+
+- **Premium: Rs 99/month**
+- **Premium: Rs 699/year**
+- Right now the checkout is a **demo checkout** only. No money is taken, and no card or UPI detail is asked for. Please do not enter any payment detail on this web version.
+
+### SEO / Google ready
+
+- The site is now **SEO / Google ready**, so students can find ExamPilot AI on Google more easily.
+- `sitemap.xml` is added: https://shanyamkumar9430.github.io/exampilot-ai-web/sitemap.xml
+- `robots.txt` is added, so search engines can read the site and find the sitemap.
+- The page also has proper title, description and sharing (Open Graph) details.
+
+### Simple and honest words
+
+- All questions, notes and study material in ExamPilot AI are **original content only**. "PYQ Style" means questions made in the style and pattern of previous-year exams — they are not copied official papers.
+- ExamPilot AI has **no official affiliation** with SSC, Railways (RRB), NEET, JEE, any State PSC or any government exam body.
+- There is **no success guarantee**. Rank, cutoff and safe-score tools only give an estimate from your practice. Your hard work and regular practice matter most.
+- Always check the official notification for the real syllabus, pattern and exam dates.
+
+Copyright (c) 2026 Shanyam Kumar. All rights reserved.
