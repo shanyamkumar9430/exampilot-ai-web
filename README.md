@@ -83,3 +83,29 @@ This is the new update. I tried to add the things I personally kept needing duri
 - **Exam Dates Tracker uses user-entered dates.** The Exam Dates Tracker only shows the dates that you enter yourself. It does not fetch official dates, so always confirm your exam date from the official notification of your exam body.
 - **No official affiliation.** ExamPilot AI has no official affiliation with SSC, Railways, NEET, JEE or any other exam body. It is an independent student project made only to help with preparation.
 - **No guarantee of exam success.** Using this app does not guarantee selection, rank or success in any exam. Your result depends on your own preparation and the official exam process. This app is only a study support tool.
+
+
+## New differentiator features
+
+I added these new features because I felt normal mock-test apps were not giving enough daily direction. This is my small try to make preparation feel more personal and less stressful.
+
+- **Adaptive Practice** - practice questions that adjust to your level, so weak topics get more focus and you do not keep solving only easy questions.
+- **21-Day Challenge** - a simple 21-day challenge to build a daily study habit, one small target at a time.
+- **Daily Revision Card** - one short revision card every day, so important points keep coming back before you forget them.
+- **Lite Mode and offline study packs** - a lighter mode for slow internet and small phones, with offline study packs so you can keep studying without always depending on data.
+- **State Special Packs** - special packs made keeping state-level exams and local needs in mind.
+- **Parent Progress Report** - a simple progress report that parents can also understand, so they can see how preparation is going.
+- **Calm Corner** - a small calm space in the app for short breaks, breathing and reducing exam stress.
+
+### Why ExamPilot is Different
+
+Most apps only give questions and scores. I wanted ExamPilot AI to also help with daily habit, revision, weak topics, offline study, state exams, parents and stress. That is the main idea behind these new features. I am still learning and improving it step by step.
+
+## Please remember
+
+- **Original content only.** All questions, notes and other content in ExamPilot AI are original content written for practice and learning.
+- **No official affiliation.** ExamPilot AI has no official affiliation with SSC, Railways, NEET, JEE or any exam body. It is an independent student project made only to help with preparation.
+- **No guarantee of exam success.** Using this app does not guarantee selection, rank or success in any exam. Your result depends on your own preparation and the actual exam.
+- **Estimates are illustrative only.** Any rank, cutoff, score or similar estimate shown in the app is illustrative only and should not be treated as exact or official.
+
+Copyright (c) 2026 Shanyam Kumar. All rights reserved.
