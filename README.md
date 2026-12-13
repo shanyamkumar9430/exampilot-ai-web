@@ -15,7 +15,6 @@ ExamPilot AI is a simple web app I built for Indian students who are preparing f
 
 ### Study Hub
 One place for your daily study work:
-
 - **Syllabus tracker** - tick off topics as you finish them and see how much syllabus is done
 - **Formula notes** - quick formula revision before a test, without searching through notebooks
 - **Revision cards** - short cards to revise important points again and again
@@ -28,22 +27,36 @@ One place for your daily study work:
 - Mock tests with a timer, like the real exam feeling
 - **Daily Quiz** - a new free quiz every day, good for daily consistency
 - **Daily Vocabulary** - learn 100 new words every day with Hindi meanings, then take a 150-question mock (100 from today and 50 from previous days, so old words also come back for revision)
-- **PYQ-Based Mock** - mock tests in previous-year-question style, mixing PYQ-style questions with new questions on the same topics, with a PYQ vs New score breakdown after the test. Available for SSC, RRB, NEET, State PSC and JEE
+- **PYQ-Based Mock** - mock tests in previous-year-question style, mixing PYQ-style questions with new questions on the same topics, with a PYQ vs New score breakdown after the test
 - AI Tutor to clear doubts and explain topics in simple words
 - Analytics to see your strong and weak areas
 - Exam Countdown - see how many days are left for your exam
 - Study Coins and Badges - earn coins and badges as you practise
 - Toppers Tips - simple tips to help you study better
 
-### Excellent Tools (new update)
-I added these tools because only giving mock tests was not enough. I also wanted help with revision, and with understanding my own mistakes. So these are the new Excellent Tools:
+### Excellent Tools
+I added these tools because only giving mock tests was not enough. I also wanted help with revision, mistakes and exam-day pressure:
+- **Voice Revision** - listen and revise by voice when you cannot sit and read, like while travelling
+- **Mistake Notebook** - the questions you get wrong are saved in one notebook, so you can revise your mistakes properly
+- **Rank and Cutoff Predictor** - enter your score and get a rough idea of where you may stand
+- **Exam Hall Simulator with OMR sheet** - practise in an exam-hall-like setup and fill an OMR sheet
+- **One-Page Revision Sheet** - the most important points of a topic on one page, very useful for last-day revision
+- **Smart Attempt Analysis** - after a test, see how you attempted the paper and where you lost marks
 
-- **Voice Revision** - listen and revise by voice when you cannot sit and read, like while travelling or walking
-- **Mistake Notebook** - the questions you get wrong are saved in one notebook, so you can revise your own mistakes again instead of repeating them in the next test
-- **Rank and Cutoff Predictor** - enter your score and get a rough idea of where you may stand and what the cutoff may look like. Please remember, this is only an estimate, not your real rank or the official cutoff
-- **Exam Hall Simulator with OMR sheet** - practise in an exam-hall-like setup and fill an OMR sheet, so the real exam day does not feel totally new
-- **One-Page Revision Sheet** - the most important points of a topic on one page, very useful for last-day and last-hour revision
-- **Smart Attempt Analysis** - after a test, see how you attempted the paper, where you lost marks, and what you should fix in your next attempt
+### New advanced facilities (latest update)
+This is the new update. I tried to add the things I personally kept needing during preparation, and I also made the design cleaner and better looking with improved visuals:
+- **AI Doubt Solver** - type your doubt and get it explained in simple, step-by-step words
+- **Daily Current Affairs Capsule** - a short daily capsule of current affairs points, so you can revise them quickly instead of reading long news
+- **Notes Library** - ready notes kept in one library, so revision material is easy to find in one place
+- **Exam Dates Tracker** - add your own important exam dates and keep track of them in one place (these are dates you enter yourself)
+- **Descriptive Writing Practice** - practise writing answers, essays and short descriptive topics, not only MCQs
+- **60-Second Speed Challenge** - a fast 60-second challenge to improve your speed and accuracy under time pressure
+- **Cutoff Trend and Safe Score Guide** - see the general cutoff trend and what score range looks safer to aim for
+- **Community Doubts and Study Room (demo)** - a demo space to see how students can ask doubts and study together. This is a demo, so please treat it as a preview of the idea
+- **Exam-Day Checklist** - a simple checklist for the exam day, so you don't forget important things at the last moment
+- **Pattern Guide** - a simple guide to understand the exam pattern before you start preparing
+- **7-Day Sprint Plan** - a focused plan for the last 7 days, when you need quick revision and full focus
+- **Improved visuals** - cleaner cards, better colours and a nicer overall look, so studying on the phone or laptop feels easier on the eyes
 
 ### More useful things
 - **Leaderboard** - see how you rank with other students
@@ -56,15 +69,17 @@ I added these tools because only giving mock tests was not enough. I also wanted
 ## How to use it
 1. Open the live site link above.
 2. Pick your exam track and make your personalised plan.
-3. Start your day from the Study Hub - check the syllabus tracker, revise formula notes and revision cards.
+3. Start your day from the Study Hub - check the syllabus tracker, revise formula notes and revision cards, and study with the Pomodoro timer.
 4. Practise MCQs, try the Daily Quiz, learn today's Daily Vocabulary words, or start a PYQ-Based Mock.
-5. Try the Excellent Tools - revise with Voice Revision and the One-Page Revision Sheet, check your Mistake Notebook, practise in the Exam Hall Simulator, and use Smart Attempt Analysis and the Rank and Cutoff Predictor after a test.
-6. Check your analytics and weak-topic plan, then fix those topics in your next session.
-7. Add it to your home screen so it is always one tap away.
+5. Use the new facilities - ask the AI Doubt Solver, read the Daily Current Affairs Capsule, open the Notes Library, try the 60-Second Speed Challenge, and check the Pattern Guide, Cutoff Trend and Safe Score Guide and 7-Day Sprint Plan.
+6. Add your dates in the Exam Dates Tracker, practise Descriptive Writing, and use the Exam-Day Checklist before your exam.
+7. Check your analytics and weak-topic plan, then fix those topics in your next session.
+8. Add it to your home screen so it is always one tap away.
 
 ## Please note (disclaimer)
-- **Original questions only.** All questions in ExamPilot AI are original practice questions written for this app. They are not copied from any official exam paper.
-- **PYQ-style disclaimer:** "PYQ-Based" or "PYQ-style" only means the questions follow the style, pattern and level of previous year questions. They are not the actual previous year questions.
-- **Rank and cutoff is only an estimate.** The Rank and Cutoff Predictor gives only a rough estimate to help you plan your preparation. Your real rank and the official cutoff can be very different from this estimate.
-- **No official affiliation:** ExamPilot AI is not affiliated with SSC, Railways, NEET, JEE or any other exam body or government organisation.
-- **No guarantee:** This app is only a practice and learning tool. It does not guarantee exam success, selection, rank or marks. Your result depends on your own preparation and hard work.
+- **Original content only.** All questions, notes and other content in ExamPilot AI are original content written for practice and learning.
+- **PYQ-style disclaimer.** PYQ-style means the questions follow the style and pattern of previous year questions. They are not copied official previous year papers, and they should not be treated as the actual official PYQs.
+- **Cutoff and rank figures are illustrative estimates.** Any cutoff, rank or safe-score figures shown in the app are only rough, illustrative estimates to give you an idea. The real cutoff and rank can be different every time, so please do not depend on these figures as exact or official.
+- **Exam Dates Tracker uses user-entered dates.** The Exam Dates Tracker only shows the dates that you enter yourself. It does not fetch official dates, so always confirm your exam date from the official notification of your exam body.
+- **No official affiliation.** ExamPilot AI has no official affiliation with SSC, Railways, NEET, JEE or any other exam body. It is an independent student project made only to help with preparation.
+- **No guarantee of exam success.** Using this app does not guarantee selection, rank or success in any exam. Your result depends on your own preparation and the official exam process. This app is only a study support tool.
