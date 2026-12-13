@@ -109,3 +109,21 @@ Most apps only give questions and scores. I wanted ExamPilot AI to also help wit
 - **Estimates are illustrative only.** Any rank, cutoff, score or similar estimate shown in the app is illustrative only and should not be treated as exact or official.
 
 Copyright (c) 2026 Shanyam Kumar. All rights reserved.
+
+
+## Final public-ready version
+
+This is the final public-ready version of ExamPilot AI. I cleaned up the home page so it is easier to use. All facilities are now arranged in 5 simple facility categories, so students can quickly find what they need without scrolling through a long and confusing list. Just tap **Start Free Practice** and begin.
+
+I also added proper **About**, **Contact**, **Privacy** and **Terms** sections in the app, so everything is clear for students and parents.
+
+A few clear points from my side:
+
+- **Original content only.** All questions, notes and other content are original content written for practice and learning.
+- **No official affiliation.** ExamPilot AI has no official affiliation with SSC, Railways, NEET, JEE or any exam body. This is my independent student project.
+- **No guarantee of exam success.** This app can support your preparation, but it cannot guarantee selection, rank or success in any exam.
+- Any rank, cutoff or score estimate is illustrative only, not official.
+
+Thank you for trying ExamPilot AI. I am still learning and will keep improving it with student feedback.
+
+Copyright (c) 2026 Shanyam Kumar. All rights reserved.
