@@ -211,3 +211,16 @@ Copyright (c) 2026 Shanyam Kumar. All content is original. ExamPilot AI has no o
 ExamPilot AI now opens with a simple **Login / Register welcome screen** first. Students can log in, make a free account, or continue as a **guest**. After that, the home screen is short and advanced, without long descriptions, with 6 simple tabs: **Home, Practice, Mock, Daily, Study, and Premium**. The language is kept simple for students.
 
 Copyright (c) 2026 Shanyam Kumar. All content is original. ExamPilot AI has no official affiliation with any exam board or authority, and it does not guarantee success in any exam.
+
+
+## Security
+
+We try to keep your account and study data safe. Please use a strong password that you do not use on other sites, and do not share it with anyone.
+
+If you find a security problem, please email ssatyamkumar957@gmail.com. Do not test on other users' accounts — only use your own account and your own data. See [SECURITY.md](SECURITY.md) for details.
+
+No website can honestly be promised to be 100 percent unhackable, so we cannot make that claim. We do take reports seriously and try to fix problems as quickly as we can.
+
+ExamPilot AI is an original, independent project. It is not affiliated with SSC, Railways, NTA, NEET, JEE, any State PSC, exam board, or coaching institute. The questions and tools are for practice only. There is no guarantee that questions, scores, ranks, cutoffs, or results will match a real exam, so always check the official exam notice.
+
+Copyright (c) 2026 Shanyam Kumar.
