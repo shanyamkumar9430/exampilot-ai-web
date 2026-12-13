@@ -197,3 +197,10 @@ ExamPilot AI now has a new **Premium + Login/Register + SEO** version. The langu
 - Always check the official notification for the real syllabus, pattern and exam dates.
 
 Copyright (c) 2026 Shanyam Kumar. All rights reserved.
+
+
+## App-like tab navigation
+
+ExamPilot AI now works like an app with 6 simple tabs at the bottom: **Home, Practice, Mock, Daily, Study, and Premium**. Each tab shows only the content related to that tab, so students can find things easily. The language is kept simple for students.
+
+Copyright (c) 2026 Shanyam Kumar. All content is original. ExamPilot AI has no official affiliation with any exam board or authority, and it does not guarantee success in any exam.
