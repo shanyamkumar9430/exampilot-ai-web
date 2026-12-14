@@ -1826,6 +1826,9 @@ html[data-theme="dark"] .hiq-btn.on{color:#0d1b2e}
 .hiq-en-sub{font-size:14px!important;color:var(--muted)!important;font-weight:600!important;line-height:1.5!important;margin:2px 0 10px!important}
 .hiq-en-sub strong{font-weight:600}
 .hiq-opt-en{color:var(--muted);font-weight:600;font-size:13px}
+.hin-hide{display:none!important}
+.explain.hin-hi .hin-en-sub,.qb-ans.hin-hi .hin-en-sub{display:none}
+.bd-note .hiq-hi{margin:2px 0 8px}
 </style>
 
 </head>
@@ -3803,7 +3806,7 @@ var PYQM_EXAMS=[
 ];
 var LB_DEMO=[{n:"Priya S.",s:"Bihar",sc:96},{n:"Rahul K.",s:"Uttar Pradesh",sc:92},{n:"Anjali V.",s:"Rajasthan",sc:89},{n:"Amit R.",s:"Madhya Pradesh",sc:86},{n:"Sneha P.",s:"Maharashtra",sc:83},{n:"Vikash Y.",s:"Bihar",sc:79},{n:"Pooja M.",s:"West Bengal",sc:76},{n:"Suraj T.",s:"Jharkhand",sc:72},{n:"Neha G.",s:"Delhi",sc:69},{n:"Arjun D.",s:"Gujarat",sc:65}];
 var LANG={en:{tagline:"Prepare smarter. Practice better. Score higher.",heroSub:"SSC, Railways, State Govt, NEET aur JEE students ke liye free practice, mock tests, roz ka plan aur revision — sab ek jagah. Daily Quiz, 100 Vocab words aur pehla mock bilkul free.",cta1:"🎯 Aaj ka Free Quiz — 10 Questions",cta2:"▶️ Start Free Practice",dailyH:"🎯 Daily Free Quiz",pyqH:"🗂️ PYQ Style Practice",lbH:"🏆 Leaderboard & Tumhari Rank",cdH:"⏳ Exam Countdown",tipsH:"💡 Toppers ke Study Tips",refH:"🎁 Dosto ko Bulao, Premium Paao",vocabH:"📚 Vocab — Topic-wise Seekho",pyqmH:"🗂️ PYQ-Based Mock Test — Purana Pattern + Naye Sawal"},hi:{tagline:"Smart taiyaari. Roz practice. Behtar score.",heroSub:"SSC, Railways, State Govt, NEET aur JEE students ke liye free practice, mock tests, roz ka plan aur revision — sab ek jagah. Daily Quiz, 100 Vocab words aur pehla mock bilkul free.",cta1:"🎯 Aaj ka Muft Quiz — 10 Sawal",cta2:"Muft Practice Shuru Karo",dailyH:"🎯 Roz ka Muft Quiz",pyqH:"🗂️ PYQ Style Practice (Purane Pattern Wale Sawal)",lbH:"🏆 Leaderboard aur Tumhari Rank",cdH:"⏳ Exam me Kitne Din Bache?",tipsH:"💡 Toppers ki Study Tips",refH:"🎁 Dosto ko Bulao, Premium Muft Paao",vocabH:"📚 Vocab — Topic-wise Seekho",pyqmH:"🗂️ PYQ-Based Mock — Purane Pattern ke Sawal + Usi Topic par Naye Sawal"}};
-function setLang(l){state.lang=l;$("langEn").classList.toggle("on",l==="en");$("langHi").classList.toggle("on",l==="hi");var d=LANG[l];$("tTagline").textContent=d.tagline;$("tHeroSub").textContent=d.heroSub;$("tCta1").textContent=d.cta1;$("tCta2").textContent=d.cta2;$("tDailyH").textContent=d.dailyH;$("tPyqH").textContent=d.pyqH;$("tLbH").textContent=d.lbH;$("tCountdownH").textContent=d.cdH;$("tTipsH").textContent=d.tipsH;$("tRefH").textContent=d.refH;if($("tVocabH"))$("tVocabH").textContent=d.vocabH;if($("tPyqmH")&&d.pyqmH)$("tPyqmH").textContent=d.pyqmH;toast(l==="hi"?"🇮🇳 Bhasha Hindi ho gayi — sawal, options aur jawab ab Hindi me pehle dikhenge":"Language set to English — explanations will show English first");if(state.pAnswered||true){}}
+function setLang(l){state.lang=l;$("langEn").classList.toggle("on",l==="en");$("langHi").classList.toggle("on",l==="hi");var d=LANG[l];$("tTagline").textContent=d.tagline;$("tHeroSub").textContent=d.heroSub;$("tCta1").textContent=d.cta1;$("tCta2").textContent=d.cta2;$("tDailyH").textContent=d.dailyH;$("tPyqH").textContent=d.pyqH;$("tLbH").textContent=d.lbH;$("tCountdownH").textContent=d.cdH;$("tTipsH").textContent=d.tipsH;$("tRefH").textContent=d.refH;if($("tVocabH"))$("tVocabH").textContent=d.vocabH;if($("tPyqmH")&&d.pyqmH)$("tPyqmH").textContent=d.pyqmH;toast(l==="hi"?"🇮🇳 भाषा हिंदी हो गई — सवाल, नोट्स और जवाब अब हिंदी में दिखेंगे":"Language set to English — explanations will show English first");if(state.pAnswered||true){}}
 function addCoins(n,why){state.coins+=n;updateRewards();if(why)toast("🪙 +"+n+" coins — "+why)}
 function updateRewards(){$("coinCount").textContent=state.coins;$("coinStreak").textContent=state.streak+(state.streak===1?" day":" days");var earned=0;var badges=[{e:"🌱",n:"Pehla Kadam",d:"Pehla question attempt karo",ok:state.attempted>=1},{e:"🔥",n:"Streak Star",d:"Daily Quiz complete karo",ok:state.dailyDone},{e:"🎯",n:"Nishana Pakka",d:"20 sahi jawab do (abhi "+Math.min(state.correct,20)+"/20)",ok:state.correct>=20},{e:"🏆",n:"Mock Master",d:"Ek mock test pura karo",ok:state.mockDone>=1},{e:"📚",n:"Vocab Champion",d:"150-question vocab mock pura karo",ok:state.vocabDone},{e:"🗂️",n:"PYQ Pattern Pro",d:"Ek PYQ-Based Mock pura karo (PYQ + New sawal)",ok:state.pyqMockDone},{e:"📋",n:"Syllabus Starter",d:"Syllabus Tracker me 3 topics mark karo",ok:(state.sylMarked||0)>=3},{e:"🍅",n:"Focus Master",d:"Ek Pomodoro focus session pura karo",ok:state.focusDone},{e:"🔁",n:"Revision Pro",d:"5 revision cards mark karo",ok:(state.revMarked||0)>=5},{e:"🎧",n:"Voice Learner",d:"Voice Revision me 10 items suno",ok:state.voiceDone},{e:"📕",n:"Mistake Master",d:"Mistake Notebook ki 5 galtiyan mastered karo (abhi "+Math.min(state.mistakesCleared||0,5)+"/5)",ok:(state.mistakesCleared||0)>=5},{e:"🏫",n:"Exam Hall Hero",d:"Ek Exam Hall Simulator test pura karo",ok:state.hallDone},{e:"🤔",n:"Doubt Solver",d:"AI Doubt Solver se ek doubt solve karo",ok:state.doubtDone},{e:"🗞️",n:"Current Affairs Star",d:"Daily Current Affairs Capsule quiz pura karo",ok:state.caDone},{e:"⚡",n:"Speed Star",d:"Speed Challenge me 8+ sahi jawab (best "+Math.min(state.speedBest||0,8)+"/8)",ok:(state.speedBest||0)>=8},{e:"✍️",n:"Writing Warrior",d:"Descriptive Writing Practice puri karo",ok:state.writingDone},{e:"🎚️",n:"Adaptive Ace",d:"Adaptive Practice me Level 4 (Advanced) tak pahuncho",ok:(state.adaptiveBest||1)>=4},{e:"📅",n:"Consistency Star",d:"21-Day Challenge ke 7 din pure karo",ok:(state.ch21Days||0)>=7},{e:"🏆",n:"21-Day Warrior",d:"Poora 21-Day Challenge pura karo",ok:(state.ch21Days||0)>=21},{e:"🃏",n:"Card Sharer",d:"Daily Revision Card dosto ko share karo",ok:!!state.cardShared},{e:"🗺️",n:"State Expert",d:"State Special Pack me 10 sawal sahi karo ("+Math.min(state.stateCorrect||0,10)+"/10)",ok:(state.stateCorrect||0)>=10},{e:"👨‍👩‍👧",n:"Parent Report",d:"Progress report mummy-papa ko bhejo",ok:!!state.parentShared}];badges.forEach(function(b){if(b.ok)earned++});$("coinBadges").textContent=earned+" / "+badges.length;var g=$("badgeGrid");if(g){g.innerHTML="";badges.forEach(function(b){var div=document.createElement("div");div.className="badge "+(b.ok?"earned":"locked");div.innerHTML='<div class="be">'+b.e+'</div><b>'+b.n+'</b><small>'+b.d+'</small><small style="margin-top:5px;font-weight:800">'+(b.ok?"✅ Mil gaya!":"🔒 Abhi baki hai")+"</small>";g.appendChild(div)})}}
 function dailySet(){var all=[];TRACKS.forEach(function(t){t.qs.forEach(function(q,i){all.push({q:q,track:t.name,tid:t.id})})});var day=Math.floor(Date.now()/86400000);var out=[],used={};for(var k=0;k<10;k++){var idx=(day*7+k*11)%all.length;var guard=0;while(used[idx]&&guard<70){idx=(idx+5)%all.length;guard++}used[idx]=1;out.push(all[idx])}return out}
@@ -12169,8 +12172,8 @@ var HIQ_WORDS={
 which:"कौन-सा",what:"क्या",who:"कौन",whom:"किसे",whose:"किसका",when:"कब",where:"कहाँ",why:"क्यों",how:"कैसे",
 is:"है",are:"हैं",was:"था",were:"थे",be:"होना",been:"रहा",being:"होते हुए",has:"है",have:"हैं",had:"था",
 will:"होगा",would:"होगा",can:"सकता है",could:"सकता था",should:"चाहिए",must:"ज़रूर चाहिए",may:"सकता है",might:"शायद",
-the:"",a:"",an:"",this:"यह",that:"वह",these:"ये",those:"वे",it:"यह",its:"इसका",they:"वे",their:"उनका",
-he:"वह",she:"वह",his:"उसका",her:"उसकी",we:"हम",you:"तुम",i:"मैं",my:"मेरा",our:"हमारा",your:"तुम्हारा",
+the:"",a:"",an:"",this:"यह",that:"वह",these:"ये",those:"वे",it:"It",its:"इसका",they:"वे",their:"उनका",
+he:"He",she:"She",his:"उसका",her:"उसकी",we:"हम",you:"तुम",i:"मैं",my:"मेरा",our:"हमारा",your:"तुम्हारा",
 of:"का",in:"में",on:"पर",at:"पर",to:"को",from:"से",by:"द्वारा",for:"के लिए",with:"के साथ",without:"के बिना",
 between:"के बीच",through:"से होकर",during:"के दौरान",before:"पहले",after:"बाद",under:"के अंतर्गत",over:"के ऊपर",
 into:"में",about:"के बारे में",against:"के विरुद्ध",within:"के अंदर",among:"में से",per:"प्रति",as:"के रूप में",
@@ -12602,16 +12605,545 @@ var HIQ_NAMES={
 "Stays same":"वही रहेगा","Becomes zero":"शून्य हो जाएगा","Double":"दोगुना","Half":"आधा",
 "True":"सत्य","False":"असत्य","Yes":"हाँ","No":"नहीं","All of these":"ये सभी","None of these":"इनमें से कोई नहीं"
 };
+/* ---------- Notes / labels / explanation ke liye Hindi shabd-kosh ----------
+   Notes Roman Hinglish me likhe hain; Hindi mode me wahi baat Devanagari
+   Hindi me dikhegi. Takneeki English shabd bracket me reh sakte hain. */
+var HIN_PHRASES=[
+["important questions + revision notes","महत्त्वपूर्ण सवाल + रिवीज़न नोट्स"],
+["important question","महत्त्वपूर्ण सवाल"],
+["important qs + notes","महत्त्वपूर्ण सवाल + नोट्स"],
+["model answer points","मॉडल उत्तर के बिंदु"],
+["model answer","मॉडल उत्तर"],
+["revision notes","रिवीज़न नोट्स"],
+["revision note","रिवीज़न नोट"],
+["revision cards","रिवीज़न कार्ड"],
+["free preview","मुफ़्त झलक"],
+["chapter practice","अध्याय अभ्यास"],
+["chapter-wise","अध्याय-वार"],
+["board-pattern mock","बोर्ड-पैटर्न मॉक"],
+["board pattern","बोर्ड पैटर्न"],
+["board exams","बोर्ड परीक्षा"],
+["board exam","बोर्ड परीक्षा"],
+["sample-paper style","सैंपल-पेपर शैली"],
+["sample paper","सैंपल पेपर"],
+["state board","राज्य बोर्ड"],
+["social science","सामाजिक विज्ञान"],
+["political science","राजनीति विज्ञान"],
+["business studies","व्यवसाय अध्ययन"],
+["applied maths","अनुप्रयुक्त गणित"],
+["short answers","लघु उत्तर"],
+["short answer","लघु उत्तर"],
+["case-study","केस-स्टडी"],
+["case study","केस स्टडी"],
+["journal practice","जर्नल अभ्यास"],
+["timeline cards","समयरेखा कार्ड"],
+["map sthan cards","मानचित्र स्थान कार्ड"],
+["map sthan","मानचित्र स्थान"],
+["arts revision cards","कला (Arts) रिवीज़न कार्ड"],
+["commerce formula","वाणिज्य (Commerce) फ़ॉर्मूला"],
+["partnership deed","साझेदारी विलेख (Partnership Deed)"],
+["appropriation account","विनियोग खाता (Appropriation Account)"],
+["profit and loss","लाभ-हानि"],
+["sacrificing ratio","त्याग अनुपात (Sacrificing Ratio)"],
+["gaining ratio","लाभ अनुपात (Gaining Ratio)"],
+["current ratio","चालू अनुपात (Current Ratio)"],
+["current assets","चालू संपत्ति (Current Assets)"],
+["current liabilities","चालू देयताएँ (Current Liabilities)"],
+["debt-equity","ऋण-समता (Debt-Equity)"],
+["cash flow","रोकड़ प्रवाह (Cash Flow)"],
+["gross profit","सकल लाभ (Gross Profit)"],
+["net profit","शुद्ध लाभ (Net Profit)"],
+["face value","अंकित मूल्य (Face Value)"],
+["minimum subscription","न्यूनतम अभिदान (Minimum Subscription)"],
+["me samjho","में समझो"],
+["sahi jawab","सही जवाब"],
+["galat jawab","ग़लत जवाब"],
+["tumhara jawab","तुम्हारा जवाब"],
+["agla sawal","अगला सवाल"],
+["agla chapter","अगला अध्याय"],
+["jawab dekho","जवाब देखो"],
+["jawab chhupao","जवाब छुपाओ"],
+["is saal kya hua tha","इस साल क्या हुआ था"],
+["board year","बोर्ड वर्ष"],
+["board student plan","बोर्ड छात्र योजना"],
+["answer-writing tips","उत्तर-लेखन सुझाव"],
+["board answer-writing","बोर्ड उत्तर-लेखन"],
+["exam toolkit","परीक्षा टूलकिट"],
+["general test","सामान्य परीक्षा (General Test)"],
+["domain subjects","डोमेन विषय"],
+["domain subject","डोमेन विषय"],
+["full mock","पूरा मॉक"],
+["mini mock","मिनी मॉक"],
+["question bank","प्रश्न बैंक"],
+["previous year","पिछले वर्ष"],
+["real-time paper","रीयल-टाइम पेपर"],
+["daily quiz","रोज़ की क्विज़"],
+["daily vocab","रोज़ के शब्द"],
+["study planner","पढ़ाई योजनाकार"],
+["personal plan","व्यक्तिगत योजना"]
+];
+var HIN_AMBIG={the:"थे",is:"इस",in:"इन",to:"तो",do:"दो",me:"में",band:"बंद",ant:"अंत",par:"पर",aam:"आम",dar:"दर",hal:"हल",maan:"मान",kal:"कल"};
+var HIN_WORDS={
+me:"में",mein:"में",par:"पर",se:"से",ka:"का",ki:"की",ke:"के",ko:"को",aur:"और",ya:"या",
+hai:"है",hain:"हैं",tha:"था",thi:"थी",hoga:"होगा",hogi:"होगी",honge:"होंगे",hota:"होता",hoti:"होती",hote:"होते",
+nahi:"नहीं",na:"न",bhi:"भी",hi:"ही",agar:"अगर",jab:"जब",tab:"तब",kyun:"क्यों",kya:"क्या",kaise:"कैसे",
+kahan:"कहाँ",kab:"कब",kaun:"कौन",kis:"किस",kise:"किसे",us:"उस",ye:"ये",yeh:"यह",wo:"वो",woh:"वह",
+yahi:"यही",wahi:"वही",sab:"सब",sabhi:"सभी",har:"हर",koi:"कोई",kuch:"कुछ",zyada:"ज़्यादा",kam:"कम",
+bahut:"बहुत",sirf:"सिर्फ़",keval:"केवल",pehle:"पहले",baad:"बाद",phir:"फिर",ab:"अब",aaj:"आज",roz:"रोज़",
+saal:"साल",saalana:"सालाना",din:"दिन",samay:"समय",baar:"बार","baar-baar":"बार-बार",ek:"एक",do:"दो",teen:"तीन",
+chaar:"चार",paanch:"पाँच",chhe:"छह",saat:"सात",aath:"आठ",nau:"नौ",das:"दस",pehla:"पहला",dusra:"दूसरा",
+teesra:"तीसरा",aakhri:"आख़िरी",shuruaat:"शुरुआत",shuru:"शुरू",khatm:"ख़त्म",pura:"पूरा",poora:"पूरा",poore:"पूरे",
+adhik:"अधिक",nyuntam:"न्यूनतम",adhiktam:"अधिकतम",dono:"दोनों",teeno:"तीनों",chaaron:"चारों",sabse:"सबसे",
+bada:"बड़ा",badi:"बड़ी",bade:"बड़े",chhota:"छोटा",chhoti:"छोटी",lamba:"लंबा",lambi:"लंबी",gehra:"गहरा",gehrai:"गहराई",
+karo:"करो",karna:"करना",karke:"करके",karta:"करता",karti:"करती",karte:"करते",kiya:"किया",kar:"कर",
+diya:"दिया",liya:"लिया",gaya:"गया",gayi:"गई",aaya:"आया",aayi:"आई",aata:"आता",aati:"आती",aate:"आते",
+jata:"जाता",jati:"जाती",jate:"जाते",milta:"मिलता",milti:"मिलती",milte:"मिलते",milega:"मिलेगा",mili:"मिली",mila:"मिला",
+chahiye:"चाहिए",sakta:"सकता",sakti:"सकती",sakte:"सकते",padta:"पड़ता",padti:"पड़ती",lagta:"लगता",lagti:"लगती",
+banta:"बनता",banti:"बनती",bana:"बना",bani:"बनी",bane:"बने",likha:"लिखा",likho:"लिखो",likhna:"लिखना",likhne:"लिखने",
+padho:"पढ़ो",padhna:"पढ़ना",padhai:"पढ़ाई",samjho:"समझो",samajh:"समझ",samjhaya:"समझाया",yaad:"याद",
+dekho:"देखो",dekhna:"देखना",dekh:"देख",dikha:"दिखा",dikhata:"दिखाता",dikhti:"दिखती",rakho:"रखो",rakha:"रखा",
+rakhta:"रखता",chuno:"चुनो",chunna:"चुनना",chuna:"चुना",lagao:"लगाओ",lagana:"लगाना",lagaya:"लगाया",lagaye:"लगाए",
+lagi:"लगी",laga:"लगा",lage:"लगे",raha:"रहा",rahi:"रही",rahe:"रहे",rehta:"रहता",rehti:"रहती",rehte:"रहते",
+hissa:"हिस्सा",hisse:"हिस्से",tyag:"त्याग",purana:"पुराना",purane:"पुराने",purani:"पुरानी",naya:"नया",naye:"नए",nayi:"नई",
+asal:"असल",samanya:"सामान्य",ausat:"औसत",varsh:"वर्ष",aadarsh:"आदर्श",tulna:"तुलना",sthiti:"स्थिति",avadhi:"अवधि",
+dene:"देने",lene:"लेने",deta:"देता",deti:"देती",leta:"लेता",leti:"लेती",chuka:"चुका",fasa:"फँसा",ankita:"अंकित",
+extra:"अतिरिक्त",prakriti:"प्रकृति",taur:"तौर",pratibandhit:"प्रतिबंधित",pratishtha:"प्रतिष्ठा",kshamata:"क्षमता",
+munafa:"मुनाफ़ा",munafe:"मुनाफ़े",haani:"हानि",punji:"पूंजी",byaj:"ब्याज",rin:"ऋण",vetan:"वेतन",anupaat:"अनुपात",
+baantne:"बाँटने",baanta:"बाँटा",bantta:"बँटता",bantwara:"बँटवारा",deed:"विलेख",partner:"साझेदार",partners:"साझेदारों",
+partnership:"साझेदारी",goodwill:"ख्याति (Goodwill)",mulya:"मूल्य",vyapaar:"व्यापार",vyapar:"व्यापार",vyapari:"व्यापारी",
+grahak:"ग्राहक",maal:"माल",kharida:"ख़रीदा",kharidna:"ख़रीदना",becha:"बेचा",bechi:"बेची",bikri:"बिक्री",
+kharcha:"ख़र्चा",kharch:"ख़र्च",kiraya:"किराया",malik:"मालिक",paisa:"पैसा",paise:"पैसे",rupaye:"रुपये",rupaya:"रुपया",
+daam:"दाम",keemat:"क़ीमत",sasta:"सस्ता",mehenga:"महँगा",udhar:"उधार",nakad:"नक़द",jama:"जमा",nikala:"निकाला",
+nikale:"निकाले",share:"शेयर",shares:"शेयर",issue:"निर्गम",premium:"प्रीमियम",discount:"छूट (Discount)",
+application:"आवेदन (Application)",allotment:"आबंटन (Allotment)",calls:"कॉल्स",securities:"प्रतिभूतियाँ",
+reserve:"आरक्षित",capital:"पूंजी",account:"खाता",accounts:"खाते",appropriation:"विनियोग",ratio:"अनुपात",
+current:"चालू",assets:"संपत्ति",asset:"संपत्ति",liabilities:"देयताएँ",liability:"देयता",debt:"ऋण",equity:"समता",
+flow:"प्रवाह",operating:"परिचालन",investing:"निवेश",financing:"वित्तपोषण",activity:"गतिविधि",activities:"गतिविधियाँ",
+gatividhi:"गतिविधि",gatividhiyon:"गतिविधियों",purchases:"खरीद (Purchases)",sales:"बिक्री (Sales)",cash:"रोकड़",
+bank:"बैंक",cheque:"चेक",salary:"वेतन (Salary)",rent:"किराया (Rent)",drawings:"आहरण (Drawings)",stock:"स्टॉक",
+machinery:"मशीनरी",machine:"मशीन",goods:"माल (Goods)",creditor:"लेनदार (Creditor)",debtor:"देनदार (Debtor)",
+profit:"लाभ",loss:"हानि",income:"आय",expenditure:"व्यय",revenue:"आगम",cost:"लागत",price:"क़ीमत",market:"बाज़ार",
+demand:"माँग",supply:"आपूर्ति",consumer:"उपभोक्ता",production:"उत्पादन",management:"प्रबंधन",marketing:"विपणन",
+finance:"वित्त",company:"कंपनी",business:"व्यवसाय",commerce:"वाणिज्य",arts:"कला",science:"विज्ञान",
+maths:"गणित",physics:"भौतिकी",chemistry:"रसायन विज्ञान",biology:"जीव विज्ञान",english:"अंग्रेज़ी",hindi:"हिंदी",
+accountancy:"लेखाशास्त्र",economics:"अर्थशास्त्र",history:"इतिहास",geography:"भूगोल",psychology:"मनोविज्ञान",
+sociology:"समाजशास्त्र",stream:"स्ट्रीम",streams:"स्ट्रीम",subject:"विषय",subjects:"विषय",chapter:"अध्याय",chapters:"अध्यायों",
+class:"कक्षा",classes:"कक्षाएँ",board:"बोर्ड",school:"स्कूल",college:"कॉलेज",student:"छात्र",students:"छात्रों",
+teacher:"शिक्षक",exam:"परीक्षा",pariksha:"परीक्षा",paper:"पेपर",papers:"पेपर",mock:"मॉक",test:"टेस्ट",
+practice:"अभ्यास",revision:"रिवीज़न",note:"नोट",notes:"नोट्स",sawal:"सवाल",sawalon:"सवालों",jawab:"जवाब",
+prashn:"प्रश्न",uttar:"उत्तर",bindu:"बिंदु",binduon:"बिंदुओं",line:"लाइन",score:"स्कोर",free:"मुफ़्त",mini:"मिनी",
+home:"होम",daily:"रोज़",study:"पढ़ाई",login:"लॉगिन",logout:"लॉगआउट",month:"महीना",monthly:"मासिक",yearly:"वार्षिक",
+plan:"योजना",plans:"योजनाएँ",unlock:"खोलो",dekho2:"देखो",sahi:"सही",galat:"ग़लत",coins:"कॉइन्स",coin:"कॉइन",
+paribhasha:"परिभाषा",udaharan:"उदाहरण",formula:"फ़ॉर्मूला",niyam:"नियम",siddhant:"सिद्धांत",prakriya:"प्रक्रिया",
+tareeka:"तरीक़ा",tareeke:"तरीक़े",wajah:"वजह",karan:"कारण",parinaam:"परिणाम",prabhav:"प्रभाव",mahatva:"महत्त्व",
+vishesh:"विशेष",mukhya:"मुख्य",pramukh:"प्रमुख",alag:"अलग",matlab:"मतलब",arth:"अर्थ",shabd:"शब्द",vaakya:"वाक्य",
+bhasha:"भाषा",angrezi:"अंग्रेज़ी",book:"किताब",kitaab:"किताब",pustak:"पुस्तक",path:"पाठ",saaf:"साफ़",asaan:"आसान",
+aasani:"आसानी",mushkil:"मुश्किल",zaroori:"ज़रूरी",zaroor:"ज़रूर",dhyan:"ध्यान",zor:"ज़ोर",gehrai2:"गहराई",
+samrajya:"साम्राज्य",rajdhani:"राजधानी",nadi:"नदी",nadiyon:"नदियों",kinare:"किनारे",kinara:"किनारा",sthan:"स्थान",
+shahar:"शहर",gaon:"गाँव",rajya:"राज्य",desh:"देश",bharat:"भारत",bharatiya:"भारतीय",swatantrata:"स्वतंत्रता",
+sangram:"संग्राम",vidroh:"विद्रोह",andolan:"आंदोलन",satyagraha:"सत्याग्रह",vibhajan:"विभाजन",sthapna:"स्थापना",
+hatyakand:"हत्याकांड",asahyog:"असहयोग",netritva:"नेतृत्व",kanoon:"क़ानून",samvidhan:"संविधान",lagu:"लागू",
+gantantra:"गणतंत्र",diwas:"दिवस",aazadi:"आज़ादी",sudhaar:"सुधार",aarthik:"आर्थिक",rashtriya:"राष्ट्रीय",
+pratham:"प्रथम",yuddh:"युद्ध",ghatna:"घटना",tareekh:"तारीख़",tareekhein:"तारीख़ें",bandargah:"बंदरगाह",
+khadi:"खाड़ी",samudra:"समुद्र",tat:"तट",delta:"डेल्टा",duniya:"दुनिया",sthit:"स्थित",uttar2:"उत्तर",
+dakshin:"दक्षिण",poorab:"पूरब",paschim:"पश्चिम",paani:"पानी",mitti:"मिट्टी",hawa:"हवा",suraj:"सूरज",chand:"चाँद",
+prithvi:"पृथ्वी",urja:"ऊर्जा",bal:"बल",gati:"गति",twaran:"त्वरण",dravyaman:"द्रव्यमान",aaytan:"आयतन",
+kshetrafal:"क्षेत्रफल",lambai:"लंबाई",chaudai:"चौड़ाई",unchai:"ऊँचाई",kon:"कोण",tribhuj:"त्रिभुज",vritt:"वृत्त",
+rekha:"रेखा",sankhya:"संख्या",yog:"योग",antar:"अंतर",guna:"गुणा",bhaag:"भाग",varg:"वर्ग",ghan:"घन",
+samikaran:"समीकरण",ikai:"इकाई",tapman:"तापमान",dab:"दाब",vidyut:"विद्युत",dhara:"धारा",aavesh:"आवेश",
+pratirodh:"प्रतिरोध",prakash:"प्रकाश",darpan:"दर्पण",lens:"लेंस",koshika:"कोशिका",jeev:"जीव",paudha:"पौधा",
+paudhon:"पौधों",janwar:"जानवर",shareer:"शरीर",hriday:"हृदय",rakt:"रक्त",haddi:"हड्डी",fundamentals:"मूलभूत बातें",
+nature:"प्रकृति",valuation:"मूल्यांकन",admission:"प्रवेश",retirement:"सेवानिवृत्ति",dissolution:"विघटन",
+government:"सरकार",constitution:"संविधान",rights:"अधिकार",duties:"कर्तव्य",freedom:"स्वतंत्रता",equality:"समानता",
+justice:"न्याय",democracy:"लोकतंत्र",election:"चुनाव",parliament:"संसद",president:"राष्ट्रपति",minister:"मंत्री",
+court:"न्यायालय",law:"क़ानून",society:"समाज",family:"परिवार",culture:"संस्कृति",religion:"धर्म",
+population:"जनसंख्या",resources:"संसाधन",agriculture:"कृषि",industry:"उद्योग",climate:"जलवायु",soil:"मिट्टी",
+river:"नदी",mountain:"पर्वत",ocean:"महासागर",cell:"कोशिका",energy:"ऊर्जा",force:"बल",motion:"गति",light:"प्रकाश",
+sound:"ध्वनि",heat:"ऊष्मा",electricity:"बिजली",magnet:"चुंबक",acid:"अम्ल",base:"क्षार",salt:"लवण",metal:"धातु",
+carbon:"कार्बन",oxygen:"ऑक्सीजन",hydrogen:"हाइड्रोजन",water:"पानी",air:"हवा",plant:"पौधा",animal:"जंतु",
+human:"मानव",body:"शरीर",blood:"रक्त",heart:"हृदय",brain:"मस्तिष्क",food:"भोजन",health:"स्वास्थ्य",
+environment:"पर्यावरण",triangle:"त्रिभुज",circle:"वृत्त",angle:"कोण",point:"बिंदु",number:"संख्या",
+fraction:"भिन्न",decimal:"दशमलव",percent:"प्रतिशत",average:"औसत",proportion:"समानुपात",algebra:"बीजगणित",
+geometry:"ज्यामिति",equation:"समीकरण",graph:"ग्राफ़",data:"आँकड़े",mean:"माध्य",median:"माध्यिका",mode:"बहुलक",
+probability:"प्रायिकता",statistics:"सांख्यिकी",transaction:"लेन-देन",transactions:"लेन-देन",entry:"प्रविष्टि",
+entries:"प्रविष्टियाँ",journal:"जर्नल",ledger:"खाता-बही (Ledger)",trial:"तलपट (Trial)",balance:"शेष (Balance)",
+depreciation:"मूल्यह्रास (Depreciation)",inventory:"स्टॉक (Inventory)",tax:"कर",gst:"GST",budget:"बजट",
+sarkar:"सरकार",sarkari:"सरकारी",naukri:"नौकरी",taiyaari:"तैयारी",taiyari:"तैयारी",seekho:"सीखो",seekhna:"सीखना",
+samjhao:"समझाओ",batao:"बताओ",batata:"बताता",batati:"बताती",kholo:"खोलो",khulta:"खुलता",khulti:"खुलती",
+band2:"बंद",chalu:"चालू",turant:"तुरंत",checking:"जाँच",explanation:"व्याख्या",important:"महत्त्वपूर्ण",
+question:"सवाल",questions:"सवाल",answer:"उत्तर",answers:"उत्तर",points:"बिंदु",option:"विकल्प",options:"विकल्प",
+correct:"सही",wrong:"ग़लत",total:"कुल",kul:"कुल",samanya2:"सामान्य",vishay:"विषय",adhyay:"अध्याय",
+ghar:"घर",dost:"दोस्त",doston:"दोस्तों",bhai:"भाई",behen:"बहन",maa:"माँ",pita:"पिता",beta:"बेटा",beti:"बेटी",
+log:"लोग",logon:"लोगों",aadmi:"आदमी",aurat:"औरत",baccha:"बच्चा",bacche:"बच्चे",ladka:"लड़का",ladki:"लड़की",
+kaam:"काम",baat:"बात",baatein:"बातें",cheez:"चीज़",jagah:"जगह",tarah:"तरह",isiliye:"इसीलिए",kyunki:"क्योंकि",
+lekin:"लेकिन",magar:"मगर",halanki:"हालाँकि",jaise:"जैसे",jaisa:"जैसा",jaisi:"जैसी",waise:"वैसे",utna:"उतना",
+itna:"इतना",kitna:"कितना",kitni:"कितनी",kitne:"कितने",kaisa:"कैसा",kaisi:"कैसी",kaunsi:"कौन-सी",kaunsa:"कौन-सा",
+wala:"वाला",wali:"वाली",wale:"वाले",bina:"बिना",sath:"साथ",saath:"साथ",liye:"लिए",dwara:"द्वारा",upar:"ऊपर",
+neeche:"नीचे",andar:"अंदर",bahar:"बाहर",paas:"पास",door:"दूर",saamne:"सामने",peechhe:"पीछे",beech:"बीच",
+aage:"आगे",peeche:"पीछे",taraf:"तरफ़",ore:"ओर",khud:"ख़ुद",apna:"अपना",apni:"अपनी",apne:"अपने",mera:"मेरा",
+meri:"मेरी",mere:"मेरे",tumhara:"तुम्हारा",tumhari:"तुम्हारी",uska:"उसका",uski:"उसकी",iska:"इसका",iski:"इसकी",
+hum:"हम",tum:"तुम",aap:"आप",main:"मैं",mujhe:"मुझे",tujhe:"तुझे",use:"उसे",ise:"इसे",unhe:"उन्हें",inhe:"इन्हें",
+humein:"हमें",tumhein:"तुम्हें",kisi:"किसी",sabko:"सबको",kuchh:"कुछ",thoda:"थोड़ा",thodi:"थोड़ी",poori:"पूरी",
+aadha:"आधा",aadhi:"आधी",dugna:"दुगना",tiguna:"तिगुना",barabar:"बराबर",alag2:"अलग",naya2:"नया",
+foundation:"नींव (Foundation)",competency:"योग्यता (Competency)",based:"आधारित",application2:"अनुप्रयोग",
+detailed:"विस्तृत",concept:"अवधारणा",concepts:"अवधारणाएँ",pattern:"पैटर्न",syllabus:"पाठ्यक्रम",
+official:"आधिकारिक",affiliated:"संबद्ध",original:"मौलिक",material:"सामग्री",copy:"नक़ल",final:"अंतिम",
+mano:"मानो",rakhkar:"रखकर",padhai2:"पढ़ाई",presentation:"प्रस्तुति",division:"विभाजन",toolkit:"टूलकिट",
+guide:"मार्गदर्शिका",guides:"मार्गदर्शिकाएँ",tips:"सुझाव",writing:"लेखन",answer2:"उत्तर",number2:"नंबर",
+aate2:"आते",bantware:"बँटवारे",samay2:"समय",kaam2:"काम",bilkul:"बिल्कुल",asal2:"असल",asli:"असली",
+chahiye2:"चाहिए",milegi:"मिलेगी",milega2:"मिलेगा",hogi2:"होगी",rahega:"रहेगा",rahegi:"रहेगी",jayega:"जाएगा",
+jayegi:"जाएगी",karega:"करेगा",karegi:"करेगी",karenge:"करेंगे",honge2:"होंगे",the2:"थे",thi2:"थी",
+khel:"खेल",khelna:"खेलना",daud:"दौड़",chalna:"चलना",chalta:"चलता",chalti:"चलती",rukna:"रुकना",rukta:"रुकता",
+badhta:"बढ़ता",badhti:"बढ़ती",badha:"बढ़ा",badhi:"बढ़ी",ghatta:"घटता",ghati:"घटी",ghata:"घटा",
+khana:"खाना",peena:"पीना",sona:"सोना",uthna:"उठना",baithna:"बैठना",khada:"खड़ा",khadi2:"खड़ी",
+sunna:"सुनना",suno:"सुनो",bolna:"बोलना",bolo:"बोलो",kehna:"कहना",kehta:"कहता",kehti:"कहती",kehte:"कहते",
+sochna:"सोचना",socho:"सोचो",soch:"सोच",bhoolna:"भूलना",bhool:"भूल",galti:"ग़लती",galtiyan:"ग़लतियाँ",
+sudharna:"सुधारना",sudhar:"सुधार",behtar:"बेहतर",accha:"अच्छा",achha:"अच्छा",acchi:"अच्छी",bura:"बुरा",
+theek:"ठीक",sahi2:"सही",pakka:"पक्का",pakki:"पक्की",kamzor:"कमज़ोर",mazboot:"मज़बूत",aasan:"आसान",
+kathin:"कठिन",saral:"सरल",sadharan:"साधारण",vishesh2:"विशेष",khaas:"ख़ास",aam2:"आम",roz2:"रोज़",
+hafta:"हफ़्ता",mahina:"महीना",ghanta:"घंटा",minute:"मिनट",second:"सेकंड",subah:"सुबह",shaam:"शाम",raat:"रात",
+dopahar:"दोपहर",aajkal:"आजकल",hamesha:"हमेशा",kabhi:"कभी",aksar:"अक्सर",turant2:"तुरंत",jaldi:"जल्दी",
+dheere:"धीरे",tez:"तेज़",halka:"हल्का",bhaari:"भारी",garam:"गरम",thanda:"ठंडा",naram:"नरम",sakht:"सख़्त"
+};
+/* Shabd-kosh vistar: chapter ke naam, takneeki shabd, aam Hinglish roop */
+HIN_PHRASES.push(
+["reported speech","रिपोर्टेड स्पीच (Reported Speech)"],
+["subject-verb concord","कर्ता-क्रिया मेल (Subject-Verb Concord)"],
+["change into indirect","Indirect Speech में बदलो"],
+["fill in","खाली जगह भरो"],
+["plant cell","पादप कोशिका"],["animal cell","जंतु कोशिका"],
+["number systems","संख्या पद्धति"],["number system","संख्या पद्धति"],
+["introduction to","परिचय —"],["unit of life","जीवन की इकाई"],
+["8 to 12","8 से 12"],["that day","उस दिन"],["the next day","अगले दिन"],
+["direct speech","प्रत्यक्ष कथन (Direct Speech)"],
+["indirect speech","अप्रत्यक्ष कथन (Indirect Speech)"],
+["passive voice","कर्मवाच्य (Passive Voice)"],
+["active voice","कर्तृवाच्य (Active Voice)"],
+["fundamental rights","मौलिक अधिकार"],["fundamental duties","मौलिक कर्तव्य"],
+["directive principles","नीति निर्देशक तत्व"],
+["local government","स्थानीय शासन"],["state government","राज्य सरकार"],
+["central government","केंद्र सरकार"],["union government","केंद्र सरकार"],
+["natural resources","प्राकृतिक संसाधन"],["human resources","मानव संसाधन"],
+["sustainable development","सतत विकास"],["global warming","वैश्विक तापन"],
+["climate change","जलवायु परिवर्तन"],["water resources","जल संसाधन"],
+["food security","खाद्य सुरक्षा"],["poverty line","ग़रीबी रेखा"],
+["per capita income","प्रति व्यक्ति आय"],["national income","राष्ट्रीय आय"],
+["human development","मानव विकास"],["social justice","सामाजिक न्याय"],
+["caste system","जाति व्यवस्था"],["joint family","संयुक्त परिवार"],
+["nuclear family","एकल परिवार"],["social change","सामाजिक परिवर्तन"],
+["social institution","सामाजिक संस्था"],["primary group","प्राथमिक समूह"],
+["secondary group","द्वितीयक समूह"],["reference group","संदर्भ समूह"],
+["learning theories","सीखने के सिद्धांत"],["personality theories","व्यक्तित्व के सिद्धांत"],
+["mental health","मानसिक स्वास्थ्य"],["human behaviour","मानव व्यवहार"],
+["human behavior","मानव व्यवहार"],["child development","बाल विकास"],
+["plate tectonics","प्लेट विवर्तनिकी"],["rock cycle","शैल चक्र"],
+["water cycle","जल चक्र"],["carbon cycle","कार्बन चक्र"],
+["food chain","खाद्य शृंखला"],["food web","खाद्य जाल"],
+["solar system","सौर मंडल"],["earthquake","भूकंप"],
+["profit sharing ratio","मुनाफ़ा बाँटने का अनुपात"],
+["capital account","पूंजी खाता (Capital Account)"],
+["current account","चालू खाता (Current Account)"],
+["balance sheet","स्थिति विवरण (Balance Sheet)"],
+["trial balance","तलपट (Trial Balance)"],
+["final accounts","अंतिम खाते (Final Accounts)"],
+["trading account","व्यापार खाता (Trading Account)"],
+["profit and loss account","लाभ-हानि खाता (P&L Account)"],
+["cash book","रोकड़ बही (Cash Book)"],["petty cash","छोटी रोकड़ (Petty Cash)"],
+["bank reconciliation","बैंक समाधान (Bank Reconciliation)"],
+["depreciation","मूल्यह्रास (Depreciation)"],
+["rectification of errors","त्रुटियों का सुधार"],
+["financial statements","वित्तीय विवरण"],
+["accounting equation","लेखांकन समीकरण"],
+["golden rules","सुनहरे नियम"],["double entry","दोहरी प्रविष्टि"],
+["sole proprietorship","एकल स्वामित्व"],["joint stock company","संयुक्त पूंजी कंपनी"],
+["cooperative society","सहकारी समिति"],["public sector","सार्वजनिक क्षेत्र"],
+["private sector","निजी क्षेत्र"],["small scale industry","लघु उद्योग"],
+["cottage industry","कुटीर उद्योग"],["large scale industry","बड़े पैमाने का उद्योग"],
+["consumer protection","उपभोक्ता संरक्षण"],["consumer rights","उपभोक्ता अधिकार"],
+["marketing mix","विपणन मिश्रण"],["sales promotion","बिक्री संवर्धन"],
+["personal selling","व्यक्तिगत बिक्री"],["public relations","जनसंपर्क"],
+["human resource","मानव संसाधन"],["staffing","कर्मचारी नियुक्ति (Staffing)"],
+["directing","निर्देशन (Directing)"],["controlling","नियंत्रण (Controlling)"],
+["organising","संगठन (Organising)"],["organizing","संगठन (Organizing)"],
+["planning","नियोजन (Planning)"],["management principles","प्रबंधन के सिद्धांत"],
+["business environment","व्यवसायिक पर्यावरण"],
+["entrepreneurship","उद्यमिता"],["e-commerce","ई-कॉमर्स"],
+["demand curve","माँग वक्र"],["supply curve","आपूर्ति वक्र"],
+["price elasticity","क़ीमत लोच"],["market equilibrium","बाज़ार संतुलन"],
+["perfect competition","पूर्ण प्रतियोगिता"],["monopoly","एकाधिकार"],
+["oligopoly","अल्पाधिकार"],["national income accounting","राष्ट्रीय आय लेखांकन"],
+["money and banking","मुद्रा और बैंकिंग"],["government budget","सरकारी बजट"],
+["balance of payments","भुगतान संतुलन"],["foreign exchange","विदेशी विनिमय"],
+["international trade","अंतरराष्ट्रीय व्यापार"],
+["cell division","कोशिका विभाजन"],["cell cycle","कोशिका चक्र"],
+["plant kingdom","पादप जगत"],["animal kingdom","जंतु जगत"],
+["human physiology","मानव शरीर क्रिया"],["plant physiology","पादप शरीर क्रिया"],
+["molecular basis","आणविक आधार"],["biotechnology","जैव प्रौद्योगिकी"],
+["ecosystem","पारिस्थितिकी तंत्र"],["biodiversity","जैव विविधता"],
+["organic chemistry","कार्बनिक रसायन"],["physical chemistry","भौतिक रसायन"],
+["inorganic chemistry","अकार्बनिक रसायन"],["chemical bonding","रासायनिक बंध"],
+["periodic table","आवर्त सारणी"],["atomic structure","परमाणु संरचना"],
+["thermodynamics","ऊष्मागतिकी"],["electrochemistry","विद्युत रसायन"],
+["chemical kinetics","रासायनिक बलगतिकी"],["surface chemistry","पृष्ठ रसायन"],
+["coordination compounds","समन्वय यौगिक"],["haloalkanes","हैलोऐल्केन"],
+["alcohols phenols ethers","एल्कोहॉल, फ़ीनॉल और ईथर"],
+["aldehydes ketones","एल्डिहाइड और कीटोन"],
+["carboxylic acids","कार्बोक्सिलिक अम्ल"],["amines","ऐमीन"],
+["biomolecules","जैव अणु"],["polymers","बहुलक"],
+["units and measurements","इकाइयाँ और मापन"],
+["motion in a straight line","सरल रेखा में गति"],
+["motion in a plane","समतल में गति"],["laws of motion","गति के नियम"],
+["work energy power","कार्य, ऊर्जा और शक्ति"],
+["system of particles","कणों का निकाय"],["rotational motion","घूर्णी गति"],
+["gravitation","गुरुत्वाकर्षण"],["mechanical properties","यांत्रिक गुण"],
+["thermal properties","ऊष्मीय गुण"],["kinetic theory","गति सिद्धांत"],
+["oscillations","दोलन"],["waves","तरंगें"],
+["electric charges","विद्युत आवेश"],["electrostatic potential","विद्युत विभव"],
+["current electricity","विद्युत धारा"],["moving charges","गतिमान आवेश"],
+["magnetism and matter","चुंबकत्व और पदार्थ"],
+["electromagnetic induction","विद्युत चुंबकीय प्रेरण"],
+["alternating current","प्रत्यावर्ती धारा"],
+["electromagnetic waves","विद्युत चुंबकीय तरंगें"],
+["ray optics","किरण प्रकाशिकी"],["wave optics","तरंग प्रकाशिकी"],
+["dual nature","द्वैत प्रकृति"],["atoms","परमाणु"],["nuclei","नाभिक"],
+["semiconductor","अर्धचालक"],["relations and functions","संबंध और फलन"],
+["inverse trigonometric","प्रतिलोम त्रिकोणमितीय"],
+["matrices","आव्यूह"],["determinants","सारणिक"],
+["continuity and differentiability","सांतत्य और अवकलनीयता"],
+["application of derivatives","अवकलज के अनुप्रयोग"],
+["integrals","समाकल"],["application of integrals","समाकल के अनुप्रयोग"],
+["differential equations","अवकल समीकरण"],
+["vector algebra","सदिश बीजगणित"],["three dimensional geometry","त्रिविमीय ज्यामिति"],
+["linear programming","रैखिक प्रोग्रामन"],["probability","प्रायिकता"],
+["sets","समुच्चय"],["trigonometric functions","त्रिकोणमितीय फलन"],
+["complex numbers","सम्मिश्र संख्याएँ"],["linear inequalities","रैखिक असमिकाएँ"],
+["permutations and combinations","क्रमचय और संचय"],
+["binomial theorem","द्विपद प्रमेय"],["sequences and series","अनुक्रम और श्रेणी"],
+["straight lines","सरल रेखाएँ"],["conic sections","शंकु परिच्छेद"],
+["limits and derivatives","सीमा और अवकलज"],
+["statistics","सांख्यिकी"],["real numbers","वास्तविक संख्याएँ"],
+["polynomials","बहुपद"],["pair of linear equations","रैखिक समीकरण युग्म"],
+["quadratic equations","द्विघात समीकरण"],["arithmetic progressions","समांतर श्रेणी"],
+["triangles","त्रिभुज"],["coordinate geometry","निर्देशांक ज्यामिति"],
+["introduction to trigonometry","त्रिकोणमिति का परिचय"],
+["applications of trigonometry","त्रिकोणमिति के अनुप्रयोग"],
+["circles","वृत्त"],["areas related to circles","वृत्तों से संबंधित क्षेत्रफल"],
+["surface areas and volumes","पृष्ठीय क्षेत्रफल और आयतन"],
+["heredity and evolution","आनुवंशिकता और विकास"],
+["light reflection and refraction","प्रकाश — परावर्तन और अपवर्तन"],
+["human eye","मानव नेत्र"],["electricity","विद्युत"],
+["magnetic effects","चुंबकीय प्रभाव"],["sources of energy","ऊर्जा के स्रोत"],
+["acids bases and salts","अम्ल, क्षार और लवण"],
+["metals and non-metals","धातु और अधातु"],
+["carbon and its compounds","कार्बन और उसके यौगिक"],
+["periodic classification","आवर्त वर्गीकरण"],
+["life processes","जैव प्रक्रम"],["control and coordination","नियंत्रण और समन्वय"],
+["how do organisms reproduce","जीव जनन कैसे करते हैं"],
+["our environment","हमारा पर्यावरण"],
+["resources and development","संसाधन और विकास"],
+["forest and wildlife","वन और वन्यजीव"],["water resources","जल संसाधन"],
+["agriculture","कृषि"],["minerals and energy","खनिज और ऊर्जा"],
+["manufacturing industries","विनिर्माण उद्योग"],
+["lifelines of national economy","राष्ट्रीय अर्थव्यवस्था की जीवन रेखाएँ"],
+["rise of nationalism","राष्ट्रवाद का उदय"],
+["nationalism in india","भारत में राष्ट्रवाद"],
+["making of a global world","वैश्विक विश्व का बनना"],
+["age of industrialisation","औद्योगीकरण का युग"],
+["print culture","मुद्रण संस्कृति"],["power sharing","सत्ता की साझेदारी"],
+["federalism","संघवाद"],["gender religion and caste","लिंग, धर्म और जाति"],
+["political parties","राजनीतिक दल"],["outcomes of democracy","लोकतंत्र के परिणाम"],
+["development","विकास"],["sectors of the indian economy","भारतीय अर्थव्यवस्था के क्षेत्र"],
+["money and credit","मुद्रा और ऋण"],["globalisation","वैश्वीकरण"],
+["consumer rights","उपभोक्ता अधिकार"]
+);
+Object.assign(HIN_WORDS,{
+short:"लघु",uske:"उसके",iske:"इसके",inke:"इनके",unke:"उनके",kiske:"किसके",jiske:"जिसके",sabke:"सबके",
+aapke:"आपके",hamara:"हमारा",hamari:"हमारी",hamare:"हमारे",bricks:"ईंटें",brick:"ईंट",beads:"मनके",bead:"मनका",
+bones:"हड्डियाँ",bone:"हड्डी",timeline:"समयरेखा (Timeline)",map:"मानचित्र",sipahi:"सिपाही",profits:"लाभ",
+losses:"हानियाँ",situation:"स्थिति",ratta:"रट्टा",kamana:"कमाना",kamane:"कमाने",kamai:"कमाई",super:"सुपर",
+capitalisation:"पूंजीकरण (Capitalisation)",capitalization:"पूंजीकरण (Capitalization)",number:"नंबर",numbers:"नंबर",
+section:"खंड (Section)",sections:"खंड",january:"जनवरी",february:"फ़रवरी",march:"मार्च",april:"अप्रैल",may:"मई",
+june:"जून",july:"जुलाई",august:"अगस्त",september:"सितंबर",october:"अक्टूबर",november:"नवंबर",december:"दिसंबर",
+jan:"जन",janta:"जनता",he:"He",she:"She",it:"It",cricket:"क्रिकेट",yesterday:"बीता कल",today:"आज",
+tomorrow:"आने वाला कल",tense:"टेंस",tenses:"टेंस",past:"भूतकाल",future:"भविष्य",present:"वर्तमान",
+singular:"एकवचन",plural:"बहुवचन",concord:"मेल",verb:"क्रिया",verbs:"क्रियाएँ",noun:"संज्ञा",pronoun:"सर्वनाम",
+adjective:"विशेषण",adverb:"क्रियाविशेषण",preposition:"संबंधबोधक",conjunction:"योजक",article:"आर्टिकल",
+grammar:"व्याकरण",vocabulary:"शब्दावली",synonym:"समानार्थी",antonym:"विलोम",spelling:"वर्तनी",
+paragraph:"अनुच्छेद",letter:"पत्र",notice:"सूचना",essay:"निबंध",passage:"गद्यांश",direct:"Direct",
+indirect:"Indirect",reported:"Reported",speech:"Speech",said:"said",busy:"busy",has:"Has",have:"Have",
+since:"Since",for:"For",live:"live",lived:"lived",rational:"परिमेय",irrational:"अपरिमेय",integer:"पूर्णांक",
+integers:"पूर्णांक",numerator:"अंश",denominator:"हर",nikalte:"निकालते",nikalna:"निकालना",nikalo:"निकालो",
+dohrao:"दोहराओ",dohrate:"दोहराते",dohrata:"दोहराता",dohrati:"दोहराती",vistar:"विस्तार",isliye:"इसलिए",
+hatana:"हटाना",rationalising:"परिमेयकरण",system:"पद्धति",subsets:"उपसमुच्चय",subset:"उपसमुच्चय",
+union:"संघ",intersection:"सर्वनिष्ठ",common:"उभयनिष्ठ",achhi:"अच्छी",achha:"अच्छा",paribhashit:"परिभाषित",
+sangrah:"संग्रह",avayav:"अवयव",khali:"खाली",samet:"समेत",structure:"संरचना",functions:"कार्य",function:"कार्य",
+powerhouse:"पावरहाउस",control:"नियंत्रण",room:"कक्ष",chloroplast:"हरितलवक (Chloroplast)",
+photosynthesis:"प्रकाश संश्लेषण",acceleration:"त्वरण",uniform:"एकसमान",fixed:"स्थिर",fix:"स्थिर",car:"कार",
+doori:"दूरी",tay:"तय",reflection:"परावर्तन",refraction:"अपवर्तन",concave:"अवतल",convex:"उत्तल",
+shaving:"शेविंग",dentist:"दंत चिकित्सक",diopter:"डायोप्टर",use:"उपयोग",karan:"कारण",kaaran:"कारण",
+upyog:"उपयोग",seedhi:"सीधी",pratibimb:"प्रतिबिंब",nationalism:"राष्ट्रवाद",dandi:"दांडी",namak:"नमक",
+toda:"तोड़ा",chhodo:"छोड़ो",ji:"जी",pahunche:"पहुँचे",ekadhikar:"एकाधिकार",khilaf:"ख़िलाफ़",banaya:"बनाया",
+avagya:"अवज्ञा",savinay:"सविनय",angrezon:"अंग्रेज़ों",angrez:"अंग्रेज़",shoshan:"शोषण",bhari:"भरी",
+neetiyan:"नीतियाँ",neeti:"नीति",lagan:"लगान",desi:"देशी",rajyon:"राज्यों",hadapna:"हड़पना",
+sipahiyon:"सिपाहियों",asantosh:"असंतोष",banduk:"बंदूक़",kartoos:"कारतूस",charbi:"चर्बी",afwah:"अफ़वाह",
+aag:"आग",di:"दी",mangal:"मंगल",pandey:"पांडे",rani:"रानी",lakshmibai:"लक्ष्मीबाई",tatya:"तात्या",tope:"टोपे",
+neta:"नेता",iske2:"इसके",kranti:"क्रांति",raja:"राजा",louis:"लुई",satta:"सत्ता",samanta:"समानता",
+bandhutva:"बंधुत्व",naare:"नारे",samaj:"समाज",asamanta:"असमानता",ameer:"अमीर",varg:"वर्ग",suvidha:"सुविधा",
+bojh:"बोझ",kamzori:"कमज़ोरी",khazana:"ख़ज़ाना",gunankhand:"गुणनफल",euclid:"यूक्लिड",vibhajan:"विभाजन",
+lemma:"लेम्मा",measurement:"मापन",metre:"मीटर",meter:"मीटर",newton:"न्यूटन",vima:"विमा",dimension:"विमा",
+mole:"मोल",molar:"मोलर",kan:"कण",protein:"प्रोटीन",banata:"बनाता",banati:"बनाती",banate:"बनाते",
+kendrak:"केंद्रक",ardha:"अर्ध",pargamya:"पारगम्य",khane:"खाने",todkar:"तोड़कर",kaamon:"कामों",sare:"सारे",
+saare:"सारे",perfect:"परफ़ेक्ट (Perfect)",continuous:"सतत (Continuous)",introduction:"परिचय",purpose:"उद्देश्य",
+life:"जीवन",record:"दर्ज (Record)",classify:"वर्गीकृत (Classify)",summarise:"सारांशित (Summarise)",
+summarize:"सारांशित (Summarize)",users:"उपयोगकर्ता",user:"उपयोगकर्ता",prakar:"प्रकार",aantarik:"आंतरिक",
+bahari:"बाहरी",owner:"मालिक (Owner)",manager:"प्रबंधक (Manager)",jankari:"जानकारी",
+qualitative:"गुणात्मक (Qualitative)",honi:"होनी",reliable:"विश्वसनीय (Reliable)",relevant:"प्रासंगिक (Relevant)",
+comparable:"तुलनीय (Comparable)",understandable:"समझने योग्य (Understandable)",financial:"वित्तीय",
+batana:"बताना",result:"परिणाम",results:"परिणाम",niyamit:"नियमित",roop:"रूप",sevayein:"सेवाएँ",
+utpadan:"उत्पादन",cheezein:"चीज़ें",unhe:"उन्हें",pahunchata:"पहुँचाता",pahunchana:"पहुँचाना",trade:"व्यापार (Trade)",
+aids:"सहायता",jokhim:"जोखिम",risk:"जोखिम (Risk)",gain:"लाभ (Gain)",kapda:"कपड़ा",kapde:"कपड़े",
+parivahan:"परिवहन",beema:"बीमा",bhandaran:"भंडारण",vigyapan:"विज्ञापन",scarcity:"कमी (Scarcity)",
+seemit:"सीमित",sansadhan:"संसाधन",sansadhanon:"संसाधनों",aseemit:"असीमित",zarooratein:"ज़रूरतें",
+zaroorat:"ज़रूरत",adhyayan:"अध्ययन",possibility:"संभावना",curve:"वक्र (Curve)",vastuon:"वस्तुओं",
+sambhav:"संभव",sanyog:"संयोग",berozgari:"बेरोज़गारी",bekar:"बेकार",istemal:"इस्तेमाल",apvyay:"अपव्यय",
+kushal:"कुशल",efficient:"कुशल (Efficient)",velocity:"वेग",momentum:"संवेग",power:"शक्ति",work:"कार्य",
+density:"घनत्व",voltage:"वोल्टता",circuit:"परिपथ",atom:"परमाणु",molecule:"अणु",element:"तत्व",
+compound:"यौगिक",mixture:"मिश्रण",nonmetal:"अधातु",nitrogen:"नाइट्रोजन",reaction:"अभिक्रिया",
+oxidation:"ऑक्सीकरण",reduction:"अपचयन",tissue:"ऊतक",organ:"अंग",lung:"फेफड़ा",kidney:"गुर्दा",
+liver:"यकृत",digestion:"पाचन",respiration:"श्वसन",vacuole:"रिक्तिका",cytoplasm:"कोशिकाद्रव्य",
+membrane:"झिल्ली",wall:"भित्ति",glucose:"ग्लूकोज़",disease:"रोग",bacteria:"जीवाणु",virus:"विषाणु",
+evolution:"विकास",heredity:"आनुवंशिकता",gene:"जीन",chromosome:"गुणसूत्र",civics:"नागरिकशास्त्र",
+vote:"मत",empire:"साम्राज्य",kingdom:"राज्य",war:"युद्ध",battle:"लड़ाई",treaty:"संधि",plateau:"पठार",
+plain:"मैदान",desert:"मरुस्थल",forest:"वन",monsoon:"मानसून",rainfall:"वर्षा",polynomial:"बहुपद",
+quadratic:"द्विघात",linear:"रैखिक",quadrilateral:"चतुर्भुज",radius:"त्रिज्या",diameter:"व्यास",
+circumference:"परिधि",perimeter:"परिमाप",surface:"पृष्ठ",cube:"घन",cuboid:"घनाभ",sphere:"गोला",
+cylinder:"बेलन",cone:"शंकु",parallel:"समांतर",perpendicular:"लंबवत",congruent:"सर्वांगसम",similar:"समरूप",
+theorem:"प्रमेय",proof:"प्रमाण",coordinate:"निर्देशांक",slope:"ढाल",frequency:"बारंबारता",
+aadi:"आदि",aaya2:"आया",gaya2:"गया",hota2:"होता",hoti2:"होती",karna2:"करना",karke2:"करके",
+samajhna:"समझना",samajhta:"समझता",samajhti:"समझती",samajhte:"समझते",seekha:"सीखा",seekhi:"सीखी",
+seekhte:"सीखते",sikhata:"सिखाता",padha:"पढ़ा",padhi:"पढ़ी",padhte:"पढ़ते",padhata:"पढ़ाता",
+likhi:"लिखी",likhte:"लिखते",likhta:"लिखता",bolta:"बोलता",bolti:"बोलती",bolte:"बोलते",bola:"बोला",
+sunta:"सुनता",sunti:"सुनती",sunte:"सुनते",suna:"सुना",dekha:"देखा",dekhi:"देखी",dekhte:"देखते",
+dekhta:"देखता",dekhti:"देखती",sochta:"सोचता",sochti:"सोचती",sochte:"सोचते",socha:"सोचा",
+chalta2:"चलता",chalti2:"चलती",chalte:"चलते",chala:"चला",chali:"चली",rukta2:"रुकता",ruka:"रुका",
+badhta2:"बढ़ता",badhti2:"बढ़ती",badhte:"बढ़ते",ghatta2:"घटता",ghatti:"घटती",ghatte:"घटते",
+khata:"खाता",khati:"खाती",khate:"खाते",khaya:"खाया",peeta:"पीता",peeti:"पीती",peete:"पीते",
+sota:"सोता",soti:"सोती",sote:"सोते",soya:"सोया",uthta:"उठता",uthti:"उठती",uthte:"उठते",utha:"उठा",
+baithta:"बैठता",baithti:"बैठती",baithte:"बैठते",baitha:"बैठा",khelta:"खेलता",khelti:"खेलती",
+khelte:"खेलते",khela:"खेला",daudta:"दौड़ता",daudti:"दौड़ती",daudte:"दौड़ते",dauda:"दौड़ा",
+hasta:"हँसता",hasti:"हँसती",haste:"हँसते",hasa:"हँसा",rota:"रोता",roti:"रोती",rote:"रोते",roya:"रोया",
+gaata:"गाता",gaati:"गाती",gaate:"गाते",gaaya:"गाया",naachta:"नाचता",naachti:"नाचती",naachte:"नाचते",
+naacha:"नाचा",karta2:"करता",karti2:"करती",karte2:"करते",kiya2:"किया",ki2:"की",kiye:"किए",
+deta2:"देता",deti2:"देती",dete:"देते",diye:"दिए",leta2:"लेता",leti2:"लेती",lete:"लेते",liye2:"लिए",
+aata2:"आता",aati2:"आती",aate2:"आते",aaye:"आए",jata2:"जाता",jati2:"जाती",jate2:"जाते",gaye:"गए",
+milta2:"मिलता",milti2:"मिलती",milte2:"मिलते",mile:"मिले",rahta:"रहता",rahti:"रहती",rahte:"रहते",
+banta2:"बनता",banti2:"बनती",bante:"बनते",bana2:"बना",bani2:"बनी",bane2:"बने",lagta2:"लगता",
+lagti2:"लगती",lagte:"लगते",laga2:"लगा",lagi2:"लगी",lage2:"लगे",padta2:"पड़ता",padti2:"पड़ती",
+padte:"पड़ते",pada:"पड़ा",padi:"पड़ी",sakta2:"सकता",sakti2:"सकती",sakte2:"सकते",saka:"सका",
+chahta:"चाहता",chahti:"चाहती",chahte:"चाहते",chaha:"चाहा",maangta:"माँगता",maangti:"माँगती",
+maangte:"माँगते",maanga:"माँगा",bhejta:"भेजता",bhejti:"भेजती",bhejte:"भेजते",bheja:"भेजा",
+laata:"लाता",laati:"लाती",laate:"लाते",laaya:"लाया",le:"ले",de:"दे",ja:"जा",aa:"आ",kar2:"कर",
+ho:"हो",hoon:"हूँ",hain2:"हैं",hai2:"है",tha2:"था",thi2:"थी",the3:"थे",hoga2:"होगा",hogi2:"होगी",
+honge3:"होंगे",hota3:"होता",hoti3:"होती",hote2:"होते",hua:"हुआ",hui:"हुई",hue:"हुए",hona:"होना",
+hone:"होने",hoker:"होकर",hote3:"होते",rahna:"रहना",rahne:"रहने",rahkar:"रहकर",jaana:"जाना",
+jaane:"जाने",jaakar:"जाकर",aana:"आना",aane:"आने",aakar:"आकर",lena:"लेना",lene2:"लेने",lekar:"लेकर",
+dena:"देना",dene2:"देने",dekar:"देकर",karna3:"करना",karne:"करने",karke3:"करके",karkar:"करकर"
+});
+Object.assign(HIN_WORDS,{nikaalte:"निकालते",kartus:"कारतूस",asamanata:"असमानता",khaali:"खाली",
+gunanphal:"गुणनफल",dioptre:"डायोप्टर",whether:"whether",wh:"Wh",numbers:"संख्याएँ",gamya:"गम्य",
+abhi:"अभी",here:"यहाँ",goes:"goes",plays:"plays",went:"went",played:"played",aadat:"आदत",beeta:"बीता",
+es:"es",badlav:"बदलाव",badlaav:"बदलाव",doori2:"दूरी",chal:"चाल",veg:"वेग",twaran2:"त्वरण",
+sankhya:"संख्या",sankhyaon:"संख्याओं",sankhyayein:"संख्याएँ",dashamlav:"दशमलव",anant:"अनंत",roop2:"रूप",
+rekha2:"रेखा",bindu2:"बिंदु",kon2:"कोण",tribhuj2:"त्रिभुज",varg2:"वर्ग",ghan2:"घन",mul:"मूल",mool:"मूल",
+samikaran2:"समीकरण",hal2:"हल",maan2:"मान",ikai2:"इकाई",tapman2:"तापमान",dab2:"दाब",vidyut2:"विद्युत",
+dhara2:"धारा",aavesh2:"आवेश",pratirodh2:"प्रतिरोध",prakash2:"प्रकाश",darpan2:"दर्पण",koshika2:"कोशिका",
+jeev2:"जीव",paudha2:"पौधा",janwar2:"जानवर",shareer2:"शरीर",hriday2:"हृदय",rakt2:"रक्त",haddi2:"हड्डी"});
+HIN_PHRASES.push(["rational numbers","परिमेय संख्याएँ"],["irrational numbers","अपरिमेय संख्याएँ"],
+["number line","संख्या रेखा"],["whole numbers","पूर्ण संख्याएँ"],["natural numbers","प्राकृतिक संख्याएँ"],
+["prime numbers","अभाज्य संख्याएँ"],["composite numbers","भाज्य संख्याएँ"],["even numbers","सम संख्याएँ"],
+["odd numbers","विषम संख्याएँ"],["real number","वास्तविक संख्या"],["rational number","परिमेय संख्या"],
+["irrational number","अपरिमेय संख्या"],["complex number","सम्मिश्र संख्या"]);
+Object.assign(HIN_WORDS,{sansadhano:"संसाधनों",berozgaari:"बेरोज़गारी",logarithms:"लघुगणक (Logarithms)",
+logarithm:"लघुगणक",shesh:"शेष",ulta:"उल्टा",badalne:"बदलने",badlo:"बदलो",jao:"जाओ",toh:"तो",
+writing:"लेखन",city:"शहर",mesopotamia:"मेसोपोटामिया",iraq:"इराक़",tigris:"टिगरिस",euphrates:"यूफ़्रेटीज़",
+ur:"ऊर",uruk:"उरुक",mari:"मारी",cuneiform:"कीलाक्षर (Cuneiform)",keelakshar:"कीलाक्षर",takhtiyon:"तख़्तियों",
+takhti:"तख़्ती",gilgamesh:"गिलगमेश",mahakavya:"महाकाव्य",yahin:"यहीं",geeli:"गीली",narkat:"नरकट",
+kalam:"क़लम",daba:"दबा",chalne:"चलने",niyamon:"नियमों",sabha:"सभा",apnaya:"अपनाया",aug:"अगस्त",
+oct:"अक्टूबर",sept:"सितंबर",nov:"नवंबर",dec:"दिसंबर",feb:"फ़रवरी",apr:"अप्रैल",jun:"जून",jul:"जुलाई",
+adhyaksh:"अध्यक्ष",masuda:"मसौदा",origin:"उत्पत्ति",interior:"आंतरिक भाग",paratein:"परतें",paraton:"परतों",
+parat:"परत",bhuparpati:"भूपर्पटी",patli:"पतली",mantle:"मेंटल",crod:"क्रोड",loha:"लोहा",nickel:"निकल",
+bhukamp:"भूकंप",tarangein:"तरंगें",big:"बिग",bang:"बैंग",brahmand:"ब्रह्मांड",utpatti:"उत्पत्ति",
+samajhta:"समझता",visheshta:"विशेषता",visheshtayein:"विशेषताएँ",thos:"ठोस",moti:"मोटी",taral:"तरल",
+methods:"विधियाँ",manav:"मानव",vyavhar:"व्यवहार",mansik:"मानसिक",prakriyaon:"प्रक्रियाओं",
+vaigyanik:"वैज्ञानिक",observation:"अवलोकन (Observation)",sarvekshan:"सर्वेक्षण",prayog:"प्रयोग",
+psychological:"मनोवैज्ञानिक (Psychological)",testing:"परीक्षण (Testing)",swatantra:"स्वतंत्र",char:"चर",
+badla:"बदला",dependent:"आश्रित (Dependent)",asar:"असर",shodhkarta:"शोधकर्ता",badalta:"बदलता",
+neend:"नींद",ghante:"घंटे",napte:"नापते",yaaddasht:"याददाश्त",introducing:"परिचय",comte:"कॉम्टे",
+janak:"जनक",mana:"माना",samajik:"सामाजिक",sansthayein:"संस्थाएँ",shiksha:"शिक्षा",
+arthavyavastha:"अर्थव्यवस्था",rajniti:"राजनीति",durkheim:"दुर्खीम",marx:"मार्क्स",weber:"वेबर",
+vicharak:"विचारक",unhone:"उन्होंने",sthapit:"स्थापित",prayas:"प्रयास",aayatakar:"आयताकार",
+vyavastha:"व्यवस्था",tatsamak:"तत्समक",vikarn:"विकर्ण",tabhi:"तभी",judte:"जुड़ते",kram:"क्रम",
+pankti:"पंक्ति",stambh:"स्तंभ",electrostatics:"स्थिरवैद्युतिकी",coulomb:"कूलॉम",vyutkram:"व्युत्क्रम",
+samaan:"समान",dhakelte:"धकेलते",vipreet:"विपरीत",kheench:"खींच",aaveshon:"आवेशों",dugni:"दुगनी",
+chauthai:"चौथाई",reh:"रह",solutions:"विलयन",molarity:"मोलरता",litre:"लीटर",solution:"विलयन",
+raoult:"राउल्ट",vashp:"वाष्प",ghol:"घोल",sandrata:"सांद्रता",badhe:"बढ़े",ubalta:"उबलता",vilayan:"विलयन",
+principles:"सिद्धांत",inheritance:"वंशानुगति",mendel:"मेंडल",matar:"मटर",dwi:"द्वि",kundalini:"कुंडलिनी",
+watson:"वॉटसन",crick:"क्रिक",dominant:"प्रभावी (Dominant)",lakshan:"लक्षण",pehli:"पहली",peedhi:"पीढ़ी",
+vanshanugati:"वंशानुगति",dominance:"प्रभाविता (Dominance)",segregation:"पृथक्करण (Segregation)",
+jinpar:"जिनपर",khadi:"खड़ी",formal:"औपचारिक",sanstha:"संस्था",date:"तारीख़",title:"शीर्षक",pad:"पद",
+shabdon:"शब्दों",aas:"आस",box:"बॉक्स",fayol:"फ़ेयोल",taylor:"टेलर",adhikar:"अधिकार",
+zimmedari:"ज़िम्मेदारी",discipline:"अनुशासन (Discipline)",ekta:"एकता",aadesh:"आदेश",nirdesh:"निर्देश",
+adish:"अदिश",shrinkhala:"शृंखला",differential:"विभेदक (Differential)",piece:"पीस",wage:"मज़दूरी",
+karmchari:"कर्मचारी",adhikari:"अधिकारी",lakshya:"लक्ष्य",yojana:"योजना",seema:"सीमा",videsh:"विदेश",
+shuddh:"शुद्ध",ghisavat:"घिसावट",factor:"कारक",lagat:"लागत",dohri:"दोहरी",ginati:"गिनती",bachne:"बचने",
+joda:"जोड़ा",jodte:"जोड़ते",bhaugolik:"भौगोलिक",hue:"हुए",nagrikon:"नागरिकों",judti:"जुड़ती",
+videshiyon:"विदेशियों",yahan:"यहाँ",ghatti:"घटती",applied:"अनुप्रयुक्त",sajane:"सजाने",jod:"जोड़",
+ghata:"घटा",shart:"शर्त",inverse:"प्रतिलोम",jude:"जुड़ें",tatva:"तत्व",sindhu:"सिंधु",ghati:"घाटी",
+sabhyata:"सभ्यता",lagbhag:"लगभग",pakki:"पक्की",eenton:"ईंटों",nali:"नाली",anaj:"अनाज",bhandar:"भंडार",
+lipi:"लिपि",saki:"सकी",dockyard:"बंदरगाह (Dockyard)",nagar:"नगर",unche:"ऊँचे",teele:"टीले",
+citadel:"दुर्ग (Citadel)",sadkein:"सड़कें",jaali:"जाली",grid:"ग्रिड",dhaki:"ढकी",naliyon:"नालियों",
+behtareen:"बेहतरीन",vishal:"विशाल",snanagar:"स्नानागार",prasiddh:"प्रसिद्ध",cold:"शीत",era:"युग",
+vishwa:"विश्व",guton:"गुटों",america:"अमेरिका",punjivadi:"पूंजीवादी",soviet:"सोवियत",sangh:"संघ",
+samajvadi:"समाजवादी",warsaw:"वारसॉ",pact:"संधि (Pact)",sainya:"सैन्य",gathbandhan:"गठबंधन",
+cuban:"क्यूबन",missile:"मिसाइल",sankat:"संकट",parmanu:"परमाणु",tal:"टल",thanda:"ठंडा",
+shaktiyon:"शक्तियों",seedha:"सीधा",tanav:"तनाव",hathiyaron:"हथियारों",daud:"दौड़",jasusi:"जासूसी",
+chhote:"छोटे",yuddhon:"युद्धों",zariye:"ज़रिये",takrav:"टकराव",sheet:"शीत",distribution:"वितरण",
+jansankhya:"जनसंख्या",vitran:"वितरण",asaman:"असमान",upjau:"उपजाऊ",maidan:"मैदान",rozgar:"रोज़गार",
+kshetra:"क्षेत्र",ghane:"घने",ghanatva:"घनत्व",jansankhyikiy:"जनसांख्यिकीय",sankraman:"संक्रमण",
+mrityu:"मृत्यु",janm:"जन्म",vyakti:"व्यक्ति",prati:"प्रति",avsar:"अवसर",badhate:"बढ़ाते",badhata:"बढ़ता",
+ghana:"घना",buddhi:"बुद्धि",aptitude:"अभिक्षमता (Aptitude)",intelligence:"बुद्धि (Intelligence)",
+seekhne:"सीखने",samajhne:"समझने",samasya:"समस्या",suljhane:"सुलझाने",umar:"उम्र",vaastavik:"वास्तविक",
+gardner:"गार्डनर",bahu:"बहु",sangeet:"संगीत",sharirik:"शारीरिक",vyaktigat:"व्यक्तिगत",
+sambhavna:"संभावना",demographic:"जनसांख्यिकीय",jansankhyiki:"जनसांख्यिकी",
+demography:"जनसांख्यिकी (Demography)",malthus:"माल्थस",vriddhi:"वृद्धि",chinta:"चिंता",jatai:"जताई",
+ling:"लिंग",saksharta:"साक्षरता",umr:"उम्र",sanrachna:"संरचना",aakar:"आकार",labhansh:"लाभांश",
+dividend:"लाभांश (Dividend)",yuva:"युवा",kaamkaji:"कामकाजी",nirbhar:"निर्भर",vikas:"विकास",daur:"दौर",
+kaushal:"कौशल"});
+HIN_PHRASES.push(["26 jan","26 जनवरी"],["15 aug","15 अगस्त"],["2 oct","2 अक्टूबर"],
+["cold war","शीत युद्ध"],["august comte","ऑगस्ट कॉम्टे"],["binary numbers","बाइनरी संख्याएँ"]);
+Object.assign(HIN_WORDS,{set:"सेट",dosto:"दोस्तों",hafta:"हफ़्ता",bhejo:"भेजो",bhejna:"भेजना",
+share:"साझा करो",karo2:"करो",dekho3:"देखो",plan2:"योजना",plans2:"योजनाएँ",board2:"बोर्ड"});
+Object.assign(HIN_WORDS,{saare:"सारे",dhundo:"ढूँढो",hisaab:"हिसाब",chhupa:"छुपा",rehta:"रहता",
+socho:"सोचो",track:"ट्रैक",shabd:"शब्द",dikhao:"दिखाओ",mile:"मिले",filter:"फ़िल्टर",laga:"लगा",
+load:"लोड",rahe:"रहे",additive:"योज्य",inverse:"प्रतिलोम",sign:"चिन्ह",badalta:"बदलता",ulta:"उल्टा",
+jod:"जोड़",sankhya:"संख्या",roop:"रूप",likhi:"लिखी",jaye:"जाए",chhupao:"छुपाओ",explanation:"व्याख्या"});
+Object.assign(HIN_WORDS,{humanities:"मानविकी",teaching:"अध्यापन",chunein:"चुनें",chune:"चुने",
+karein:"करें",padhein:"पढ़ें",seekhein:"सीखें",samjhein:"समझें",likhein:"लिखें",bolein:"बोलें"});
+HIN_PHRASES.push(["pol. science","राजनीति विज्ञान"],["arts / humanities","कला / मानविकी"]);
 function hiqNorm(s){return String(s||"").replace(/\s+/g," ").trim()}
 function hiqHasDeva(s){return /[\u0900-\u097F]/.test(s)}
 function hiqEsc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 /* Roman Hindi -> Devanagari (purane VTUT shabdkosh ka istemal) */
 function hiqRomanWord(w){
  var lw=w.toLowerCase();
- if(w.length===1)return w; /* x, A, B jaise variable */
+ if((w==="a"||w==="A")&&!hinglish)return "";
+ if(w.length===1)return w;
+ if(!/[aeiou]/i.test(w))return w; /* bq, dx jaise formula ke akshar */ /* x, A, B jaise variable */
  if(/^[A-Z]{2,}$/.test(w))return w; /* SI, DNA, PEN, BOOK, WHO jaise code/naam */
  if(/[A-Z]/.test(w.slice(1)))return w; /* NaCl, Tt jaise */
  if(/^(sin|cos|tan|log|km|cm|kg|ml|mm)$/i.test(w))return w;
+ if(typeof HIN_AMBIG!=="undefined"&&HIN_AMBIG[lw]!==undefined)return HIN_AMBIG[lw];
+ if(typeof HIN_WORDS!=="undefined"&&HIN_WORDS[lw]!==undefined)return HIN_WORDS[lw];
  if(HIQ_ROMAN[lw])return HIQ_ROMAN[lw];
  if(HIQ_WORDS[lw]!==undefined&&HIQ_WORDS[lw])return HIQ_WORDS[lw];
  if(typeof VTUT_DEVA!=="undefined"&&VTUT_DEVA[lw])return VTUT_DEVA[lw];
@@ -12651,6 +13183,7 @@ function hiqFragment(s){
   if(/[A-Z]/.test(w.slice(1)))return w;
   if(/^(sin|cos|tan|log|exp|lim|max|min|dx|dy|km|cm|kg|ml|mm)$/i.test(w))return w;
   if(HIQ_WORDS[lw]!==undefined)return HIQ_WORDS[lw];
+  if(typeof HIN_WORDS!=="undefined"&&HIN_WORDS[lw]!==undefined)return HIN_WORDS[lw];
   if(HIQ_WORDS[w.toLowerCase()]!==undefined)return HIQ_WORDS[w.toLowerCase()];
   /* Naam / takneeki shabd: Devanagari me likho taaki padh sakein */
   if(typeof vtutDevaWord==="function")return vtutDevaWord(lw);
@@ -12682,6 +13215,8 @@ function hiqGrammarQ(s){
 function hiqTranslate(raw){
  var s=hiqNorm(raw).replace(/^Q\s*\d+\s*[.)]\s*/i,"").replace(/^[🧮🔤🧩❓✏️📝]+\s*/,"");
  if(!s)return s;
+ var lm=s.match(/^(⭐\s*)?(Important question|Revision note|Model answer points|Transaction):\s*(.+)$/i);
+ if(lm)return (lm[1]?"⭐ ":"")+({"important question":"महत्त्वपूर्ण सवाल","revision note":"रिवीज़न नोट","model answer points":"मॉडल उत्तर के बिंदु","transaction":"लेन-देन"}[lm[2].toLowerCase()])+": "+hiqTranslate(lm[3]);
  if(HIQ_EXACT[s])return HIQ_EXACT[s];
  var g=hiqGrammarQ(s);if(g)return g;
  if(hiqHasDeva(s)&&!/[A-Za-z]{4,}/.test(s.replace(/\b(SI|DNA|RNA|PCR|GDP|GNP|NNP|CPI|LPP|EMI|CAGR|SEBI|WTO|UN|NATO|USSR|RTGS|NEFT|CRR|HCF|LCM|SLM|WDV|PPC|HDI|IQ|OCD|GAS|ABC|Tt|F1|NaCl|H₂O|CO₂)\b/g,"")))return s;
@@ -12801,6 +13336,17 @@ function hiqApply(group){
    :o.origHTML;
   if(o.label.innerHTML!==want)o.label.innerHTML=want;
  });
+ /* Toggle poore notes card / explanation par bhi chale, sirf sawal par nahi */
+ var card=(group.head.closest)?group.head.closest(".bd-note"):null;
+ if(card){hinCard(card)}
+ else{
+  var cont=(group.head.closest)?(group.head.closest(".revitem,.qb-item,.card,.stepbox,.dcitem")||group.head.parentElement):group.head.parentElement;
+  if(cont&&cont.querySelectorAll)cont.querySelectorAll(".explain,.qb-ans").forEach(function(el){
+   if(el.closest&&el.closest(".bd-note"))return;
+   if(group.manual){el.dataset.hinManual=group.manual;hinExplain(el,group.manual)}
+   else{delete el.dataset.hinManual;hinExplain(el,lang)}
+  });
+ }
 }
 function hiqOptInfo(l,qText){
  var en=l.querySelector?l.querySelector(".hiq-opt-en"):null;
@@ -12835,6 +13381,7 @@ function hiqSetupGroup(head,optLabels){
   hiqGroups.splice(hiqGroups.indexOf(existing),1);
  }
  var group={head:head,key:key,manual:null,opts:[]};
+ head.dataset.hiqHead="1";
  group.hiEl=document.createElement("div");
  group.hiEl.className="hiq-hi";
  group.hiEl.setAttribute("lang","hi");
@@ -12845,6 +13392,146 @@ function hiqSetupGroup(head,optLabels){
  group.opts=optLabels.map(function(l){return hiqOptInfo(l,qText)});
  hiqGroups.push(group);
  hiqApply(group);
+}
+/* ---------- Notes / heading / label / explanation: Hindi mode me Devanagari ----------
+   Per-question EN/हिंदी toggle sirf sawal nahi, poora notes card badalta hai.
+   Upar wala global toggle baaki headings, labels aur explanation badalta hai.
+   EN mode me sab kuch bilkul pehle jaisa wapas aa jata hai. */
+var HIN_CORE=/^(me|mein|par|se|ka|ki|ke|ko|aur|hai|hain|nahi|hota|hoti|hote|chahiye|karo|karna|liye|wala|wali|wale|bhi|agar|jab|kyun|kya|kaise|kahan|kab|kaun|kis|sawal|jawab|matlab|tareeka|tareeke|saal|din|bada|badi|sabse|ye|wo|yeh|woh|na|hi|phir|pehle|baad|ab|roz|har|sab|kuch|koi|zyada|kam|bahut|sirf|tha|thi|the|hoga|hogi|milta|milti|jata|jati|aata|aati|karta|karti|likha|padho|samjho|yaad|dekho|rakho|chuno|shuru|pura|poora|dono|teeno|munafa|punji|byaj|rin|vetan|anupaat|bantwara|deed|vyapaar|grahak|maal|udhar|nakad|hissa|tyag|purana|naya|asal|ausat|varsh|tareekh|ghatna|sthan|nadi|rajya|desh|bharat|samvidhan|paani|mitti|urja|bal|gati|kshetrafal|lambai|kon|sankhya|yog|antar|paribhasha|udaharan|niyam|wajah|karan|shabd|bhasha|kitaab|saaf|aasani|mushkil|zaroori|dhyan|ghar|dost|log|kaam|baat|cheez|jagah|tarah|isiliye|kyunki|lekin|jaise|jaisa|itna|kitna|kitni|kitne|kaisa|kaisi|bina|saath|upar|neeche|andar|bahar|paas|khud|apna|apni|mera|meri|tumhara|uska|iska|hum|tum|aap|mujhe|kisi|thoda|aadha|barabar|taiyaari|seekho|batao|kholo|khulta|turant|sahi|galat|kul|vishay|adhyay|sarkar|jankari|isliye|karan|upyog|namak|dandi|kranti|raja|samaj|janta|neta|aadi|fix|room|use|gantantra|diwas|sabha|adhyaksh|masuda|keelakshar|punjivadi|samajvadi|lagbhag|prasiddh|vishal)$/;
+function hinIsHinglish(s){
+ var toks=String(s).toLowerCase().match(/[a-z][a-z'-]*/g)||[],h=0,e=0;
+ toks.forEach(function(t){
+  if(HIN_CORE.test(t))h++;
+  else if(/^(the|which|what|who|when|where|why|how|is|are|was|were|of|in|on|at|to|from|by|for|with|and|or|but|if|then|than|called|known|used|formed|given|between|through|during|before|after|under|over|into|about|against|within|among|without|shared|equally|shows|show|means|called)$/.test(t))e++;
+ });
+ return h>=2||(h>=1&&e===0);
+}
+var HIN_EN={the:"",a:"",an:"",is:"है",are:"हैं",was:"था",were:"थे",in:"में",on:"पर",at:"पर",to:"को",of:"का",for:"के लिए",by:"द्वारा",with:"के साथ",without:"के बिना",and:"और",or:"या",but:"परंतु",if:"यदि",then:"तो",than:"से",from:"से",into:"में",about:"के बारे में",during:"के दौरान",before:"पहले",after:"बाद",between:"के बीच",through:"से होकर",under:"के अंतर्गत",over:"के ऊपर",do:"करना",does:"करता है",did:"किया",done:"हो गया",me:"मुझे",band:"बैंड",ant:"चींटी",par:"बराबर",aam:"",dar:"",hal:"",maan:"",kal:"",shared:"बाँटा जाता है",equally:"बराबर",shows:"दिखाता है",show:"दिखाओ",means:"का मतलब है",called:"कहलाता है",known:"जाना जाता है",used:"उपयोग होता है",formed:"बनता है",given:"दिया गया",which:"कौन-सा",what:"क्या",who:"कौन",when:"कब",where:"कहाँ",why:"क्यों",how:"कैसे",this:"यह",that:"वह",these:"ये",those:"वे",it:"यह",its:"इसका",they:"वे",their:"उनका",he:"वह",she:"वह",his:"उसका",her:"उसकी",we:"हम",you:"तुम",i:"मैं",my:"मेरा",our:"हमारा",your:"तुम्हारा",will:"होगा",would:"होगा",can:"सकता है",could:"सकता था",should:"चाहिए",must:"ज़रूर चाहिए",may:"सकता है",all:"सभी",any:"कोई",each:"प्रत्येक",every:"हर",both:"दोनों",one:"एक",two:"दो",three:"तीन",four:"चार",five:"पाँच",first:"पहला",second:"दूसरा",third:"तीसरा",next:"अगला",last:"अंतिम",same:"समान",other:"अन्य",another:"दूसरा",new:"नया",old:"पुराना",good:"अच्छा",best:"सबसे अच्छा",true:"सत्य",false:"असत्य",maximum:"अधिकतम",minimum:"न्यूनतम",equal:"बराबर",equals:"बराबर है",value:"मान",amount:"राशि",rate:"दर",percentage:"प्रतिशत",area:"क्षेत्रफल",volume:"आयतन",length:"लंबाई",height:"ऊँचाई",width:"चौड़ाई",distance:"दूरी",speed:"चाल",time:"समय",year:"वर्ष",years:"वर्ष",day:"दिन",days:"दिन",hour:"घंटा",hours:"घंटे",age:"आयु",india:"भारत",indian:"भारतीय",state:"राज्य",states:"राज्य",country:"देश",capital:"राजधानी",without2:""};
+function hinWord(w,hinglish){
+ var lw=w.toLowerCase();
+ if(w.length===1)return w;
+ if(w==="FREE")return "मुफ़्त";
+ if(w==="PREMIUM")return "प्रीमियम";
+ if(/^[A-Z]{2,}$/.test(w))return w; /* PSR, CBSE, DNA jaise code */
+ if(/[A-Z]/.test(w.slice(1)))return w; /* NaCl, ExamPilot jaise naam */
+ if(/^(sin|cos|tan|log|exp|lim|max|min|dx|dy|km|cm|kg|ml|mm|dr|cr)$/i.test(w))return w;
+ var poss=false;
+ if(/'s$/.test(lw)){poss=true;lw=lw.slice(0,-2)}
+ var out=null;
+ if(hinglish&&HIN_AMBIG[lw]!==undefined)out=HIN_AMBIG[lw];
+ else if(!hinglish&&HIN_EN[lw]!==undefined)out=HIN_EN[lw];
+ else if(HIN_WORDS[lw]!==undefined)out=HIN_WORDS[lw];
+ else if(HIQ_WORDS[lw]!==undefined)out=HIQ_WORDS[lw];
+ else if(lw.indexOf("-")>0){
+  out=lw.split("-").map(function(p){return p?hinWord(p,hinglish):p}).join("-");
+ }else if(typeof vtutDevaWord==="function")out=vtutDevaWord(lw);
+ else out=w;
+ return poss?(out?out+" का":out):out;
+}
+var hinCache={};
+function hinText(raw){
+ var s=String(raw);
+ if(!/[A-Za-z]/.test(s))return s;
+ if(hinCache[s]!==undefined)return hinCache[s];
+ var pre=(s.match(/^\s+/)||[""])[0],post=(s.match(/\s+$/)||[""])[0];
+ var body=s.trim();
+ var held=[];
+ function hold(t){held.push(t);return "\uE000"+(held.length-1)+"\uE001"}
+ /* Bracket / uddharan / link: takneeki English waisa hi, Hinglish Devanagari */
+ body=body.replace(/\([^()]*\)|'[^']*'|“[^”]*”|\S+@\S+|https?:\/\/\S+/g,function(seg){
+  if(seg.charAt(0)==="("){
+   var inner=seg.slice(1,-1);
+   if(/[A-Za-z]/.test(inner)&&hinIsHinglish(inner))return "("+hinText(inner)+")";
+   return hold(seg);
+  }
+  if((seg.charAt(0)==="'"||seg.charAt(0)==="“")&&seg.split(/\s+/).length>=3&&hinIsHinglish(seg))
+   return seg.replace(/[A-Za-z][A-Za-z'’-]*/g,function(w){return hinWord(w,true)});
+  return hold(seg);
+ });
+ var hinglish=hinIsHinglish(body);
+ var phrases=HIN_PHRASES.concat(HIQ_PHRASES).slice().sort(function(a,b){return b[0].length-a[0].length});
+ phrases.forEach(function(p){
+  var re=new RegExp("\\b"+p[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","gi");
+  body=body.replace(re,function(){return hold(p[1])});
+ });
+ body=body.replace(/[A-Za-z][A-Za-z'’-]*/g,function(w){return hinWord(w,hinglish)});
+ body=body.replace(/\uE000(\d+)\uE001/g,function(m,i){return held[+i]});
+ body=body.replace(/ {2,}/g," ").replace(/\s+([,;:!?।])/g,"$1")
+  .replace(/([\u0900-\u097F)])\.(?=\s|$)/g,"$1।")
+  .replace(/₹\s+/g,"₹").trim();
+ var out=pre+body+post;
+ hinCache[s]=out;
+ return out;
+}
+var HIN_SKIP="script,style,textarea,input,select,option,.hiq-toggle,.hiq-hi,.opt,.qb-item li,[data-hiq-head],[data-en],.ltr,.langseg,.brand,.hiq-opt-en";
+var hinOrig=(typeof WeakMap!=="undefined")?new WeakMap():null;
+function hinSwap(root,lang){
+ if(!root||!hinOrig)return;
+ var skipBd=!(root.classList&&root.classList.contains("bd-note"))&&!(root.closest&&root.closest(".bd-note"));
+ var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),nodes=[],n;
+ while((n=walker.nextNode()))nodes.push(n);
+ nodes.forEach(function(node){
+  var el=node.parentElement;
+  if(!el||(el.closest&&el.closest(HIN_SKIP)))return;
+  if(skipBd&&el.closest&&el.closest(".bd-note"))return;
+  var cur=node.nodeValue,orig=hinOrig.get(node);
+  if(orig===undefined){
+   if(lang!=="hi"||!/[A-Za-z]/.test(cur))return;
+   orig=cur;hinOrig.set(node,orig);
+  }else if(cur!==orig&&cur!==hinText(orig)){
+   orig=cur;hinOrig.set(node,orig); /* app ne text badla (naya score, Jawab Chhupao) */
+  }
+  var want=(lang==="hi")?hinText(orig):orig;
+  if(cur!==want)node.nodeValue=want;
+ });
+}
+function hinExplain(el,lang){
+ if(!el)return;
+ var hi=null;
+ for(var i=0;i<el.children.length;i++){
+  if(el.children[i].classList&&el.children[i].classList.contains("hi")){hi=el.children[i];break}
+ }
+ var hasHi=!!(hi&&hi.textContent.trim().length>2);
+ if(hasHi){
+  /* English explanation ko alag lapeto: Hindi mode me chhupa, EN me wapas */
+  Array.prototype.slice.call(el.childNodes).forEach(function(node){
+   if(node.nodeType===3&&/[A-Za-z\u0900-\u097F]/.test(node.nodeValue)&&node.nodeValue.trim().length>1){
+    var sp=document.createElement("span");
+    sp.className="hin-en-sub";
+    el.insertBefore(sp,node);sp.appendChild(node);
+   }
+  });
+ }
+ el.classList.toggle("hin-hi",lang==="hi"&&hasHi);
+ hinSwap(el,lang);
+}
+function hinCardLang(card){
+ var manual=null;
+ hiqGroups.forEach(function(g){
+  if(g.manual&&card.contains(g.head))manual=g.manual;
+ });
+ return manual||hiqGlobalLang();
+}
+function hinCard(card){
+ if(!card)return;
+ var lang=hinCardLang(card);
+ card.querySelectorAll(".explain,.qb-ans").forEach(function(el){hinExplain(el,lang)});
+ hinSwap(card,lang);
+ /* Important sawal ki Roman line Hindi me dohrao mat — Hindi line hi dikhe */
+ card.querySelectorAll("[data-hiq-head]").forEach(function(h){
+  h.classList.toggle("hin-hide",lang==="hi");
+ });
+}
+var HIN_GLOBAL="#board .sec-head,#board .card > .infobox,#board h3,#board .lbl,#bdStateRow .notice,#board details.fold,.bd-boards,.bd-classes,.bd-streams,.bd-subjs,.bd-modes,#bdStreamNote,#bdPanel,#bdExtra,.bd-short,.bd-lockbox,.bd-case,.confirmbar,.revitem,.qmeta .pill,nav.bottom,.authbar,#qbank .sec-head,#qbank .lbl,#qbCount,#qbMore,.qb-item > button,.qb-item > .pill";
+function hinAll(){
+ var g=hiqGlobalLang();
+ document.querySelectorAll(".bd-note").forEach(hinCard);
+ document.querySelectorAll(HIN_GLOBAL).forEach(function(el){hinSwap(el,g)});
+ document.querySelectorAll(".explain,.qb-ans").forEach(function(el){
+  if(el.closest&&el.closest(".bd-note"))return;
+  if(el.dataset&&el.dataset.hinManual)return;
+  hinExplain(el,g);
+ });
 }
 function hiqProcess(){
  hiqGroups=hiqGroups.filter(function(g){return g.head.isConnected});
@@ -12879,6 +13566,8 @@ function hiqProcess(){
  document.querySelectorAll(".bd-note > p").forEach(function(p){
   if(/Important question:/.test(p.textContent))hiqSetupGroup(p,[]);
  });
+ /* Notes, heading, label, explanation — Hindi mode me Devanagari */
+ try{hinAll()}catch(e){}
 }
 var hiqQueued=false;
 function hiqQueue(){
