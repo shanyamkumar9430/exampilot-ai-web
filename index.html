@@ -1813,12 +1813,25 @@ html[data-theme="dark"] .appbar .langseg .langbtn.on,html[data-theme="dark"] .ga
 .explain>.hi-samjho-btn:first-child,.qb-ans>.hi-samjho-btn:first-child{margin-top:0}
 .explain .hi.hi-closed,.qb-ans .hi.hi-closed{display:none}
 .explain .hi.hi-open,.qb-ans .hi.hi-open{color:var(--ink);background:var(--butter-t);border:1px solid var(--gold);border-radius:12px;padding:10px 12px;margin:6px 0;line-height:1.65}
+
+/* ===== Har sawal EN / हिंदी toggle ===== */
+.hiq-toggle{display:flex;align-items:center;gap:6px;margin:14px 0 8px;flex-wrap:wrap}
+.hiq-lbl{font-size:13px;font-weight:800;color:var(--muted)}
+.hiq-btn{min-height:40px;padding:7px 18px;border-radius:999px;border:2px solid var(--sky);background:var(--surface);color:var(--ink);font-weight:800;font-size:14.5px;cursor:pointer}
+.hiq-btn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hiq-btn.on{color:#0d1b2e}}
+html[data-theme="dark"] .hiq-btn.on{color:#0d1b2e}
+.hiq-hi{font-size:18.5px;line-height:1.55;font-weight:800;color:var(--ink);margin:6px 0 4px}
+.qb-item .hiq-hi,.revitem .hiq-hi,.bd-short .hiq-hi,.bd-note .hiq-hi{font-size:16.5px}
+.hiq-en-sub{font-size:14px!important;color:var(--muted)!important;font-weight:600!important;line-height:1.5!important;margin:2px 0 10px!important}
+.hiq-en-sub strong{font-weight:600}
+.hiq-opt-en{color:var(--muted);font-weight:600;font-size:13px}
 </style>
 
 </head>
 <body>
 <script>document.documentElement.classList.add("js-tabs","auth-gate")</script>
-<div class="appbar"><div class="appbar-in"><button class="brand" onclick="showTab('home')" aria-label="ExamPilot AI — Home">🚀 ExamPilot <span>AI</span></button><div class="langbar" role="group" aria-label="Language / Bhasha chuno"><span class="langseg"><button class="langbtn on" id="langEn" onclick="setLang('en')" aria-label="English language" aria-pressed="true"><span class="lang-short">EN</span><span class="lang-full">English</span></button><button class="langbtn" id="langHi" onclick="setLang('hi')" aria-label="Hindi Hinglish bhasha" aria-pressed="false">हिंदी</button></span><button class="langbtn" id="themeBtn" onclick="toggleTheme()" aria-label="Dark mode on ya off karo">🌙</button><button class="langbtn" id="liteHeroBtn" onclick="toggleLite()" aria-label="Lite mode on ya off karo — slow phone ke liye">⚡ Lite</button><span class="authbar"><button class="authbtn" id="authBtn" onclick="openAuth('login')">👤 Login</button><button class="authbtn ghost hidden" id="logoutBtn" onclick="logoutUser()">Logout</button></span></div></div></div>
+<div class="appbar"><div class="appbar-in"><button class="brand" onclick="showTab('home')" aria-label="ExamPilot AI — Home">🚀 ExamPilot <span>AI</span></button><div class="langbar" role="group" aria-label="Language / Bhasha chuno"><span class="langseg"><button class="langbtn on" id="langEn" onclick="setLang('en')" aria-label="English language" aria-pressed="true"><span class="lang-short">EN</span><span class="lang-full">English</span></button><button class="langbtn" id="langHi" onclick="setLang('hi')" aria-label="Hindi bhasha" aria-pressed="false">हिंदी</button></span><button class="langbtn" id="themeBtn" onclick="toggleTheme()" aria-label="Dark mode on ya off karo">🌙</button><button class="langbtn" id="liteHeroBtn" onclick="toggleLite()" aria-label="Lite mode on ya off karo — slow phone ke liye">⚡ Lite</button><span class="authbar"><button class="authbtn" id="authBtn" onclick="openAuth('login')">👤 Login</button><button class="authbtn ghost hidden" id="logoutBtn" onclick="logoutUser()">Logout</button></span></div></div></div>
 <div class="wrap" role="main">
 <section id="homedash" aria-label="Home">
 <div class="home-greet">
@@ -3790,7 +3803,7 @@ var PYQM_EXAMS=[
 ];
 var LB_DEMO=[{n:"Priya S.",s:"Bihar",sc:96},{n:"Rahul K.",s:"Uttar Pradesh",sc:92},{n:"Anjali V.",s:"Rajasthan",sc:89},{n:"Amit R.",s:"Madhya Pradesh",sc:86},{n:"Sneha P.",s:"Maharashtra",sc:83},{n:"Vikash Y.",s:"Bihar",sc:79},{n:"Pooja M.",s:"West Bengal",sc:76},{n:"Suraj T.",s:"Jharkhand",sc:72},{n:"Neha G.",s:"Delhi",sc:69},{n:"Arjun D.",s:"Gujarat",sc:65}];
 var LANG={en:{tagline:"Prepare smarter. Practice better. Score higher.",heroSub:"SSC, Railways, State Govt, NEET aur JEE students ke liye free practice, mock tests, roz ka plan aur revision — sab ek jagah. Daily Quiz, 100 Vocab words aur pehla mock bilkul free.",cta1:"🎯 Aaj ka Free Quiz — 10 Questions",cta2:"▶️ Start Free Practice",dailyH:"🎯 Daily Free Quiz",pyqH:"🗂️ PYQ Style Practice",lbH:"🏆 Leaderboard & Tumhari Rank",cdH:"⏳ Exam Countdown",tipsH:"💡 Toppers ke Study Tips",refH:"🎁 Dosto ko Bulao, Premium Paao",vocabH:"📚 Vocab — Topic-wise Seekho",pyqmH:"🗂️ PYQ-Based Mock Test — Purana Pattern + Naye Sawal"},hi:{tagline:"Smart taiyaari. Roz practice. Behtar score.",heroSub:"SSC, Railways, State Govt, NEET aur JEE students ke liye free practice, mock tests, roz ka plan aur revision — sab ek jagah. Daily Quiz, 100 Vocab words aur pehla mock bilkul free.",cta1:"🎯 Aaj ka Muft Quiz — 10 Sawal",cta2:"Muft Practice Shuru Karo",dailyH:"🎯 Roz ka Muft Quiz",pyqH:"🗂️ PYQ Style Practice (Purane Pattern Wale Sawal)",lbH:"🏆 Leaderboard aur Tumhari Rank",cdH:"⏳ Exam me Kitne Din Bache?",tipsH:"💡 Toppers ki Study Tips",refH:"🎁 Dosto ko Bulao, Premium Muft Paao",vocabH:"📚 Vocab — Topic-wise Seekho",pyqmH:"🗂️ PYQ-Based Mock — Purane Pattern ke Sawal + Usi Topic par Naye Sawal"}};
-function setLang(l){state.lang=l;$("langEn").classList.toggle("on",l==="en");$("langHi").classList.toggle("on",l==="hi");var d=LANG[l];$("tTagline").textContent=d.tagline;$("tHeroSub").textContent=d.heroSub;$("tCta1").textContent=d.cta1;$("tCta2").textContent=d.cta2;$("tDailyH").textContent=d.dailyH;$("tPyqH").textContent=d.pyqH;$("tLbH").textContent=d.lbH;$("tCountdownH").textContent=d.cdH;$("tTipsH").textContent=d.tipsH;$("tRefH").textContent=d.refH;if($("tVocabH"))$("tVocabH").textContent=d.vocabH;if($("tPyqmH")&&d.pyqmH)$("tPyqmH").textContent=d.pyqmH;toast(l==="hi"?"🇮🇳 Bhasha Hindi (Hinglish) ho gayi — explanations ab Hindi pehle dikhengi":"Language set to English — explanations will show English first");if(state.pAnswered||true){}}
+function setLang(l){state.lang=l;$("langEn").classList.toggle("on",l==="en");$("langHi").classList.toggle("on",l==="hi");var d=LANG[l];$("tTagline").textContent=d.tagline;$("tHeroSub").textContent=d.heroSub;$("tCta1").textContent=d.cta1;$("tCta2").textContent=d.cta2;$("tDailyH").textContent=d.dailyH;$("tPyqH").textContent=d.pyqH;$("tLbH").textContent=d.lbH;$("tCountdownH").textContent=d.cdH;$("tTipsH").textContent=d.tipsH;$("tRefH").textContent=d.refH;if($("tVocabH"))$("tVocabH").textContent=d.vocabH;if($("tPyqmH")&&d.pyqmH)$("tPyqmH").textContent=d.pyqmH;toast(l==="hi"?"🇮🇳 Bhasha Hindi ho gayi — sawal, options aur jawab ab Hindi me pehle dikhenge":"Language set to English — explanations will show English first");if(state.pAnswered||true){}}
 function addCoins(n,why){state.coins+=n;updateRewards();if(why)toast("🪙 +"+n+" coins — "+why)}
 function updateRewards(){$("coinCount").textContent=state.coins;$("coinStreak").textContent=state.streak+(state.streak===1?" day":" days");var earned=0;var badges=[{e:"🌱",n:"Pehla Kadam",d:"Pehla question attempt karo",ok:state.attempted>=1},{e:"🔥",n:"Streak Star",d:"Daily Quiz complete karo",ok:state.dailyDone},{e:"🎯",n:"Nishana Pakka",d:"20 sahi jawab do (abhi "+Math.min(state.correct,20)+"/20)",ok:state.correct>=20},{e:"🏆",n:"Mock Master",d:"Ek mock test pura karo",ok:state.mockDone>=1},{e:"📚",n:"Vocab Champion",d:"150-question vocab mock pura karo",ok:state.vocabDone},{e:"🗂️",n:"PYQ Pattern Pro",d:"Ek PYQ-Based Mock pura karo (PYQ + New sawal)",ok:state.pyqMockDone},{e:"📋",n:"Syllabus Starter",d:"Syllabus Tracker me 3 topics mark karo",ok:(state.sylMarked||0)>=3},{e:"🍅",n:"Focus Master",d:"Ek Pomodoro focus session pura karo",ok:state.focusDone},{e:"🔁",n:"Revision Pro",d:"5 revision cards mark karo",ok:(state.revMarked||0)>=5},{e:"🎧",n:"Voice Learner",d:"Voice Revision me 10 items suno",ok:state.voiceDone},{e:"📕",n:"Mistake Master",d:"Mistake Notebook ki 5 galtiyan mastered karo (abhi "+Math.min(state.mistakesCleared||0,5)+"/5)",ok:(state.mistakesCleared||0)>=5},{e:"🏫",n:"Exam Hall Hero",d:"Ek Exam Hall Simulator test pura karo",ok:state.hallDone},{e:"🤔",n:"Doubt Solver",d:"AI Doubt Solver se ek doubt solve karo",ok:state.doubtDone},{e:"🗞️",n:"Current Affairs Star",d:"Daily Current Affairs Capsule quiz pura karo",ok:state.caDone},{e:"⚡",n:"Speed Star",d:"Speed Challenge me 8+ sahi jawab (best "+Math.min(state.speedBest||0,8)+"/8)",ok:(state.speedBest||0)>=8},{e:"✍️",n:"Writing Warrior",d:"Descriptive Writing Practice puri karo",ok:state.writingDone},{e:"🎚️",n:"Adaptive Ace",d:"Adaptive Practice me Level 4 (Advanced) tak pahuncho",ok:(state.adaptiveBest||1)>=4},{e:"📅",n:"Consistency Star",d:"21-Day Challenge ke 7 din pure karo",ok:(state.ch21Days||0)>=7},{e:"🏆",n:"21-Day Warrior",d:"Poora 21-Day Challenge pura karo",ok:(state.ch21Days||0)>=21},{e:"🃏",n:"Card Sharer",d:"Daily Revision Card dosto ko share karo",ok:!!state.cardShared},{e:"🗺️",n:"State Expert",d:"State Special Pack me 10 sawal sahi karo ("+Math.min(state.stateCorrect||0,10)+"/10)",ok:(state.stateCorrect||0)>=10},{e:"👨‍👩‍👧",n:"Parent Report",d:"Progress report mummy-papa ko bhejo",ok:!!state.parentShared}];badges.forEach(function(b){if(b.ok)earned++});$("coinBadges").textContent=earned+" / "+badges.length;var g=$("badgeGrid");if(g){g.innerHTML="";badges.forEach(function(b){var div=document.createElement("div");div.className="badge "+(b.ok?"earned":"locked");div.innerHTML='<div class="be">'+b.e+'</div><b>'+b.n+'</b><small>'+b.d+'</small><small style="margin-top:5px;font-weight:800">'+(b.ok?"✅ Mil gaya!":"🔒 Abhi baki hai")+"</small>";g.appendChild(div)})}}
 function dailySet(){var all=[];TRACKS.forEach(function(t){t.qs.forEach(function(q,i){all.push({q:q,track:t.name,tid:t.id})})});var day=Math.floor(Date.now()/86400000);var out=[],used={};for(var k=0;k<10;k++){var idx=(day*7+k*11)%all.length;var guard=0;while(used[idx]&&guard<70){idx=(idx+5)%all.length;guard++}used[idx]=1;out.push(all[idx])}return out}
@@ -11682,6 +11695,1210 @@ function cuetStart(kind,sk){
   syncLangUI(curLang());
  }
  processAll();
+})();
+</script>
+
+<script>
+/* ===== Har sawal EN / हिंदी (Hindi medium) =====
+   Upar wala EN/हिंदी button default bhasha hai. Har sawal ke upar chhota
+   EN / हिंदी toggle bhi hai — sirf us sawal ki bhasha badalta hai.
+   Hindi mode me sawal pehle simple Hindi (Devanagari) me, uske neeche
+   chhoti English line, aur options me Hindi naam ke saath (English) bhi,
+   taaki asli paper me shabd pehchan sakein. English grammar/vocab ke
+   options English hi rehte hain, kyunki wahi sawal ka hissa hain. */
+(function(){
+"use strict";
+/* ---------- Pakke Hindi sawal (Board + aam practice) ---------- */
+var HIQ_EXACT={
+"The Great Bath is found at:":"विशाल स्नानागार (Great Bath) कहाँ पाया गया है?",
+"Lothal is famous for:":"लोथल किसके लिए प्रसिद्ध है?",
+"Harappan script is:":"हड़प्पा की लिपि कैसी है?",
+"Which part of the cell is called its powerhouse?":"कोशिका के किस भाग को उसका पावरहाउस कहा जाता है?",
+"Which organelle is known as the powerhouse of the cell?":"कौन-सा कोशिकांग कोशिका का पावरहाउस कहलाता है?",
+"The powerhouse of the cell is:":"कोशिका का पावरहाउस कौन-सा है?",
+"Which structure is present in plant cells but not in animal cells?":"कौन-सी संरचना पादप कोशिकाओं में होती है, पर जंतु कोशिकाओं में नहीं?",
+"Pressure is defined as:":"दाब की परिभाषा क्या है?",
+"The SI unit of pressure is:":"दाब की SI इकाई क्या है?",
+"SI unit of force is:":"बल की SI इकाई क्या है?",
+"The SI unit of speed is:":"चाल की SI इकाई क्या है?",
+"SI unit of electric charge is:":"विद्युत आवेश की SI इकाई क्या है?",
+"The SI unit of electric current is:":"विद्युत धारा की SI इकाई क्या है?",
+"SI unit of power is:":"शक्ति (Power) की SI इकाई क्या है?",
+"The SI unit of power of a lens is:":"लेंस की क्षमता की SI इकाई क्या है?",
+"The unit of frequency is:":"आवृत्ति की इकाई क्या है?",
+"Which of these is a rational number?":"इनमें से कौन-सी परिमेय संख्या है?",
+"Which of these is an irrational number?":"इनमें से कौन-सी अपरिमेय संख्या है?",
+"Which of these is irrational?":"इनमें से कौन-सी अपरिमेय संख्या है?",
+"The additive inverse of −7/9 is:":"−7/9 का योज्य प्रतिलोम क्या है?",
+"Area of a trapezium with parallel sides 8 cm and 12 cm and height 5 cm is:":"एक समलंब का क्षेत्रफल कितना है, जिसकी समांतर भुजाएँ 8 cm और 12 cm तथा ऊँचाई 5 cm है?",
+"Volume of a cube of edge 4 cm is:":"4 cm किनारे वाले घन का आयतन कितना है?",
+"A ray hits a plane mirror at an angle of incidence of 30°. The angle of reflection is:":"एक किरण समतल दर्पण पर 30° के आपतन कोण से पड़ती है। परावर्तन कोण कितना होगा?",
+"The image formed by a plane mirror is:":"समतल दर्पण से बना प्रतिबिंब कैसा होता है?",
+"Which mirror is used as a shaving mirror?":"शेविंग दर्पण के रूप में कौन-सा दर्पण उपयोग होता है?",
+"The Revolt of 1857 began at:":"1857 का विद्रोह कहाँ से शुरू हुआ था?",
+"Rani Lakshmibai fought the British from:":"रानी लक्ष्मीबाई ने अंग्रेज़ों से कहाँ से लड़ाई लड़ी थी?",
+"Which of these is a non-renewable resource?":"इनमें से कौन-सा अनवीकरणीय संसाधन है?",
+"Which resource can be used again and again without finishing?":"कौन-सा संसाधन बिना ख़त्म हुए बार-बार उपयोग किया जा सकता है?",
+"The Constitution of India was adopted on:":"भारत का संविधान कब अपनाया गया था?",
+"Indian Constitution came into force on:":"भारत का संविधान कब लागू हुआ था?",
+"Right to Equality is given in which Article?":"समानता का अधिकार किस अनुच्छेद में दिया गया है?",
+"Right to Equality is covered by Articles:":"समानता का अधिकार किन अनुच्छेदों में आता है?",
+"Fundamental Rights are given in which part of the Constitution?":"मौलिक अधिकार संविधान के किस भाग में दिए गए हैं?",
+"Chairman of the Drafting Committee of Indian Constitution was:":"भारतीय संविधान की मसौदा समिति के अध्यक्ष कौन थे?",
+"Untouchability is abolished by which Article?":"अस्पृश्यता किस अनुच्छेद द्वारा समाप्त की गई है?",
+"Article 21 of the Indian Constitution deals with:":"भारतीय संविधान का अनुच्छेद 21 किससे संबंधित है?",
+"Democracy means rule by:":"लोकतंत्र का मतलब किसका शासन है?",
+"In India, the minimum age to vote is:":"भारत में वोट देने की न्यूनतम आयु कितनी है?",
+"Voting age in India was lowered to 18 years by:":"भारत में मतदान की आयु घटाकर 18 वर्ष किसके द्वारा की गई?",
+"Education is a subject of which list?":"शिक्षा किस सूची का विषय है?",
+"Defence is a subject of which list?":"रक्षा किस सूची का विषय है?",
+"Police is a subject of the:":"पुलिस किस सूची का विषय है?",
+"Residuary powers in India lie with:":"भारत में अवशिष्ट शक्तियाँ किसके पास हैं?",
+"The French Revolution began in the year:":"फ़्रांसीसी क्रांति किस वर्ष शुरू हुई थी?",
+"Who was the king of France at the time of the Revolution?":"क्रांति के समय फ़्रांस का राजा कौन था?",
+"The Tropic of Cancer passes through India at:":"कर्क रेखा भारत से किस अक्षांश पर गुज़रती है?",
+"The southernmost point of India is:":"भारत का सबसे दक्षिणी बिंदु कौन-सा है?",
+"Longest river flowing in India is:":"भारत में बहने वाली सबसे लंबी नदी कौन-सी है?",
+"Which is a west-flowing river of peninsular India?":"प्रायद्वीपीय भारत की पश्चिम की ओर बहने वाली नदी कौन-सी है?",
+"Most abundant gas in atmosphere is:":"वायुमंडल में सबसे अधिक मात्रा में कौन-सी गैस है?",
+"Which gas is most abundant in Earth's atmosphere?":"पृथ्वी के वायुमंडल में सबसे अधिक कौन-सी गैस है?",
+"Which gas is released during photosynthesis?":"प्रकाश संश्लेषण के दौरान कौन-सी गैस निकलती है?",
+"How many chambers does the human heart have?":"मानव हृदय में कितने कक्ष होते हैं?",
+"How many chambers are there in the human heart?":"मानव हृदय में कितने कक्ष होते हैं?",
+"Which organ pumps blood in the human body?":"मानव शरीर में कौन-सा अंग रक्त पंप करता है?",
+"Which organelle controls all activities of the cell?":"कौन-सा कोशिकांग कोशिका की सभी गतिविधियों को नियंत्रित करता है?",
+"Proteins are made in the:":"प्रोटीन कहाँ बनते हैं?",
+"DNA is mainly present in the:":"DNA मुख्य रूप से कहाँ पाया जाता है?",
+"Which pigment captures sunlight for photosynthesis?":"प्रकाश संश्लेषण के लिए सूर्य का प्रकाश कौन-सा वर्णक पकड़ता है?",
+"Raw materials for photosynthesis are:":"प्रकाश संश्लेषण के लिए कच्चा माल क्या है?",
+"Exchange of gases in lungs takes place in:":"फेफड़ों में गैसों का आदान-प्रदान कहाँ होता है?",
+"Absorption of digested food mainly occurs in:":"पचे हुए भोजन का अवशोषण मुख्य रूप से कहाँ होता है?",
+"Molar mass of water (H₂O) is:":"पानी (H₂O) का मोलर द्रव्यमान कितना है?",
+"One mole of any substance contains how many particles?":"किसी पदार्थ के एक मोल में कितने कण होते हैं?",
+"Atomic number of an element equals number of:":"किसी तत्व की परमाणु संख्या किसकी संख्या के बराबर होती है?",
+"Bond in NaCl is:":"NaCl में कौन-सा बंध होता है?",
+"Covalent bond is formed by:":"सहसंयोजक बंध कैसे बनता है?",
+"By Ohm's law, V equals:":"ओम के नियम से V किसके बराबर होता है?",
+"Ohm's Law states:":"ओम का नियम क्या कहता है?",
+"Acceleration means:":"त्वरण का मतलब क्या है?",
+"Two angles of a triangle are 50° and 60°. The third angle is:":"एक त्रिभुज के दो कोण 50° और 60° हैं। तीसरा कोण कितना होगा?",
+"Value of sin 30° is:":"sin 30° का मान कितना है?",
+"Value of sin²θ + cos²θ is always:":"sin²θ + cos²θ का मान हमेशा कितना होता है?",
+"HCF of 12 and 18 is:":"12 और 18 का HCF कितना है?",
+"The HCF of 24 and 36 is:":"24 और 36 का HCF कितना है?",
+"LCM of 12, 18 and 24 is:":"12, 18 और 24 का LCM कितना है?",
+"The Dandi March was undertaken in:":"दांडी मार्च किस वर्ष किया गया था?",
+"Dandi March took place in the year:":"दांडी मार्च किस वर्ष हुआ था?",
+"Non-Cooperation Movement was launched in:":"असहयोग आंदोलन कब शुरू किया गया था?",
+"Quit India Movement was launched in:":"भारत छोड़ो आंदोलन कब शुरू किया गया था?",
+"Gandhiji's first satyagraha in India was at:":"भारत में गांधीजी का पहला सत्याग्रह कहाँ हुआ था?",
+"Which soil is best for cotton cultivation?":"कपास की खेती के लिए कौन-सी मिट्टी सबसे अच्छी है?",
+"Which is the most fertile soil of India?":"भारत की सबसे उपजाऊ मिट्टी कौन-सी है?",
+"Kalinga war was fought by:":"कलिंग युद्ध किसने लड़ा था?",
+"Most powerful mahajanapada was:":"सबसे शक्तिशाली महाजनपद कौन-सा था?",
+"Guru Nanak founded which religion?":"गुरु नानक ने किस धर्म की स्थापना की?",
+"Ain-i-Akbari was written by:":"आइन-ए-अकबरी किसने लिखी थी?",
+"Mansabdari system was introduced by:":"मनसबदारी व्यवस्था किसने शुरू की थी?",
+"United Nations was founded in:":"संयुक्त राष्ट्र की स्थापना कब हुई थी?",
+"Number of permanent members in UN Security Council is:":"संयुक्त राष्ट्र सुरक्षा परिषद में स्थायी सदस्य कितने हैं?",
+"Berlin Wall fell in:":"बर्लिन की दीवार कब गिरी थी?",
+"USSR disintegrated in the year:":"USSR का विघटन किस वर्ष हुआ था?",
+"Integration of princely states was mainly led by:":"रियासतों के एकीकरण का नेतृत्व मुख्य रूप से किसने किया था?",
+"Population density is calculated as:":"जनसंख्या घनत्व कैसे निकाला जाता है?",
+"Headquarters of WTO is at:":"WTO का मुख्यालय कहाँ है?",
+"Balance of trade means:":"व्यापार संतुलन का मतलब क्या है?",
+"Father of genetics is:":"आनुवंशिकी के पिता कौन हैं?",
+"Father of sociology is:":"समाजशास्त्र के पिता कौन हैं?",
+"Father of general management is:":"सामान्य प्रबंधन के पिता कौन हैं?",
+"Central bank of India is:":"भारत का केंद्रीय बैंक कौन-सा है?",
+"Which is the largest state of India by area?":"क्षेत्रफल के हिसाब से भारत का सबसे बड़ा राज्य कौन-सा है?",
+"The capital of Bihar is:":"बिहार की राजधानी क्या है?",
+"Which river is known as the 'Sorrow of Bihar'?":"किस नदी को 'बिहार का शोक' कहा जाता है?",
+"Bihar Diwas is celebrated on:":"बिहार दिवस कब मनाया जाता है?",
+"Who was the first Governor-General of independent India?":"स्वतंत्र भारत के पहले गवर्नर-जनरल कौन थे?",
+"The first President of India, Dr. Rajendra Prasad, belonged to which state?":"भारत के पहले राष्ट्रपति डॉ. राजेंद्र प्रसाद किस राज्य से थे?",
+"The Battle of Plassey was fought in:":"प्लासी का युद्ध कब लड़ा गया था?",
+"Normal human body temperature is about:":"मानव शरीर का सामान्य तापमान लगभग कितना होता है?",
+"Which vitamin is produced in the skin by sunlight?":"सूर्य के प्रकाश से त्वचा में कौन-सा विटामिन बनता है?",
+"The universal blood donor group is:":"सर्वदाता रक्त समूह कौन-सा है?",
+"Insulin is secreted by which organ?":"इंसुलिन किस अंग से निकलता है?",
+"Which part of the brain controls balance and coordination?":"मस्तिष्क का कौन-सा भाग संतुलन और समन्वय को नियंत्रित करता है?",
+"Balance and coordination of body is controlled by:":"शरीर का संतुलन और समन्वय किससे नियंत्रित होता है?",
+"The pH of a neutral solution at 25°C is:":"25°C पर उदासीन विलयन का pH कितना होता है?",
+"Water's chemical formula H₂O means it contains:":"पानी के रासायनिक सूत्र H₂O का मतलब है कि उसमें क्या है?",
+"In Python, which keyword defines a function?":"Python में फ़ंक्शन बनाने के लिए कौन-सा कीवर्ड उपयोग होता है?",
+"Which data structure follows LIFO?":"कौन-सी डेटा संरचना LIFO का पालन करती है?",
+"Time complexity of binary search on a sorted array is:":"क्रमबद्ध ऐरे पर बाइनरी सर्च की समय जटिलता कितनी होती है?",
+"HTTP works on which port by default?":"HTTP सामान्य रूप से किस पोर्ट पर काम करता है?",
+"Probability of getting a head when a coin is tossed is:":"सिक्का उछालने पर चित (Head) आने की प्रायिकता कितनी है?",
+"Probability of getting a head in one coin toss is:":"एक बार सिक्का उछालने पर चित आने की प्रायिकता कितनी है?",
+"Derivative of x³ with respect to x is:":"x के सापेक्ष x³ का अवकलज क्या है?",
+"Derivative of sin x is:":"sin x का अवकलज क्या है?",
+"A matrix of order 2 × 3 has how many elements?":"2 × 3 क्रम के आव्यूह (Matrix) में कितने अवयव होते हैं?",
+"In an identity matrix, diagonal elements are:":"तत्समक आव्यूह में विकर्ण के अवयव कैसे होते हैं?",
+"Accounting is mainly concerned with:":"लेखांकन मुख्य रूप से किससे संबंधित है?",
+"Golden rule for a personal account is:":"व्यक्तिगत खाते का सुनहरा नियम क्या है?",
+"Goodwill is an:":"ख्याति (Goodwill) किस प्रकार की संपत्ति है?",
+"Which activity is NOT a business activity?":"कौन-सी गतिविधि व्यवसायिक गतिविधि नहीं है?",
+"Opportunity cost means:":"अवसर लागत का मतलब क्या है?",
+"Law of demand states that, other things equal:":"माँग का नियम कहता है कि बाकी चीज़ें समान रहने पर क्या होता है?",
+"Psychology is the scientific study of:":"मनोविज्ञान किसका वैज्ञानिक अध्ययन है?",
+"First agency of socialisation of a child is:":"बच्चे के समाजीकरण की पहली संस्था कौन-सी है?",
+"Family is an example of:":"परिवार किसका उदाहरण है?",
+"Which is a social institution?":"कौन-सी सामाजिक संस्था है?",
+"The innermost layer of the Earth is:":"पृथ्वी की सबसे अंदर वाली परत कौन-सी है?",
+"World's largest delta is formed by:":"विश्व का सबसे बड़ा डेल्टा किन नदियों से बनता है?",
+"Weather phenomena occur in:":"मौसम की घटनाएँ वायुमंडल की किस परत में होती हैं?",
+"South-west monsoon in India mainly brings rain during:":"भारत में दक्षिण-पश्चिम मानसून मुख्य रूप से कब बारिश लाता है?",
+"Cuneiform writing was developed in:":"कीलाक्षर लिपि कहाँ विकसित हुई थी?",
+"The first Roman emperor was:":"पहला रोमन सम्राट कौन था?",
+"Renaissance first began in:":"पुनर्जागरण सबसे पहले कहाँ शुरू हुआ था?",
+"'Mona Lisa' was painted by:":"'मोना लिसा' किसने बनाई थी?",
+"The printing press with movable type in Europe was developed by:":"यूरोप में चल टाइप वाला छापाखाना किसने विकसित किया था?",
+"Rationalising factor of √3 is:":"√3 का परिमेयकरण गुणक क्या है?",
+"Degree of the polynomial 4x³ − 2x + 7 is:":"बहुपद 4x³ − 2x + 7 की घात कितनी है?",
+"Which rule proves two triangles congruent when all three sides match?":"जब तीनों भुजाएँ बराबर हों, तो दो त्रिभुजों को सर्वांगसम सिद्ध करने का नियम कौन-सा है?",
+"Roots of x² − 5x + 6 = 0 are:":"x² − 5x + 6 = 0 के मूल क्या हैं?",
+"Discriminant of 2x² − 4x + 3 = 0 is:":"2x² − 4x + 3 = 0 का विविक्तकर कितना है?",
+"Two resistors of 2 Ω and 3 Ω in series give total resistance:":"2 Ω और 3 Ω के दो प्रतिरोधक श्रेणी में जुड़े हैं। कुल प्रतिरोध कितना होगा?",
+"In indirect speech, 'tomorrow' changes to:":"Indirect Speech में 'tomorrow' बदलकर क्या हो जाता है?",
+"In passive voice, the main verb is always in:":"Passive Voice में मुख्य क्रिया हमेशा किस रूप में होती है?",
+"If A = {1, 2, 3}, number of subsets of A is:":"यदि A = {1, 2, 3} है, तो A के उपसमुच्चयों की संख्या कितनी है?",
+"Slope of the line y = 2x + 3 is:":"रेखा y = 2x + 3 की ढाल कितनी है?",
+"Two lines are parallel if their slopes are:":"दो रेखाएँ समांतर होती हैं यदि उनकी ढाल कैसी हो?",
+"Dimensional formula of velocity is:":"वेग का विमीय सूत्र क्या है?",
+"A force of 10 N acts on a mass of 2 kg. Acceleration produced is:":"2 kg द्रव्यमान पर 10 N का बल लगता है। उत्पन्न त्वरण कितना होगा?",
+"Inertia is explained by Newton's:":"जड़त्व न्यूटन के किस नियम से समझाया जाता है?",
+"Kinetic energy of a 2 kg body moving at 3 m/s is:":"3 m/s से गति करती 2 kg वस्तु की गतिज ऊर्जा कितनी है?",
+"Molar mass of CO₂ is:":"CO₂ का मोलर द्रव्यमान कितना है?",
+"Number of moles in 36 g of water (H₂O) is:":"36 g पानी (H₂O) में मोलों की संख्या कितनी है?",
+"Charge on an electron is:":"इलेक्ट्रॉन पर आवेश कितना होता है?",
+"In 'The man who came yesterday is my uncle', the subordinate clause is:":"'The man who came yesterday is my uncle' में आश्रित उपवाक्य कौन-सा है?",
+"Which word introduces a reason clause?":"कारण बताने वाला उपवाक्य किस शब्द से शुरू होता है?",
+"By Coulomb's law, force between two charges varies as:":"कूलॉम के नियम से, दो आवेशों के बीच बल किसके अनुसार बदलता है?",
+"Resistance of a wire increases when its:":"तार का प्रतिरोध कब बढ़ता है — जब उसकी क्या बढ़े?",
+"Kirchhoff's junction rule is based on conservation of:":"किरचॉफ का संधि नियम किसके संरक्षण पर आधारित है?",
+"Optical fibre works on the principle of:":"प्रकाशिक तंतु किस सिद्धांत पर काम करता है?",
+"Which lens is used to correct myopia (short sight)?":"निकट दृष्टि दोष (Myopia) ठीक करने के लिए कौन-सा लेंस उपयोग होता है?",
+"Raoult's law relates vapour pressure with:":"राउल्ट का नियम वाष्प दाब को किससे जोड़ता है?",
+"Oxidation takes place at the:":"ऑक्सीकरण कहाँ होता है?",
+"Potential of standard hydrogen electrode is taken as:":"मानक हाइड्रोजन इलेक्ट्रोड का विभव कितना लिया जाता है?",
+"Functional group of alcohols is:":"एल्कोहॉल का क्रियात्मक समूह क्या है?",
+"Molecular formula of ethanol is:":"एथेनॉल का आणविक सूत्र क्या है?",
+"Double helix model of DNA was proposed by:":"DNA का द्वि-कुंडलिनी मॉडल किसने प्रस्तावित किया था?",
+"PCR is used to:":"PCR किसके लिए उपयोग होता है?",
+"Human insulin is now produced by:":"मानव इंसुलिन अब किससे बनाया जाता है?",
+"Producers in an ecosystem are:":"पारिस्थितिकी तंत्र में उत्पादक कौन होते हैं?",
+"According to the 10% law, energy transferred to the next trophic level is about:":"10% नियम के अनुसार, अगले पोषी स्तर तक लगभग कितनी ऊर्जा जाती है?",
+"A notice must always contain:":"सूचना (Notice) में हमेशा क्या होना चाहिए?",
+"Notice writing should be:":"सूचना लेखन कैसा होना चाहिए?",
+"Which of these is an external user of accounting information?":"इनमें से कौन लेखांकन जानकारी का बाहरी उपयोगकर्ता है?",
+"An asset is best described as:":"संपत्ति की सबसे अच्छी परिभाषा क्या है?",
+"Goods purchased for cash ₹5,000. The correct entry is:":"₹5,000 नकद से वस्तुएँ खरीदीं। सही प्रविष्टि क्या होगी?",
+"Salary paid ₹8,000 by cash. Salary account is a:":"₹8,000 नकद वेतन दिया। वेतन खाता किस प्रकार का खाता है?",
+"Cash deposited into bank is recorded in cash book as:":"बैंक में जमा नकद रोकड़ बही में कैसे दर्ज होता है?",
+"Petty cash book is maintained for:":"छोटी रोकड़ बही किसके लिए रखी जाती है?",
+"Credit purchases of goods are recorded in:":"वस्तुओं की उधार खरीद कहाँ दर्ज होती है?",
+"Machine cost ₹50,000, scrap ₹5,000, life 9 years. Yearly depreciation by SLM is:":"मशीन की लागत ₹50,000, अवशेष मूल्य ₹5,000, आयु 9 वर्ष। SLM से वार्षिक मूल्यह्रास कितना होगा?",
+"In WDV method, depreciation amount every year:":"WDV विधि में हर वर्ष मूल्यह्रास की राशि कैसी होती है?",
+"Closing stock is shown in:":"अंतिम स्टॉक कहाँ दिखाया जाता है?",
+"Net profit is transferred to:":"शुद्ध लाभ कहाँ स्थानांतरित किया जाता है?",
+"Transport, banking and insurance are called:":"परिवहन, बैंकिंग और बीमा को क्या कहते हैं?",
+"Maximum number of partners in a partnership firm (Companies Act limit) is:":"साझेदारी फ़र्म में साझेदारों की अधिकतम संख्या कितनी है (कंपनी अधिनियम की सीमा)?",
+"Which form has separate legal entity and limited liability?":"किस रूप का अलग कानूनी अस्तित्व और सीमित दायित्व होता है?",
+"'One member, one vote' is the principle of:":"'एक सदस्य, एक वोट' किसका सिद्धांत है?",
+"Which principle says the insured must disclose all material facts?":"कौन-सा सिद्धांत कहता है कि बीमित को सभी महत्वपूर्ण तथ्य बताने चाहिए?",
+"RTGS/NEFT are services related to:":"RTGS/NEFT किससे संबंधित सेवाएँ हैं?",
+"Selling a used phone on an online classified site is an example of:":"ऑनलाइन वर्गीकृत साइट पर पुराना फ़ोन बेचना किसका उदाहरण है?",
+"Outsourcing of call-centre work to another company is mainly done to:":"कॉल सेंटर का काम दूसरी कंपनी को देना (Outsourcing) मुख्य रूप से क्यों किया जाता है?",
+"Which is a social responsibility of business?":"व्यवसाय की सामाजिक ज़िम्मेदारी कौन-सी है?",
+"Business ethics mainly deals with:":"व्यवसायिक नैतिकता मुख्य रूप से किससे संबंधित है?",
+"The central problem of economics arises because:":"अर्थशास्त्र की केंद्रीय समस्या क्यों उत्पन्न होती है?",
+"A point on the PPC shows:":"PPC पर कोई बिंदु क्या दिखाता है?",
+"Data collected by the investigator himself is called:":"शोधकर्ता द्वारा स्वयं एकत्र किया गया आँकड़ा क्या कहलाता है?",
+"In a census method:":"जनगणना विधि में क्या होता है?",
+"Mean of 5, 10, 15, 20 is:":"5, 10, 15, 20 का माध्य कितना है?",
+"Median of 3, 7, 9, 11, 15 is:":"3, 7, 9, 11, 15 की माध्यिका कितनी है?",
+"Which average is most affected by extreme values?":"कौन-सा औसत चरम मानों से सबसे अधिक प्रभावित होता है?",
+"Marginal utility of each additional unit generally:":"प्रत्येक अतिरिक्त इकाई की सीमांत उपयोगिता आम तौर पर कैसी होती है?",
+"Rent of factory building is an example of:":"कारख़ाना भवन का किराया किसका उदाहरण है?",
+"If TP rises from 100 to 115 units, marginal product is:":"यदि TP 100 से बढ़कर 115 इकाई हो जाए, तो सीमांत उत्पाद कितना है?",
+"Binary equivalent of decimal 10 is:":"दशमलव 10 का बाइनरी तुल्य क्या है?",
+"If variance of data is 49, standard deviation is:":"यदि आँकड़ों का प्रसरण 49 है, तो मानक विचलन कितना होगा?",
+"A bag has 3 red and 2 blue balls. Probability of red ball is:":"एक थैले में 3 लाल और 2 नीली गेंदें हैं। लाल गेंद की प्रायिकता कितनी है?",
+"Distance between (0,0) and (6,8) is:":"(0,0) और (6,8) के बीच दूरी कितनी है?",
+"Slope of line through (1,2) and (3,6) is:":"(1,2) और (3,6) से गुज़रने वाली रेखा की ढाल कितनी है?",
+"Mesopotamia lies between which two rivers?":"मेसोपोटामिया किन दो नदियों के बीच स्थित है?",
+"The famous epic of Mesopotamia is:":"मेसोपोटामिया का प्रसिद्ध महाकाव्य कौन-सा है?",
+"Slaves in Roman society were mainly used for:":"रोमन समाज में दास मुख्य रूप से किस काम के लिए उपयोग होते थे?",
+"Genghis Khan united the Mongol tribes in the year:":"चंगेज़ ख़ान ने मंगोल जनजातियों को किस वर्ष एकजुट किया था?",
+"The Mongol system of relay stations for messengers was called:":"संदेशवाहकों के लिए मंगोल रिले स्टेशनों की व्यवस्था क्या कहलाती थी?",
+"In medieval Europe, the 'three orders' were:":"मध्यकालीन यूरोप में 'तीन वर्ग' कौन-से थे?",
+"A 'fief' in feudal system means:":"सामंती व्यवस्था में 'जागीर (Fief)' का मतलब क्या है?",
+"Which right was removed from Fundamental Rights by 44th Amendment?":"44वें संशोधन द्वारा कौन-सा अधिकार मौलिक अधिकारों से हटाया गया?",
+"Election Commission of India is mentioned in Article:":"भारत के चुनाव आयोग का उल्लेख किस अनुच्छेद में है?",
+"'Veil of ignorance' idea of justice was given by:":"न्याय का 'अज्ञान का पर्दा' विचार किसने दिया था?",
+"S-waves cannot pass through:":"S-तरंगें किससे होकर नहीं गुज़र सकतीं?",
+"V-shaped valley is formed by:":"V-आकार की घाटी किससे बनती है?",
+"Breaking of rocks in place is called:":"चट्टानों का अपने स्थान पर टूटना क्या कहलाता है?",
+"Earth's heat budget means:":"पृथ्वी के ऊष्मा बजट का मतलब क्या है?",
+"Tropic of Cancer passes through India at:":"कर्क रेखा भारत से किस अक्षांश पर गुज़रती है?",
+"In an experiment, the variable that is manipulated is:":"प्रयोग में, जिसे बदला जाता है वह चर कौन-सा कहलाता है?",
+"Part of neuron that receives signals is:":"तंत्रिका कोशिका का कौन-सा भाग संकेत प्राप्त करता है?",
+"Breathing and heartbeat are controlled mainly by:":"साँस और हृदय की धड़कन मुख्य रूप से किससे नियंत्रित होती है?",
+"According to Erikson, adolescence stage is:":"एरिक्सन के अनुसार किशोरावस्था का चरण कौन-सा है?",
+"Piaget is known for theory of:":"पियाजे किस सिद्धांत के लिए जाने जाते हैं?",
+"Gestalt principle says:":"गेस्टाल्ट सिद्धांत क्या कहता है?",
+"Classical conditioning experiments were done by:":"शास्त्रीय अनुबंधन के प्रयोग किसने किए थे?",
+"In operant conditioning, reinforcement:":"क्रियाप्रसूत अनुबंधन में प्रबलन क्या करता है?",
+"Learning by observing others is called:":"दूसरों को देखकर सीखना क्या कहलाता है?",
+"Status achieved by effort, like becoming a doctor, is:":"प्रयास से प्राप्त स्थिति, जैसे चिकित्सक बनना, क्या कहलाती है?",
+"Kinship relations are based on:":"नातेदारी संबंध किस पर आधारित होते हैं?",
+"Believing one's own culture is superior to others is:":"अपनी संस्कृति को दूसरों से श्रेष्ठ मानना क्या कहलाता है?",
+"Language, values and beliefs are part of:":"भाषा, मूल्य और विश्वास किसका भाग हैं?",
+"A small representative part of population studied is called:":"जनसंख्या का छोटा प्रतिनिधि भाग, जिसका अध्ययन किया जाए, क्या कहलाता है?",
+"Questionnaire method is mainly used in:":"प्रश्नावली विधि मुख्य रूप से कहाँ उपयोग होती है?",
+"In absence of partnership deed, profit is shared:":"साझेदारी विलेख के अभाव में लाभ कैसे बाँटा जाता है?",
+"Interest on partner's loan in absence of deed is allowed at:":"विलेख के अभाव में साझेदार के ऋण पर ब्याज किस दर से दिया जाता है?",
+"Profit and Loss Appropriation Account shows:":"लाभ-हानि विनियोग खाता क्या दिखाता है?",
+"Average profit ₹60,000 and years purchase 3. Goodwill is:":"औसत लाभ ₹60,000 और वर्षों की खरीद 3 है। ख्याति कितनी होगी?",
+"Sacrificing ratio is calculated as:":"त्याग अनुपात कैसे निकाला जाता है?",
+"Premium for goodwill brought by new partner is shared by old partners in:":"नए साझेदार द्वारा लाया गया ख्याति प्रीमियम पुराने साझेदारों में किस अनुपात में बाँटा जाता है?",
+"Face value of share ₹10, issued at ₹12. Premium per share is:":"अंश का अंकित मूल्य ₹10 है, ₹12 पर जारी किया गया। प्रति अंश प्रीमियम कितना है?",
+"Minimum subscription as per SEBI guidelines is:":"SEBI दिशानिर्देशों के अनुसार न्यूनतम अभिदान कितना है?",
+"Current assets ₹4,00,000 and current liabilities ₹2,00,000. Current ratio is:":"चालू संपत्ति ₹4,00,000 और चालू देयताएँ ₹2,00,000 हैं। चालू अनुपात कितना है?",
+"Purchase of machinery is shown in cash flow under:":"मशीनरी की खरीद रोकड़ प्रवाह में किसके अंतर्गत दिखाई जाती है?",
+"Debt-equity ratio mainly shows:":"ऋण-समता अनुपात मुख्य रूप से क्या दिखाता है?",
+"Scientific management was propounded by:":"वैज्ञानिक प्रबंधन का प्रतिपादन किसने किया था?",
+"One subordinate should receive orders from one boss only — this is:":"एक अधीनस्थ को केवल एक अधिकारी से आदेश मिलना चाहिए — यह कौन-सा सिद्धांत है?",
+"Which is a feature of business environment?":"व्यवसायिक वातावरण की विशेषता कौन-सी है?",
+"Planning is concerned with:":"नियोजन किससे संबंधित है?",
+"Internal source of recruitment is:":"भर्ती का आंतरिक स्रोत कौन-सा है?",
+"Highest need in Maslow's hierarchy is:":"मैस्लो के पदानुक्रम में सबसे ऊँची आवश्यकता कौन-सी है?",
+"Controlling function begins with:":"नियंत्रण कार्य किससे शुरू होता है?",
+"Which is NOT part of 4Ps of marketing?":"कौन-सा विपणन के 4P का भाग नहीं है?",
+"Consumer Protection Act currently in force was enacted in:":"वर्तमान में लागू उपभोक्ता संरक्षण अधिनियम कब बनाया गया था?",
+"Packaging mainly helps in:":"पैकेजिंग मुख्य रूप से किसमें मदद करती है?",
+"NNP is obtained from GNP by deducting:":"GNP से क्या घटाकर NNP प्राप्त होता है?",
+"Double counting in national income is avoided by:":"राष्ट्रीय आय में दोहरी गणना कैसे बचाई जाती है?",
+"National income is equal to:":"राष्ट्रीय आय किसके बराबर होती है?",
+"If CRR is increased, credit creation by banks will:":"यदि CRR बढ़ाया जाए, तो बैंकों द्वारा साख सृजन पर क्या असर होगा?",
+"Money multiplier is inversely related to:":"धन गुणक किससे व्युत्क्रम रूप से संबंधित है?",
+"Expenditure on building a highway is:":"राजमार्ग बनाने पर व्यय किस प्रकार का व्यय है?",
+"Import of machinery from abroad is recorded in:":"विदेश से मशीनरी का आयात कहाँ दर्ज होता है?",
+"If rupee depreciates against dollar, Indian exports become:":"यदि डॉलर के मुकाबले रुपये का मूल्य घटे, तो भारतीय निर्यात कैसे हो जाएँगे?",
+"New Economic Policy of liberalisation was introduced in India in:":"उदारीकरण की नई आर्थिक नीति भारत में कब शुरू की गई थी?",
+"At independence, Indian economy was mainly:":"स्वतंत्रता के समय भारतीय अर्थव्यवस्था मुख्य रूप से कैसी थी?",
+"Determinant can be calculated only for:":"सारणिक केवल किसके लिए निकाला जा सकता है?",
+"Order of a matrix with 3 rows and 2 columns is:":"3 पंक्तियों और 2 स्तंभों वाले आव्यूह का क्रम क्या है?",
+"If total cost C = x² + 5x, marginal cost at x = 10 is:":"यदि कुल लागत C = x² + 5x है, तो x = 10 पर सीमांत लागत कितनी है?",
+"Profit is maximum when:":"लाभ अधिकतम कब होता है?",
+"EMI is related to:":"EMI किससे संबंधित है?",
+"Regular equal payments at fixed intervals are called:":"निश्चित अंतराल पर नियमित बराबर भुगतान क्या कहलाते हैं?",
+"Investment doubles in value; CAGR mainly measures:":"निवेश का मूल्य दोगुना हो जाता है; CAGR मुख्य रूप से क्या मापता है?",
+"Base year index is always taken as:":"आधार वर्ष का सूचकांक हमेशा कितना लिया जाता है?",
+"CPI measures change in:":"CPI किसमें परिवर्तन मापता है?",
+"In LPP, the optimum value of objective function occurs at:":"LPP में उद्देश्य फलन का इष्टतम मान कहाँ प्राप्त होता है?",
+"Constraints in LPP are generally expressed as:":"LPP में प्रतिबंध आम तौर पर किस रूप में व्यक्त किए जाते हैं?",
+"Khwaja Moinuddin Chishti's dargah is at:":"ख़्वाजा मोइनुद्दीन चिश्ती की दरगाह कहाँ है?",
+"First Battle of Panipat (1526) was fought between Babur and:":"पानीपत का पहला युद्ध (1526) बाबर और किसके बीच लड़ा गया था?",
+"NATO was formed in the year:":"NATO का गठन किस वर्ष हुआ था?",
+"Cuban Missile Crisis happened in:":"क्यूबा मिसाइल संकट कब हुआ था?",
+"Policy of openness by Gorbachev was called:":"गोर्बाचेव की खुलापन नीति क्या कहलाती थी?",
+"States Reorganisation Act on linguistic basis came in:":"भाषायी आधार पर राज्य पुनर्गठन अधिनियम कब आया था?",
+"First NAM summit (1961) was held at:":"पहला NAM शिखर सम्मेलन (1961) कहाँ आयोजित हुआ था?",
+"Panchsheel agreement was signed between India and:":"पंचशील समझौता भारत और किसके बीच हुआ था?",
+"In demographic transition, first decline occurs in:":"जनसांख्यिकीय संक्रमण में सबसे पहले गिरावट किसमें आती है?",
+"HDI value ranges between:":"HDI का मान किसके बीच होता है?",
+"Concept of human development was popularised by:":"मानव विकास की अवधारणा को किसने लोकप्रिय बनाया था?",
+"Mining is an example of:":"खनन किसका उदाहरण है?",
+"IT and research based services belong to:":"IT और शोध आधारित सेवाएँ किस क्षेत्र से संबंधित हैं?",
+"Migration due to unemployment at home is an example of:":"घर पर बेरोज़गारी के कारण प्रवास किसका उदाहरण है?",
+"Compact settlements are generally found in:":"सघन बस्तियाँ आम तौर पर कहाँ पाई जाती हैं?",
+"Concept of multiple intelligences was given by:":"बहु-बुद्धि की अवधारणा किसने दी थी?",
+"If mental age is 12 and chronological age is 10, IQ is:":"यदि मानसिक आयु 12 और वास्तविक आयु 10 है, तो IQ कितना होगा?",
+"Big Five personality traits include all EXCEPT:":"बिग फाइव व्यक्तित्व लक्षणों में सब शामिल हैं, छोड़कर:",
+"Id works on:":"इड (Id) किस सिद्धांत पर काम करता है?",
+"General Adaptation Syndrome (GAS) was proposed by:":"सामान्य अनुकूलन सिंड्रोम (GAS) किसने प्रस्तावित किया था?",
+"Making a study timetable to handle exam stress is:":"परीक्षा के तनाव को संभालने के लिए अध्ययन समय-सारणी बनाना क्या कहलाता है?",
+"Repeated unwanted thoughts and actions are seen in:":"बार-बार अनचाहे विचार और क्रियाएँ किसमें देखे जाते हैं?",
+"Schizophrenia is mainly characterised by:":"सिज़ोफ्रेनिया की मुख्य विशेषता क्या है?",
+"ABC components of attitude are:":"अभिवृत्ति के ABC घटक कौन-से हैं?",
+"Theory of population growth warning was given by:":"जनसंख्या वृद्धि की चेतावनी का सिद्धांत किसने दिया था?",
+"Demographic dividend refers to:":"जनसांख्यिकीय लाभांश का अर्थ क्या है?",
+"Marrying within one's own caste is called:":"अपनी ही जाति में विवाह करना क्या कहलाता है?",
+"Which is a form of social inequality?":"सामाजिक असमानता का रूप कौन-सा है?",
+"Social exclusion mainly means:":"सामाजिक बहिष्कार का मुख्य अर्थ क्या है?",
+"Concept of Sanskritisation was given by:":"संस्कृतीकरण की अवधारणा किसने दी थी?",
+"Globalisation in India accelerated after:":"भारत में वैश्वीकरण कब तेज़ हुआ?",
+"Which is an effect of globalisation?":"वैश्वीकरण का प्रभाव कौन-सा है?",
+"A train 240 m long crosses a pole in 12 seconds. Its speed is:":"240 m लंबी रेलगाड़ी 12 सेकंड में एक खंभा पार करती है। उसकी चाल कितनी है?",
+"A shopkeeper gives 10% discount on ₹800 and still gains 20%. The cost price is:":"एक दुकानदार ₹800 पर 10% छूट देता है और फिर भी 20% लाभ कमाता है। क्रय मूल्य कितना है?",
+"If a man walks 5 km in 1 hour, how far will he walk in 3.5 hours at the same speed?":"यदि एक आदमी 1 घंटे में 5 km चलता है, तो उसी चाल से 3.5 घंटे में कितनी दूर चलेगा?",
+"Bodh Gaya is famous because:":"बोध गया क्यों प्रसिद्ध है?",
+"Nalanda University was founded during the reign of:":"नालंदा विश्वविद्यालय की स्थापना किसके शासनकाल में हुई थी?",
+"Which crop is Bihar most famous for among these fruits?":"इन फलों में बिहार किसके लिए सबसे प्रसिद्ध है?",
+"The Panchayati Raj system was first implemented in which state?":"पंचायती राज व्यवस्था सबसे पहले किस राज्य में लागू की गई थी?",
+"Lucknow is situated on the bank of which river?":"लखनऊ किस नदी के किनारे स्थित है?",
+"Which state is the largest producer of wheat in India?":"भारत में गेहूँ का सबसे बड़ा उत्पादक राज्य कौन-सा है?",
+"The famous Sun Temple at Konark is in:":"कोणार्क का प्रसिद्ध सूर्य मंदिर कहाँ है?",
+"Which Article deals with the Governor of a State?":"कौन-सा अनुच्छेद राज्य के राज्यपाल से संबंधित है?",
+"Kolkata is located on the bank of:":"कोलकाता किस नदी के किनारे स्थित है?",
+"The state with the longest coastline in India is:":"भारत में सबसे लंबी तटरेखा वाला राज्य कौन-सा है?",
+"Average of 10, 20, 30, 40 and 50 is:":"10, 20, 30, 40 और 50 का औसत कितना है?",
+"A number increased by 25% then decreased by 25% results in:":"एक संख्या 25% बढ़ाई गई, फिर 25% घटाई गई। परिणाम क्या होगा?",
+"If A can do work in 10 days and B in 15 days, together they finish in:":"यदि A एक काम 10 दिन में और B 15 दिन में करता है, तो दोनों मिलकर कितने दिन में पूरा करेंगे?",
+"A man is 4 times as old as his son. After 20 years he will be twice as old. Son's present age is:":"एक आदमी अपने पुत्र से 4 गुना बड़ा है। 20 वर्ष बाद वह दोगुना बड़ा होगा। पुत्र की वर्तमान आयु कितनी है?",
+"A clock shows 3:15. The angle between the hands is about:":"घड़ी में 3:15 बजे हैं। सुइयों के बीच कोण लगभग कितना होगा?",
+"If selling price is ₹990 and profit is 10%, cost price is:":"यदि विक्रय मूल्य ₹990 और लाभ 10% है, तो क्रय मूल्य कितना है?",
+"Statement: All pens are books. All books are chairs. Conclusion: All pens are chairs.":"कथन: सभी कलम पुस्तकें हैं। सभी पुस्तकें कुर्सियाँ हैं। निष्कर्ष: सभी कलम कुर्सियाँ हैं।",
+"In DBMS, a primary key must be:":"DBMS में प्राथमिक कुंजी कैसी होनी चाहिए?",
+"Which OS component manages CPU scheduling?":"CPU समय-निर्धारण कौन-सा OS घटक संभालता है?",
+"Which normal form removes partial dependency?":"कौन-सा नॉर्मल फ़ॉर्म आंशिक निर्भरता हटाता है?",
+"Worst-case time of quicksort is:":"क्विकसॉर्ट का सबसे बुरा समय कितना होता है?",
+"A drug that kills bacteria is called:":"जीवाणुओं को मारने वाली दवा क्या कहलाती है?",
+"In a cantilever beam, maximum bending moment occurs at:":"कैंटिलीवर धरन में अधिकतम बंकन आघूर्ण कहाँ होता है?",
+"Kirchhoff's Current Law is based on conservation of:":"किरचॉफ का धारा नियम किसके संरक्षण पर आधारित है?",
+"A diode allows current to flow:":"डायोड धारा को किस दिशा में बहने देता है?",
+"If a number is increased by 20% and then decreased by 20%, the net change is:":"यदि एक संख्या 20% बढ़ाई जाए और फिर 20% घटाई जाए, तो शुद्ध परिवर्तन कितना होगा?",
+"The average of first 10 even numbers is:":"पहली 10 सम संख्याओं का औसत कितना है?",
+"In a code, CAT is written as 3120. How is DOG written? (A=1, B=2...)":"एक कोड में CAT को 3120 लिखा जाता है। DOG को कैसे लिखा जाएगा? (A=1, B=2...)",
+"A train running at 60 km/h crosses a pole in 9 seconds. Length of the train is:":"60 km/h से चलती रेलगाड़ी 9 सेकंड में एक खंभा पार करती है। रेलगाड़ी की लंबाई कितनी है?",
+"Which of the following is a vector quantity?":"निम्नलिखित में से कौन-सी सदिश राशि है?",
+"During DNA replication, the enzyme that joins Okazaki fragments is:":"DNA प्रतिकृति के दौरान ओकाज़ाकी खंडों को जोड़ने वाला एंज़ाइम कौन-सा है?",
+"Which plant hormone promotes cell elongation in shoots?":"कौन-सा पादप हार्मोन प्ररोह में कोशिका वृद्धि बढ़ाता है?",
+"The functional unit of the kidney is:":"गुर्दे की क्रियात्मक इकाई क्या है?",
+"In humans, the normal diastolic blood pressure is about:":"मानव में सामान्य डायस्टोलिक रक्तचाप लगभग कितना होता है?",
+"The Finance Commission of India is constituted under:":"भारत का वित्त आयोग किस अनुच्छेद के अंतर्गत गठित किया जाता है?",
+"One horsepower (HP) is equal to approximately:":"एक अश्वशक्ति (HP) लगभग किसके बराबर होती है?",
+"Simple interest on ₹5,000 at 8% per year for 2 years is:":"₹5,000 पर 8% प्रति वर्ष की दर से 2 वर्ष का साधारण ब्याज कितना होगा?",
+"Amount on ₹10,000 at 10% compound interest for 1 year is:":"₹10,000 पर 10% चक्रवृद्धि ब्याज से 1 वर्ष बाद राशि कितनी होगी?"
+
+};
+/* ---------- Vakyaansh (phrase) shabdkosh ---------- */
+var HIQ_PHRASES=[
+["which of the following","निम्नलिखित में से कौन-सा"],["which of these","इनमें से कौन-सा"],
+["correctly spelt word","सही वर्तनी वाला शब्द"],["choose the correct sentence","सही वाक्य चुनो"],
+["choose the correct option","सही विकल्प चुनो"],["find the odd one out","अलग (Odd) वाला चुनो"],
+["find the missing number","छूटी हुई संख्या बताओ"],["si unit","SI इकाई"],
+["fundamental rights","मौलिक अधिकार"],["right to equality","समानता का अधिकार"],
+["drafting committee","मसौदा समिति"],["constituent assembly","संविधान सभा"],
+["election commission","चुनाव आयोग"],["finance commission","वित्त आयोग"],
+["security council","सुरक्षा परिषद"],["united nations","संयुक्त राष्ट्र"],
+["quit india movement","भारत छोड़ो आंदोलन"],["non-cooperation movement","असहयोग आंदोलन"],
+["french revolution","फ़्रांसीसी क्रांति"],["industrial revolution","औद्योगिक क्रांति"],
+["great bath","विशाल स्नानागार"],["tropic of cancer","कर्क रेखा"],
+["southernmost point","सबसे दक्षिणी बिंदु"],["west-flowing river","पश्चिम की ओर बहने वाली नदी"],
+["population density","जनसंख्या घनत्व"],["demographic transition","जनसांख्यिकीय संक्रमण"],
+["human development","मानव विकास"],["balance of trade","व्यापार संतुलन"],
+["central bank","केंद्रीय बैंक"],["national income","राष्ट्रीय आय"],
+["fiscal deficit","राजकोषीय घाटा"],["monetary policy","मौद्रिक नीति"],
+["compound interest","चक्रवृद्धि ब्याज"],["simple interest","साधारण ब्याज"],
+["cost price","क्रय मूल्य"],["selling price","विक्रय मूल्य"],["market price","बाज़ार मूल्य"],
+["current ratio","चालू अनुपात"],["current assets","चालू संपत्ति"],["current liabilities","चालू देयताएँ"],
+["debt-equity ratio","ऋण-समता अनुपात"],["cash flow","रोकड़ प्रवाह"],["closing stock","अंतिम स्टॉक"],
+["opening stock","प्रारंभिक स्टॉक"],["net profit","शुद्ध लाभ"],["gross profit","सकल लाभ"],
+["personal account","व्यक्तिगत खाता"],["real account","वास्तविक खाता"],["nominal account","नाममात्र खाता"],
+["petty cash book","छोटी रोकड़ बही"],["cash book","रोकड़ बही"],["journal entry","जर्नल प्रविष्टि"],
+["partnership firm","साझेदारी फ़र्म"],["partnership deed","साझेदारी विलेख"],
+["separate legal entity","अलग कानूनी अस्तित्व"],["limited liability","सीमित दायित्व"],
+["social responsibility","सामाजिक ज़िम्मेदारी"],["business ethics","व्यवसायिक नैतिकता"],
+["business environment","व्यवसायिक वातावरण"],["business activity","व्यवसायिक गतिविधि"],
+["consumer protection","उपभोक्ता संरक्षण"],["scientific management","वैज्ञानिक प्रबंधन"],
+["general management","सामान्य प्रबंधन"],["delegation of authority","अधिकार का प्रत्यायोजन"],
+["opportunity cost","अवसर लागत"],["law of demand","माँग का नियम"],
+["marginal utility","सीमांत उपयोगिता"],["marginal product","सीमांत उत्पाद"],
+["marginal cost","सीमांत लागत"],["total cost","कुल लागत"],["fixed cost","स्थिर लागत"],
+["variable cost","परिवर्तनीय लागत"],["standard deviation","मानक विचलन"],
+["rational number","परिमेय संख्या"],["irrational number","अपरिमेय संख्या"],
+["additive inverse","योज्य प्रतिलोम"],["rationalising factor","परिमेयकरण गुणक"],
+["parallel sides","समांतर भुजाएँ"],["plane mirror","समतल दर्पण"],
+["angle of incidence","आपतन कोण"],["angle of reflection","परावर्तन कोण"],
+["electric charge","विद्युत आवेश"],["electric current","विद्युत धारा"],
+["optical fibre","प्रकाशिक तंतु"],["functional group","क्रियात्मक समूह"],
+["molecular formula","आणविक सूत्र"],["double helix","द्वि-कुंडलिनी"],
+["trophic level","पोषी स्तर"],["human heart","मानव हृदय"],["human body","मानव शरीर"],
+["blood pressure","रक्तचाप"],["body temperature","शरीर का तापमान"],
+["cell wall","कोशिका भित्ति"],["cell membrane","कोशिका झिल्ली"],
+["plant cells","पादप कोशिकाएँ"],["animal cells","जंतु कोशिकाएँ"],
+["raw materials","कच्चा माल"],["digested food","पचा हुआ भोजन"],
+["molar mass","मोलर द्रव्यमान"],["atomic number","परमाणु संख्या"],
+["covalent bond","सहसंयोजक बंध"],["ionic bond","आयनिक बंध"],
+["kinetic energy","गतिज ऊर्जा"],["potential energy","स्थितिज ऊर्जा"],
+["dimensional formula","विमीय सूत्र"],["time complexity","समय जटिलता"],
+["data structure","डेटा संरचना"],["binary search","बाइनरी सर्च"],
+["primary key","प्राथमिक कुंजी"],["normal form","नॉर्मल फ़ॉर्म"],
+["partial dependency","आंशिक निर्भरता"],["worst-case time","सबसे बुरा समय"],
+["social institution","सामाजिक संस्था"],["social inequality","सामाजिक असमानता"],
+["social exclusion","सामाजिक बहिष्कार"],["multiple intelligences","बहु-बुद्धि"],
+["mental age","मानसिक आयु"],["chronological age","वास्तविक आयु"],
+["personality traits","व्यक्तित्व के लक्षण"],["classical conditioning","शास्त्रीय अनुबंधन"],
+["operant conditioning","क्रियाप्रसूत अनुबंधन"],["selective attention","चयनात्मक ध्यान"],
+["non-renewable resource","अनवीकरणीय संसाधन"],["renewable resource","नवीकरणीय संसाधन"],
+["natural resources","प्राकृतिक संसाधन"],["princely states","रियासतें"],
+["linguistic basis","भाषायी आधार"],["permanent members","स्थायी सदस्य"],
+["current account","चालू खाता"],["current asset","चालू संपत्ति"],["case study","केस स्टडी"],["short answer","लघु उत्तर"],
+["per year","प्रति वर्ष"],["per cent","प्रतिशत"],["at least","कम से कम"],
+["at most","अधिक से अधिक"],["mainly","मुख्य रूप से"],["generally","आम तौर पर"],
+["according to","के अनुसार"],["in absence of","के अभाव में"],["in the year","वर्ष में"],
+["is called","कहलाता है"],["are called","कहलाते हैं"],["is known as","के नाम से जाना जाता है"],
+["is defined as","की परिभाषा है"],["is based on","पर आधारित है"],["are based on","पर आधारित हैं"],
+["is used to","के लिए उपयोग होता है"],["is used as","के रूप में उपयोग होता है"],
+["is present in","में पाया जाता है"],["are present in","में पाए जाते हैं"],
+["is found at","कहाँ पाया गया है"],["is found in","में पाया जाता है"],
+["is famous for","के लिए प्रसिद्ध है"],["was founded by","की स्थापना किसने की"],
+["was written by","किसने लिखी थी"],["was fought by","किसने लड़ा था"],
+["was fought between","किनके बीच लड़ा गया था"],["was launched in","कब शुरू किया गया था"],
+["was adopted on","कब अपनाया गया था"],["came into force on","कब लागू हुआ था"],
+["is given in","में दिया गया है"],["is covered by","में आता है"],
+["is related to","से संबंधित है"],["are related to","से संबंधित हैं"],
+["is concerned with","से संबंधित है"],["is mainly","मुख्य रूप से है"],
+["is equal to","के बराबर है"],["are equal to","के बराबर हैं"],
+["is always","हमेशा होता है"],["is NOT","नहीं है"],["is not","नहीं है"],
+["how many","कितने"],["how much","कितना"],["how far","कितनी दूर"],
+["in which","किसमें"],["of which","किसका"],["by which","किसके द्वारा"],
+["which list","किस सूची"],["which article","किस अनुच्छेद"],["which state","किस राज्य"],
+["which river","किस नदी"],["which organ","किस अंग"],["which part","किस भाग"],
+["which gas","किस गैस"],["which soil","किस मिट्टी"],["which mirror","किस दर्पण"],
+["which lens","किस लेंस"],["which year","किस वर्ष"],["which form","किस रूप"],
+["which activity","किस गतिविधि"],["which average","किस औसत"],
+["which principle","किस सिद्धांत"],["which right","किस अधिकार"]
+];
+/* ---------- Shabd shabdkosh ---------- */
+var HIQ_WORDS={
+which:"कौन-सा",what:"क्या",who:"कौन",whom:"किसे",whose:"किसका",when:"कब",where:"कहाँ",why:"क्यों",how:"कैसे",
+is:"है",are:"हैं",was:"था",were:"थे",be:"होना",been:"रहा",being:"होते हुए",has:"है",have:"हैं",had:"था",
+will:"होगा",would:"होगा",can:"सकता है",could:"सकता था",should:"चाहिए",must:"ज़रूर चाहिए",may:"सकता है",might:"शायद",
+the:"",a:"",an:"",this:"यह",that:"वह",these:"ये",those:"वे",it:"यह",its:"इसका",they:"वे",their:"उनका",
+he:"वह",she:"वह",his:"उसका",her:"उसकी",we:"हम",you:"तुम",i:"मैं",my:"मेरा",our:"हमारा",your:"तुम्हारा",
+of:"का",in:"में",on:"पर",at:"पर",to:"को",from:"से",by:"द्वारा",for:"के लिए",with:"के साथ",without:"के बिना",
+between:"के बीच",through:"से होकर",during:"के दौरान",before:"पहले",after:"बाद",under:"के अंतर्गत",over:"के ऊपर",
+into:"में",about:"के बारे में",against:"के विरुद्ध",within:"के अंदर",among:"में से",per:"प्रति",as:"के रूप में",
+and:"और",or:"या",but:"परंतु",if:"यदि",then:"तो",than:"से",so:"इसलिए",because:"क्योंकि",not:"नहीं",no:"नहीं",
+all:"सभी",any:"कोई",each:"प्रत्येक",every:"हर",both:"दोनों",one:"एक",two:"दो",three:"तीन",four:"चार",five:"पाँच",
+first:"पहला",second:"दूसरा",third:"तीसरा",next:"अगला",last:"अंतिम",same:"समान",other:"अन्य",another:"दूसरा",
+new:"नया",old:"पुराना",good:"अच्छा",best:"सबसे अच्छा",correct:"सही",wrong:"ग़लत",true:"सत्य",false:"असत्य",
+maximum:"अधिकतम",minimum:"न्यूनतम",total:"कुल",average:"औसत",equal:"बराबर",equals:"बराबर है",value:"मान",
+number:"संख्या",numbers:"संख्याएँ",amount:"राशि",rate:"दर",ratio:"अनुपात",percent:"प्रतिशत",percentage:"प्रतिशत",
+area:"क्षेत्रफल",volume:"आयतन",length:"लंबाई",height:"ऊँचाई",width:"चौड़ाई",distance:"दूरी",speed:"चाल",
+time:"समय",year:"वर्ष",years:"वर्ष",day:"दिन",days:"दिन",hour:"घंटा",hours:"घंटे",age:"आयु",
+india:"भारत",indian:"भारतीय",state:"राज्य",states:"राज्य",country:"देश",countries:"देश",capital:"राजधानी",
+constitution:"संविधान",article:"अनुच्छेद",rights:"अधिकार",right:"अधिकार",law:"कानून",act:"अधिनियम",
+government:"सरकार",president:"राष्ट्रपति",minister:"मंत्री",king:"राजा",emperor:"सम्राट",war:"युद्ध",
+battle:"युद्ध",revolt:"विद्रोह",movement:"आंदोलन",freedom:"स्वतंत्रता",independence:"स्वतंत्रता",
+river:"नदी",rivers:"नदियाँ",soil:"मिट्टी",earth:"पृथ्वी",atmosphere:"वायुमंडल",gas:"गैस",water:"पानी",
+rain:"बारिश",monsoon:"मानसून",climate:"जलवायु",weather:"मौसम",delta:"डेल्टा",valley:"घाटी",
+cell:"कोशिका",cells:"कोशिकाएँ",organ:"अंग",body:"शरीर",human:"मानव",heart:"हृदय",brain:"मस्तिष्क",
+blood:"रक्त",bone:"हड्डी",muscle:"मांसपेशी",skin:"त्वचा",lung:"फेफड़ा",lungs:"फेफड़े",kidney:"गुर्दा",
+liver:"यकृत",plant:"पादप",plants:"पादप",animal:"जंतु",animals:"जंतु",food:"भोजन",energy:"ऊर्जा",
+force:"बल",pressure:"दाब",power:"शक्ति",unit:"इकाई",units:"इकाइयाँ",mass:"द्रव्यमान",weight:"वज़न",
+charge:"आवेश",current:"धारा",resistance:"प्रतिरोध",voltage:"वोल्टता",mirror:"दर्पण",lens:"लेंस",
+image:"प्रतिबिंब",angle:"कोण",angles:"कोण",triangle:"त्रिभुज",circle:"वृत्त",line:"रेखा",lines:"रेखाएँ",
+slope:"ढाल",point:"बिंदु",formula:"सूत्र",equation:"समीकरण",root:"मूल",roots:"मूल",matrix:"आव्यूह",
+derivative:"अवकलज",probability:"प्रायिकता",coin:"सिक्का",head:"चित",tail:"पट",
+business:"व्यवसाय",company:"कंपनी",account:"खाता",accounts:"खाते",cash:"रोकड़",bank:"बैंक",
+profit:"लाभ",loss:"हानि",cost:"लागत",price:"मूल्य",prices:"कीमतें",goods:"वस्तुएँ",stock:"स्टॉक",
+capital:"पूँजी",interest:"ब्याज",loan:"ऋण",tax:"कर",taxes:"कर",income:"आय",expenditure:"व्यय",
+expense:"खर्च",expenses:"खर्च",salary:"वेतन",wages:"मज़दूरी",rent:"किराया",asset:"संपत्ति",assets:"संपत्ति",
+liability:"दायित्व",liabilities:"देयताएँ",partner:"साझेदार",partners:"साझेदार",share:"अंश",shares:"अंश",
+market:"बाज़ार",demand:"माँग",supply:"आपूर्ति",production:"उत्पादन",industry:"उद्योग",trade:"व्यापार",
+exports:"निर्यात",imports:"आयात",export:"निर्यात",import:"आयात",money:"धन",rupee:"रुपया",
+data:"आँकड़े",method:"विधि",census:"जनगणना",survey:"सर्वेक्षण",population:"जनसंख्या",sample:"नमूना",
+family:"परिवार",society:"समाज",social:"सामाजिक",culture:"संस्कृति",cultural:"सांस्कृतिक",caste:"जाति",
+child:"बच्चा",children:"बच्चे",student:"विद्यार्थी",students:"विद्यार्थी",teacher:"शिक्षक",school:"स्कूल",
+education:"शिक्षा",language:"भाषा",word:"शब्द",words:"शब्द",sentence:"वाक्य",meaning:"अर्थ",
+question:"सवाल",answer:"जवाब",example:"उदाहरण",list:"सूची",part:"भाग",parts:"भाग",type:"प्रकार",
+form:"रूप",forms:"रूप",system:"व्यवस्था",process:"प्रक्रिया",principle:"सिद्धांत",theory:"सिद्धांत",
+concept:"अवधारणा",feature:"विशेषता",function:"कार्य",activity:"गतिविधि",level:"स्तर",group:"समूह",
+called:"कहलाता है",known:"जाना जाता है",used:"उपयोग होता है",formed:"बनता है",found:"पाया जाता है",
+given:"दिया गया",written:"लिखा गया",made:"बनाया गया",produced:"उत्पन्न होता है",based:"आधारित",
+defined:"परिभाषित",controlled:"नियंत्रित",related:"संबंधित",famous:"प्रसिद्ध",largest:"सबसे बड़ा",
+smallest:"सबसे छोटा",longest:"सबसे लंबा",highest:"सबसे ऊँचा",most:"सबसे अधिक",more:"अधिक",less:"कम",
+increases:"बढ़ता है",decreases:"घटता है",increase:"वृद्धि",decrease:"कमी",increased:"बढ़ा",decreased:"घटा",
+rises:"बढ़ता है",falls:"गिरता है",began:"शुरू हुआ",begins:"शुरू होता है",started:"शुरू हुआ",
+founded:"स्थापना हुई",introduced:"शुरू किया गया",adopted:"अपनाया गया",launched:"शुरू किया गया",
+fought:"लड़ा गया",passed:"पारित हुआ",passes:"गुज़रता है",occurs:"होता है",occur:"होते हैं",
+contains:"में होता है",contain:"में होता है",shows:"दिखाता है",show:"दिखाता है",means:"का मतलब है",
+deals:"से संबंधित है",works:"काम करता है",work:"काम",records:"दर्ज करता है",recorded:"दर्ज किया जाता है",
+purchased:"खरीदा गया",sold:"बेचा गया",paid:"भुगतान किया गया",received:"प्राप्त हुआ",
+choose:"चुनो",find:"बताओ",calculate:"गणना करो",write:"लिखो",name:"नाम बताओ",
+only:"केवल",also:"भी",very:"बहुत",always:"हमेशा",never:"कभी नहीं",generally:"आम तौर पर",
+mainly:"मुख्य रूप से",directly:"सीधे",inversely:"व्युत्क्रम रूप से",equally:"बराबर रूप से",
+resource:"संसाधन",resources:"संसाधन",equality:"समानता",liberty:"स्वतंत्रता",justice:"न्याय",
+democracy:"लोकतंत्र",vote:"वोट",voting:"मतदान",election:"चुनाव",
+union:"संघ",concurrent:"समवर्ती",residuary:"अवशिष्ट",powers:"शक्तियाँ",amendment:"संशोधन",
+fertile:"उपजाऊ",cotton:"कपास",cultivation:"खेती",crop:"फ़सल",wheat:"गेहूँ",
+defence:"रक्षा",police:"पुलिस",army:"सेना",religion:"धर्म",temple:"मंदिर",dargah:"दरगाह",
+script:"लिपि",writing:"लेखन",epic:"महाकाव्य",poem:"कविता",book:"पुस्तक",letter:"पत्र",
+notice:"सूचना",story:"कहानी",slaves:"दास",tribes:"जनजातियाँ",
+feudal:"सामंती",printing:"छपाई",press:"छापाखाना",renaissance:"पुनर्जागरण",painted:"बनाई गई",
+layer:"परत",layers:"परतें",surface:"सतह",core:"क्रोड",mantle:"मैंटल",crust:"भूपर्पटी",
+waves:"तरंगें",rock:"चट्टान",rocks:"चट्टानें",erosion:"अपरदन",weathering:"अपक्षय",
+neuron:"तंत्रिका कोशिका",signals:"संकेत",balance:"संतुलन",coordination:"समन्वय",
+breathing:"साँस",heartbeat:"हृदय की धड़कन",attention:"ध्यान",learning:"सीखना",memory:"स्मृति",
+behaviour:"व्यवहार",behavior:"व्यवहार",attitude:"अभिवृत्ति",prejudice:"पूर्वाग्रह",stress:"तनाव",
+personality:"व्यक्तित्व",intelligence:"बुद्धि",experiment:"प्रयोग",variable:"चर",
+status:"स्थिति",institution:"संस्था",kinship:"नातेदारी",values:"मूल्य",beliefs:"विश्वास",
+questionnaire:"प्रश्नावली",deed:"विलेख",goodwill:"ख्याति",premium:"प्रीमियम",
+machinery:"मशीनरी",flow:"प्रवाह",management:"प्रबंधन",planning:"नियोजन",delegation:"प्रत्यायोजन",
+authority:"अधिकार",recruitment:"भर्ती",hierarchy:"पदानुक्रम",controlling:"नियंत्रण",
+marketing:"विपणन",consumer:"उपभोक्ता",packaging:"पैकेजिंग",protection:"संरक्षण",
+determinant:"सारणिक",rows:"पंक्तियाँ",columns:"स्तंभ",order:"क्रम",elements:"अवयव",
+identity:"तत्समक",diagonal:"विकर्ण",respect:"सापेक्ष",tossed:"उछाला गया",wire:"तार",
+junction:"संधि",conservation:"संरक्षण",fibre:"तंतु",myopia:"निकट दृष्टि दोष",molarity:"मोलरता",
+vapour:"वाष्प",oxidation:"ऑक्सीकरण",potential:"विभव",electrode:"इलेक्ट्रोड",alcohols:"एल्कोहॉल",
+ethanol:"एथेनॉल",genetics:"आनुवंशिकी",helix:"कुंडलिनी",model:"मॉडल",producers:"उत्पादक",
+ecosystem:"पारिस्थितिकी तंत्र",transferred:"स्थानांतरित",external:"बाहरी",internal:"आंतरिक",
+user:"उपयोगकर्ता",information:"जानकारी",described:"वर्णित",golden:"सुनहरा",rule:"नियम",
+deposited:"जमा किया गया",maintained:"रखा जाता है",purchases:"खरीद",machine:"मशीन",
+scrap:"अवशेष मूल्य",life:"आयु",yearly:"वार्षिक",depreciation:"मूल्यह्रास",closing:"अंतिम",
+transport:"परिवहन",banking:"बैंकिंग",insurance:"बीमा",limit:"सीमा",legal:"कानूनी",entity:"अस्तित्व",
+member:"सदस्य",members:"सदस्य",insured:"बीमित",disclose:"बताना",material:"महत्वपूर्ण",facts:"तथ्य",
+services:"सेवाएँ",selling:"बेचना",phone:"फ़ोन",online:"ऑनलाइन",responsibility:"ज़िम्मेदारी",
+ethics:"नैतिकता",problem:"समस्या",economics:"अर्थशास्त्र",arises:"उत्पन्न होती है",
+collected:"एकत्र किया गया",investigator:"शोधकर्ता",himself:"स्वयं",mean:"माध्य",median:"माध्यिका",
+affected:"प्रभावित",extreme:"चरम",utility:"उपयोगिता",additional:"अतिरिक्त",
+factory:"कारख़ाना",building:"भवन",binary:"बाइनरी",equivalent:"तुल्य",
+decimal:"दशमलव",variance:"प्रसरण",measures:"मापता है",bag:"थैला",red:"लाल",blue:"नीला",
+balls:"गेंदें",ball:"गेंद",developed:"विकसित",roman:"रोमन",
+united:"एकजुट किया",mongol:"मंगोल",europe:"यूरोप",movable:"चल",
+chairman:"अध्यक्ष",committee:"समिति",covered:"शामिल",commission:"आयोग",lowered:"घटाई गई",
+abundant:"प्रचुर",phenomena:"घटनाएँ",heat:"ऊष्मा",budget:"बजट",flowing:"बहने वाली",
+peninsular:"प्रायद्वीपीय",psychology:"मनोविज्ञान",scientific:"वैज्ञानिक",study:"अध्ययन",
+manipulated:"बदला जाता है",receives:"प्राप्त करता है",classical:"शास्त्रीय",
+operant:"क्रियाप्रसूत",reinforcement:"प्रबलन",observing:"देखकर",others:"दूसरों",sociology:"समाजशास्त्र",
+effort:"प्रयास",like:"जैसे",becoming:"बनना",doctor:"चिकित्सक",agency:"संस्था",socialisation:"समाजीकरण",
+relations:"संबंध",believing:"मानना",superior:"श्रेष्ठ",representative:"प्रतिनिधि",
+absence:"अभाव",shared:"बाँटा जाता है",allowed:"दिया जाता है",appropriation:"विनियोग",
+brought:"लाया गया",face:"अंकित",issued:"जारी किया गया",subscription:"अभिदान",guidelines:"दिशानिर्देश",
+propounded:"प्रतिपादित किया",receive:"प्राप्त करना",orders:"आदेश",boss:"अधिकारी",feature:"विशेषता",
+source:"स्रोत",need:"आवश्यकता",currently:"वर्तमान में",
+enacted:"बनाया गया",helps:"मदद करता है",obtained:"प्राप्त होता है",deducting:"घटाकर",
+avoided:"बचाया जाता है",creation:"सृजन",banks:"बैंक",multiplier:"गुणक",fiscal:"राजकोषीय",
+deficit:"घाटा",highway:"राजमार्ग",abroad:"विदेश",depreciates:"मूल्य घटता है",
+dollar:"डॉलर",economic:"आर्थिक",liberalisation:"उदारीकरण",economy:"अर्थव्यवस्था",
+regular:"नियमित",payments:"भुगतान",fixed:"निश्चित",intervals:"अंतराल",investment:"निवेश",
+doubles:"दोगुना होता है",base:"आधार",index:"सूचकांक",optimum:"इष्टतम",objective:"उद्देश्य",
+expressed:"व्यक्त किया जाता है",harappan:"हड़प्पा",kalinga:"कलिंग",powerful:"शक्तिशाली",
+mahajanapada:"महाजनपद",crisis:"संकट",happened:"हुआ",disintegrated:"विघटित हुआ",
+openness:"खुलापन",permanent:"स्थायी",security:"सुरक्षा",council:"परिषद",integration:"एकीकरण",
+princely:"रियासतों",led:"नेतृत्व किया",reorganisation:"पुनर्गठन",linguistic:"भाषायी",basis:"आधार",
+summit:"शिखर सम्मेलन",held:"आयोजित हुआ",agreement:"समझौता",signed:"हस्ताक्षर हुआ",
+transition:"संक्रमण",decline:"गिरावट",ranges:"होता है",popularised:"लोकप्रिय बनाया",
+mining:"खनन",research:"शोध",belong:"संबंधित हैं",headquarters:"मुख्यालय",due:"कारण",
+unemployment:"बेरोज़गारी",home:"घर",compact:"सघन",settlements:"बस्तियाँ",multiple:"बहु",
+intelligences:"बुद्धियाँ",chronological:"वास्तविक",traits:"लक्षण",include:"शामिल हैं",except:"छोड़कर",
+adaptation:"अनुकूलन",syndrome:"सिंड्रोम",making:"बनाना",handle:"संभालना",repeated:"बार-बार",
+unwanted:"अनचाहे",thoughts:"विचार",actions:"क्रियाएँ",seen:"देखे जाते हैं",
+characterised:"विशेषता है",components:"घटक",warning:"चेतावनी",refers:"का अर्थ है",
+untouchability:"अस्पृश्यता",abolished:"समाप्त की गई",marrying:"विवाह करना",inequality:"असमानता",
+exclusion:"बहिष्कार",urbanisation:"शहरीकरण",accelerated:"तेज़ हुआ",effect:"प्रभाव",
+train:"रेलगाड़ी",crosses:"पार करती है",pole:"खंभा",seconds:"सेकंड",independent:"स्वतंत्र",
+shopkeeper:"दुकानदार",gives:"देता है",discount:"छूट",still:"फिर भी",gains:"लाभ कमाता है",
+walks:"चलता है",far:"दूर",walk:"चलेगा",chemical:"रासायनिक",pumps:"पंप करता है",
+sorrow:"शोक",reign:"शासनकाल",celebrated:"मनाया जाता है",belonged:"से थे",fruits:"फल",
+implemented:"लागू किया गया",situated:"स्थित है",producer:"उत्पादक",
+governor:"राज्यपाल",located:"स्थित है",coastline:"तटरेखा",results:"परिणाम होता है",
+together:"मिलकर",finish:"पूरा करेंगे",missing:"छूटी हुई",times:"गुना",twice:"दोगुना",
+son:"पुत्र",present:"वर्तमान",clock:"घड़ी",hands:"सुइयाँ",statement:"कथन",conclusion:"निष्कर्ष",
+complexity:"जटिलता",sorted:"क्रमबद्ध",array:"ऐरे",follows:"पालन करती है",key:"कुंजी",
+component:"घटक",manages:"संभालता है",scheduling:"समय-निर्धारण",port:"पोर्ट",default:"सामान्य रूप से",
+keyword:"कीवर्ड",defines:"परिभाषित करता है",removes:"हटाता है",partial:"आंशिक",dependency:"निर्भरता",
+vitamin:"विटामिन",sunlight:"सूर्य का प्रकाश",universal:"सर्वदाता",donor:"दाता",
+secreted:"निकलता है",drug:"दवा",kills:"मारती है",bacteria:"जीवाणु",frequency:"आवृत्ति",
+beam:"धरन",bending:"बंकन",moment:"आघूर्ण",diode:"डायोड",allows:"देता है",flow:"बहना",
+even:"सम",vector:"सदिश",quantity:"राशि",neutral:"उदासीन",solution:"विलयन",
+replication:"प्रतिकृति",enzyme:"एंज़ाइम",joins:"जोड़ता है",fragments:"खंड",hormone:"हार्मोन",
+promotes:"बढ़ाता है",elongation:"वृद्धि",shoots:"प्ररोह",functional:"क्रियात्मक",
+humans:"मानव",diastolic:"डायस्टोलिक",constituted:"गठित किया जाता है",horsepower:"अश्वशक्ति",
+approximately:"लगभग",normal:"सामान्य",temperature:"तापमान",structure:"संरचना",
+organelle:"कोशिकांग",controls:"नियंत्रित करता है",proteins:"प्रोटीन",
+stop:"रुकना",signal:"संकेत",come:"आना",closest:"सबसे निकट",victory:"विजय",revolution:"क्रांति",
+france:"फ़्रांस",chambers:"कक्ष",
+speech:"वाक्य",changes:"बदल जाता है",voice:"वाच्य",writes:"लिखती है",march:"मार्च",
+velocity:"वेग",bond:"बंध",covalent:"सहसंयोजक",raw:"कच्चा",exchange:"आदान-प्रदान",
+takes:"होता है",place:"स्थान",been:"रहा",clause:"उपवाक्य",introduces:"शुरू करता है",reason:"कारण",
+scarce:"दुर्लभ",charges:"आवेश",varies:"बदलता है",
+optical:"प्रकाशिक",short:"निकट",sight:"दृष्टि",relates:"संबंधित है",
+molecular:"आणविक",proposed:"प्रस्तावित किया",insulin:"इंसुलिन",now:"अब",
+accounting:"लेखांकन",concerned:"संबंधित",entry:"प्रविष्टि",
+net:"शुद्ध",
+says:"कहता है",done:"किया जाता है",central:"केंद्रीय",values3:"मान",
+deviation:"विचलन",
+drafting:"मसौदा",
+
+theory3:"सिद्धांत",achieved:"प्राप्त किया गया",own:"अपना",small:"छोटा",
+calculated:"निकाला जाता है",
+change:"परिवर्तन",
+gross:"सकल",books:"पुस्तकें",
+mitochondria:"माइटोकॉन्ड्रिया",nucleus:"केंद्रक",ribosome:"राइबोसोम",vacuole:"रिक्तिका",
+cytoplasm:"कोशिकाद्रव्य",oxygen:"ऑक्सीजन",nitrogen:"नाइट्रोजन",hydrogen:"हाइड्रोजन",
+carbon:"कार्बन",dioxide:"डाइऑक्साइड",glucose:"ग्लूकोज़",chlorophyll:"क्लोरोफ़िल",
+newton:"न्यूटन",joule:"जूल",pascal:"पास्कल",watt:"वाट",ampere:"एम्पीयर",coulomb:"कूलॉम",
+convex:"उत्तल",concave:"अवतल",virtual:"आभासी",real:"वास्तविक",erect:"सीधा",inverted:"उल्टा",
+alluvial:"जलोढ़",black:"काली",arid:"शुष्क",laterite:"लैटेराइट",
+
+none:"कोई नहीं",rest:"शेष",outer:"बाहरी",inner:"अंदर",
+positive:"धनात्मक",negative:"ऋणात्मक",sharing:"साझा करना",transfer:"स्थानांतरण",
+electrons:"इलेक्ट्रॉन",protons:"प्रोटॉन",neutrons:"न्यूट्रॉन",electron:"इलेक्ट्रॉन",
+large:"बड़ा",double:"दोगुना",half:"आधा",zero:"शून्य",
+primary:"प्राथमिक",secondary:"द्वितीयक",tertiary:"तृतीयक",quaternary:"चतुर्थक",
+agriculture:"कृषि",manufacturing:"विनिर्माण",service:"सेवा",
+sole:"एकल",proprietorship:"स्वामित्व",partnership:"साझेदारी",cooperative:"सहकारी",
+indemnity:"क्षतिपूर्ति",utmost:"परम",faith:"विश्वास",mitigation:"कमी",subrogation:"प्रत्यासन",
+warehousing:"भंडारण",advertising:"विज्ञापन",advertisement:"विज्ञापन",fair:"उचित",
+spread:"फैलाव",china:"चीन",nile:"नील",region:"क्षेत्र",sector:"क्षेत्र",
+revenue:"राजस्व",unlimited:"असीमित",
+control:"नियंत्रण",isolation:"एकांत",
+case:"स्थिति",promotion:"पदोन्नति",role:"भूमिका",cognitive:"संज्ञानात्मक",
+everything:"सब कुछ",unity:"एकता",direction:"निर्देश",
+command:"आदेश",scalar:"अदिश",chain:"शृंखला",static:"स्थिर",dynamic:"गतिशील",uncertain:"अनिश्चित",
+events:"घटनाएँ",deciding:"निर्णय करना",advance:"पहले से",hiring:"नियुक्ति",avoiding:"बचना",
+punishing:"दंड देना",department:"विभाग",employment:"रोज़गार",campus:"परिसर",placement:"नियुक्ति",
+safety:"सुरक्षा",esteem:"सम्मान",corrective:"सुधारात्मक",action:"कार्यवाही",setting:"निर्धारण",
+standards:"मानक",measuring:"मापना",performance:"प्रदर्शन",punishment:"दंड",increasing:"बढ़ाना",
+identification:"पहचान",hiding:"छिपाना",reducing:"कम करना",quality:"गुणवत्ता",subsidies:"सब्सिडी",
+final:"अंतिम",added:"जोड़ा गया",ministry:"मंत्रालय",remain:"रहेगा",
+reserve:"आरक्षित",borrowings:"उधार",subsidy:"सब्सिडी",costlier:"महँगा",cheaper:"सस्ता",
+unchanged:"अपरिवर्तित",banned:"प्रतिबंधित",industrial:"औद्योगिक",square:"वर्ग",row:"पंक्ति",
+column:"स्तंभ",repayment:"पुनर्भुगतान",instalments:"किस्तें",annuity:"वार्षिकी",bonus:"बोनस",
+risk:"जोखिम",wholesale:"थोक",retail:"खुदरा",consumers:"उपभोक्ता",corner:"कोना",feasible:"संभव",
+outside:"बाहर",equations:"समीकरण",linear:"रैखिक",inequalities:"असमानताएँ",circles:"वृत्त",graphs:"आलेख",
+dockyard:"बंदरगाह",stupa:"स्तूप",fort:"किला",yet:"अभी तक",brahmi:"ब्राह्मी",sanskrit:"संस्कृत",
+birth:"जन्म",death:"मृत्यु",deaths:"मृत्यु",births:"जन्म",fertility:"प्रजनन दर",
+foreign:"विदेशी",push:"धकेलने वाला",deserts:"मरुस्थल",plains:"मैदान",hills:"पहाड़ियाँ",forests:"वन",
+extraversion:"बहिर्मुखता",neuroticism:"तंत्रिकाताप",quotient:"लब्धि",
+pleasure:"सुख",morality:"नैतिकता",emotion:"भावना",avoidance:"बचाव",denial:"इनकार",
+phobia:"भय",depression:"अवसाद",mania:"उन्माद",sadness:"उदासी",disturbed:"विचलित",
+thinking:"सोच",contact:"संपर्क",fear:"भय",heights:"ऊँचाई",affective:"भावात्मक",
+behavioural:"व्यवहारात्मक",active:"सक्रिय",bold:"निर्भीक",calm:"शांत",belief:"विश्वास",
+anger:"क्रोध",judgement:"निर्णय",usually:"आम तौर पर",opinion:"राय",choice:"चुनाव",
+working:"कार्यशील",high:"उच्च",exogamy:"बहिर्विवाह",endogamy:"अंतर्विवाह",polygamy:"बहुविवाह",
+monogamy:"एकविवाह",discrimination:"भेदभाव",free:"मुक्त",voluntary:"स्वैच्छिक",kept:"रखा गया",
+away:"दूर",opportunities:"अवसर",living:"रहना",village:"गाँव",speaking:"बोलना",different:"अलग",
+villages:"गाँव",cities:"शहर",urban:"शहरी",way:"तरीका",farming:"खेती",brands:"ब्रांड",
+across:"भर में",local:"स्थानीय",markets:"बाज़ार",direct:"सीधा",
+harappa:"हड़प्पा","mohenjo-daro":"मोहनजोदड़ो",kalibangan:"कालीबंगन",lothal:"लोथल",dholavira:"धोलावीरा",
+meerut:"मेरठ",kanpur:"कानपुर",jhansi:"झाँसी",lucknow:"लखनऊ",agra:"आगरा",delhi:"दिल्ली",
+bihar:"बिहार",patna:"पटना",kolkata:"कोलकाता",mumbai:"मुंबई",chennai:"चेन्नई",bengaluru:"बेंगलुरु",
+hyderabad:"हैदराबाद",ajmer:"अजमेर",konark:"कोणार्क",nalanda:"नालंदा",ganga:"गंगा",yamuna:"यमुना",
+godavari:"गोदावरी",krishna:"कृष्णा",kaveri:"कावेरी",narmada:"नर्मदा",brahmaputra:"ब्रह्मपुत्र",
+indus:"सिंधु",tigris:"दजला",euphrates:"फ़रात",amazon:"अमेज़न",danube:"डैन्यूब",rhine:"राइन",
+ashoka:"अशोक",akbar:"अकबर",babur:"बाबर",humayun:"हुमायूँ",gandhi:"गांधी",gandhiji:"गांधीजी",
+nehru:"नेहरू",ambedkar:"अंबेडकर",patel:"पटेल",prasad:"प्रसाद",rajendra:"राजेंद्र",jawaharlal:"जवाहरलाल",
+sardar:"सरदार",nanak:"नानक",guru:"गुरु",rani:"रानी",lakshmibai:"लक्ष्मीबाई",british:"अंग्रेज़",
+darwin:"डार्विन",mendel:"मेंडल",watson:"वॉटसन",crick:"क्रिक",lamarck:"लैमार्क",
+marx:"मार्क्स",karl:"कार्ल",freud:"फ़्रॉयड",pavlov:"पावलोव",skinner:"स्किनर",bandura:"बांडुरा",
+piaget:"पियाजे",erikson:"एरिक्सन",maslow:"मैस्लो",taylor:"टेलर",fayol:"फ़ेयोल",henri:"हेनरी",
+weber:"वेबर",durkheim:"दुर्खीम",comte:"कॉम्टे",auguste:"ऑगस्ट",spencer:"स्पेंसर",herbert:"हर्बर्ट",
+gutenberg:"गुटेनबर्ग",johannes:"जोहान्स",galileo:"गैलीलियो",copernicus:"कॉपरनिकस",
+michelangelo:"माइकलएंजेलो",raphael:"राफ़ेल",rembrandt:"रेंब्रांट",leonardo:"लियोनार्डो",vinci:"विंची",
+napoleon:"नेपोलियन",charles:"चार्ल्स",louis:"लुई",caesar:"सीज़र",julius:"जूलियस",augustus:"ऑगस्टस",
+nero:"नीरो",constantine:"कॉन्स्टेंटाइन",genghis:"चंगेज़",khan:"ख़ान",gorbachev:"गोर्बाचेव",
+malthus:"माल्थस",srinivas:"श्रीनिवास",ghurye:"घुर्ये",dumont:"डुमोंट",beteille:"बेतेई",andre:"आंद्रे",
+gardner:"गार्डनर",howard:"हॉवर्ड",binet:"बिने",spearman:"स्पीयरमैन",selye:"सेली",hans:"हैंस",
+lazarus:"लाज़ारस",rawls:"रॉल्स",john:"जॉन",mill:"मिल",plato:"प्लेटो",
+england:"इंग्लैंड",italy:"इटली",spain:"स्पेन",egypt:"मिस्र",congo:"कांगो",
+pakistan:"पाकिस्तान",nepal:"नेपाल",bangladesh:"बांग्लादेश",geneva:"जेनेवा",paris:"पेरिस",
+london:"लंदन",belgrade:"बेलग्रेड",bandung:"बांडुंग",cairo:"काहिरा",berlin:"बर्लिन",
+kanyakumari:"कन्याकुमारी",indira:"इंदिरा",lakshadweep:"लक्षद्वीप",rameswaram:"रामेश्वरम",
+june:"जून",september:"सितंबर",january:"जनवरी",february:"फ़रवरी",august:"अगस्त",october:"अक्टूबर",
+november:"नवंबर",december:"दिसंबर",jan:"जनवरी",feb:"फ़रवरी",aug:"अगस्त",oct:"अक्टूबर",nov:"नवंबर",dec:"दिसंबर",
+sunday:"रविवार",monday:"सोमवार",tuesday:"मंगलवार",wednesday:"बुधवार",thursday:"गुरुवार",friday:"शुक्रवार",saturday:"शनिवार"
+};
+
+/* Hinglish ke aam roop + bache hue English shabd */
+Object.assign(HIQ_WORDS,{
+kharid:"खरीद",prakar:"प्रकार",ghanatva:"घनत्व",yuvaon:"युवाओं",jana:"जाना",sarvekshan:"सर्वेक्षण",
+shodh:"शोध",vidhi:"विधि",udaharan:"उदाहरण",ladkiyon:"लड़कियों",shiksha:"शिक्षा",doori:"दूरी",
+samasya:"समस्या",judi:"जुड़ी",bikri:"बिक्री",badhne:"बढ़ने",naye:"नए",rin:"ऋण",vriddhi:"वृद्धि",
+kaaran:"कारण","jhuggi-basti":"झुग्गी-बस्ती",sanket:"संकेत",nagar:"नगर",nigam:"निगम",star:"स्तर",
+sarkar:"सरकार",yuva:"युवा",berozgari:"बेरोज़गारी",upaay:"उपाय",bagiche:"बगीचे",kshetrafal:"क्षेत्रफल",
+baad:"बाड़",talab:"तालाब",ausat:"औसत",chaal:"चाल",chali:"चली",rukna:"रुकना",milakar:"मिलाकर",
+ruke:"रुके",urja:"ऊर्जा",pankha:"पंखा",milkar:"मिलकर",mahine:"महीने",lagbhag:"लगभग",
+taulna:"तौलना",nishan:"निशान",bharna:"भरना",paudhon:"पौधों",paudhe:"पौधे",lambe:"लंबे",
+saare:"सारे",genotype:"जीनोटाइप",phenotypic:"फीनोटाइपिक",badhkar:"बढ़कर",saalana:"सालाना",
+dar:"दर",gaadi:"गाड़ी",ghante:"घंटे",karenge:"करेंगे",kharidi:"खरीदी",bechi:"बेची",aayat:"आयत",
+chaudai:"चौड़ाई",agla:"अगला",agli:"अगली",jaye:"जाए",likhenge:"लिखेंगे",rishta:"रिश्ता",
+bahar:"बाहर",bhag:"भाग",koshika:"कोशिका",udna:"उड़ना",tareeke:"तरीके",achhi:"अच्छी",
+achha:"अच्छा",bharatiya:"भारतीय",mukhyalaya:"मुख्यालय",antar:"अंतर",chhodo:"छोड़ो",
+andolan:"आंदोलन",parat:"परत",humein:"हमें",bachati:"बचाती",aavishkarak:"आविष्कारक",
+nagrik:"नागरिक",samman:"सम्मान",mahasagar:"महासागर",sambandhit:"संबंधित",rabi:"रबी",
+fasal:"फ़सल",boi:"बोई",manav:"मानव",sharir:"शरीर",granthi:"ग्रंथि",shastriya:"शास्त्रीय",
+nritya:"नृत्य",alag:"अलग",tukka:"तुक्का",chautha:"चौथा",iklaute:"इकलौते",beti:"बेटी",
+dimaag:"दिमाग़",jaane:"जाने",kiski:"किसकी",mit:"मिट",kholne:"खोलने",batana:"बताना",
+"baar-baar":"बार-बार",karwane:"करवाने",sunana:"सुनाना",kharche:"खर्चे",kiraya:"किराया",
+vetan:"वेतन",jansankhya:"जनसंख्या",pravas:"प्रवास",shahar:"शहर",gaon:"गाँव",
+photosynthesis:"प्रकाश संश्लेषण",strategy:"रणनीति",marking:"मार्किंग",revision:"दोहराव",
+introduction:"परिचय",self:"स्वयं",efficiency:"दक्षता",spelling:"वर्तनी",idiom:"मुहावरा",
+degree:"घात",polynomial:"बहुपद",discriminant:"विविक्तकर",resistors:"प्रतिरोधक",series:"श्रेणी",
+give:"देते हैं",parallel:"समांतर",slopes:"ढाल",acts:"लगता है",inertia:"जड़त्व",
+explained:"समझाया जाता है",moving:"गति करती हुई",moles:"मोल",shown:"दिखाया जाता है",
+transferred:"स्थानांतरित किया जाता है",companies:"कंपनियों",classified:"वर्गीकृत",site:"साइट",
+outsourcing:"आउटसोर्सिंग","call-centre":"कॉल सेंटर",credit:"उधार",lies:"स्थित है",
+mesopotamia:"मेसोपोटामिया",relay:"रिले",stations:"स्टेशन",messengers:"संदेशवाहक",
+medieval:"मध्यकालीन",orders:"वर्ग",fief:"जागीर",indirect:"अप्रत्यक्ष",tomorrow:"कल",
+main:"मुख्य",verb:"क्रिया",subordinate:"आश्रित",came:"आया",yesterday:"कल",uncle:"चाचा",
+man:"आदमी",standard:"मानक",taken:"लिया जाता है",proposed:"प्रस्तावित",contain:"होना चाहिए",
+writing:"लेखन",removed:"हटाया गया",mentioned:"उल्लेख है",veil:"पर्दा",ignorance:"अज्ञान",
+idea:"विचार",cannot:"नहीं सकते",pass:"गुज़रना","v-shaped":"V-आकार की",breaking:"टूटना",
+adolescence:"किशोरावस्था",stage:"चरण",gestalt:"गेस्टाल्ट",experiments:"प्रयोग",
+sacrificing:"त्याग",purchase:"खरीद",subordinate2:"अधीनस्थ",counting:"गणना",credit2:"साख",
+policy:"नीति",constraints:"प्रतिबंध",migration:"प्रवास",globalisation:"वैश्वीकरण",
+sanskritisation:"संस्कृतीकरण",schizophrenia:"सिज़ोफ्रेनिया",demographic:"जनसांख्यिकीय",
+dividend:"लाभांश",growth:"वृद्धि",general:"सामान्य",adaptation2:"अनुकूलन",big:"बड़ा",
+five:"पाँच",id:"इड",timetable:"समय-सारणी",cantilever:"कैंटिलीवर",running:"चलती हुई",
+pens:"कलम",chairs:"कुर्सियाँ",bank2:"किनारा",sun:"सूर्य",holy:"पवित्र",banking2:"बैंकिंग",
+odd:"अलग",out:"बाहर",spelt:"वर्तनी",correctly:"सही",long:"लंबी",its:"उसकी",
+km:"km",cm:"cm",kg:"kg",ml:"mL",mm:"mm",volt:"वोल्ट",ohm:"ओम",battery:"बैटरी",
+bulb:"बल्ब",bill:"बिल",flask:"फ़्लास्क",gram:"ग्राम",mole:"मोल",solution:"विलयन",
+cross:"क्रॉस",chhote:"छोटे",peedhi:"पीढ़ी",hue:"हुए",kyun:"क्यों",zaroori:"ज़रूरी",
+thi:"थी",tha:"था",hoga:"होगा",hogi:"होगी",chahiye:"चाहिए",kaisa:"कैसा",kaisi:"कैसी",
+pakki:"पक्की",surakshit:"सुरक्षित",aadat:"आदत",lagu:"लागू",poora:"पूरा",naam:"नाम",
+khel:"खेल",ozone:"ओज़ोन",world:"विश्व",wide:"व्यापक",web:"वेब",duniya:"दुनिया",
+mausam:"मौसम",jati:"जाती",badi:"बड़ी",kaunsi:"कौन-सी",kaunsa:"कौन-सा",inme:"इनमें",
+ghabrahat:"घबराहट",nishani:"निशानी",samajh:"समझ",aaye:"आए",karein:"करें",dekhna:"देखना",
+dete:"देते",samay:"समय",kahan:"कहाँ",faydemand:"फ़ायदेमंद",ant:"अंत",kaatne:"काटने",
+dusre:"दूसरे",lamba:"लंबा",kram:"क्रम",pehle:"पहले",second:"सेकंड",kya:"क्या",
+karna:"करना",roz:"रोज़",padhna:"पढ़ना",wala:"वाला",wale:"वाले",wali:"वाली",
+paper:"पेपर",class:"कक्षा",ladke:"लड़के",ladkiyan:"लड़कियाँ",bacche:"बच्चे",
+sankhyaon:"संख्याओं",dosto:"दोस्तों",umar:"उम्र",judne:"जुड़ने",chauthai:"चौथाई",
+varnamala:"वर्णमाला",position:"स्थिति",vipreet:"विपरीत",code:"कोड",meri:"मेरी",
+nani:"नानी",lagegi:"लगेगी",dada:"दादा",bete:"बेटे",synonym:"समान अर्थ वाला शब्द",
+antonym:"उल्टा शब्द",ulta:"उल्टा",matlab:"मतलब",samvidhan:"संविधान",masuda:"मसौदा",
+samiti:"समिति",adhyaksh:"अध्यक्ष",jeevan:"जीवन",adhikar:"अधिकार",anuchhed:"अनुच्छेद",
+lambi:"लंबी",paschim:"पश्चिम",ore:"ओर",behti:"बहती",bandh:"बाँध",padhne:"पढ़ने",
+yojna:"योजना",khabar:"ख़बर",note:"नोट",antaral:"अंतराल",bijli:"बिजली",
+jaankari:"जानकारी",jati2:"जाती",output:"आउटपुट",upkaran:"उपकरण",website:"वेबसाइट",
+app:"ऐप",kehte:"कहते",kisiko:"किसी को",email:"ईमेल",variable:"वेरिएबल",
+baarish:"बारिश",chhata:"छाता",warna:"वरना",example:"उदाहरण",cheez:"चीज़",keemat:"क़ीमत",
+ho:"हो",gayi:"गई",percentage:"प्रतिशत",simple:"साधारण",compound:"चक्रवृद्धि",
+baantne:"बाँटने",bada:"बड़ा",hissa:"हिस्सा",numbers:"संख्याओं",unka:"उनका",yog:"योग",
+doori2:"दूरी",kaam:"काम",dono:"दोनों",saath:"साथ",profit:"लाभ",value:"मान",
+hamesha:"हमेशा",kitni:"कितनी",hoti:"होती",lambai:"लंबाई",uska:"उसका",area:"क्षेत्रफल",
+agla2:"अगला",number:"संख्या",likha:"लिखा",kya2:"क्या",maa:"माँ",sita:"सीता",
+rahul:"राहुल",rishta2:"रिश्ता",gas:"गैस",nikalti:"निकलती",judi2:"जुड़ी",current:"धारा",
+maulik:"मौलिक",adhikar2:"अधिकार",bhag:"भाग",list:"सूची",kaisa2:"कैसा",hona:"होना",
+powerhouse:"पावरहाउस",kise:"किसे",rocket:"रॉकेट",niyam:"नियम",based:"आधारित",
+yaad:"याद",banti:"बनती",negative:"नकारात्मक",sabse:"सबसे",affairs:"मामले",
+achhi2:"अच्छी",kab:"कब",hua:"हुआ",kshetrafal2:"क्षेत्रफल",hisaab:"हिसाब",rajya:"राज्य",
+kaun:"कौन",sa:"सा",si:"सी",olympic:"ओलंपिक",antar2:"अंतर",hote:"होते",saal:"साल",
+shuru:"शुरू",kis:"किस",se:"से",bachati2:"बचाती",kaun2:"कौन",hain:"हैं",kis2:"किस",
+sambandhit2:"संबंधित",kis3:"किस",mausam2:"मौसम",boi2:"बोई",jati3:"जाती",manav2:"मानव",
+sharir2:"शरीर",sabse2:"सबसे",badi2:"बड़ी",granthi2:"ग्रंथि",kaunsi2:"कौन-सी",
+kathakali:"कथकली",shastriya2:"शास्त्रीय",nritya2:"नृत्य",mukhyalaya2:"मुख्यालय",kahan2:"कहाँ"
+});
+
+
+Object.assign(HIQ_WORDS,{
+people:"लोग",rich:"अमीर",product:"उत्पाद",issue:"निर्गम",operating:"परिचालन",investing:"निवेश",
+financing:"वित्तपोषण",liquidity:"तरलता",solvency:"शोधन क्षमता",profitability:"लाभप्रदता",
+turnover:"आवर्त",tangible:"मूर्त",intangible:"अमूर्त",fictitious:"काल्पनिक",fully:"पूरी तरह",
+same:"समान",past:"पिछले",staff:"कर्मचारी",subordinate:"अधीनस्थ",closing:"बंद करना",
+department:"विभाग",actualisation:"आत्मसिद्धि",factor:"कारक",receipts:"प्राप्तियाँ",payment:"भुगतान",
+personal:"व्यक्तिगत",finance:"वित्त",centre:"केंद्र",deciphered:"पढ़ी जा सकी",jainism:"जैन धर्म",
+buddhism:"बौद्ध धर्म",sikhism:"सिख धर्म",zoroastrianism:"पारसी धर्म",chandragupta:"चंद्रगुप्त",
+samudragupta:"समुद्रगुप्त",harshavardhana:"हर्षवर्धन",kosala:"कोशल",magadha:"मगध",avanti:"अवंति",
+vatsa:"वत्स",todar:"टोडर",mal:"मल",birbal:"बीरबल",rana:"राणा",sanga:"सांगा",ibrahim:"इब्राहिम",
+lodi:"लोदी",hemu:"हेमू",shah:"शाह",jahan:"जहाँ",kheda:"खेड़ा",champaran:"चंपारण",
+ahmedabad:"अहमदाबाद",dandi:"दांडी",perestroika:"पेरेस्त्रोइका",glasnost:"ग्लासनोस्त",
+detente:"देतांत",therapy:"थेरेपी",vallabhbhai:"वल्लभभाई",adam:"एडम",smith:"स्मिथ",
+amartya:"अमर्त्य",sen:"सेन",pull:"आकर्षण",push:"धकेलने वाला",natural:"प्राकृतिक",
+openness:"खुलापन",reality:"वास्तविकता",coping:"सामना करना",emotion:"भावना",problem:"समस्या",
+judgement:"निर्णय",working:"कार्यशील",dr:"डॉ",metre:"मीटर",dioptre:"डायोप्टर",centimetre:"सेंटीमीटर",
+ionic:"आयनिक",metallic:"धात्विक",haemoglobin:"हीमोग्लोबिन",trachea:"श्वासनली",bronchi:"श्वसनी",
+alveoli:"कूपिका",diaphragm:"मध्यपट",stomach:"आमाशय",intestine:"आंत",oesophagus:"ग्रासनली",
+solar:"सौर",wind:"पवन",coal:"कोयला",petrol:"पेट्रोल",covered:"तय की गई",rest:"विराम",
+thickness:"मोटाई",momentum:"संवेग",refraction:"अपवर्तन",reflection:"परावर्तन",dispersion:"विक्षेपण",
+diffraction:"विवर्तन",bifocal:"द्विफोकसी",cylindrical:"बेलनाकार",solvent:"विलायक",litre:"लीटर",
+grams:"ग्राम",fraction:"अंश",cathode:"कैथोड",anode:"एनोड",salt:"नमक",bridge:"सेतु",
+electrolyte:"विद्युत अपघट्य",cut:"काटना",amplify:"बढ़ाना",join:"जोड़ना",kill:"मारना",
+synthesis:"संश्लेषण",recombinant:"पुनः संयोजक",technology:"तकनीक",pancreas:"अग्न्याशय",
+green:"हरे",fungi:"कवक",date:"तिथि",heading:"शीर्षक",dialogue:"संवाद",brief:"संक्षिप्त",
+poetry:"कविता",details:"विवरण",optional:"वैकल्पिक",necessary:"आवश्यक",transactions:"लेन-देन",
+recording:"दर्ज करना",classifying:"वर्गीकरण",summarising:"सारांश",manager:"प्रबंधक",owner:"मालिक",
+giving:"देना",accountant:"लेखाकार",owed:"देय",outsiders:"बाहरी लोग",owned:"स्वामित्व वाली",
+future:"भविष्य",benefit:"लाभ",daily:"रोज़ के",comes:"आता है",receiver:"प्राप्तकर्ता",giver:"देने वाला",
+side:"पक्ष",sides:"पक्ष",contra:"प्रति",large:"बड़े",small:"छोटे","day-to-day":"रोज़मर्रा के",
+loans:"ऋण",journal:"जर्नल",proper:"मुख्य",stays:"रहता है",becomes:"हो जाता है",trading:"व्यापार",
+sheet:"चिट्ठा",drawings:"आहरण",creditors:"लेनदार",shoes:"जूते",vegetables:"सब्ज़ियाँ",
+cooking:"खाना बनाना",running:"चलाना",aids:"सहायक",extraction:"निष्कर्षण",joint:"संयुक्त",
+hindu:"हिंदू",undivided:"अविभाजित",fund:"कोष",focus:"ध्यान",core:"मुख्य",avoid:"बचना",
+customers:"ग्राहक",hoarding:"जमाखोरी",paying:"देना",false:"झूठा",polluting:"प्रदूषित करना",
+conduct:"आचरण",saving:"बचत",tricks:"चालें",wastage:"बर्बादी",full:"पूर्ण",efficient:"कुशल",
+impossible:"असंभव",alternative:"विकल्प",given:"छोड़ दिया गया",up:"ऊपर",mode:"बहुलक",
+arithmetic:"समांतर",never:"कभी नहीं",items:"मदें",iliad:"इलियड",gilgamesh:"गिलगमेश",
+ramayana:"रामायण",aeneid:"एनीड",mines:"खदानें",household:"घरेलू",yam:"यम",sarai:"सराय",
+mansab:"मनसब",zabt:"ज़ब्त",kings:"राजा",soldiers:"सैनिक",traders:"व्यापारी",clergy:"पादरी",
+nobility:"कुलीन वर्ग",peasantry:"किसान वर्ग",pope:"पोप",merchant:"व्यापारी",knights:"शूरवीर",
+monks:"भिक्षु",church:"चर्च",land:"भूमि",lord:"स्वामी",return:"बदले",peasant:"किसान",
+house:"घर",coin:"सिक्का",property:"संपत्ति",panchayats:"पंचायतें",develop:"विकसित करना",
+oneself:"स्वयं को",constraints:"प्रतिबंध",press:"प्रेस",laws:"कानून",lithosphere:"स्थलमंडल",
+solid:"ठोस",liquid:"द्रव",glacier:"हिमनद",upper:"ऊपरी",course:"धारा",sea:"समुद्र",
+deposition:"निक्षेपण",transportation:"परिवहन",mississippi:"मिसिसिपी",argon:"आर्गन",
+stratosphere:"समताप मंडल",troposphere:"क्षोभ मंडल",mesosphere:"मध्य मंडल",exosphere:"बाह्य मंडल",
+keeps:"रखती है",heating:"गर्म करना",incoming:"आने वाली",outgoing:"जाने वाली",balanced:"संतुलित",
+mind:"मन",mental:"मानसिक",processes:"प्रक्रियाएँ",dreams:"सपने",surgery:"शल्य चिकित्सा",
+dependent:"आश्रित",independent:"स्वतंत्र",random:"यादृच्छिक",axon:"तंत्रिकाक्ष",dendrite:"द्रुमिका",
+synapse:"सिनैप्स",myelin:"माइलिन",medulla:"मेडुला",cerebellum:"अनुमस्तिष्क",cerebrum:"प्रमस्तिष्क",
+spinal:"मेरु",cord:"रज्जु",hypothalamus:"हाइपोथैलेमस",trust:"विश्वास",mistrust:"अविश्वास",
+identity:"पहचान",role:"भूमिका",confusion:"भ्रम",intimacy:"घनिष्ठता",inferiority:"हीनता",
+psychoanalysis:"मनोविश्लेषण",conditioning:"अनुबंधन",whole:"समग्र",greater:"बड़ा",sum:"योग",
+sensation:"संवेदना",matters:"महत्व रखता है",attending:"ध्यान देना",focusing:"ध्यान केंद्रित करना",
+some:"कुछ",stimuli:"उद्दीपक",ignoring:"अनदेखा करना",sleeping:"सोना",stops:"रोकता है",
+observational:"अवलोकनात्मक",trial:"प्रयास",insight:"अंतर्दृष्टि",mountain:"पहाड़",
+reference:"संदर्भ",crowd:"भीड़",ascribed:"प्रदत्त",master:"मुख्य",set:"समूह",media:"मीडिया",
+friendship:"मित्रता",marriage:"विवाह",occupation:"पेशा",relativism:"सापेक्षवाद",
+ethnocentrism:"नृजाति-केंद्रवाद",acculturation:"परसंस्कृतिग्रहण",material:"भौतिक",
+physical:"भौतिक",environment:"पर्यावरण",universe:"ब्रह्मांड",observation:"अवलोकन",
+senior:"वरिष्ठ",distribution:"वितरण",long:"दीर्घ",term:"अवधि",peter:"पीटर",drucker:"ड्रकर",
+elton:"एल्टन",mayo:"मेयो",henry:"हेनरी",ford:"फ़ोर्ड",mary:"मैरी",parker:"पार्कर",
+esprit:"एस्प्रि",corps:"कोर",controlled:"नियंत्रित",countries:"देश",events:"घटनाएँ",
+advance:"पहले से",hiring:"नियुक्ति",avoiding:"बचना",punishing:"दंड देना",sharing:"साझा करना",
+promotion:"पदोन्नति",exchange:"विनिमय",placement:"नियुक्ति",self:"स्वयं",counting:"गणना",
+factor:"कारक",receipts:"प्राप्तियाँ",foreigners:"विदेशी",export:"निर्यात",mahbub:"महबूब",
+haq:"हक़",shahari:"शहरी",antarrashtriya:"अंतर्राष्ट्रीय",mausami:"मौसमी",prayog:"प्रयोग",
+itihas:"इतिहास",lekhan:"लेखन",samajik:"सामाजिक",bahishkar:"बहिष्कार",avsar:"अवसर",
+kami:"कमी",varg:"वर्ग",sasta:"सस्ता",mehnga:"महँगा",muft:"मुफ़्त",keval:"केवल",janm:"जन्म",
+videsh:"विदेश",mrityu:"मृत्यु",badhna:"बढ़ना",shaharikaran:"शहरीकरण",awas:"आवास",
+krishi:"कृषि",vikas:"विकास",sthaniya:"स्थानीय",swashasan:"स्वशासन",nyaypalika:"न्यायपालिका",
+kaushal:"कौशल",rozgaar:"रोज़गार",rok:"रोक",badhana:"बढ़ाना",rang:"रंग",mitti:"मिट्टी",
+ghanta:"घंटा",zyada:"ज़्यादा",dugna:"दुगुना",rakhne:"रखने",namak:"नमक",ghulne:"घुलने",
+bachane:"बचाने",dominant:"प्रभावी",dono:"दोनों",vatavaran:"वातावरण",barabar:"बराबर",
+kam:"कम",prati:"प्रति",sahi:"सही",samay:"समय",bachane2:"बचाने",liye:"लिए",
+hoga:"होगा",hogi:"होगी",hai:"है",hain:"हैं",nahi:"नहीं",koi:"कोई",kuch:"कुछ",
+sab:"सब",har:"हर",ek:"एक",do:"दो",teen:"तीन",chaar:"चार",paanch:"पाँच"
+});
+var HIQ_ROMAN={to:"तो",the:"द",a:"ए",an:"एन",is:"इस",in:"इन",on:"ऑन",at:"ऐट",by:"बाय",for:"फ़ॉर",of:"ऑफ़",and:"और",or:"या"};
+
+/* Naam / jagah ke pakke Hindi roop (options ke liye) */
+var HIQ_NAMES={
+"Harappa":"हड़प्पा","Lothal":"लोथल","Mohenjo-daro":"मोहनजोदड़ो","Kalibangan":"कालीबंगन","Dholavira":"धोलावीरा",
+"Great Bath":"विशाल स्नानागार","Dockyard":"बंदरगाह (Dockyard)","Stupa":"स्तूप","Fort":"किला",
+"Nucleus":"केंद्रक","Ribosome":"राइबोसोम","Mitochondria":"माइटोकॉन्ड्रिया","Vacuole":"रिक्तिका",
+"Cell membrane":"कोशिका झिल्ली","Cell wall":"कोशिका भित्ति","Cytoplasm":"कोशिकाद्रव्य","Golgi body":"गॉल्जी काय",
+"Newton":"न्यूटन","Joule":"जूल","Pascal":"पास्कल","Watt":"वाट","Ampere":"एम्पीयर","Coulomb":"कूलॉम",
+"Oxygen":"ऑक्सीजन","Nitrogen":"नाइट्रोजन","Hydrogen":"हाइड्रोजन","Carbon dioxide":"कार्बन डाइऑक्साइड",
+"Real and inverted":"वास्तविक और उल्टा","Virtual and erect":"आभासी और सीधा","Real and erect":"वास्तविक और सीधा",
+"Virtual and inverted":"आभासी और उल्टा","Convex":"उत्तल","Concave":"अवतल","Plane":"समतल",
+"Alluvial":"जलोढ़","Black":"काली","Red":"लाल","Laterite":"लैटेराइट","Arid":"शुष्क",
+"Union List":"संघ सूची","State List":"राज्य सूची","Concurrent List":"समवर्ती सूची","Residuary":"अवशिष्ट",
+"Centre":"केंद्र","State":"राज्य","Both":"दोनों","None":"कोई नहीं","Only":"केवल",
+"Delhi":"दिल्ली","Patna":"पटना","Lucknow":"लखनऊ","Kolkata":"कोलकाता","Mumbai":"मुंबई","Chennai":"चेन्नई",
+"Bengaluru":"बेंगलुरु","Hyderabad":"हैदराबाद","Jhansi":"झाँसी","Agra":"आगरा","Meerut":"मेरठ","Kanpur":"कानपुर",
+"Ajmer":"अजमेर","Bihar":"बिहार","Rajasthan":"राजस्थान","Uttar Pradesh":"उत्तर प्रदेश","Madhya Pradesh":"मध्य प्रदेश",
+"Maharashtra":"महाराष्ट्र","Gujarat":"गुजरात","Kerala":"केरल","Punjab":"पंजाब","Haryana":"हरियाणा",
+"Ganga":"गंगा","Yamuna":"यमुना","Godavari":"गोदावरी","Krishna":"कृष्णा","Kaveri":"कावेरी","Narmada":"नर्मदा",
+"Brahmaputra":"ब्रह्मपुत्र","Indus":"सिंधु","China":"चीन","Pakistan":"पाकिस्तान","Nepal":"नेपाल",
+"Geneva":"जेनेवा","Paris":"पेरिस","London":"लंदन","New York":"न्यूयॉर्क",
+"Ashoka":"अशोक","Akbar":"अकबर","Babur":"बाबर","Humayun":"हुमायूँ","Sher Shah":"शेर शाह",
+"Jawaharlal Nehru":"जवाहरलाल नेहरू","Dr. Rajendra Prasad":"डॉ. राजेंद्र प्रसाद","Sardar Patel":"सरदार पटेल",
+"Dr. B. R. Ambedkar":"डॉ. बी. आर. अंबेडकर","Mahatma Gandhi":"महात्मा गांधी",
+"Primary":"प्राथमिक","Secondary":"द्वितीयक","Tertiary":"तृतीयक","Quaternary":"चतुर्थक",
+"Agriculture":"कृषि","Manufacturing":"विनिर्माण","Industry":"उद्योग","Services":"सेवाएँ",
+"Cash":"रोकड़","Capital":"पूँजी","Purchases":"खरीद","Sales":"बिक्री","Stock":"स्टॉक",
+"Debit":"नामे (Debit)","Credit":"जमा (Credit)","Profit":"लाभ","Loss":"हानि",
+"Increase":"बढ़ेगा","Decrease":"घटेगा","Increases":"बढ़ता है","Decreases":"घटता है",
+"Stays same":"वही रहेगा","Becomes zero":"शून्य हो जाएगा","Double":"दोगुना","Half":"आधा",
+"True":"सत्य","False":"असत्य","Yes":"हाँ","No":"नहीं","All of these":"ये सभी","None of these":"इनमें से कोई नहीं"
+};
+function hiqNorm(s){return String(s||"").replace(/\s+/g," ").trim()}
+function hiqHasDeva(s){return /[\u0900-\u097F]/.test(s)}
+function hiqEsc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+/* Roman Hindi -> Devanagari (purane VTUT shabdkosh ka istemal) */
+function hiqRomanWord(w){
+ var lw=w.toLowerCase();
+ if(w.length===1)return w; /* x, A, B jaise variable */
+ if(/^[A-Z]{2,}$/.test(w))return w; /* SI, DNA, PEN, BOOK, WHO jaise code/naam */
+ if(/[A-Z]/.test(w.slice(1)))return w; /* NaCl, Tt jaise */
+ if(/^(sin|cos|tan|log|km|cm|kg|ml|mm)$/i.test(w))return w;
+ if(HIQ_ROMAN[lw])return HIQ_ROMAN[lw];
+ if(HIQ_WORDS[lw]!==undefined&&HIQ_WORDS[lw])return HIQ_WORDS[lw];
+ if(typeof VTUT_DEVA!=="undefined"&&VTUT_DEVA[lw])return VTUT_DEVA[lw];
+ if(typeof vtutDevaWord==="function")return vtutDevaWord(lw);
+ return w;
+}
+function hiqRomanToDeva(s){
+ var parts=String(s).split(/('[^']*'|\u201c[^\u201d]*\u201d|\{w\})/g);
+ return parts.map(function(part,i){
+  if(i%2===1){
+   /* Uddharan me Hinglish vaakya ho to Devanagari, English shabd ho to waisa hi */
+   if(part.split(/\s+/).length>=3&&hiqIsHinglish(part))
+    return part.replace(/[A-Za-z][A-Za-z'\-]*/g,function(w){return hiqRomanWord(w)});
+   return part;
+  }
+  return part.replace(/[A-Za-z][A-Za-z'\-]*/g,function(w){return hiqRomanWord(w)});
+ }).join("");
+}
+var HIQ_HINGLISH=/\b(kitna|kitni|kitne|kya|hai|hain|hoga|hogi|kis|kise|kaun|kaunsa|kaunsi|me|se|ka|ki|ke|ko|aur|nahi|hota|hoti|chahiye|karna|karo|liye|wala|wali|saal|din|bada|badi|sabse|agar|to|bhi|par|jab|kyun|kahan|kab|kaise|matlab|tareeka|sahi|galat|kul|yog|antar|keemat|bharat|samvidhan|nadi|rajya|shahar|gaon|paani|samay|umr|hissa|baantne|kharch|aaya|gaya|raha|rahi|tha|thi|the|honge|milega|diya|liya|bana|bani|chuna|likha|padha|meri|mere|nani|dada|beti|beta|bhai|behen|maa|pita|dost|ghar|school|class)\b/gi;
+var HIQ_ENGLISH=/\b(the|which|what|who|when|where|why|how|is|are|was|were|of|in|on|at|to|from|by|for|with|and|or|but|if|then|than|called|known|used|formed|given|between|through|during|before|after|under|over|into|about|against|within|among)\b/gi;
+function hiqIsHinglish(s){
+ var h=(s.match(HIQ_HINGLISH)||[]).length,e=(s.match(HIQ_ENGLISH)||[]).length;
+ return h>=2&&h>e;
+}
+/* English tukda -> Hindi (phrase pehle, phir shabd) */
+function hiqFragment(s){
+ var out=" "+hiqNorm(s)+" ";
+ var phrases=HIQ_PHRASES.slice().sort(function(a,b){return b[0].length-a[0].length});
+ phrases.forEach(function(p){
+  var re=new RegExp("\\b"+p[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","gi");
+  out=out.replace(re," "+p[1]+" ");
+ });
+ out=out.replace(/[A-Za-z][A-Za-z'\-]*/g,function(w){
+  var lw=w.toLowerCase().replace(/'s$/,"");
+  if(w.length===1)return w;
+  if(/^[A-Z]{2,}$/.test(w))return w;
+  if(/[A-Z]/.test(w.slice(1)))return w;
+  if(/^(sin|cos|tan|log|exp|lim|max|min|dx|dy|km|cm|kg|ml|mm)$/i.test(w))return w;
+  if(HIQ_WORDS[lw]!==undefined)return HIQ_WORDS[lw];
+  if(HIQ_WORDS[w.toLowerCase()]!==undefined)return HIQ_WORDS[w.toLowerCase()];
+  /* Naam / takneeki shabd: Devanagari me likho taaki padh sakein */
+  if(typeof vtutDevaWord==="function")return vtutDevaWord(lw);
+  return w;
+ });
+ return hiqNorm(out).replace(/\s+([?:,।])/g,"$1").replace(/([₹])\s+/g,"$1");
+}
+function hiqGrammarQ(s){
+ var m;
+ if(m=s.match(/^what is the meaning of\s+["“](.+?)["”]\??$/i))return "“"+m[1]+"” का मतलब क्या है?";
+ if(m=s.match(/^choose the synonym \(same meaning\) of\s+["“](.+?)["”]\.?$/i))return "“"+m[1]+"” का समान अर्थ वाला शब्द (Synonym) चुनो।";
+ if(m=s.match(/^choose the antonym \(opposite meaning\) of\s+["“](.+?)["”]\.?$/i))return "“"+m[1]+"” का उल्टा अर्थ वाला शब्द (Antonym) चुनो।";
+ if(m=s.match(/^choose the synonym of\s+'(.+?)':?$/i))return "'"+m[1]+"' का समान अर्थ वाला शब्द (Synonym) चुनो:";
+ if(m=s.match(/^choose the antonym of\s+'(.+?)':?$/i))return "'"+m[1]+"' का उल्टा अर्थ वाला शब्द (Antonym) चुनो:";
+ if(m=s.match(/^synonym of\s+'(.+?)'\s+is:?$/i))return "'"+m[1]+"' का समान अर्थ वाला शब्द (Synonym) क्या है?";
+ if(m=s.match(/^antonym of\s+'(.+?)'\s+is:?$/i))return "'"+m[1]+"' का उल्टा अर्थ वाला शब्द (Antonym) क्या है?";
+ if(m=s.match(/^choose the word closest in meaning to\s+'(.+?)':?$/i))return "'"+m[1]+"' के अर्थ के सबसे पास वाला शब्द चुनो:";
+ if(m=s.match(/^choose the opposite of\s+'(.+?)':?$/i))return "'"+m[1]+"' का उल्टा शब्द चुनो:";
+ if(/^choose the correctly spelt word:?$/i.test(s))return "सही वर्तनी (Spelling) वाला शब्द चुनो:";
+ if(/^choose the correct sentence:?$/i.test(s))return "सही वाक्य चुनो:";
+ if(m=s.match(/^fill in the blank with the correct word:?\s*(.+)$/i))return "खाली जगह में सही शब्द भरो: "+m[1];
+ if(m=s.match(/^indirect speech of:\s*(.+?)\s+is:?$/i))return "इसका Indirect Speech क्या होगा: "+m[1];
+ if(m=s.match(/^indirect:\s*(.+)$/i))return "इसका Indirect Speech बनाओ: "+m[1];
+ if(m=s.match(/^passive voice of\s+(.+?)\s+is:?$/i))return "इसका Passive Voice क्या होगा: "+m[1];
+ if(m=s.match(/^passive of\s+(.+?)\s+is:?$/i))return "इसका Passive Voice क्या होगा: "+m[1];
+ if(s.indexOf("___")>=0||s.indexOf("______")>=0)return "खाली जगह के लिए सही शब्द चुनो: "+s;
+ return null;
+}
+function hiqTranslate(raw){
+ var s=hiqNorm(raw).replace(/^Q\s*\d+\s*[.)]\s*/i,"").replace(/^[🧮🔤🧩❓✏️📝]+\s*/,"");
+ if(!s)return s;
+ if(HIQ_EXACT[s])return HIQ_EXACT[s];
+ var g=hiqGrammarQ(s);if(g)return g;
+ if(hiqHasDeva(s)&&!/[A-Za-z]{4,}/.test(s.replace(/\b(SI|DNA|RNA|PCR|GDP|GNP|NNP|CPI|LPP|EMI|CAGR|SEBI|WTO|UN|NATO|USSR|RTGS|NEFT|CRR|HCF|LCM|SLM|WDV|PPC|HDI|IQ|OCD|GAS|ABC|Tt|F1|NaCl|H₂O|CO₂)\b/g,"")))return s;
+ if(hiqIsHinglish(s))return hiqRomanToDeva(s);
+ var m;
+ if(m=s.match(/^the si unit of (.+?) is:?$/i))return hiqFragment(m[1])+" की SI इकाई क्या है?";
+ if(m=s.match(/^si unit of (.+?) is:?$/i))return hiqFragment(m[1])+" की SI इकाई क्या है?";
+ if(m=s.match(/^the unit of (.+?) is:?$/i))return hiqFragment(m[1])+" की इकाई क्या है?";
+ if(m=s.match(/^value of (.+?) is( always)?:?$/i))return hiqFragment(m[1])+" का मान"+(m[2]?" हमेशा":"")+" कितना होता है?";
+ if(m=s.match(/^(.+?) is defined as:?$/i))return hiqFragment(m[1])+" की परिभाषा क्या है?";
+ if(m=s.match(/^(.+?) means:?$/i))return hiqFragment(m[1])+" का मतलब क्या है?";
+ if(m=s.match(/^which of these is (.+?)\??$/i))return "इनमें से कौन-सा "+hiqFragment(m[1])+" है?";
+ if(m=s.match(/^which of the following is (.+?)\??$/i))return "निम्नलिखित में से कौन-सा "+hiqFragment(m[1])+" है?";
+ if(m=s.match(/^if (.+?), then (.+?)(:|\?)?$/i))return "यदि "+hiqFragment(m[1])+", तो "+hiqFragment(m[2])+"?";
+ if(m=s.match(/^(.+?) equals:?$/i))return hiqFragment(m[1])+" किसके बराबर है?";
+ if(m=s.match(/^in (.+?):$/i))return hiqFragment(m[1])+" में क्या होता है?";
+ if(m=s.match(/^(.+?) of (.+?) is:?$/i)&&m[2].length<=42&&!/\b(in|at|on|by|for|with)\b/i.test(m[2]))
+  return hiqFragment(m[2])+" का "+hiqFragment(m[1])+" क्या है?";
+ if(m=s.match(/^(.+?) (?:is|are|was|were) (.+?) (in|at|to|by|for|as|with|on|of):?$/i))
+  return hiqFragment(m[1])+" "+hiqFragment(m[2])+" किस"+({in:"में",at:"पर",to:"को",by:"के द्वारा",for:"के लिए",as:"के रूप में",with:"के साथ",on:"पर",of:"का"}[m[3].toLowerCase()]||"में")+"?";
+ if(m=s.match(/^which (.+?) is (.+?)\??$/i))return "कौन-सा "+hiqFragment(m[1])+" "+hiqFragment(m[2])+" है?";
+ if(m=s.match(/^which (.+?) are (.+?)\??$/i))return "कौन-से "+hiqFragment(m[1])+" "+hiqFragment(m[2])+" हैं?";
+ if(m=s.match(/^(.+?) is:?$/i))return hiqFragment(m[1])+" क्या है?";
+ if(m=s.match(/^(.+?) are:?$/i))return hiqFragment(m[1])+" क्या हैं?";
+ if(m=s.match(/^who was (.+?)\??$/i))return hiqFragment(m[1])+" कौन था?";
+ if(m=s.match(/^who is (.+?)\??$/i))return hiqFragment(m[1])+" कौन है?";
+ if(m=s.match(/^in which year (.+?)\??$/i))return hiqFragment(m[1])+" किस वर्ष हुआ?";
+ var out=hiqFragment(s);
+ /* Ant me : ya ? rakho */
+ if(/[:?]$/.test(s)&&!/[:?]$/.test(out))out+=s.slice(-1);
+ return out;
+}
+function hiqIsGrammarQ(s){
+ return /synonym|antonym|meaning of|spelt|spelling|correct sentence|fill in the blank|passive|indirect|___|______/i.test(s);
+}
+function hiqOption(raw,qText){
+ var s=hiqNorm(raw);
+ if(!s||hiqHasDeva(s))return null;
+ if(qText&&hiqIsGrammarQ(qText))return null;
+ if(/^[\d\s.,:%₹+\-−×÷/()°²³√π=<>]+$/.test(s))return null;
+ if(/^[Tt]+$/.test(s)||/^[A-Z]{1,3}$/.test(s))return null;
+ if(HIQ_NAMES[s])return HIQ_NAMES[s];
+ if(hiqIsHinglish(s)){var d=hiqRomanToDeva(s);return d!==s?d:null}
+ var out=hiqFragment(s);
+ if(!hiqHasDeva(out)||hiqNorm(out)===s)return null;
+ return out;
+}
+/* ---------- DOM: har sawal par toggle + Hindi line ---------- */
+function hiqGlobalLang(){
+ return (typeof state!=="undefined"&&state.lang==="hi")?"hi":"en";
+}
+var hiqGroups=[]; /* {head,hiEl,toggle,opts:[{label,orig,hi}],key,manual} */
+function hiqFindHead(firstOpt){
+ var node=firstOpt;
+ for(var up=0;up<5&&node;up++){
+  var sib=node.previousElementSibling;
+  while(sib){
+   if(sib.classList&&(sib.classList.contains("hiq-toggle")||sib.classList.contains("hiq-hi"))) {sib=sib.previousElementSibling;continue}
+   if(/^(H3|H4)$/.test(sib.tagName))return sib;
+   if(sib.classList&&(sib.classList.contains("vq")||sib.classList.contains("rq")||sib.classList.contains("speedq")))return sib;
+   if(sib.tagName==="P"){
+    var st=sib.querySelector("strong");
+    if(st&&st.textContent.trim().length>3)return sib;
+    if(sib.textContent.trim().length>3&&sib.querySelector("strong"))return sib;
+   }
+   if(sib.tagName==="STRONG"&&sib.textContent.trim().length>3)return sib;
+   /* container ke andar heading dhundho (daily card) */
+   if(sib.querySelector){
+    var inner=sib.querySelector(":scope > strong, :scope > h3, :scope > h4");
+    if(inner&&up>0)return inner;
+   }
+   sib=sib.previousElementSibling;
+  }
+  node=node.parentElement;
+  if(node&&(node.classList.contains("card")||node.classList.contains("stepbox")||node.classList.contains("bd-note")||node.classList.contains("qb-item")||node.classList.contains("revitem")||node.classList.contains("bd-short")||node.classList.contains("dcitem"))){
+   var h=node.querySelector(":scope > h3, :scope > h4, :scope > p > strong, :scope > strong, :scope > p");
+   if(h)return h.tagName==="P"&&h.querySelector("strong")?h:h;
+  }
+ }
+ return null;
+}
+function hiqMakeToggle(group){
+ var bar=document.createElement("div");
+ bar.className="hiq-toggle";
+ bar.setAttribute("role","group");
+ bar.setAttribute("aria-label","Sawal ki bhasha / Question language");
+ bar.innerHTML='<span class="hiq-lbl">सवाल:</span>'
+  +'<button type="button" class="hiq-btn" data-hiq="en" aria-label="Question in English">EN</button>'
+  +'<button type="button" class="hiq-btn" data-hiq="hi" aria-label="Sawal Hindi me">हिंदी</button>';
+ bar.querySelectorAll(".hiq-btn").forEach(function(b){
+  b.addEventListener("click",function(ev){
+   ev.preventDefault();ev.stopPropagation();
+   group.manual=b.getAttribute("data-hiq");
+   hiqApply(group);
+  });
+ });
+ return bar;
+}
+function hiqApply(group){
+ var lang=group.manual||hiqGlobalLang();
+ group.lang=lang;
+ group.toggle.querySelectorAll(".hiq-btn").forEach(function(b){
+  var on=b.getAttribute("data-hiq")===lang;
+  b.classList.toggle("on",on);
+  b.setAttribute("aria-pressed",on?"true":"false");
+ });
+ if(lang==="hi"){
+  group.hiEl.style.display="";
+  group.head.classList.add("hiq-en-sub");
+ }else{
+  group.hiEl.style.display="none";
+  group.head.classList.remove("hiq-en-sub");
+ }
+ group.opts.forEach(function(o){
+  var want=(lang==="hi"&&o.hi)
+   ?hiqEsc(o.hi)+' <small class="hiq-opt-en">('+hiqEsc(o.origText)+')</small>'
+   :o.origHTML;
+  if(o.label.innerHTML!==want)o.label.innerHTML=want;
+ });
+}
+function hiqOptInfo(l,qText){
+ var en=l.querySelector?l.querySelector(".hiq-opt-en"):null;
+ if(en){
+  var orig=hiqNorm(en.textContent).replace(/^\(|\)$/g,"");
+  return{label:l,origHTML:hiqEsc(orig),origText:orig,hi:hiqOption(orig,qText)};
+ }
+ var orig2=hiqNorm(l.textContent);
+ return{label:l,origHTML:l.innerHTML,origText:orig2,hi:hiqOption(orig2,qText)};
+}
+function hiqSetupGroup(head,optLabels){
+ if(!head||!head.parentNode)return;
+ var qText=hiqNorm(head.textContent);
+ if(qText.length<3)return;
+ /* Section heading par toggle nahi (sawal jaisa lage tabhi) */
+ if(head.closest&&head.closest(".sec-head"))return;
+ var existing=null;
+ hiqGroups.forEach(function(g){if(g.head===head)existing=g});
+ var key=qText; /* options Hindi hone par key na badle */
+ if(existing&&existing.key===key){
+  /* Options naye bane ho sakte hain (mock me select par re-render) */
+  var same=existing.opts.length===optLabels.length&&existing.opts.every(function(o,i){return o.label===optLabels[i]});
+  if(same){hiqApply(existing);return}
+  existing.opts=optLabels.map(function(l){return hiqOptInfo(l,qText)});
+  hiqApply(existing);return;
+ }
+ if(existing){
+  /* Wahi heading, naya sawal: purana toggle/Hindi hatao, manual reset */
+  if(existing.toggle.parentNode)existing.toggle.parentNode.removeChild(existing.toggle);
+  if(existing.hiEl.parentNode)existing.hiEl.parentNode.removeChild(existing.hiEl);
+  existing.head.classList.remove("hiq-en-sub");
+  hiqGroups.splice(hiqGroups.indexOf(existing),1);
+ }
+ var group={head:head,key:key,manual:null,opts:[]};
+ group.hiEl=document.createElement("div");
+ group.hiEl.className="hiq-hi";
+ group.hiEl.setAttribute("lang","hi");
+ group.hiEl.textContent=hiqTranslate(qText);
+ group.toggle=hiqMakeToggle(group);
+ head.parentNode.insertBefore(group.toggle,head);
+ head.parentNode.insertBefore(group.hiEl,head);
+ group.opts=optLabels.map(function(l){return hiqOptInfo(l,qText)});
+ hiqGroups.push(group);
+ hiqApply(group);
+}
+function hiqProcess(){
+ hiqGroups=hiqGroups.filter(function(g){return g.head.isConnected});
+ /* .opt wale sawal: parent ke hisaab se group */
+ var byParent=new Map();
+ document.querySelectorAll(".opt").forEach(function(btn){
+  if(btn.closest(".hiq-toggle"))return;
+  var p=btn.parentElement;if(!p)return;
+  if(!byParent.has(p))byParent.set(p,[]);
+  byParent.get(p).push(btn);
+ });
+ byParent.forEach(function(btns,parent){
+  /* Ek parent me kai sawal (caQuiz stepbox alag hai; phir bhi heading badle to alag group) */
+  var labels=btns.map(function(b){
+   var spans=b.querySelectorAll(":scope > span");
+   return spans.length>1?spans[spans.length-1]:b;
+  });
+  var head=hiqFindHead(btns[0]);
+  if(head)hiqSetupGroup(head,labels);
+ });
+ /* Question Bank: .qb-item h4 + ol li */
+ document.querySelectorAll(".qb-item").forEach(function(item){
+  var h=item.querySelector(":scope > h4");
+  var lis=Array.prototype.slice.call(item.querySelectorAll(":scope > ol > li"));
+  if(h)hiqSetupGroup(h,lis);
+ });
+ /* Result review + short answer: sirf sawal ki Hindi line */
+ document.querySelectorAll(".revitem > h4, .bd-short > h4").forEach(function(h){
+  hiqSetupGroup(h,[]);
+ });
+ /* Board notes ke important sawal */
+ document.querySelectorAll(".bd-note > p").forEach(function(p){
+  if(/Important question:/.test(p.textContent))hiqSetupGroup(p,[]);
+ });
+}
+var hiqQueued=false;
+function hiqQueue(){
+ if(hiqQueued)return;hiqQueued=true;
+ requestAnimationFrame(function(){hiqQueued=false;try{hiqProcess()}catch(e){}});
+}
+/* Upar wala global toggle badle to saare sawal usi bhasha me */
+if(typeof setLang==="function"&&!setLang._hiqWrapped){
+ var _hiqSetLang=setLang;
+ setLang=function(l){
+  _hiqSetLang(l);
+  hiqGroups.forEach(function(g){g.manual=null});
+  hiqQueue();
+ };
+ setLang._hiqWrapped=true;
+}
+if(window.MutationObserver&&document.body){
+ new MutationObserver(hiqQueue).observe(document.body,{childList:true,subtree:true});
+}
+hiqQueue();
 })();
 </script>
 
