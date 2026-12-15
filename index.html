@@ -2156,6 +2156,32 @@ html[data-theme="dark"] .gate-free strong{color:#5ee0ae}
 .goal-bar p{margin:0;font-weight:700;font-size:15px;color:var(--ink);flex:1 1 170px}
 .goal-change{margin-left:auto;border:1.5px solid var(--blue);background:var(--surface);color:var(--blue);border-radius:999px;padding:9px 14px;min-height:42px;font-weight:800;font-size:13.5px}
 .goal-close{margin-top:10px;border:0;background:none;color:var(--muted);font-weight:800;font-size:13.5px;padding:8px 4px;min-height:40px}
+/* Board choose karte hi: pehle board, phir state (agar State Board), phir class */
+.bp-wrap{margin-top:14px;scroll-margin-top:84px}
+.bp-wrap[hidden]{display:none}
+.bp-box{border:1.5px solid var(--blue);border-radius:14px;padding:16px;background:var(--surface2);text-align:left}
+.goal-box .bp-box{margin-top:14px;background:var(--surface)}
+.bp-step{font-size:12.5px;font-weight:800;color:var(--blue)}
+.bp-box h3{font-size:19px;margin:4px 0 0;color:var(--ink);line-height:1.35}
+.bp-sub{color:var(--muted);font-weight:600;font-size:13.5px;line-height:1.55;margin:6px 0 0}
+.bp-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+@media(min-width:560px){.bp-grid{grid-template-columns:repeat(3,1fr)}}
+.bp-states{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+@media(min-width:620px){.bp-states{grid-template-columns:repeat(3,1fr)}}
+.bp-classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:12px}
+.bp-chip{position:relative;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px;color:var(--ink);min-height:56px;width:100%}
+.goal-box .bp-chip{background:var(--surface2)}
+.bp-chip b{display:block;font-size:15px;line-height:1.3}
+.bp-chip small{display:block;color:var(--muted);font-weight:600;font-size:12px;margin-top:2px;line-height:1.4}
+.bp-chip.on{border-color:var(--blue)}
+.bp-chip.on::after{content:"✓";position:absolute;top:8px;right:9px;width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+.bp-back{margin-top:10px;border:0;background:none;color:var(--blue);font-weight:800;font-size:14px;padding:8px 4px;min-height:42px}
+.bp-summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface2);margin-top:12px}
+.bp-summary p{margin:0;font-weight:700;font-size:14.5px;color:var(--ink);flex:1 1 180px}
+.bp-change{margin-left:auto;border:1.5px solid var(--blue);background:var(--surface);color:var(--blue);border-radius:999px;padding:9px 14px;min-height:42px;font-weight:800;font-size:13.5px}
+.bp-prompt{margin-top:12px;border-top:1.5px dashed var(--line);padding-top:12px}
+.bp-prompt p{margin:0 0 10px;font-weight:700;font-size:14.5px;color:var(--ink);line-height:1.5}
+.bp-chip:focus-visible,.bp-back:focus-visible,.bp-change:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 #homeGoalCards{margin-top:10px}
 #homeGoalCards:empty{display:none}
 .home-exam-all{margin-top:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px;font-weight:800;font-size:13.5px}
@@ -2767,15 +2793,15 @@ html[data-theme="dark"] .gate-free strong{color:#5ee0ae}
 <section id="board" aria-label="Board Exams Class 8 to 12">
 <div class="sec-head"><div><h2 data-en="Board Exam — Class 8 to 12" data-hi="बोर्ड परीक्षा — कक्षा 8 से 12">Board Exam — Class 8 se 12</h2><p data-en-html="Chapter-wise practice, board-pattern mocks, important questions and sample-paper style practice for CBSE, State Board and ICSE. <strong>Class 11–12 has all three streams — Science, Commerce and Arts/Humanities.</strong> Choose your class, stream and subject, and start right away. New: chapter-wise Board Question Bank with MCQ, 2–3 mark short and 5-mark long questions, case-study for CBSE pattern, and a full Subject Mock Paper at the end of every subject." data-hi-html="CBSE, राज्य बोर्ड और ICSE — तीनों के लिए अध्याय अनुसार प्रैक्टिस, बोर्ड-पैटर्न मॉक, महत्त्वपूर्ण सवाल और sample-पेपर शैली प्रैक्टिस। <strong>कक्षा 11–12 में तीनों streams हैं — विज्ञान, Commerce और Arts/Humanities।</strong> कक्षा चुनो, stream चुनो, विषय चुनो, सीधा शुरू करो। <strong>हर विषय में अब 5 अध्याय हैं</strong> — छोटे नोट्स, फ़ॉर्मूला, महत्त्वपूर्ण सवाल model जवाब के साथ, और मूल अभ्यास। <strong>नया: अध्याय अनुसार बोर्ड प्रश्न बैंक</strong> — MCQ, 2–3 अंक के लघु और 5 अंक के दीर्घ प्रश्न, CBSE पैटर्न के लिए केस-स्टडी, और हर विषय के अंत में पूरा विषय मॉक पेपर।">Chapter-wise practice, board-pattern mocks, important questions and sample-paper style practice for CBSE, State Board and ICSE. <strong>Class 11–12 has all three streams — Science, Commerce and Arts/Humanities.</strong> Choose your class, stream and subject, and start right away. <strong>Every subject now has 5 chapters</strong> — short notes, formulas, important questions with model answers, and original practice. <strong>New: chapter-wise Board Question Bank</strong> with MCQ, 2–3 mark short and 5-mark long questions, case-study for CBSE pattern, and a full Subject Mock Paper at the end of every subject.</p></div><span class="pill" data-en="Class 10/12 batch • all FREE" data-hi="कक्षा 10/12 बैच • सब मुफ़्त">Class 10/12 batch • all FREE</span></div>
 <div class="card">
-<div class="infobox" style="margin-top:0"><strong>Saaf baat:</strong> Ye saare sawal, notes aur sample-paper style sets <strong>ExamPilot ke original practice material</strong> hain — kisi asli board paper ki copy nahi. ExamPilot AI <strong>CBSE, ICSE/CISCE ya kisi State Board se affiliated nahi hai</strong>. Apne board ki official book aur syllabus ko hi final mano; yahan pattern samajh kar practice karo.</div>
+<div class="infobox" style="margin-top:0" data-en-html="<strong>One clear thing:</strong> all these questions, notes and sample-paper style sets are <strong>ExamPilot's original practice material</strong> — not copies of any real board paper. ExamPilot AI is <strong>not affiliated with CBSE, ICSE/CISCE or any State Board</strong>. Treat your board's official book and syllabus as final; practise here to understand the pattern." data-hi-html="<strong>एक साफ़ बात:</strong> ये सारे सवाल, नोट्स और सैंपल-पेपर शैली के सेट <strong>ExamPilot का मूल अभ्यास सामग्री</strong> हैं — किसी असली बोर्ड पेपर की नकल नहीं। ExamPilot AI <strong>CBSE, ICSE/CISCE या किसी राज्य बोर्ड से संबद्ध नहीं है</strong>। अपने बोर्ड की आधिकारिक किताब और पाठ्यक्रम को ही अंतिम मानो; यहाँ पैटर्न समझकर अभ्यास करो।"><strong>One clear thing:</strong> all these questions, notes and sample-paper style sets are <strong>ExamPilot's original practice material</strong> — not copies of any real board paper. ExamPilot AI is <strong>not affiliated with CBSE, ICSE/CISCE or any State Board</strong>. Treat your board's official book and syllabus as final; practise here to understand the pattern.</div>
 <h3 style="font-size:16px;margin:14px 0 8px" data-en="1. Choose your board" data-hi="1. अपना बोर्ड चुनो">1. Apna board chuno</h3>
 <div class="bd-boards" id="bdBoards" role="group" aria-label="Choose your board"></div>
 <div id="bdStateRow" class="hidden">
 <label class="lbl" for="bdStateSel" data-en="Choose your state (State Board)" data-hi="अपना राज्य चुनो (राज्य बोर्ड)">Choose your state (State Board)</label>
 <select id="bdStateSel" onchange="bdSetState(this.value)">
-<option>Bihar</option><option>Uttar Pradesh</option><option>Madhya Pradesh</option><option>Rajasthan</option><option>Jharkhand</option><option>Chhattisgarh</option><option>Uttarakhand</option><option>Other State</option>
+<option>Bihar</option><option>Uttar Pradesh</option><option>Madhya Pradesh</option><option>Rajasthan</option><option>Maharashtra</option><option>West Bengal</option><option>Delhi</option><option>Jharkhand</option><option>Chhattisgarh</option><option>Uttarakhand</option><option>Haryana</option><option>Punjab</option><option>Gujarat</option><option>Karnataka</option><option>Tamil Nadu</option><option>Kerala</option><option>Andhra Pradesh</option><option>Telangana</option><option>Odisha</option><option>Assam</option><option>Jammu &amp; Kashmir</option><option>Other State</option>
 </select>
-<p class="notice" style="margin-top:7px">State Board me chapters ka core lagbhag ek jaisa hota hai — yahan common core chapters ki practice hai. Apne state ki book ke chapter order se mila kar padho, Hindi explanation har sawal ke saath milegi.</p>
+<p class="notice" style="margin-top:7px" data-en="The core chapters are almost the same across state boards — here you practise the common core chapters. Match them with your state book's chapter order; every question comes with a Hindi explanation." data-hi="राज्य बोर्डों में अध्यायों का मूल भाग लगभग एक जैसा होता है — यहाँ साझा मुख्य अध्यायों की प्रैक्टिस है। अपने राज्य की किताब के अध्याय-क्रम से मिलाकर पढ़ो, हर सवाल के साथ हिंदी व्याख्या मिलेगी।">The core chapters are almost the same across state boards — here you practise the common core chapters. Match them with your state book's chapter order; every question comes with a Hindi explanation.</p>
 </div>
 <h3 style="font-size:16px;margin:16px 0 8px" data-en="2. Choose your class" data-hi="2. अपनी कक्षा चुनो">2. Apni class chuno</h3>
 <div class="bd-classes" id="bdClasses" role="group" aria-label="Choose your class"></div>
@@ -3944,6 +3970,7 @@ html[data-theme="dark"] .gate-free strong{color:#5ee0ae}
 <button type="button" class="gate-goal" data-goal="apt" onclick="gatePickGoal('apt',this)"><b data-en="Bank / Aptitude" data-hi="बैंक / एप्टीट्यूड">Bank / Aptitude</b><small data-en="Bank / Placement" data-hi="बैंक / प्लेसमेंट">Bank / Placement</small></button>
 <button type="button" class="gate-goal" data-goal="csit" onclick="gatePickGoal('csit',this)"><b>CS / IT</b><small data-en="GATE CS / Technical" data-hi="गेट सीएस / तकनीकी">GATE CS / Technical</small></button>
 </div>
+<div id="gateBoardPick" class="bp-wrap" data-no-lang hidden></div>
 </div>
 <div class="prem-mhead">
 <button class="prem-close" onclick="closeAuth()" aria-label="Close login screen" data-en-aria="Close login screen" data-hi-aria="लॉगिन स्क्रीन बंद करो">✕</button>
@@ -3988,6 +4015,7 @@ html[data-theme="dark"] .gate-free strong{color:#5ee0ae}
 <option value="eng" data-en="Engineering — GATE / JEE / PSU" data-hi="इंजीनियरिंग — गेट / जेईई / पीएसयू">Engineering — GATE / JEE / PSU</option>
 <option value="board" data-en="Board — Class 8 to 12 (CBSE / State / ICSE)" data-hi="बोर्ड — कक्षा 8 से 12 (सीबीएसई / राज्य / आईसीएसई)">Board — Class 8 to 12 (CBSE / State / ICSE)</option>
 </select>
+<div id="rgBoardPick" class="bp-wrap" data-no-lang hidden></div>
 <div class="prem-actions"><button class="btn btn-primary" type="submit" data-en="Join for free — create my account" data-hi="मुफ़्त जुड़ो — मेरा खाता बनाओ">Join for free — create my account</button><button class="btn btn-soft" type="button" onclick="authTab('login')" data-en="Already have an account? Log in" data-hi="खाता है? लॉगिन करो">Already have an account? Log in</button></div>
 </form>
 
@@ -10763,15 +10791,15 @@ if(typeof hallInfoUpdate==="function")hallInfoUpdate();
    Chapter format: [chapter, revision note, important question, model answer points, [MCQ...]]
    MCQ format: "sawal|A|B|C|D|sahiIndex|English explanation|Hindi explanation" */
 var BD_SUBJ={
- maths:{name:"Maths",icon:"🧮"},science:{name:"Science",icon:"🔬"},
- physics:{name:"Physics",icon:"⚛️"},chemistry:{name:"Chemistry",icon:"🧪"},
- biology:{name:"Biology",icon:"🌿"},english:{name:"English",icon:"📖"},
- hindi:{name:"Hindi",icon:"🪔"},sst:{name:"Social Science",icon:"🌍"},
- accountancy:{name:"Accountancy",icon:"🧾"},business:{name:"Business Studies",icon:"💼"},
- economics:{name:"Economics",icon:"📈"},appliedmaths:{name:"Applied Maths",icon:"📐"},
- history:{name:"History",icon:"📜"},polsci:{name:"Political Science",icon:"🗳️"},
- geography:{name:"Geography",icon:"🌏"},psychology:{name:"Psychology",icon:"🧠"},
- sociology:{name:"Sociology",icon:"👥"}
+ maths:{name:"Maths",nameHi:"गणित",icon:"🧮"},science:{name:"Science",nameHi:"विज्ञान",icon:"🔬"},
+ physics:{name:"Physics",nameHi:"भौतिकी",icon:"⚛️"},chemistry:{name:"Chemistry",nameHi:"रसायन विज्ञान",icon:"🧪"},
+ biology:{name:"Biology",nameHi:"जीवविज्ञान",icon:"🌿"},english:{name:"English",nameHi:"अंग्रेज़ी",icon:"📖"},
+ hindi:{name:"Hindi",nameHi:"हिंदी",icon:"🪔"},sst:{name:"Social Science",nameHi:"सामाजिक विज्ञान",icon:"🌍"},
+ accountancy:{name:"Accountancy",nameHi:"लेखाशास्त्र",icon:"🧾"},business:{name:"Business Studies",nameHi:"व्यवसाय अध्ययन",icon:"💼"},
+ economics:{name:"Economics",nameHi:"अर्थशास्त्र",icon:"📈"},appliedmaths:{name:"Applied Maths",nameHi:"अनुप्रयुक्त गणित",icon:"📐"},
+ history:{name:"History",nameHi:"इतिहास",icon:"📜"},polsci:{name:"Political Science",nameHi:"राजनीति विज्ञान",icon:"🗳️"},
+ geography:{name:"Geography",nameHi:"भूगोल",icon:"🌏"},psychology:{name:"Psychology",nameHi:"मनोविज्ञान",icon:"🧠"},
+ sociology:{name:"Sociology",nameHi:"समाजशास्त्र",icon:"👥"}
 };
 var BD_DATA={
 8:{
@@ -11568,9 +11596,9 @@ bdAdd(12,"hindi",[
 "वाक्य रूपांतरण में क्या नहीं बदलना चाहिए?|रूप|अर्थ|शब्द|क्रम|1|रूप बदलता है, अर्थ वही रहना चाहिए।|अर्थ वही रहे, रूप बदले — यही रूपांतरण है।"]]]);
 
 var BD_STREAMS={
- science:{name:"Science",icon:"🔬",desc:"Physics, Chemistry, Biology, Maths — doctor, engineer, research ki ore.",subjects:["maths","physics","chemistry","biology","english","hindi"]},
- commerce:{name:"Commerce",icon:"💼",desc:"Accountancy, Business, Economics — CA, banking, business ki ore.",subjects:["accountancy","business","economics","appliedmaths","english"]},
- arts:{name:"Arts / Humanities",icon:"📜",desc:"History, Pol. Science, Geography — UPSC, law, teaching ki ore.",subjects:["history","polsci","geography","psychology","sociology","economics","hindi","english"]}
+ science:{name:"Science",icon:"🔬",desc:"Physics, Chemistry, Biology, Maths — towards doctor, engineer and research.",descHi:"भौतिकी, रसायन, जीवविज्ञान, गणित — डॉक्टर, इंजीनियर और शोध की ओर।",nameHi:"विज्ञान",subjects:["maths","physics","chemistry","biology","english","hindi"]},
+ commerce:{name:"Commerce",icon:"💼",desc:"Accountancy, Business, Economics — towards CA, banking and business.",descHi:"लेखाशास्त्र, व्यवसाय, अर्थशास्त्र — सीए, बैंकिंग और व्यवसाय की ओर।",nameHi:"वाणिज्य",subjects:["accountancy","business","economics","appliedmaths","english"]},
+ arts:{name:"Arts / Humanities",icon:"📜",desc:"History, Political Science, Geography — towards UPSC, law and teaching.",descHi:"इतिहास, राजनीति विज्ञान, भूगोल — यूपीएससी, कानून और शिक्षण की ओर।",nameHi:"कला / मानविकी",subjects:["history","polsci","geography","psychology","sociology","economics","hindi","english"]}
 };
 /* Stream-wise case study (CBSE pattern): Commerce/Arts ke liye alag passage */
 var BD_CASE_STREAM={
@@ -12587,15 +12615,19 @@ function gpClose(){
 /* ===== Board Exams UI ===== */
 var BD={board:"cbse",state:"Bihar",cls:10,stream:"science",subj:"maths",mode:"practice",chap:0,pIdx:0,pDone:{},pScore:0,pAtt:0,bqFilter:"all"};
 var BD_BOARDS={
- cbse:{name:"CBSE",icon:"🏫",desc:"Competency-based MCQ, case-study sawal aur sample-paper style practice — naye pattern ke hisaab se."},
- state:{name:"State Board",icon:"🗺️",desc:"Bihar, UP, MP, Rajasthan jaise sabhi state boards ke common core chapters — Hindi explanation ke saath."},
- icse:{name:"ICSE",icon:"📘",desc:"Concept ki gehrai aur application par zor — detailed short answers ke saath practice."}
+ cbse:{name:"CBSE",nameHi:"सीबीएसई",icon:"🏫",desc:"Competency-based MCQs, case-study questions and sample-paper style practice — as per the new pattern.",descHi:"योग्यता-आधारित MCQ, केस-स्टडी सवाल और सैंपल-पेपर शैली की प्रैक्टिस — नए पैटर्न के हिसाब से।"},
+ state:{name:"State Board",nameHi:"राज्य बोर्ड",icon:"🗺️",desc:"Common core chapters of all state boards like Bihar, UP, MP and Rajasthan — with Hindi explanations.",descHi:"बिहार, उत्तर प्रदेश, मध्य प्रदेश और राजस्थान जैसे सभी राज्य बोर्डों के साझा मुख्य अध्याय — हिंदी व्याख्या के साथ।"},
+ icse:{name:"ICSE",nameHi:"आईसीएसई",icon:"📘",desc:"Focus on depth of concepts and application — practice with detailed short answers.",descHi:"अवधारणाओं की गहराई और अनुप्रयोग पर ज़ोर — विस्तृत लघु उत्तरों के साथ प्रैक्टिस।"}
 };
+function bdHiMode(){return typeof state!=="undefined"&&state.lang==="hi"}
+function bdBoardName(k){var b=BD_BOARDS[k];return bdHiMode()?(b.nameHi||b.name):b.name}
 function bdBoardLabel(){
- return BD.board==="state"?BD.state+" Board":BD_BOARDS[BD.board].name;
+ if(BD.board!=="state")return bdBoardName(BD.board);
+ if(bdHiMode()&&typeof window.bdStateHi==="function")return window.bdStateHi(BD.state)+" बोर्ड";
+ return BD.state+" Board";
 }
 function bdSubjects(){return bdStreamSubjects(BD.cls,BD.stream)}
-function bdStreamLabel(){return BD.cls>=11?" • "+BD_STREAMS[BD.stream].icon+" "+BD_STREAMS[BD.stream].name+" Stream":""}
+function bdStreamLabel(){if(BD.cls<11)return "";var st=BD_STREAMS[BD.stream];return " • "+st.icon+" "+(bdHiMode()?((st.nameHi||st.name)+" स्ट्रीम"):(st.name+" Stream"))}
 function bdCaseFor(cls,stream){
  if(+cls>=11&&stream&&stream!=="science"&&BD_CASE_STREAM[cls]&&BD_CASE_STREAM[cls][stream])
   return BD_CASE_STREAM[cls][stream];
@@ -12606,13 +12638,13 @@ function bdRender(){
  bb.innerHTML=Object.keys(BD_BOARDS).map(function(k){
   var b=BD_BOARDS[k];
   return '<button class="bd-board'+(BD.board===k?" on-"+k:"")+'" onclick="bdSetBoard(\''+k+'\')" aria-pressed="'+(BD.board===k)+'">'
-   +'<b>'+b.icon+' '+b.name+'</b><small>'+b.desc+'</small></button>';
+   +'<b>'+b.icon+' '+(bdHiMode()?(b.nameHi||b.name):b.name)+'</b><small>'+(bdHiMode()?(b.descHi||b.desc):b.desc)+'</small></button>';
  }).join("");
  var sr=document.getElementById("bdStateRow");
  if(sr)sr.classList.toggle("hidden",BD.board!=="state");
  document.getElementById("bdClasses").innerHTML=[8,9,10,11,12].map(function(c){
-  return '<button class="bd-class'+(BD.cls===c?" on":"")+'" onclick="bdSetClass('+c+')" aria-pressed="'+(BD.cls===c)+'">Class '+c
-   +'<small>'+(c===10||c===12?"Board year":c>=11?"Teeno streams":"Foundation")+'</small></button>';
+  return '<button class="bd-class'+(BD.cls===c?" on":"")+'" onclick="bdSetClass('+c+')" aria-pressed="'+(BD.cls===c)+'">'+(bdHiMode()?"कक्षा ":"Class ")+c
+   +'<small>'+(c===10||c===12?(bdHiMode()?"बोर्ड वर्ष":"Board year"):c>=11?(bdHiMode()?"तीनों स्ट्रीम":"All three streams"):(bdHiMode()?"नींव":"Foundation"))+'</small></button>';
  }).join("");
  var sw=document.getElementById("bdStreamWrap");
  if(sw){
@@ -12621,10 +12653,13 @@ function bdRender(){
    document.getElementById("bdStreams").innerHTML=Object.keys(BD_STREAMS).map(function(k){
     var st=BD_STREAMS[k];
     return '<button class="bd-stream'+(BD.stream===k?" on-"+k:"")+'" onclick="bdSetStream(\''+k+'\')" aria-pressed="'+(BD.stream===k)+'">'
-     +'<b>'+st.icon+' '+st.name+'</b><small>'+st.desc+'</small></button>';
+     +'<b>'+st.icon+' '+(bdHiMode()?(st.nameHi||st.name):st.name)+'</b><small>'+(bdHiMode()?(st.descHi||st.desc):st.desc)+'</small></button>';
    }).join("");
-   document.getElementById("bdStreamNote").textContent=BD_STREAMS[BD.stream].name+" stream ke subjects: "
-    +BD_STREAMS[BD.stream].subjects.map(function(sk){return BD_SUBJ[sk].name}).join(", ")+".";
+   document.getElementById("bdStreamNote").textContent=bdHiMode()
+    ?((BD_STREAMS[BD.stream].nameHi||BD_STREAMS[BD.stream].name)+" स्ट्रीम के विषय: "
+      +BD_STREAMS[BD.stream].subjects.map(function(sk){return BD_SUBJ[sk].nameHi||BD_SUBJ[sk].name}).join(", ")+"।")
+    :(BD_STREAMS[BD.stream].name+" stream subjects: "
+      +BD_STREAMS[BD.stream].subjects.map(function(sk){return BD_SUBJ[sk].name}).join(", ")+".");
   }
  }
  var sh=document.getElementById("bdSubjHead"),mh=document.getElementById("bdModeHead");
@@ -12634,20 +12669,20 @@ function bdRender(){
  if(bdSubjects().indexOf(BD.subj)<0)BD.subj=bdSubjects()[0];
  document.getElementById("bdSubjs").innerHTML=bdSubjects().map(function(sk){
   return '<button class="bd-subj'+(BD.subj===sk?" on":"")+'" onclick="bdSetSubject(\''+sk+'\')" aria-pressed="'+(BD.subj===sk)+'">'
-   +BD_SUBJ[sk].icon+' '+BD_SUBJ[sk].name+' <small style="opacity:.75;font-weight:700">('+((BD_DATA[BD.cls]||{})[sk]||[]).length+' chapter)</small></button>';
+   +BD_SUBJ[sk].icon+' '+(bdHi?(BD_SUBJ[sk].nameHi||BD_SUBJ[sk].name):BD_SUBJ[sk].name)+' <small style="opacity:.75;font-weight:700">('+((BD_DATA[BD.cls]||{})[sk]||[]).length+(bdHi?' अध्याय':' chapters')+')</small></button>';
  }).join("");
  var modes=[
-  ["practice","Chapter Practice","Chapter-wise MCQ, turant checking + Hindi/English explanation","FREE"],
+  ["practice",bdHi?"अध्याय प्रैक्टिस":"Chapter Practice",bdHi?"अध्याय अनुसार MCQ, तुरंत जाँच + हिंदी/अंग्रेज़ी व्याख्या":"Chapter-wise MCQs, instant checking + Hindi/English explanations","FREE"],
   ["qbank",bdHi?"बोर्ड प्रश्न बैंक":"Board Question Bank",bdHi?"अध्याय अनुसार MCQ, 2–3 अंक लघु, 5 अंक दीर्घ, केस-स्टडी":"Chapter-wise MCQ, 2–3 mark short, 5-mark long, case-study","FREE"],
-  ["notes","Important Qs + Notes","Har chapter ke important sawal aur revision notes","FREE"],
-  ["mock","Board-Pattern Mock","Timer + palette, MCQ + short answer — asli board jaisa","FREE"],
+  ["notes",bdHi?"महत्त्वपूर्ण सवाल + नोट्स":"Important Questions + Notes",bdHi?"हर अध्याय के महत्त्वपूर्ण सवाल और रिवीज़न नोट्स":"Important questions and revision notes for every chapter","FREE"],
+  ["mock",bdHi?"बोर्ड-पैटर्न मॉक":"Board-Pattern Mock",bdHi?"टाइमर + पैलेट, MCQ + लघु उत्तर — असली बोर्ड जैसा":"Timer + palette, MCQs + short answers — like the real board","FREE"],
   ["subjectmock",bdHi?"विषय मॉक पेपर":"Subject Mock Paper",bdHi?"पूरे विषय का पेपर — खंड, अंक और टाइमर सहित":"Full subject paper — sections, marks and timer","FREE"],
-  ["sample","Sample-Paper Style","Paper ke sections ke hisaab se set — original practice","FREE"]
+  ["sample",bdHi?"सैंपल-पेपर शैली":"Sample-Paper Style",bdHi?"पेपर के खंडों के हिसाब से सेट — मूल अभ्यास":"Sets arranged by paper sections — original practice","FREE"]
  ];
  document.getElementById("bdModes").innerHTML=modes.map(function(mo){
   return '<button class="bd-mode'+(BD.mode===mo[0]?" on":"")+'" onclick="bdSetMode(\''+mo[0]+'\')" aria-pressed="'+(BD.mode===mo[0])+'">'
    +'<b>'+mo[1]+'</b><small>'+mo[2]+'</small>'
-   +'<span class="bd-free">FREE</span>'
+   +'<span class="bd-free">'+(bdHi?"मुफ़्त":"FREE")+'</span>'
    +'</button>';
  }).join("");
  bdRenderPanel();
@@ -12682,30 +12717,35 @@ function bdPanelPractice(p){
   if(answered!==undefined){if(i===q.a)cls+=" correct";else if(i===answered)cls+=" wrong"}
   return '<button class="'+cls+'" '+(answered!==undefined?"disabled":"")+' onclick="bdAnswer('+i+')"><span class="ltr">'+"ABCD"[i]+'</span><span>'+bdEsc(op)+'</span></button>';
  }).join("");
- p.innerHTML='<div class="infobox"><strong>'+bdEsc(bdBoardLabel())+' • Class '+BD.cls+bdStreamLabel()+' • '+BD_SUBJ[BD.subj].icon+' '+BD_SUBJ[BD.subj].name+'</strong>'
-  +'<br><span class="notice">'+(BD.board==="cbse"?"CBSE pattern: concept ko nayi situation me lagana seekho — sirf ratta nahi chalega."
-    :BD.board==="icse"?"ICSE pattern: concept ki gehrai samjho, jawab me wajah (reason) zaroor likho."
-    :"State Board pattern: book ke chapter ke core sawal — paribhasha aur steps saaf yaad rakho.")
-  +' Chapter chuno aur sawal lagao.</span></div>'
-  +'<div class="bd-chaps" role="group" aria-label="Chapter chuno">'+chaps.map(function(c,i){
+ var pHi=bdHiMode();
+ p.innerHTML='<div class="infobox"><strong>'+bdEsc(bdBoardLabel())+' • '+(pHi?"कक्षा ":"Class ")+BD.cls+bdStreamLabel()+' • '+BD_SUBJ[BD.subj].icon+' '+(pHi?(BD_SUBJ[BD.subj].nameHi||BD_SUBJ[BD.subj].name):BD_SUBJ[BD.subj].name)+'</strong>'
+  +'<br><span class="notice">'+(pHi
+    ?(BD.board==="cbse"?"सीबीएसई पैटर्न: अवधारणा को नई स्थिति में लगाना सीखो — सिर्फ़ रटने से नहीं चलेगा।"
+      :BD.board==="icse"?"आईसीएसई पैटर्न: अवधारणा की गहराई समझो, जवाब में कारण ज़रूर लिखो।"
+      :"राज्य बोर्ड पैटर्न: किताब के अध्याय के मुख्य सवाल — परिभाषा और चरण साफ़ याद रखो।")
+    :(BD.board==="cbse"?"CBSE pattern: learn to apply concepts in new situations — rote learning alone will not work."
+      :BD.board==="icse"?"ICSE pattern: understand concepts deeply, and always write the reason in your answer."
+      :"State Board pattern: core questions from the book chapters — remember definitions and steps clearly."))
+  +(pHi?' अध्याय चुनो और सवाल लगाओ।':' Choose a chapter and start answering.')+'</span></div>'
+  +'<div class="bd-chaps" role="group" aria-label="'+(pHi?"अध्याय चुनो":"Choose a chapter")+'">'+chaps.map(function(c,i){
      return '<button class="bd-chap'+(i===BD.chap?" on":"")+'" onclick="bdSetChap('+i+')">'+(i+1)+'. '+bdEsc(c[0])+'</button>';
     }).join("")+'</div>'
-  +'<div class="qmeta"><span class="pill">Sawal '+(BD.pIdx+1)+' / '+qs.length+'</span>'
+  +'<div class="qmeta"><span class="pill">'+(pHi?"सवाल ":"Question ")+(BD.pIdx+1)+' / '+qs.length+'</span>'
   +'<span class="pill">'+bdEsc(ch[0])+'</span>'
-  +'<span class="pill">Score: '+BD.pScore+' / '+BD.pAtt+'</span></div>'
+  +'<span class="pill">'+(pHi?"स्कोर: ":"Score: ")+BD.pScore+' / '+BD.pAtt+'</span></div>'
   +'<div class="progress"><i style="width:'+Math.round(BD.pIdx/qs.length*100)+'%"></i></div>'
   +'<h3 style="margin:14px 0 6px;font-size:18px;line-height:1.5">'+bdEsc(q.q)+'</h3>'
   +opts
   +(answered!==undefined
-     ?'<div class="explain show"><strong>'+(answered===q.a?"Sahi jawab! +10 coins":"Galat — sahi jawab: "+"ABCD"[q.a])+'</strong><br>'
+     ?'<div class="explain show"><strong>'+(answered===q.a?(pHi?"सही जवाब! +10 सिक्के":"Correct answer! +10 coins"):(pHi?"गलत — सही जवाब: ":"Wrong — the correct answer is ")+"ABCD"[q.a])+'</strong><br>'
        +bdEsc(q.e)+'<div class="hi">'+bdEsc(q.h)+'</div></div>'
        +'<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px">'
        +(BD.pIdx<qs.length-1
-          ?'<button class="btn btn-blue" onclick="bdNextQ()">Agla sawal →</button>'
+          ?'<button class="btn btn-blue" onclick="bdNextQ()">'+(pHi?"अगला सवाल →":"Next question →")+'</button>'
           :BD.chap<chaps.length-1
-            ?'<button class="btn btn-blue" onclick="bdSetChap('+(BD.chap+1)+')">Agla chapter: '+bdEsc(chaps[BD.chap+1][0])+' →</button>'
-            :'<button class="btn btn-blue" onclick="bdSetMode(\'mock\')">Subject pura! Ab Board Mock try karo →</button>')
-       +'<button class="btn btn-soft" onclick="bdSetMode(\'notes\')">Is chapter ke notes dekho</button></div>'
+            ?'<button class="btn btn-blue" onclick="bdSetChap('+(BD.chap+1)+')">'+(pHi?"अगला अध्याय: ":"Next chapter: ")+bdEsc(chaps[BD.chap+1][0])+' →</button>'
+            :'<button class="btn btn-blue" onclick="bdSetMode(\'mock\')">'+(pHi?"विषय पूरा! अब बोर्ड मॉक आज़माओ →":"Subject complete! Now try the Board Mock →")+'</button>')
+       +'<button class="btn btn-soft" onclick="bdSetMode(\'notes\')">'+(pHi?"इस अध्याय के नोट्स देखो":"See this chapter's notes")+'</button></div>'
      :"");
 }
 function bdSetChap(i){if(bqPaperGuard())return;BD.chap=i;BD.pIdx=0;bdRenderPanel()}
@@ -17787,6 +17827,395 @@ if(window.renderHomeDash&&!window.renderHomeDash._sprintWrapped){
 }
 mountCard();
 renderCard();
+})();
+</script>
+
+<script>
+/* ===== Board choose karte hi board + class =====
+   Board 8-12 dabate hi pehle board (CBSE / ICSE / State Board),
+   State Board hai to apna state, phir class. Home par board+class
+   dikhta hai aur wahi se badalna asaan hai. EN me full English,
+   Hindi me full Devanagari. Sab FREE — koi lock nahi.
+   Chunaav isi session me rehta hai; account hai to account me bhi
+   save hota hai, bilkul goal ki tarah. Board section ke board/
+   state/class selector bhi isi chunaav se jude hain. */
+(function(){
+ var KEY="exampilot_board_v1";
+ var STATES=[
+  ["Bihar","बिहार"],["Uttar Pradesh","उत्तर प्रदेश","UP"],["Madhya Pradesh","मध्य प्रदेश","MP"],
+  ["Rajasthan","राजस्थान"],["Maharashtra","महाराष्ट्र"],["West Bengal","पश्चिम बंगाल"],
+  ["Delhi","दिल्ली"],["Jharkhand","झारखंड"],["Chhattisgarh","छत्तीसगढ़"],["Uttarakhand","उत्तराखंड"],
+  ["Haryana","हरियाणा"],["Punjab","पंजाब"],["Gujarat","गुजरात"],["Karnataka","कर्नाटक"],
+  ["Tamil Nadu","तमिलनाडु"],["Kerala","केरल"],["Andhra Pradesh","आंध्र प्रदेश"],["Telangana","तेलंगाना"],
+  ["Odisha","ओडिशा"],["Assam","असम"],["Jammu & Kashmir","जम्मू-कश्मीर","J&K"],["Other State","अन्य राज्य"]
+ ];
+ var BOARDS=[
+  {k:"cbse",en:"CBSE",hi:"सीबीएसई",subEn:"Central Board",subHi:"केंद्रीय बोर्ड"},
+  {k:"icse",en:"ICSE",hi:"आईसीएसई",subEn:"ICSE / ISC",subHi:"आईसीएसई / आईएससी"},
+  {k:"state",en:"State Board",hi:"राज्य बोर्ड",subEn:"Bihar, UP, Rajasthan and more",subHi:"बिहार, उत्तर प्रदेश, राजस्थान और अन्य"}
+ ];
+ function hi(){return typeof state!=="undefined"&&state.lang==="hi"}
+ function L(en,hin){return hi()?hin:en}
+ function stateRow(en){for(var i=0;i<STATES.length;i++)if(STATES[i][0]===en)return STATES[i];return null}
+ function stateLabel(en){var r=stateRow(en);if(!r)return en||"";return hi()?r[1]:(r[0]+(r[2]?" ("+r[2]+")":""))}
+ window.bdStateHi=function(en){var r=stateRow(en);return r?r[1]:en};
+ function boardLabel(sel){
+  if(!sel)return "";
+  if(sel.board==="cbse")return L("CBSE","सीबीएसई");
+  if(sel.board==="icse")return L("ICSE","आईसीएसई");
+  return hi()?(stateLabel(sel.state)+" बोर्ड"):(sel.state+" Board");
+ }
+ function fullLabel(sel){return boardLabel(sel)+" • "+L("Class "+sel.cls,"कक्षा "+sel.cls)}
+ function valid(sel){
+  return !!sel&&(sel.board==="cbse"||sel.board==="icse"||sel.board==="state")
+   &&(sel.board!=="state"||!!stateRow(sel.state))
+   &&[8,9,10,11,12].indexOf(+sel.cls)>-1;
+ }
+ function clean(sel){return valid(sel)?{board:sel.board,state:sel.board==="state"?sel.state:null,cls:+sel.cls}:null}
+ function load(){
+  try{var s=clean(JSON.parse(sessionStorage.getItem(KEY)||"null"));if(s)return s}catch(e){}
+  try{
+   if(typeof currentUser!=="undefined"&&currentUser&&typeof authLoadUsers==="function"){
+    var users=authLoadUsers(),u=users[String(currentUser.email||"").toLowerCase()];
+    if(u)return clean(u.boardPick);
+   }
+  }catch(e){}
+  return null;
+ }
+ var saved=load(), F=null, completing=false, homeChipBoard=false;
+ function persistAccount(){
+  if(!saved||typeof currentUser==="undefined"||!currentUser)return;
+  currentUser.boardPick=saved;
+  try{
+   var users=authLoadUsers(),key=String(currentUser.email||"").toLowerCase();
+   if(users[key]){users[key].boardPick=saved;authSaveUsers(users)}
+  }catch(e){}
+ }
+ function applyBD(sel){
+  if(typeof BD==="undefined")return;
+  BD.board=sel.board;
+  if(sel.board==="state")BD.state=sel.state;
+  if(BD.cls!==sel.cls){BD.cls=sel.cls;BD.chap=0;BD.pIdx=0;BD.pDone={}}
+  var ss=$("bdStateSel");if(ss)ss.value=BD.state;
+  if(typeof bdRender==="function")try{bdRender()}catch(e){}
+ }
+ function save(sel,fromBD){
+  saved=clean(sel);if(!saved)return;
+  try{sessionStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}
+  persistAccount();
+  if(!fromBD)applyBD(saved);
+ }
+ function syncStateSelect(){
+  var ss=$("bdStateSel");if(!ss)return;
+  var cur=(typeof BD!=="undefined"&&BD.state)||ss.value||"Bihar";
+  ss.innerHTML="";
+  STATES.forEach(function(r){
+   var o=document.createElement("option");o.value=r[0];o.textContent=stateLabel(r[0]);ss.appendChild(o);
+  });
+  ss.value=stateRow(cur)?cur:"Bihar";
+ }
+ /* ---- picker UI (gate / home / register teeno jagah ek hi) ---- */
+ function chip(label,sub,on,fn){
+  var b=document.createElement("button");b.type="button";
+  b.className="bp-chip"+(on?" on":"");b.setAttribute("aria-pressed",on?"true":"false");
+  b.innerHTML="<b>"+escHtml(label)+"</b>"+(sub?"<small>"+escHtml(sub)+"</small>":"");
+  b.onclick=fn;return b;
+ }
+ function buildFlow(container){
+  container.innerHTML="";
+  var box=document.createElement("div");box.className="bp-box";
+  box.setAttribute("role","group");
+  var total=F.board==="state"?3:2;
+  var num=F.step==="board"?1:(F.step==="state"?2:total);
+  var step=document.createElement("div");step.className="bp-step";
+  step.textContent=L("Step "+num+" of "+total,"चरण "+num+" / "+total);
+  var h=document.createElement("h3");h.tabIndex=-1;
+  var sub=document.createElement("p");sub.className="bp-sub";
+  box.appendChild(step);box.appendChild(h);box.appendChild(sub);
+  if(F.step==="board"){
+   h.textContent=L("Which board are you in?","तुम किस बोर्ड में हो?");
+   sub.textContent=L("Board is state-wise too — choose yours first, then your class. Free for every board, and you can change it anytime.",
+                     "बोर्ड राज्य के हिसाब से भी होता है — पहले अपना बोर्ड चुनो, फिर कक्षा। हर बोर्ड के लिए मुफ़्त है, कभी भी बदल सकते हो।");
+   var g=document.createElement("div");g.className="bp-grid";
+   BOARDS.forEach(function(bd){
+    g.appendChild(chip(hi()?bd.hi:bd.en,hi()?bd.subHi:bd.subEn,F.board===bd.k,function(){
+     F.board=bd.k;
+     if(bd.k==="state"){F.step="state"}else{F.state=null;F.step="class"}
+     rerenderFlow();
+    }));
+   });
+   box.appendChild(g);
+  }else if(F.step==="state"){
+   h.textContent=L("Choose your state board","अपना राज्य बोर्ड चुनो");
+   sub.textContent=L("Tap your state — your Home will be set for that board.",
+                     "अपना राज्य दबाओ — तुम्हारा होम उसी बोर्ड के लिए तैयार हो जाएगा।");
+   var sg=document.createElement("div");sg.className="bp-states";
+   STATES.forEach(function(r){
+    sg.appendChild(chip(stateLabel(r[0]),"",F.state===r[0],function(){
+     F.state=r[0];F.step="class";rerenderFlow();
+    }));
+   });
+   box.appendChild(sg);
+  }else{
+   h.textContent=L("Which class are you in?","तुम किस कक्षा में हो?");
+   sub.textContent=boardLabel(F)+" — "+L("now tap your class and start. Everything is free.",
+                                          "अब अपनी कक्षा दबाओ और शुरू करो। सब कुछ मुफ़्त है।");
+   var cg=document.createElement("div");cg.className="bp-classes";
+   [8,9,10,11,12].forEach(function(c){
+    var note=(c===10||c===12)?L("Board year","बोर्ड वर्ष")
+      :(c===11?L("Streams start","स्ट्रीम शुरू"):L("Foundation","नींव"));
+    cg.appendChild(chip(L("Class "+c,"कक्षा "+c),note,F.cls===c,function(){
+     F.cls=c;completeFlow();
+    }));
+   });
+   box.appendChild(cg);
+  }
+  var back=document.createElement("button");back.type="button";back.className="bp-back";
+  back.textContent=F.step!=="board"?L("← Back","← पीछे")
+    :(F.surface==="gate"?L("← All exams","← सारी परीक्षाएँ"):L("← Close","← बंद करो"));
+  back.onclick=function(){
+   if(F.step==="state"){F.step="board";rerenderFlow()}
+   else if(F.step==="class"){F.step=F.board==="state"?"state":"board";rerenderFlow()}
+   else cancelFlow();
+  };
+  box.appendChild(back);
+  container.appendChild(box);
+  h.focus({preventScroll:true});
+ }
+ function rerenderFlow(){
+  if(!F)return;
+  if(F.surface==="gate")renderGate();
+  else if(F.surface==="register")renderRegister();
+  else if(window.renderHomePath)renderHomePath();
+ }
+ function startFlow(surface){
+  var d=saved||{};
+  F={surface:surface,step:"board",board:d.board||null,state:d.state||null,cls:d.cls||null};
+  rerenderFlow();
+  var el=surface==="gate"?$("gateBoardPick")
+        :(surface==="register"?$("rgBoardPick"):$("homeGoalBox"));
+  if(el)setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"center"})},60);
+ }
+ function cancelFlow(){
+  var surface=F?F.surface:null;F=null;
+  if(surface==="gate")renderGate();
+  else if(surface==="register")renderRegister();
+  else if(window.renderHomePath)renderHomePath();
+ }
+ function completeFlow(){
+  var surface=F.surface;
+  var sel={board:F.board,state:F.state,cls:F.cls};
+  F=null;completing=true;
+  save(sel);
+  var msg=L("Done — your Home is set for "+fullLabel(saved)+". Everything is free.",
+            "हो गया — तुम्हारा होम "+fullLabel(saved)+" के लिए तैयार है। सब कुछ मुफ़्त है।");
+  if(surface==="gate"){
+   var selEl=$("rgExam");if(selEl)selEl.value="board";
+   try{sessionStorage.setItem("exampilot_goal_v1","board");
+       sessionStorage.setItem("exampilot_guest_v1","1")}catch(e){}
+   if(typeof gateSyncGoal==="function")gateSyncGoal("board");
+   if(typeof currentUser!=="undefined"&&currentUser&&typeof setGoal==="function")setGoal("board",true);
+   renderGate();renderRegister();
+   enterApp();toast(msg);
+  }else if(surface==="register"){
+   renderRegister();toast(msg);
+  }else{
+   if(typeof setGoal==="function")setGoal("board",true);
+   if(window.renderHomePath)renderHomePath();
+   toast(msg);
+  }
+  completing=false;
+ }
+ function renderGate(){
+  var c=$("gateBoardPick");if(!c)return;
+  if(F&&F.surface==="gate"){c.hidden=false;buildFlow(c)}
+  else{c.hidden=true;c.innerHTML=""}
+ }
+ function renderRegister(){
+  var c=$("rgBoardPick");if(!c)return;
+  var selEl=$("rgExam");
+  if(!selEl||selEl.value!=="board"){
+   if(F&&F.surface==="register")F=null;
+   c.hidden=true;c.innerHTML="";return;
+  }
+  c.hidden=false;
+  if(F&&F.surface==="register"){buildFlow(c);return}
+  c.innerHTML="";
+  if(saved){
+   var sum=document.createElement("div");sum.className="bp-summary";
+   var p=document.createElement("p");
+   p.textContent="✓ "+fullLabel(saved);
+   var ch=document.createElement("button");ch.type="button";ch.className="bp-change";
+   ch.textContent=L("Change","बदलो");
+   ch.setAttribute("aria-label",L("Change your board and class","अपना बोर्ड और कक्षा बदलो"));
+   ch.onclick=function(){startFlow("register")};
+   sum.appendChild(p);sum.appendChild(ch);c.appendChild(sum);
+  }else{
+   var pr=document.createElement("div");pr.className="bp-prompt";
+   var pp=document.createElement("p");
+   pp.textContent=L("Which board and class are you in? Choose first — CBSE, ICSE or your state board.",
+                    "तुम किस बोर्ड और कक्षा में हो? पहले चुनो — सीबीएसई, आईसीएसई या तुम्हारा राज्य बोर्ड।");
+   var btn=document.createElement("button");btn.type="button";btn.className="bp-change";
+   btn.style.marginLeft="0";
+   btn.textContent=L("Choose board and class","बोर्ड और कक्षा चुनो");
+   btn.onclick=function(){startFlow("register")};
+   pr.appendChild(pp);pr.appendChild(btn);c.appendChild(pr);
+  }
+ }
+ /* ---- Home par board+class dikhe, badalna asaan ---- */
+ function decorateHome(){
+  if(typeof getGoal!=="function"||getGoal()!=="board")return;
+  var box=$("homeGoalBox");if(!box)return;
+  var wrap=box.querySelector(".goal-box");if(!wrap)return;
+  if(F&&F.surface==="home"){
+   var c=document.createElement("div");c.className="bp-wrap";c.setAttribute("data-no-lang","");
+   wrap.appendChild(c);buildFlow(c);return;
+  }
+  if(saved){
+   var ph=$("homePurpose");
+   if(ph){ph.setAttribute("data-no-lang","");
+    ph.textContent=L(fullLabel(saved)+" practice, every day.",
+                     fullLabel(saved)+" की प्रैक्टिस, रोज़।");}
+   var ps=$("homePurposeSub");
+   if(ps){ps.setAttribute("data-no-lang","");
+    ps.textContent=L("Your "+boardLabel(saved)+" chapters, question bank, subject paper and revision — all in one place.",
+                     boardLabel(saved)+" के अध्याय, प्रश्न बैंक, विषय पेपर और रिवीज़न — सब एक ही जगह।");}
+   var bar=wrap.querySelector(".goal-bar");
+   if(bar){
+    var txt=bar.querySelector("p");
+    if(txt){txt.setAttribute("data-no-lang","");
+     txt.innerHTML=escHtml(L("Your exam: ","तुम्हारी परीक्षा: "))
+       +"<b>"+escHtml(fullLabel(saved))+"</b>";}
+    var ch=document.createElement("button");ch.type="button";ch.className="goal-change";
+    ch.textContent=L("Board / Class","बोर्ड / कक्षा");
+    ch.setAttribute("aria-label",L("Change your board and class","अपना बोर्ड और कक्षा बदलो"));
+    ch.onclick=function(){startFlow("home")};
+    bar.appendChild(ch);
+   }else{
+    var sum=document.createElement("div");sum.className="bp-summary";
+    var p=document.createElement("p");p.textContent="✓ "+fullLabel(saved);
+    var ch2=document.createElement("button");ch2.type="button";ch2.className="bp-change";
+    ch2.textContent=L("Change board / class","बोर्ड / कक्षा बदलो");
+    ch2.onclick=function(){startFlow("home")};
+    sum.appendChild(p);sum.appendChild(ch2);wrap.appendChild(sum);
+   }
+  }else{
+   var pr=document.createElement("div");pr.className="bp-prompt";
+   var pp=document.createElement("p");
+   pp.textContent=L("One more thing — which board and class are you in? CBSE, ICSE, or your state board?",
+                    "एक बात और — तुम किस बोर्ड और कक्षा में हो? सीबीएसई, आईसीएसई, या तुम्हारा राज्य बोर्ड?");
+   var btn=document.createElement("button");btn.type="button";btn.className="bp-change";
+   btn.style.marginLeft="0";
+   btn.textContent=L("Choose board and class","बोर्ड और कक्षा चुनो");
+   btn.onclick=function(){startFlow("home")};
+   pr.appendChild(pp);pr.appendChild(btn);wrap.appendChild(pr);
+  }
+ }
+ /* ---- purane raaston se jodo ---- */
+ if(typeof gatePickGoal==="function"&&!gatePickGoal._bpWrapped){
+  var _gatePick=gatePickGoal;
+  gatePickGoal=function(v,btn){
+   if(v!=="board"){
+    if(F&&F.surface==="gate")F=null;
+    renderGate();_gatePick(v,btn);return;
+   }
+   var selEl=$("rgExam");if(selEl)selEl.value="board";
+   if(typeof gateSyncGoal==="function")gateSyncGoal("board");
+   startFlow("gate");renderRegister();
+  };
+  gatePickGoal._bpWrapped=true;
+ }
+ document.addEventListener("click",function(e){
+  var chipEl=e.target&&e.target.closest?e.target.closest(".goal-chip"):null;
+  if(chipEl&&chipEl.parentNode){
+   homeChipBoard=[].indexOf.call(chipEl.parentNode.children,chipEl)===0;
+  }
+ },true);
+ if(typeof setGoal==="function"&&!setGoal._bpWrapped){
+  var _setGoal=setGoal;
+  setGoal=function(v,quiet){
+   _setGoal(v,quiet);
+   var fromChip=homeChipBoard;homeChipBoard=false;
+   if(v==="board"&&!completing&&(fromChip||!saved))startFlow("home");
+  };
+  setGoal._bpWrapped=true;
+ }
+ if(typeof registerUser==="function"&&!registerUser._bpWrapped){
+  var _register=registerUser;
+  registerUser=function(ev){
+   var selEl=$("rgExam");
+   if(selEl&&selEl.value==="board"&&!saved){
+    if(ev&&ev.preventDefault)ev.preventDefault();
+    if(!(F&&F.surface==="register"))startFlow("register");else renderRegister();
+    if(typeof authErr==="function")authErr(L(
+     "Please choose your board and class first — it takes two taps.",
+     "पहले अपना बोर्ड और कक्षा चुनो — बस दो टैप लगेंगे।"));
+    return false;
+   }
+   return _register(ev);
+  };
+  registerUser._bpWrapped=true;
+ }
+ var rgSel=$("rgExam");
+ if(rgSel)rgSel.addEventListener("change",function(){
+  if(rgSel.value==="board"&&!saved)startFlow("register");
+  else renderRegister();
+ });
+ function syncFromBD(){
+  if(typeof BD==="undefined")return;
+  var sel=clean({board:BD.board,state:BD.state,cls:BD.cls});
+  if(!sel)return;
+  if(saved&&saved.board===sel.board&&saved.state===sel.state&&saved.cls===sel.cls)return;
+  save(sel,true);
+  if(F&&F.surface==="home")F=null;
+  renderRegister();
+  if(window.renderHomePath)renderHomePath();
+ }
+ ["bdSetBoard","bdSetState","bdSetClass"].forEach(function(name){
+  if(typeof window[name]==="function"&&!window[name]._bpWrapped){
+   var orig=window[name];
+   window[name]=function(a){orig(a);syncFromBD()};
+   window[name]._bpWrapped=true;
+  }
+ });
+ if(typeof enterApp==="function"&&!enterApp._bpWrapped){
+  var _enter=enterApp;
+  enterApp=function(keepView){_enter(keepView);persistAccount()};
+  enterApp._bpWrapped=true;
+ }
+ if(typeof setSession==="function"&&!setSession._bpWrapped){
+  var _setSession=setSession;
+  setSession=function(u){_setSession(u);saved=load();if(saved)applyBD(saved);renderRegister()};
+  setSession._bpWrapped=true;
+ }
+ if(typeof logoutUser==="function"&&!logoutUser._bpWrapped){
+  var _logout=logoutUser;
+  logoutUser=function(){
+   _logout();
+   try{sessionStorage.removeItem(KEY)}catch(e){}
+   saved=null;F=null;renderGate();renderRegister();
+  };
+  logoutUser._bpWrapped=true;
+ }
+ if(window.renderHomePath&&!window.renderHomePath._bpWrapped){
+  var _rhp=window.renderHomePath;
+  window.renderHomePath=function(){_rhp();decorateHome()};
+  window.renderHomePath._bpWrapped=true;
+ }
+ if(typeof setLang==="function"&&!setLang._bpWrapped){
+  var _setLang=setLang;
+  setLang=function(l){
+   _setLang(l);
+   syncStateSelect();renderGate();renderRegister();
+   if(window.renderHomePath)renderHomePath();
+  };
+  setLang._bpWrapped=true;
+ }
+ /* ---- shuruaat: purana chunaav hai to Board section bhi wahi khule ---- */
+ syncStateSelect();
+ if(saved)applyBD(saved);
+ renderRegister();
+ if(window.renderHomePath)renderHomePath();
 })();
 </script>
 
