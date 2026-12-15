@@ -707,7 +707,7 @@ section.prem-locked>*:not(.sec-head):not(.prem-lockcard){display:none!important}
 .prem-cover{position:absolute;inset:0;border-radius:var(--r);background:linear-gradient(135deg,var(--surface2),var(--surface));border:1.5px solid var(--gold);display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;text-align:center;padding:14px;z-index:3}
 .prem-cover b{font-family:"Sora";font-size:16px;color:var(--ink)}
 .prem-cover span{font-size:13px;font-weight:700;color:var(--muted);line-height:1.5;max-width:420px}
-#bmBtn.prem-entry::after{content:" ⭐ Premium";font-size:11px;font-weight:800;color:#b96a00}
+#bmBtn.prem-entry::after{content:" FREE";font-size:11px;font-weight:800;color:#b96a00}
 html[data-theme="dark"] #bmBtn.prem-entry::after{color:#ffb020}
 #liteHeroBtn.prem-entry::after{content:"";font-size:11px}
 .hubtabs button .prem-tag{margin-left:5px}
@@ -1920,6 +1920,7 @@ footer{font-size:13.5px}
 <div><h2 id="homeGreet">Hello, <span>Friend</span></h2><p id="homeSub">Aaj ki padhai shuru karein?</p><p class="home-motiv" id="homeMotiv">Aaj bas 10 sawal kar lo, shuruaat wahi se hoti hai.</p><button class="home-countdown hidden" id="homeCountdown" onclick="go('countdown')" aria-label="View exam countdown"></button></div>
 <div class="home-avatar" id="homeAvatar" aria-hidden="true">🎓</div>
 </div>
+<div class="freebanner" style="margin:12px 0" data-en-html="<strong>Abhi sab kuch FREE hai — launch offer.</strong> Jo feature chahiye kholo, koi lock nahi hai aur paisa bhi nahi lagega. Premium baad me aayega, pehle saaf bata dunga." data-hi-html="<strong>अभी सब कुछ FREE है — launch offer।</strong> जो feature चाहिए खोलो, कोई lock नहीं है और पैसा भी नहीं लगेगा। Premium बाद में आएगा, पहले साफ़ बता दूँगा।"><strong>Abhi sab kuch FREE hai — launch offer.</strong> Jo feature chahiye kholo, koi lock nahi hai aur paisa bhi nahi lagega. Premium baad me aayega, pehle saaf bata dunga.</div>
 <div class="home-stats" aria-label="Today’s progress">
 <button class="home-stat" onclick="go('daily')" aria-label="Daily goal — open Daily Quiz"><span class="goal-ring" aria-hidden="true"><svg viewBox="0 0 46 46"><circle class="gr-bg" cx="23" cy="23" r="19"></circle><circle class="gr-fg" id="homeGoalRing" cx="23" cy="23" r="19"></circle></svg><span id="homeGoalRingTxt">0</span></span><span class="hs-txt"><b id="homeGoal">0 / 10</b><small id="homeGoalSub">Today’s goal</small><span class="home-goalbar"><i id="homeGoalBar"></i></span></span></button>
 <button class="home-stat" onclick="go('daily')" aria-label="Streak — open Daily Quiz"><span class="he">🔥</span><span class="hs-txt"><b id="homeStreak">Day 1</b><small id="homeStreakSub">Streak</small></span></button>
@@ -1952,7 +1953,7 @@ footer{font-size:13.5px}
 <details class="home-more">
 <summary><span data-en="More" data-hi="और देखो">More</span><small data-en="Interview, Doubt, Notes and more" data-hi="Interview, Doubt, Notes और बाकी सब">Interview, Doubt, Notes and more</small></summary>
 <div class="home-more-in">
-<button class="iv-banner" onclick="go('interview')" aria-label="Mock Interview — start the free short mock"><span class="mic">🎤</span><span class="grow"><b>Mock Interview</b><small data-en="Practice karo, score bhi milega. Free me 3 sawal ka chhota mock." data-hi="Practice करो, score भी मिलेगा। मुफ़्त में 3 सवाल का छोटा mock।">Practice karo, score bhi milega. Free me 3 sawal ka chhota mock.</small></span><span class="go" data-en="Start →" data-hi="शुरू करो →">Start →</span></button>
+<button class="iv-banner" onclick="go('interview')" aria-label="Mock Interview — start the free short mock"><span class="mic">🎤</span><span class="grow"><b>Mock Interview</b><small data-en="Practice karo, score bhi milega. 3 sawal ka chhota mock, aur 8 sawal wala full mock bhi abhi FREE hai." data-hi="Practice करो, score भी मिलेगा। 3 सवाल का छोटा mock, और 8 सवाल वाला full mock भी अभी FREE है।">Practice karo, score bhi milega. 3 sawal ka chhota mock, aur 8 sawal wala full mock bhi abhi FREE hai.</small></span><span class="go" data-en="Start →" data-hi="शुरू करो →">Start →</span></button>
 <div class="home-more-links">
 <button onclick="go('doubt')" data-en="Doubt Solver" data-hi="Doubt Solver">Doubt Solver</button>
 <button onclick="go('noteslib')" data-en="Notes" data-hi="नोट्स">Notes</button>
@@ -1970,14 +1971,15 @@ footer{font-size:13.5px}
 <h1>ExamPilot <span>AI</span></h1>
 <p class="tagline" id="tTagline">Roz thodi practice — bas yahi kaam aayegi.</p>
 <p class="hero-hindi" data-en="Padhai, practice aur revision — sab yahin mil jayega." data-hi="पढ़ाई, प्रैक्टिस और रिवीज़न — सब यहीं मिल जाएगा।">Padhai, practice aur revision — sab yahin mil jayega.</p>
-<p class="sub" id="tHeroSub">Main bhi student hoon, isliye ye apne jaise students ke liye banaya hai. Board, SSC, Railway, State Govt, NEET, JEE — practice, mock aur revision yahin hai. Daily Quiz, 100 vocab words aur pehla mock free hai.</p>
+<div class="freebanner" style="margin:12px 0" data-en-html="<strong>Abhi sab kuch FREE hai — launch offer.</strong> Jo feature chahiye kholo, koi lock nahi hai aur paisa bhi nahi lagega. Premium baad me aayega, pehle saaf bata dunga." data-hi-html="<strong>अभी सब कुछ FREE है — launch offer।</strong> जो feature चाहिए खोलो, कोई lock नहीं है और पैसा भी नहीं लगेगा। Premium बाद में आएगा, पहले साफ़ बता दूँगा।"><strong>Abhi sab kuch FREE hai — launch offer.</strong> Jo feature chahiye kholo, koi lock nahi hai aur paisa bhi nahi lagega. Premium baad me aayega, pehle saaf bata dunga.</div>
+<p class="sub" id="tHeroSub">Main bhi student hoon, isliye ye apne jaise students ke liye banaya hai. Board, SSC, Railway, State Govt, NEET, JEE — practice, mock aur revision yahin hai. Abhi launch offer me sab kuch FREE hai — mock, notes, plan, sab khula hai.</p>
 <div class="chips"><span class="chip">Hindi + English</span><span class="chip" data-en="Saare state" data-hi="सारे state">Saare state</span><span class="chip">Sawal khud banaye hain</span><span class="chip">Daily Free Quiz</span><span class="chip">Daily 100 Vocab</span><span class="chip" data-en="Slow phone par bhi chalega" data-hi="धीमे फ़ोन पर भी चलेगा">Slow phone par bhi chalega</span></div>
-<div class="cta-row"><button class="btn btn-primary" id="tCta2" onclick="go('practice')">▶️ Practice shuru karo</button><button class="btn btn-ghost" id="tCta1" onclick="go('daily')">Aaj ka free quiz (10 sawal)</button><button class="btn btn-outline-light" onclick="go('categories')" data-en="Sab kuch dekho" data-hi="सब कुछ देखो">Sab kuch dekho</button><button class="btn btn-wa" onclick="shareApp('whatsapp')" data-en="Dosto ko bhejo" data-hi="दोस्तों को भेजो">Dosto ko bhejo</button><button class="btn btn-primary" id="heroPremBtn" onclick="openPremium()">Premium — ₹99/month</button><button class="btn btn-ghost" id="heroAuthBtn" onclick="openAuth('register')">Login / naya account banao</button></div><div class="hero-greet" id="heroGreet" aria-live="polite"></div>
+<div class="cta-row"><button class="btn btn-primary" id="tCta2" onclick="go('practice')">▶️ Practice shuru karo</button><button class="btn btn-ghost" id="tCta1" onclick="go('daily')">Aaj ka free quiz (10 sawal)</button><button class="btn btn-outline-light" onclick="go('categories')" data-en="Sab kuch dekho" data-hi="सब कुछ देखो">Sab kuch dekho</button><button class="btn btn-wa" onclick="shareApp('whatsapp')" data-en="Dosto ko bhejo" data-hi="दोस्तों को भेजो">Dosto ko bhejo</button><button class="btn btn-primary" id="heroPremBtn" onclick="go('premium')">Sab kuch FREE hai — dekho</button><button class="btn btn-ghost" id="heroAuthBtn" onclick="openAuth('register')">Login / naya account banao</button></div><div class="hero-greet" id="heroGreet" aria-live="polite"></div>
 <div class="hero-proof" aria-label="ExamPilot me kya-kya hai">
 <div><b>9</b><span data-en="Board 8–12, SSC, Railway, NEET, JEE sab hai" data-hi="बोर्ड 8–12, SSC, रेलवे, NEET, JEE सब है">Board 8–12, SSC, Railway, NEET, JEE sab hai</span></div>
 <div><b>230+</b><span data-en="sawal hain, purane pattern jaise bhi" data-hi="सवाल हैं, पुराने पैटर्न जैसे भी">sawal hain, purane pattern jaise bhi</span></div>
 <div><b data-en="100 / day" data-hi="100 / दिन">100 / day</b><span data-en="roz ke words, phir 150 sawal ka mock" data-hi="रोज़ के words, फिर 150 सवाल का मॉक">roz ke words, phir 150 sawal ka mock</span></div>
-<div><b>₹0</b><span data-en="shuruaat free hai, paisa nahi lagega" data-hi="शुरुआत मुफ़्त है, पैसा नहीं लगेगा">shuruaat free hai, paisa nahi lagega</span></div>
+<div><b>₹0</b><span data-en="abhi sab kuch FREE hai, paisa nahi lagega" data-hi="अभी सब कुछ FREE है, पैसा नहीं लगेगा">abhi sab kuch FREE hai, paisa nahi lagega</span></div>
 </div>
 <div class="trustrow"><span data-en="explanation Hindi + English me" data-hi="explanation हिंदी + English में">explanation Hindi + English me</span><span data-en="har state ke students ke liye" data-hi="हर state के छात्रों के लिए">har state ke students ke liye</span><span data-en="sawal copy nahi, khud banaye hain" data-hi="सवाल कॉपी नहीं, खुद बनाए हैं">sawal copy nahi, khud banaye hain</span><span data-en="selection ki jhoothi guarantee nahi" data-hi="selection की झूठी guarantee नहीं">selection ki jhoothi guarantee nahi</span></div>
 </div>
@@ -1987,14 +1989,14 @@ footer{font-size:13.5px}
 
 
 <section id="categories" aria-label="Yahan kya-kya hai">
-<div class="sec-head"><div><h2>Yahan kya-kya hai — 5 hisso me baanta hai</h2><p>Jo chahiye wahi kholo. Zyada tar cheezein free hain. Jinpar <span class="prem-tag" style="margin:0">Premium</span> likha hai wo Premium me khulti hain (₹99 mahina ya ₹699 saal — abhi payment demo hai, paisa nahi katega).</p></div></div>
+<div class="sec-head"><div><h2>Yahan kya-kya hai — 5 hisso me baanta hai</h2><p>Jo chahiye wahi kholo. <strong>Abhi sab kuch FREE hai — launch offer.</strong> Koi lock nahi hai, paisa bhi nahi lagega. Premium jald aa raha hai, par abhi sab khula hai.</p></div></div>
 <details class="fold"><summary>Poori list dekho</summary><div class="catjump"><a href="#cat-practice">Practice</a><a href="#cat-mock">Mock Tests</a><a href="#cat-study">Padhai ki cheezein</a><a href="#cat-daily">Roz ki aadat</a><a href="#cat-advanced">Kuch aur</a></div>
 <div class="catgrid">
 <div class="catcard" id="cat-practice"><h3>Practice</h3><p>Roz ke sawal, apne level ke hisaab se.</p><div class="catlinks"><button onclick="go('tracks')">9 exam</button><button onclick="go('practice')">Topic ke hisaab se sawal</button><button onclick="go('board')">Board Exam 8–12 (CBSE/State/ICSE)</button><button onclick="go('cuet')">CUET UG Practice</button><button onclick="go('qbank')">Question Bank</button><button onclick="go('adaptive')">Level ke hisaab se practice</button><button onclick="go('pyq')">Purane pattern jaise sawal</button><button onclick="go('statepacks')">Apne state ki taiyaari</button><button onclick="go('speed')">60 second challenge</button><button onclick="go('writing')">Likhne ki practice</button><button onclick="go('interview')">Mock Interview</button><button onclick="go('tools')">GD, JAM aur Resume</button></div></div>
 <div class="catcard" id="cat-mock"><h3>Mock Tests</h3><p>Timer aur negative marking ke saath, exam jaisa mahaul.</p><div class="catlinks"><button onclick="go('mock')">Mock Test</button><button onclick="go('pyqmock')">Purane pattern wala mock</button><button onclick="go('pyqpaper')">Purane pattern ke paper</button><button onclick="go('realtime')">Naya Paper Banao</button><button onclick="go('examhall')">Exam Hall jaisa Mock</button><button onclick="go('vocab','mock')">Vocab ka 150 sawal wala mock</button><button onclick="go('predictor')">Rank ka andaaza</button><button onclick="go('cutoff')">Cutoff aur safe score</button></div></div>
 <div class="catcard" id="cat-study"><h3>Padhai ki cheezein</h3><p>Notes, doubt aur revision — padhai ka saaman yahin hai.</p><div class="catlinks"><button onclick="go('studyhub')">Padhai wala hissa</button><button onclick="go('learn')">Learn — chhote lessons</button><button onclick="go('noteslib')">Notes</button><button onclick="go('doubt')">Doubt Solver</button><button onclick="go('tutor')">Tutor se poochho</button><button onclick="go('mistakes')">Galtiyon wali copy</button><button onclick="go('voice')">Voice Revision</button><button onclick="go('current')">Current Affairs</button><button onclick="go('sheet')">Ek page ki revision sheet</button><button onclick="go('extras')">Exam wale din ki list</button><button onclick="go('alerts')">Exam ki dates</button></div></div>
 <div class="catcard" id="cat-daily"><h3>Roz ki aadat</h3><p>Roz thoda-thoda padho, aadat khud ban jayegi.</p><div class="catlinks"><button onclick="go('daily')">Daily Free Quiz</button><button onclick="go('vocab')">Daily 100 Vocab</button><button onclick="go('dailycard')">Roz ka revision card</button><button onclick="go('challenge21')">21-Day Challenge</button><button onclick="go('start')">Mera plan</button><button onclick="go('planner')">Padhai ka timetable</button><button onclick="go('countdown')">Exam me kitne din bache</button><button onclick="go('tips')">Toppers ke Tips</button><button onclick="go('calm')">Thoda shaant ho jao</button></div></div>
-<div class="catcard" id="cat-advanced"><h3>Kuch aur</h3><p>Rank, coins aur ghar walo ke liye report wagera.</p><div class="catlinks"><button onclick="go('analytics')">Meri progress</button><button onclick="go('leaderboard')">Rank wali list</button><button onclick="go('rewards')">Coins aur badges</button><button onclick="go('parentreport')">Ghar walo ko progress dikhao</button><button onclick="go('lite')">Lite Mode & Offline pack</button><button onclick="go('community')">Dosto ke saath padhai</button><button onclick="go('referral')">Dosto ko bulao, Premium paao</button><button onclick="go('premium')">Premium</button><button onclick="go('install')">App install karo</button></div></div>
+<div class="catcard" id="cat-advanced"><h3>Kuch aur</h3><p>Rank, coins aur ghar walo ke liye report wagera.</p><div class="catlinks"><button onclick="go('analytics')">Meri progress</button><button onclick="go('leaderboard')">Rank wali list</button><button onclick="go('rewards')">Coins aur badges</button><button onclick="go('parentreport')">Ghar walo ko progress dikhao</button><button onclick="go('lite')">Lite Mode & Offline pack</button><button onclick="go('community')">Dosto ke saath padhai</button><button onclick="go('referral')">Dosto ko bulao, saath padho</button><button onclick="go('premium')">Premium</button><button onclick="go('install')">App install karo</button></div></div>
 </div></details>
 </section>
 
@@ -2025,7 +2027,7 @@ footer{font-size:13.5px}
 <div class="jstep"><span class="jn">3</span><div><b>Shaam — mock aur analysis</b><small>PYQ-Based Mock do, pattern report dekho, galtiyan revision list me.</small></div></div>
 <div class="jstep"><span class="jn">4</span><div><b>Raat — dost ko challenge</b><small>Score WhatsApp par bhejo, rank compare karo. Saath padhna = lambi race.</small></div></div>
 </div>
-<p class="notice" style="margin-top:12px">Upar wali kuch cheezein — Mera plan, Galtiyon wali copy, Voice Revision, Exam Hall, Level ke hisaab se practice, 21-Day Challenge, Lite Mode, State Packs, Ghar walo ki report, coins/level/badges — <strong>Premium</strong> me hain. Daily Quiz, Daily Vocab, 9 tracks practice aur PYQ-Based Mock bilkul free rahenge. <button class="btn btn-soft" style="padding:6px 12px;min-height:38px" onclick="go('premium')">Free vs Premium dekho →</button></p><p class="notice" style="margin-top:12px">Ye routine sirf example hai, kisi student ki kahani nahi bana raha. Aur haan — Daily Vocab wala 100 + 150 wala tareeka ek student ne hi suggest kiya tha, wahi laga diya.</p>
+<p class="notice" style="margin-top:12px">Upar wali saari cheezein — Mera plan, Galtiyon wali copy, Voice Revision, Exam Hall, Level ke hisaab se practice, 21-Day Challenge, Lite Mode, State Packs, Ghar walo ki report, coins/level/badges — <strong>abhi sab FREE hain, launch offer hai.</strong> Koi lock nahi hai. <button class="btn btn-soft" style="padding:6px 12px;min-height:38px" onclick="go('premium')">Premium kab aayega, dekho →</button></p><p class="notice" style="margin-top:12px">Ye routine sirf example hai, kisi student ki kahani nahi bana raha. Aur haan — Daily Vocab wala 100 + 150 wala tareeka ek student ne hi suggest kiya tha, wahi laga diya.</p>
 </div>
 </div>
 </section>
@@ -2043,7 +2045,7 @@ footer{font-size:13.5px}
 </div>
 
 <div class="quickgrid" aria-label="Quick start">
-<button class="quick" onclick="go('daily')"><b>Daily Free Quiz</b><small data-en="10 free questions daily — build your streak, earn Premium coins" data-hi="रोज़ 10 मुफ़्त सवाल — streak बनाओ, Premium coins कमाओ">10 free questions daily — build your streak, earn Premium coins</small></button>
+<button class="quick" onclick="go('daily')"><b>Daily Free Quiz</b><small data-en="10 free questions daily — build your streak, earn coins" data-hi="रोज़ 10 मुफ़्त सवाल — streak बनाओ, coins कमाओ">10 free questions daily — build your streak, earn coins</small></button>
 <button class="quick" onclick="go('vocab')"><b>Daily Vocab — 100 Words</b><small data-en="Learn first, then take the 150-question mock" data-hi="पहले याद करो, फिर 150-सवाल का मॉक दो">Learn first, then take the 150-question mock</small></button>
 <button class="quick" onclick="go('pyqmock')"><b>PYQ-Based Mock Test</b><small data-en="Old pattern + new questions, with negative marking" data-hi="पुराना पैटर्न + नए सवाल, negative marking के साथ">Old pattern + new questions, with negative marking</small></button>
 <button class="quick" onclick="go('start')"><b data-en="Mera plan" data-hi="मेरा plan">Mera plan</b><small data-en="Today’s plan from your exam, date, time and weak subjects" data-hi="परीक्षा, तारीख़, समय और कमज़ोर विषयों से आज का प्लान">Today’s plan from your exam, date, time and weak subjects</small></button>
@@ -2188,10 +2190,10 @@ footer{font-size:13.5px}
 </section>
 
 <section id="daily">
-<div class="sec-head"><div><h2 id="tDailyH">Daily Free Quiz</h2><p data-en="A new free quiz every day — 10 questions mixed from all tracks. Come daily, build your streak and earn Premium coins. Tomorrow’s quiz comes tomorrow — don’t miss today’s!" data-hi="हर दिन एक नया मुफ़्त quiz — 10 सवाल, सारे tracks से मिलाकर। रोज़ आओ, streak बनाओ, Premium coins कमाओ। कल का quiz कल मिलेगा, आज वाला मत छोड़ो!">A new free quiz every day — 10 questions mixed from all tracks. Come daily, build your streak and earn Premium coins. Tomorrow’s quiz comes tomorrow — don’t miss today’s!</p></div><span class="pill" id="dailyDate"></span></div>
+<div class="sec-head"><div><h2 id="tDailyH">Daily Free Quiz</h2><p data-en="A new free quiz every day — 10 questions mixed from all tracks. Come daily, build your streak and earn coins. Tomorrow’s quiz comes tomorrow — don’t miss today’s!" data-hi="हर दिन एक नया मुफ़्त quiz — 10 सवाल, सारे tracks से मिलाकर। रोज़ आओ, streak बनाओ, coins कमाओ। कल का quiz कल मिलेगा, आज वाला मत छोड़ो!">A new free quiz every day — 10 questions mixed from all tracks. Come daily, build your streak and earn coins. Tomorrow’s quiz comes tomorrow — don’t miss today’s!</p></div><span class="pill" id="dailyDate"></span></div>
 <div class="card" id="dailyCard">
 <div id="dailyStart">
-<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span style="font-size:38px">🔥</span><div style="flex:1;min-width:200px"><strong style="font-size:17px" data-en="Today’s quiz is ready — completely FREE" data-hi="आज का quiz तैयार है — बिल्कुल मुफ़्त">Today’s quiz is ready — completely FREE</strong><p class="notice" style="margin-top:4px">10 questions • Koi negative marking nahi • Complete karne par +50 Premium coins judenge (Premium lene par dikhenge) aur streak +1 din. Roz quiz karne wale students ki revision sabse pakki hoti hai.</p></div><button class="btn btn-primary" onclick="startDaily()">▶ Start Today's Quiz</button></div>
+<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span style="font-size:38px">🔥</span><div style="flex:1;min-width:200px"><strong style="font-size:17px" data-en="Today’s quiz is ready — completely FREE" data-hi="आज का quiz तैयार है — बिल्कुल मुफ़्त">Today’s quiz is ready — completely FREE</strong><p class="notice" style="margin-top:4px">10 questions • Koi negative marking nahi • Complete karne par +50 coins judenge aur streak +1 din. Roz quiz karne wale students ki revision sabse pakki hoti hai.</p></div><button class="btn btn-primary" onclick="startDaily()">▶ Start Today's Quiz</button></div>
 <div class="weekdots" id="weekDots" aria-label="Is hafte ki streak"></div>
 <p class="notice" style="margin-top:8px" data-en="Your streak is tracked in this session — come back daily, complete the quiz and watch your weekly chain grow." data-hi="Streak इसी session में track होती है — रोज़ वापस आकर quiz पूरा करो और अपने हफ़्ते की chain बनती देखो।">Your streak is tracked in this session — come back daily, complete the quiz and watch your weekly chain grow.</p>
 </div>
@@ -2478,7 +2480,7 @@ footer{font-size:13.5px}
 
 
 <section id="board" aria-label="Board Exams Class 8 to 12">
-<div class="sec-head"><div><h2 data-en="Board Exam — Class 8 se 12" data-hi="बोर्ड परीक्षा — कक्षा 8 से 12">Board Exam — Class 8 se 12</h2><p data-en-html="Chapter-wise practice, board-pattern mocks, important questions and sample-paper style practice for CBSE, State Board and ICSE. <strong>Class 11–12 has all three streams — Science, Commerce and Arts/Humanities.</strong> Choose your class, stream and subject, and start right away." data-hi-html="CBSE, राज्य बोर्ड और ICSE — तीनों के लिए अध्याय अनुसार प्रैक्टिस, बोर्ड-पैटर्न मॉक, महत्त्वपूर्ण सवाल और sample-paper शैली प्रैक्टिस। <strong>कक्षा 11–12 में तीनों streams हैं — Science, Commerce और Arts/Humanities।</strong> कक्षा चुनो, stream चुनो, विषय चुनो, सीधा शुरू करो।">Chapter-wise practice, board-pattern mocks, important questions and sample-paper style practice for CBSE, State Board and ICSE. <strong>Class 11–12 has all three streams — Science, Commerce and Arts/Humanities.</strong> Choose your class, stream and subject, and start right away.</p></div><span class="pill">Chapter practice FREE • Full mock + notes ⭐ Premium</span></div>
+<div class="sec-head"><div><h2 data-en="Board Exam — Class 8 se 12" data-hi="बोर्ड परीक्षा — कक्षा 8 से 12">Board Exam — Class 8 se 12</h2><p data-en-html="Chapter-wise practice, board-pattern mocks, important questions and sample-paper style practice for CBSE, State Board and ICSE. <strong>Class 11–12 has all three streams — Science, Commerce and Arts/Humanities.</strong> Choose your class, stream and subject, and start right away." data-hi-html="CBSE, राज्य बोर्ड और ICSE — तीनों के लिए अध्याय अनुसार प्रैक्टिस, बोर्ड-पैटर्न मॉक, महत्त्वपूर्ण सवाल और sample-paper शैली प्रैक्टिस। <strong>कक्षा 11–12 में तीनों streams हैं — Science, Commerce और Arts/Humanities।</strong> कक्षा चुनो, stream चुनो, विषय चुनो, सीधा शुरू करो।">Chapter-wise practice, board-pattern mocks, important questions and sample-paper style practice for CBSE, State Board and ICSE. <strong>Class 11–12 has all three streams — Science, Commerce and Arts/Humanities.</strong> Choose your class, stream and subject, and start right away.</p></div><span class="pill">Chapter practice, full mock aur notes — sab abhi FREE</span></div>
 <div class="card">
 <div class="infobox" style="margin-top:0"><strong>Saaf baat:</strong> Ye saare sawal, notes aur sample-paper style sets <strong>ExamPilot ke original practice material</strong> hain — kisi asli board paper ki copy nahi. ExamPilot AI <strong>CBSE, ICSE/CISCE ya kisi State Board se affiliated nahi hai</strong>. Apne board ki official book aur syllabus ko hi final mano; yahan pattern samajh kar practice karo.</div>
 <h3 style="font-size:16px;margin:14px 0 8px" data-en="1. Apna board chuno" data-hi="1. अपना बोर्ड चुनो">1. Apna board chuno</h3>
@@ -2532,7 +2534,7 @@ footer{font-size:13.5px}
 </section>
 
 <section id="cuet" aria-label="CUET UG Practice">
-<div class="sec-head"><div><h2 data-en="CUET UG Practice — Class 12 ke baad university ke liye" data-hi="CUET UG प्रैक्टिस — कक्षा 12 के बाद विश्वविद्यालय">CUET UG Practice — Class 12 ke baad university ke liye</h2><p data-en-html="CUET UG gives admission to many central universities including Delhi University. Here is original practice for the <strong>General Test</strong> (reasoning, quant, GK, English) and <strong>Domain subjects</strong> (your stream’s Class 12 subjects) — with timer and palette, like the real pattern." data-hi-html="CUET UG से दिल्ली विश्वविद्यालय समेत कई केंद्रीय विश्वविद्यालयों में दाख़िला मिलता है। यहाँ <strong>General Test</strong> (reasoning, quant, GK, English) और <strong>Domain subjects</strong> (तुम्हारी stream के कक्षा 12 विषयों) की मूल प्रैक्टिस है — timer और palette के साथ, असली पैटर्न की तरह।">CUET UG gives admission to many central universities including Delhi University. Here is original practice for the <strong>General Test</strong> (reasoning, quant, GK, English) and <strong>Domain subjects</strong> (your stream’s Class 12 subjects) — with timer and palette, like the real pattern.</p></div><span class="pill" data-en="General + Domain practice FREE • Full mock ⭐ Premium" data-hi="General + Domain प्रैक्टिस मुफ़्त • Full mock ⭐ Premium">General + Domain practice FREE • Full mock ⭐ Premium</span></div>
+<div class="sec-head"><div><h2 data-en="CUET UG Practice — Class 12 ke baad university ke liye" data-hi="CUET UG प्रैक्टिस — कक्षा 12 के बाद विश्वविद्यालय">CUET UG Practice — Class 12 ke baad university ke liye</h2><p data-en-html="CUET UG gives admission to many central universities including Delhi University. Here is original practice for the <strong>General Test</strong> (reasoning, quant, GK, English) and <strong>Domain subjects</strong> (your stream’s Class 12 subjects) — with timer and palette, like the real pattern." data-hi-html="CUET UG से दिल्ली विश्वविद्यालय समेत कई केंद्रीय विश्वविद्यालयों में दाख़िला मिलता है। यहाँ <strong>General Test</strong> (reasoning, quant, GK, English) और <strong>Domain subjects</strong> (तुम्हारी stream के कक्षा 12 विषयों) की मूल प्रैक्टिस है — timer और palette के साथ, असली पैटर्न की तरह।">CUET UG gives admission to many central universities including Delhi University. Here is original practice for the <strong>General Test</strong> (reasoning, quant, GK, English) and <strong>Domain subjects</strong> (your stream’s Class 12 subjects) — with timer and palette, like the real pattern.</p></div><span class="pill" data-en="General + Domain practice aur full mock — sab abhi FREE" data-hi="General + Domain प्रैक्टिस और full mock — सब अभी FREE">General + Domain practice aur full mock — sab abhi FREE</span></div>
 <div class="card">
 <div class="infobox" style="margin-top:0"><strong>Saaf baat:</strong> Ye ExamPilot ki <strong>original practice</strong> hai — NTA ka asli paper nahi aur ExamPilot NTA se affiliated nahi hai. Asli CUET me galat jawab par negative marking hoti hai, isliye andaze se jawab lagane ki aadat yahan mat banao. Pattern aur syllabus ki antim jaankari NTA ki official website se hi lo.</div>
 <h3 style="font-size:16px;margin:14px 0 8px">1. General Test practice (sabke liye)</h3>
@@ -2542,7 +2544,7 @@ footer{font-size:13.5px}
 <div class="bd-subjs" id="cuetSubjs" role="group" aria-label="CUET domain subject chuno"></div>
 <h3 style="font-size:16px;margin:18px 0 8px">3. Full CUET Mini Mock — General + Domain mix</h3>
 <p class="notice">25 sawal (General Test + saari streams ke domain subjects), 30 minute. Board ke saath CUET ki taiyaari ek saath ho jayegi.</p>
-<div class="sharebar"><button class="btn btn-primary" id="cuetFullBtn" onclick="cuetStart('full')">Full CUET Mock — Premium</button><button class="btn btn-soft" onclick="go('board')">Board Practice par wapas</button></div>
+<div class="sharebar"><button class="btn btn-primary" id="cuetFullBtn" onclick="cuetStart('full')">Full CUET Mock — FREE</button><button class="btn btn-soft" onclick="go('board')">Board Practice par wapas</button></div>
 <div id="cuetPanel"></div>
 </div>
 </section>
@@ -2563,7 +2565,7 @@ footer{font-size:13.5px}
 </section>
 
 <section id="interview" aria-label="Mock Interview">
-<div class="sec-head"><div><h2 data-en="Mock Interview — practice karo, score bhi milega" data-hi="Mock Interview — पैनल के सामने प्रैक्टिस, स्कोर रिपोर्ट के साथ">Mock Interview — practice karo, score bhi milega</h2><p data-en-html="Practise here before the real interview — the panel asks questions one by one, follows up on your answers, and at the end you get a score report on <strong>confidence, clarity, structure and answer length</strong>. Starting is completely free." data-hi-html="असली interview से पहले यहाँ प्रैक्टिस करो — पैनल एक-एक करके सवाल पूछेगा, तुम्हारे जवाब पर follow-up सवाल भी आएगा, और अंत में <strong>confidence, clarity, structure और answer length</strong> पर स्कोर रिपोर्ट मिलेगी। शुरुआत बिल्कुल मुफ़्त है।">Practise here before the real interview — the panel asks questions one by one, follows up on your answers, and at the end you get a score report on <strong>confidence, clarity, structure and answer length</strong>. Starting is completely free.</p></div><span class="pill">Free short mock • Full mock ⭐ Premium</span></div>
+<div class="sec-head"><div><h2 data-en="Mock Interview — practice karo, score bhi milega" data-hi="Mock Interview — पैनल के सामने प्रैक्टिस, स्कोर रिपोर्ट के साथ">Mock Interview — practice karo, score bhi milega</h2><p data-en-html="Practise here before the real interview — the panel asks questions one by one, follows up on your answers, and at the end you get a score report on <strong>confidence, clarity, structure and answer length</strong>. Abhi sab kuch FREE hai — launch offer, full mock bhi." data-hi-html="असली interview से पहले यहाँ प्रैक्टिस करो — पैनल एक-एक करके सवाल पूछेगा, तुम्हारे जवाब पर follow-up सवाल भी आएगा, और अंत में <strong>confidence, clarity, structure और answer length</strong> पर स्कोर रिपोर्ट मिलेगी। अभी सब कुछ FREE है — launch offer, full mock भी।">Practise here before the real interview — the panel asks questions one by one, follows up on your answers, and at the end you get a score report on <strong>confidence, clarity, structure and answer length</strong>. Abhi sab kuch FREE hai — launch offer, full mock bhi.</p></div><span class="pill">Short mock aur full mock — dono abhi FREE</span></div>
 <div class="card" id="ivSetup">
 <h3 style="font-size:17px" data-en="1. Interview kis ke liye hai?" data-hi="1. अपना interview track चुनो">1. Interview kis ke liye hai?</h3>
 <div class="iv-tracks" id="ivTracks" role="group" aria-label="Interview track chuno"></div>
@@ -2574,7 +2576,7 @@ footer{font-size:13.5px}
 <h3 style="font-size:17px;margin-top:20px">3. Mock shuru karo</h3>
 <div class="iv-modes">
 <button class="iv-mode" onclick="ivStart('free')"><b>Free Short Mock — 3 Questions</b><p>Panel ke 3 sawal, follow-up ke saath. Ant me overall score, confidence / clarity / structure / length ke score, tumhari strengths aur 3 sudhaar — bilkul free, bina payment.</p><span class="cta">▶ Free Mock Shuru Karo</span></button>
-<button class="iv-mode hot" onclick="ivStart('full')"><b>Full Mock Interview — 8 Questions</b><p>Poora panel round: 8 sawal, gehre follow-up aur <strong>detailed report</strong> — har jawab par alag feedback aur majboot jawab banane ke tips. Premium me khulta hai (₹99/month ya ₹699/year).</p><span class="cta lock" id="ivFullCta">Premium me Khulega</span></button>
+<button class="iv-mode hot" onclick="ivStart('full')"><b>Full Mock Interview — 8 Questions</b><p>Poora panel round: 8 sawal, gehre follow-up aur <strong>detailed report</strong> — har jawab par alag feedback aur majboot jawab banane ke tips. Abhi launch offer me ye bhi bilkul FREE hai.</p><span class="cta" id="ivFullCta">▶ Full Mock Shuru Karo — FREE</span></button>
 </div>
 <div class="iv-steps">
 <div class="iv-step"><b>Sawal suno bhi</b>Har sawal ke saath “Sawal Suno” button hai — phone sawal bol kar sunayega, asli panel jaisa mahaul.</div>
@@ -2673,7 +2675,7 @@ footer{font-size:13.5px}
 </section>
 
 <section id="pyqpaper" aria-label="PYQ Pattern Papers">
-<div class="sec-head"><div><h2>PYQ-Pattern Papers — Purana Pattern, Naye Sawal</h2><p>Pichhle saalon ke paper ke <strong>pattern aur level</strong> par based poore papers — Board Class 10/12 (CBSE + State), SSC aur Railway ke liye. Timer ke saath asli paper jaisa mahaul.</p></div><span class="pill">Board papers ⭐ Premium • SSC/Railway FREE</span></div>
+<div class="sec-head"><div><h2>PYQ-Pattern Papers — Purana Pattern, Naye Sawal</h2><p>Pichhle saalon ke paper ke <strong>pattern aur level</strong> par based poore papers — Board Class 10/12 (CBSE + State), SSC aur Railway ke liye. Timer ke saath asli paper jaisa mahaul.</p></div><span class="pill">Saare papers abhi FREE hain — launch offer</span></div>
 <div class="card">
 <div class="infobox" style="margin-top:0"><strong>Saaf baat:</strong> Ye <strong>asli previous-year papers nahi hain</strong> aur kisi board/exam body ke paper ki copy bhi nahi. Pattern purane papers jaisa rakha gaya hai, lekin <strong>har sawal ExamPilot ka original</strong> hai. ExamPilot AI CBSE, kisi State Board, SSC ya Railways se affiliated nahi hai.</div>
 <div id="ppList" class="bd-papers"></div>
@@ -2682,12 +2684,12 @@ footer{font-size:13.5px}
 </section>
 
 <section id="realtime" aria-label="Naya Paper Banao">
-<div class="sec-head"><div><h2>Naya paper banao — har baar alag sawal</h2><p>Button dabate hi tumhare liye <strong>alag random paper</strong> banta hai — har student, har attempt, naya set. Paper ka <strong>seed code</strong> note kar lo: wahi code dalne se wahi paper dobara banega, dost ke saath same paper par muqabla bhi ho sakta hai.</p></div><span class="pill">10 sawal FREE • 20/30 sawal ⭐ Premium</span></div>
+<div class="sec-head"><div><h2>Naya paper banao — har baar alag sawal</h2><p>Button dabate hi tumhare liye <strong>alag random paper</strong> banta hai — har student, har attempt, naya set. Paper ka <strong>seed code</strong> note kar lo: wahi code dalne se wahi paper dobara banega, dost ke saath same paper par muqabla bhi ho sakta hai.</p></div><span class="pill">10, 20 ya 30 sawal — sab abhi FREE</span></div>
 <div class="card">
 <div class="formgrid c3">
 <div><label class="lbl" for="rtExam">Exam chuno</label><select id="rtExam" onchange="rtSync()"><option value="board">Board — Class 8 to 12</option><option value="ssc">SSC</option><option value="rail">Railway (RRB)</option><option value="govt">Govt Mix — SSC + Railway + State</option><option value="pyq">PYQ Style Mix</option></select></div>
 <div id="rtClassRow"><label class="lbl" for="rtClass">Class</label><select id="rtClass" onchange="rtSync()"><option value="8">Class 8</option><option value="9">Class 9</option><option value="10" selected>Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option></select></div>
-<div><label class="lbl" for="rtCount">Kitne sawal?</label><select id="rtCount"><option value="10">10 sawal — FREE</option><option value="20">20 sawal — ⭐ Premium</option><option value="30">30 sawal — ⭐ Premium</option></select></div>
+<div><label class="lbl" for="rtCount">Kitne sawal?</label><select id="rtCount"><option value="10">10 sawal — FREE</option><option value="20">20 sawal — FREE</option><option value="30">30 sawal — FREE</option></select></div>
 </div>
 <div id="rtStreamRow" class="hidden"><label class="lbl" for="rtStream">Stream (Class 11–12 ke liye)</label><select id="rtStream"><option value="science">Science</option><option value="commerce">Commerce</option><option value="arts">Arts / Humanities</option></select></div>
 <label class="lbl" for="rtSeed">Seed code (khaali chhodo to naya random paper banega)</label>
@@ -2701,7 +2703,7 @@ footer{font-size:13.5px}
 <section id="mock">
 <div class="sec-head"><div><h2 data-en="Mock Test" data-hi="मॉक टेस्ट">Mock Test</h2><p data-en="Real-exam pressure — timer, question palette and negative marking with auto scoring." data-hi="असली परीक्षा जैसा दबाव — timer, सवाल palette और negative marking के साथ auto scoring।">Real-exam pressure — timer, question palette and negative marking with auto scoring.</p></div></div>
 <div class="card" id="mockSetup">
-<div class="freebanner" data-en="Your FIRST Mock Test is completely FREE — no Premium, no payment. Take one free mock, check your level, then decide. In this web edition all mocks are free for now anyway!" data-hi="तुम्हारा पहला Mock Test बिल्कुल मुफ़्त है — बिना Premium, बिना भुगतान। पहले एक मुफ़्त मॉक देकर अपना स्तर जाँचो, फिर तय करो। इस web edition में वैसे भी सारे mocks अभी मुफ़्त हैं!">Your FIRST Mock Test is completely FREE — no Premium, no payment. Take one free mock, check your level, then decide. In this web edition all mocks are free for now anyway!</div>
+<div class="freebanner" data-en="Abhi sab kuch FREE hai — launch offer. Saare mock test khule hain, koi lock nahi hai aur paisa bhi nahi lagega." data-hi="अभी सब कुछ FREE है — launch offer। सारे mock test खुले हैं, कोई lock नहीं है और पैसा भी नहीं लगेगा।">Abhi sab kuch FREE hai — launch offer. Saare mock test khule hain, koi lock nahi hai aur paisa bhi nahi lagega.</div>
 <label class="lbl" for="mTrack">Exam track</label>
 <select id="mTrack"></select>
 <p class="notice" id="mockInfo" style="margin-top:10px"></p>
@@ -2871,7 +2873,7 @@ footer{font-size:13.5px}
 </section>
 
 <section id="learn" aria-label="Learn — chhote lessons">
-<div class="sec-head"><div><h2 data-en="Learn — chhote lessons, ek-ek topic" data-hi="Learn — छोटे lessons, एक बार में एक विषय">Learn — chhote lessons, ek-ek topic</h2><p>Maths shortcuts, Reasoning, English, GK, Computer aur Interview speaking — har lesson <strong>asaan Hindi + English</strong> me, example ke saath, aur ant me <strong>3 sawal ka mini check</strong>. Basic lessons bilkul free hain, kuch advanced lessons Premium me hain.</p></div><span class="pill">Basic FREE • Advanced ⭐ Premium</span></div>
+<div class="sec-head"><div><h2 data-en="Learn — chhote lessons, ek-ek topic" data-hi="Learn — छोटे lessons, एक बार में एक विषय">Learn — chhote lessons, ek-ek topic</h2><p>Maths shortcuts, Reasoning, English, GK, Computer aur Interview speaking — har lesson <strong>asaan Hindi + English</strong> me, example ke saath, aur ant me <strong>3 sawal ka mini check</strong>. Abhi saare lessons bilkul FREE hain — launch offer, advanced wale bhi.</p></div><span class="pill">Saare lessons abhi FREE hain</span></div>
 <div class="card">
 <div class="learn-prog">
 <div class="grow"><strong style="font-size:16px">Tumhari Learn progress</strong><p class="notice" style="margin-top:3px" id="learnProgTxt">Abhi koi lesson complete nahi hai — pehla lesson shuru karo!</p>
@@ -2998,20 +3000,20 @@ footer{font-size:13.5px}
 </section>
 
 <section id="referral">
-<div class="sec-head"><div><h2 id="tRefH">Dosto ko Bulao, Premium Paao</h2><p>Saath padhne se taiyaari mazboot hoti hai — aur yahan fayda bhi hai!</p></div></div>
+<div class="sec-head"><div><h2 id="tRefH">Dosto ko Bulao, Saath Padho</h2><p>Saath padhne se taiyaari mazboot hoti hai — aur yahan fayda bhi hai!</p></div></div>
 <div class="card refcard">
-<h3 style="font-size:20px">3 dosto ko invite karo → 1 hafta Premium FREE</h3>
-<p style="line-height:1.65;opacity:.95;margin:8px 0 0">Apna referral code dosto ke saath share karo. Jab 3 dost tumhare code se judenge, to tumhe 1 hafte ka Premium free milega. Neeche WhatsApp par ek tap me invite bhejo.</p>
+<h3 style="font-size:20px">Dosto ko invite karo, saath me padho</h3>
+<p style="line-height:1.65;opacity:.95;margin:8px 0 0">Abhi sab kuch FREE hai — launch offer, isliye koi lock kholne ki zaroorat nahi. Apna code dosto ke saath share karo, saath padhne se taiyaari mazboot hoti hai. Neeche WhatsApp par ek tap me invite bhejo.</p>
 <div class="refcode" id="refCode">EXAMPILOT-DEMO</div>
 <div class="progress" style="background:var(--line)"><i id="refBar" style="background:#f2a65a"></i></div>
-<p id="refStatus" style="font-weight:700;margin:10px 0;line-height:1.6">Invites joined: 0 / 3 — abhi 3 aur dost chahiye Premium ke liye!</p>
+<p id="refStatus" style="font-weight:700;margin:10px 0;line-height:1.6">Invites joined: 0 / 3 — dosto ko bulao, saath padho!</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap">
 <a class="btn wa" id="waShare" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center">WhatsApp par Invite Bhejo</a>
 <button class="btn btn-ghost" onclick="copyRef()">Code Copy Karo</button>
 <button class="btn btn-soft" onclick="simulateJoin()">Demo: Dost Join Hua</button>
 </div>
-<p style="font-size:13px;opacity:.9;margin-top:12px;line-height:1.6">Note: Ye web edition demo hai — koi payment nahi liya jata aur Premium khul gaya bhi demo ke roop me dikhaya jata hai. “Dost Join Hua” button sirf ye dikhane ke liye hai ki asli app me invite count kaise badhega.</p>
-<div id="refDone" class="hidden" style="background:var(--surface);color:var(--sky-d);border-radius:12px;padding:13px 15px;margin-top:12px;font-weight:800">Badhai ho! 3 dost jud gaye — tumhara 1 hafta Premium FREE khul gaya hai (demo). Premium wali saari cheezein ab is session me khul gayi hain — Mera plan, Voice Revision, Galtiyon wali copy, Exam Hall, Leaderboard, coins, badges sab try karo!</div>
+<p style="font-size:13px;opacity:.9;margin-top:12px;line-height:1.6">Note: Abhi koi payment nahi liya jata, sab kuch FREE hai. “Dost Join Hua” button sirf ye dikhane ke liye hai ki invite count kaise badhega.</p>
+<div id="refDone" class="hidden" style="background:var(--surface);color:var(--sky-d);border-radius:12px;padding:13px 15px;margin-top:12px;font-weight:800">Badhai ho! 3 dost jud gaye. Waise abhi sab kuch waise bhi FREE hai — Mera plan, Voice Revision, Galtiyon wali copy, Exam Hall, Leaderboard, coins, badges sab try karo!</div>
 </div>
 </section>
 
@@ -3025,7 +3027,7 @@ footer{font-size:13.5px}
 <div class="diffrow"><span class="old">Leaderboard asli hai?</span><span class="new">Demo hai — dusre naam example hain, tumhari row tumhare asli session score se banti hai. Saaf likha hai, chhupaya nahi.</span></div>
 <div class="diffrow"><span class="old">Rank prediction pakki hai?</span><span class="new">Nahi. Rank ka andaaza sirf practice performance par based estimate hai — official prediction nahi, selection ki koi guarantee nahi.</span></div>
 <div class="diffrow"><span class="old">Voice Revision me recording hoti hai?</span><span class="new">Nahi. Awaaz tumhare phone/browser ki apni text-to-speech hai — koi recording nahi, koi data bahar nahi jata.</span></div>
-<div class="diffrow"><span class="old">Paise lagenge?</span><span class="new">Is web edition me sab free hai, koi payment nahi liya jata. Premium aayega to pehle saaf bataya jayega.</span></div>
+<div class="diffrow"><span class="old">Paise lagenge?</span><span class="new">Abhi sab kuch FREE hai — launch offer. Koi payment nahi liya jata. Premium jald aa raha hai, aayega to pehle saaf bataya jayega.</span></div>
 </div>
 <details class="faq"><summary>ExamPilot dusre apps se alag kaise hai?</summary><p>Ek jagah poora system: personal plan, Daily Quiz, 100 Vocab + 150Q mock, PYQ pattern mock, syllabus tracker, formula notes, spaced revision, focus timer, Tutor se poochho, rank aur badges. Sirf questions nahi — roz padhne ki aadat.</p></details>
 <details class="faq"><summary>Kya ye app phone me install ho sakta hai?</summary><p>Haan — upar “Install App” button se home screen par add kar lo. Android Chrome me Install, iPhone Safari me Share → Add to Home Screen. Bina Play Store, bina bada download.</p></details>
@@ -3034,7 +3036,7 @@ footer{font-size:13.5px}
 <details class="faq"><summary>Meri progress save hoti hai?</summary><p>Is web edition me progress isi session me rehti hai — page band karne par coins, streak aur syllabus marks save nahi hote. Isiliye roz ka target usi din poora karo. Account wala version aane par progress save hogi.</p></details>
 <details class="faq"><summary>Mock Interview kaise kaam karta hai?</summary><p>Practice tab me apna track chuno — SSC, Railway, Bank, Teaching, Police, State PSC, IT Job ya Campus Placement. Panel ek-ek karke sawal puchega, sawal sun bhi sakte ho, jawab bol kar ya type karke de sakte ho. Tumhare jawab par follow-up sawal bhi aata hai. Ant me overall score ke saath confidence, clarity, structure aur answer length ki report milti hai. Ye practice score hai — selection ki koi guarantee nahi, aur ExamPilot kisi sarkari sanstha se affiliated nahi hai.</p></details>
 <details class="faq"><summary>Mock Interview ke jawab kahin save ya bheje jate hain?</summary><p>Nahi. Is web version me tumhare typed jawab sirf tumhare browser me rehte hain — kahin bheje ya save nahi hote, page band karte hi gayab ho jate hain. Mic dabane par awaaz tumhare browser ki apni speech service se text banti hai; mic use karna bilkul tumhari marzi hai, type karna hamesha chalega.</p></details>
-<details class="faq"><summary>Mock Interview free hai ya paise lagenge?</summary><p>Shuruaat bilkul free hai — Free Short Mock (3 sawal) aur uski score report bina payment ke milti hai, GD/JAM/Resume tools bhi free hain. Full Mock (8 sawal) aur har jawab par detailed report Premium me hai — ₹99/month ya ₹699/year. Is web edition me abhi demo payment hai, koi paisa nahi kata jata.</p></details>
+<details class="faq"><summary>Mock Interview free hai ya paise lagenge?</summary><p>Abhi sab kuch FREE hai — launch offer. Short Mock (3 sawal), Full Mock (8 sawal), har jawab par detailed report aur GD/JAM/Resume tools — sab khula hai, koi paisa nahi lagega.</p></details>
 <details class="faq"><summary>Kya Mock Interview se selection pakka ho jayega?</summary><p>Nahi, koi guarantee nahi hai. Mock Interview tumhe panel ke mahaul, jawab ki lambai aur structure ki practice deta hai taaki asli interview me ghabrahat kam ho. Selection tumhari mehnat aur asli pradarshan par nirbhar hai.</p></details>
 <div class="card refcard" style="margin-top:14px">
 <h3 style="font-size:20px">Ek dost ki taiyaari bhi badal sakti hai</h3>
@@ -3367,10 +3369,10 @@ footer{font-size:13.5px}
 </section>
 
 <section id="premium">
-<div class="sec-head"><div><h2>Premium — kya free hai, kya paid</h2><p>Shuruaat bilkul free hai — Daily Quiz, Daily Vocab, 9 tracks practice aur PYQ-Based Mock hamesha free. Mera plan, Voice Revision, Galtiyon wali copy, Exam Hall, Leaderboard jaisi baaki cheezein Premium me hain.</p></div><span class="prem-badge">Premium ₹99/month</span></div>
-<div class="prem-status" id="premStatus">Abhi tum <strong>Free</strong> par ho. ⭐ Premium wali cheezein par lock laga hai — kisi par bhi tap karo, Premium screen khul jayegi. Ya 3 dosto ko invite karke 1 hafta Premium FREE kholo (demo).</div>
-<h3 style="font-size:19px;margin:20px 0 4px">Apne hisaab se plan chuno</h3>
-<p class="notice">School board wale ke liye sasta Board plan, sarkari naukri wale ke liye Govt plan, aur dono chahiye to All-in-One. Monthly ya yearly — yearly me bachat zyada.</p>
+<div class="sec-head"><div><h2>Premium jald aa raha hai</h2><p><strong>Abhi sab kuch FREE hai — launch offer.</strong> Daily Quiz, mock, notes, Mera plan, Voice Revision, Galtiyon wali copy, Exam Hall, Leaderboard — sab khula hai, koi lock nahi hai aur paisa bhi nahi lagega. Premium baad me aayega, tab pehle saaf bata dunga.</p></div><span class="prem-badge">Abhi sab FREE</span></div>
+<div class="prem-status on" id="premStatus"><strong>Abhi sab kuch FREE hai — launch offer.</strong> Jo chahiye kholo, koi lock nahi hai.</div>
+<h3 style="font-size:19px;margin:20px 0 4px">Premium aane par plan aise honge</h3>
+<p class="notice">Ye prices sirf aage ke liye dikha raha hoon, abhi kuch lena nahi hai — sab kuch FREE khula hai. School board wale ke liye Board plan, sarkari naukri wale ke liye Govt plan, aur dono chahiye to All-in-One hoga.</p>
 <div class="plan3toggle" role="group" aria-label="Monthly ya yearly chuno">
 <button id="planPerM" class="on" onclick="bdPlanPeriod('monthly')">Monthly</button>
 <button id="planPerY" onclick="bdPlanPeriod('yearly')">Yearly — bachat zyada</button>
@@ -3382,7 +3384,7 @@ footer{font-size:13.5px}
 <div class="pamt" id="amtBoard">₹49<small>/month</small></div>
 <small class="notice" id="amtBoardSub">Class 8–12 • CBSE / State Board / ICSE</small>
 <ul><li><strong>Board full mocks</strong> — MCQ + short answer, timer ke saath</li><li><strong>Sample-paper style sets</strong> + case-study practice</li><li><strong>Important questions + revision notes</strong> har class ke</li><li>PYQ-pattern Board papers (Class 10/12) — <strong>Science, Commerce, Arts</strong> teeno streams</li><li><strong>CUET UG full mock</strong> + Commerce formula/journal aur Arts timeline/map cards</li><li>Naya Paper Banao — 20/30 sawal wale set</li></ul>
-<button class="btn btn-blue" style="width:100%" onclick="bdChoosePlan('board')">Board Plan Lo</button>
+<button class="btn btn-blue" style="width:100%" onclick="go('board')">Board practice kholo — FREE</button>
 </div>
 <div class="plan3card hot">
 <span class="bd-prem">SABSE POPULAR</span>
@@ -3390,7 +3392,7 @@ footer{font-size:13.5px}
 <div class="pamt" id="amtGovt">₹99<small>/month</small></div>
 <small class="notice" id="amtGovtSub">SSC • Railway • State Govt • NEET • JEE</small>
 <ul><li><strong>Mera plan + Padhai ka timetable</strong> + weak-topic plan</li><li><strong>Voice Revision, Galtiyon wali copy, Exam Hall</strong></li><li>Level ke hisaab se practice + 21-Day Challenge</li><li>Rank ka andaaza, Leaderboard, coins, badges</li><li>Apne state ki taiyaari + Lite Mode offline</li></ul>
-<button class="btn btn-primary" style="width:100%" onclick="bdChoosePlan('govt')">Govt Plan Lo</button>
+<button class="btn btn-primary" style="width:100%" onclick="go('categories')">Sab kuch kholo — FREE</button>
 </div>
 <div class="plan3card">
 <span class="bd-prem">SAB KUCH</span>
@@ -3398,20 +3400,20 @@ footer{font-size:13.5px}
 <div class="pamt" id="amtAll">₹149<small>/month</small></div>
 <small class="notice" id="amtAllSub">Board + Govt — dono duniya ek plan me</small>
 <ul><li><strong>Board Plan ki saari cheezein</strong></li><li><strong>Govt Plan ki saari cheezein</strong></li><li>Class 8–12 se lekar SSC/Railway/NEET/JEE tak</li><li>Question Bank + naya paper banana, poora</li><li>Ek hi plan, poori taiyaari</li></ul>
-<button class="btn btn-blue" style="width:100%" onclick="bdChoosePlan('all')">All-in-One Lo</button>
+<button class="btn btn-blue" style="width:100%" onclick="go('categories')">Sab kuch kholo — FREE</button>
 </div>
 </div>
 <div class="yearly-spot" id="yearlySpot">
-<div class="yearly-ribbon">SABSE SAHI RAHEGA</div>
-<span class="yearly-free" data-en="2 MAHINE FREE on Yearly" data-hi="Yearly पर 2 महीने मुफ़्त">2 MAHINE FREE on Yearly</span>
-<h3 data-en="Yearly Premium — 10 mahine ke paise, 12 mahine padhai" data-hi="Yearly Premium — 10 महीने का भुगतान, 12 महीने की पढ़ाई">Yearly Premium — 10 mahine ke paise, 12 mahine padhai</h3>
-<p class="notice" style="font-size:14.5px" data-en="Monthly plan se sasta, aur sirf Yearly walo ke liye khaas fayde — poore saal ki taiyaari ek baar me, bina har mahine renewal ki chinta." data-hi="Monthly प्लान से सस्ता, और सिर्फ़ Yearly वालों के लिए ख़ास फ़ायदे — पूरे साल की तैयारी एक बार में, बिना हर महीने renewal की चिंता।">Cheaper than Monthly, with special benefits only for Yearly members — a full year of preparation in one go, with no monthly renewal worry.</p>
+<div class="yearly-ribbon">PREMIUM JALD AA RAHA HAI</div>
+<span class="yearly-free" data-en="Abhi sab kuch FREE hai" data-hi="अभी सब कुछ FREE है">Abhi sab kuch FREE hai</span>
+<h3 data-en="Yearly Premium aane par — 10 mahine ke paise, 12 mahine padhai" data-hi="Yearly Premium आने पर — 10 महीने का भुगतान, 12 महीने की पढ़ाई">Yearly Premium aane par — 10 mahine ke paise, 12 mahine padhai</h3>
+<p class="notice" style="font-size:14.5px" data-en="Premium aane par Yearly, Monthly se sasta hoga aur usme khaas fayde honge. Abhi ke liye sab kuch FREE hai, kuch lena nahi hai." data-hi="Premium आने पर Yearly, Monthly से सस्ता होगा। अभी के लिए सब कुछ FREE है, कुछ लेना नहीं है।">Premium aane par Yearly, Monthly se sasta hoga aur usme khaas fayde honge. Abhi ke liye sab kuch FREE hai, kuch lena nahi hai.</p>
 <div class="yearly-prices">
 <div class="yearly-price"><small>Board Yearly</small><b>₹399<small style="display:inline;font-size:14px">/year</small></b><small data-en="= only ₹33/month (₹49 monthly)" data-hi="= सिर्फ़ ₹33/महीना (₹49 monthly)">= only ₹33/month (₹49 monthly)</small><small class="ysave" data-en="You save ₹189 a year" data-hi="साल में ₹189 की बचत">You save ₹189 a year</small></div>
 <div class="yearly-price"><small>Govt Yearly</small><b>₹699<small style="display:inline;font-size:14px">/year</small></b><small data-en="= only ₹58/month (₹99 monthly)" data-hi="= सिर्फ़ ₹58/महीना (₹99 monthly)">= only ₹58/month (₹99 monthly)</small><small class="ysave" data-en="You save ₹489 a year" data-hi="साल में ₹489 की बचत">You save ₹489 a year</small></div>
 <div class="yearly-price"><small>All-in-One Yearly</small><b>₹999<small style="display:inline;font-size:14px">/year</small></b><small data-en="= only ₹83/month (₹149 monthly)" data-hi="= सिर्फ़ ₹83/महीना (₹149 monthly)">= only ₹83/month (₹149 monthly)</small><small class="ysave" data-en="You save ₹789 a year" data-hi="साल में ₹789 की बचत">You save ₹789 a year</small></div>
 </div>
-<p style="font-weight:900;margin:14px 0 2px" data-en="Only in Yearly — not in Monthly:" data-hi="सिर्फ़ Yearly में — Monthly में नहीं:">Only in Yearly — not in Monthly:</p>
+<p style="font-weight:900;margin:14px 0 2px" data-en="Premium aane par Yearly me ye milega:" data-hi="Premium आने पर Yearly में ये मिलेगा:">Premium aane par Yearly me ye milega:</p>
 <ul class="yearly-feats">
 <li data-en-html="<b>Unlimited full mocks</b> — Board, SSC, Railway, CUET, jitne chaho" data-hi-html="<b>Unlimited full mocks</b> — बोर्ड, SSC, रेलवे, CUET, जितने चाहो"><b>Unlimited full mocks</b> — Board, SSC, Railway, CUET — as many as you want</li>
 <li data-en-html="<b>Offline packs</b> — bina internet ke notes, vocab aur mocks" data-hi-html="<b>Offline packs</b> — बिना internet के नोट्स, vocab और mocks"><b>Offline packs</b> — notes, vocab and mocks without internet</li>
@@ -3422,14 +3424,14 @@ footer{font-size:13.5px}
 <li data-en-html="<b>Priority AI Doubt</b> — tumhara doubt sabse pehle solve hoga" data-hi-html="<b>Priority AI Doubt</b> — तुम्हारा doubt सबसे पहले solve होगा"><b>Priority AI Doubt</b> — your doubt gets solved first</li>
 <li data-en-html="<b>Price lock</b> — poora saal wahi price, beech me badhega nahi" data-hi-html="<b>Price lock</b> — पूरा साल वही price, बीच में बढ़ेगा नहीं"><b>Price lock</b> — the same price all year, no mid-year hike</li>
 </ul>
-<div class="sharebar" style="margin-top:16px"><button class="btn btn-primary" style="font-size:16px;padding:14px 22px" onclick="bdPlanPeriod('yearly');bdChoosePlan('govt')" data-en="Get Yearly — ₹699/year (Demo)" data-hi="Yearly लो — ₹699/साल (Demo)">Get Yearly — ₹699/year (Demo)</button><button class="btn btn-soft" onclick="bdPlanPeriod('yearly');document.getElementById('yearlySpot').scrollIntoView({behavior:'smooth',block:'center'})" data-en="See yearly prices ↑" data-hi="Yearly prices देखो ↑">See yearly prices ↑</button></div>
-<p class="notice" style="margin-top:10px" data-en="Demo payment hai — abhi koi paisa nahi katega, koi card/UPI detail nahi mangi jayegi. Yearly fayde demo me khol kar try kar sakte ho." data-hi="Demo payment है — अभी कोई पैसा नहीं कटेगा, कोई card/UPI जानकारी नहीं माँगी जाएगी। Yearly wale fayde demo me khol kar try kar sakte ho.">This is a demo payment — no money will be charged and no card/UPI details will be asked. Yearly wale fayde demo me khol kar try kar sakte ho.</p>
+<div class="sharebar" style="margin-top:16px"><button class="btn btn-primary" style="font-size:16px;padding:14px 22px" onclick="go('categories')" data-en="Sab kuch FREE hai — padhai shuru karo" data-hi="सब कुछ FREE है — पढ़ाई शुरू करो">Sab kuch FREE hai — padhai shuru karo</button><button class="btn btn-soft" onclick="bdPlanPeriod('yearly');document.getElementById('yearlySpot').scrollIntoView({behavior:'smooth',block:'center'})" data-en="See yearly prices ↑" data-hi="Yearly prices देखो ↑">See yearly prices ↑</button></div>
+<p class="notice" style="margin-top:10px" data-en="Abhi koi payment nahi hai — sab kuch FREE hai, koi card/UPI detail nahi mangi jayegi." data-hi="अभी कोई payment नहीं है — सब कुछ FREE है, कोई card/UPI जानकारी नहीं माँगी जाएगी।">Abhi koi payment nahi hai — sab kuch FREE hai, koi card/UPI detail nahi mangi jayegi.</p>
 </div>
-<p class="notice"><strong>Demo payment ki baat:</strong> Abhi asli payment setup baki hai, isliye payment <strong>demo mode</strong> me hai — koi paisa nahi katega, koi card/UPI detail nahi mangi jayegi. Plan chun kar demo me khol lo aur saari Premium wali cheezein is session me try karo. Free me Daily Quiz, Daily Vocab, chapter practice, Question Bank aur 10 sawal wala naya paper hamesha milta rahega.</p>
-<div class="cmp-wrap"><h3>Free me kya hai, Premium me kya</h3><p class="notice">Neeche saaf likha hai kya free hai aur kya Premium me hai — koi chhupa charge nahi, koi confusion nahi.</p>
-<table class="cmp-table"><tr><th>Cheez</th><th>Free ₹0</th><th>Premium</th></tr><tr class="grp"><td colspan="3">Free me milega, bina paise ke</td></tr><tr><td>9 exam — topic ke hisaab se practice</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Board Class 8–12 chapter practice + mini mock</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Board full mock, sample sets, important notes, PYQ-pattern Board papers</td><td class="no">—</td><td class="yes">✓</td></tr><tr><td>Naya Paper Banao (20/30 sawal set)</td><td class="no">—</td><td class="yes">✓</td></tr><tr><td>Daily Free Quiz (roz 10 questions)</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Roz ke 100 vocab words + 150 sawal ka mock</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Purane pattern wala mock</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Doubt Solver — basic</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Notes — preview</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Roz ka Current Affairs</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>60 second me kitne sawal?</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Hindi / Hinglish switch + Dark Mode</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Install (Add to Home Screen) + WhatsApp sharing</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Mock Interview — free me 3 sawal + score</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>GD Practice, JAM aur Resume Checklist</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Learn — shuru ke lessons</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr class="grp"><td colspan="3">Premium wali cheezein</td></tr><tr><td>Mera plan + Padhai ka timetable + Kamzor topic ka plan</td><td class="no">—</td><td class="yes">✓</td></tr><tr><td>Syllabus kitna hua</td><td class="no">—</td><td class="yes">✓</td></tr><tr><td>Formula &amp; Shortcut Notes</td><td class="no">—</td><td class="yes">✓</td></tr><tr><td>Revision wale card</td><td class="no">—</td><td class="yes">✓</td></tr><tr><td>Focus Timer (Pomodoro)</td><td class="no">—</td><td class="yes">✓</td></tr><tr><td>Level ke hisaab se practice — level ke hisaab se sawal</td><td class="no">—</td><td class="yes">✓</td></tr><tr><td>21-Day Challenge</td><td class="no">—</td><td class="yes">✓</td></tr><tr><td>Roz ka revision card</td><td class="no">—</td><td class="yes">✓</td></tr><tr><td>Apne state ki taiyaari</td><td class="no">—</td><td class="yes">✓</td></tr><tr><td>Lite Mode + Offline pack</td><td class="no">—</td><td class="yes">✓</td></tr><tr><td>Ghar walo ko progress dikhao</td><td class="no">—</td><td class="yes">✓</td></tr><tr><td>Voice Revision — sun ke yaad karo</td><td class="no">—</td><td class="yes">✓</td></tr><tr><td>Galtiyon wali copy</td><td class="no">—</td><td class="yes">✓</td></tr><tr><td>Exam Hall jaisa Mock</td><td class="no">—</td><td class="yes">✓</td></tr><tr><td>Rank ka andaaza (sirf andaaza hai, guarantee nahi)</td><td class="no">—</td><td class="yes">✓</td></tr><tr><td>Ek page ki revision sheet</td><td class="no">—</td><td class="yes">✓</td></tr><tr><td>Rank wali list</td><td class="no">—</td><td class="yes">✓</td></tr><tr><td>Study Coins, Level aur Badges</td><td class="no">—</td><td class="yes">✓</td></tr><tr><td>Is session ki progress</td><td class="no">—</td><td class="yes">✓</td></tr><tr><td>Bookmarks</td><td class="no">—</td><td class="yes">✓</td></tr><tr><td>Mock Interview — poora mock (8 sawal) + har jawab par report</td><td class="no">—</td><td class="yes">✓</td></tr><tr><td>Learn — aage ke lessons</td><td class="no">—</td><td class="yes">✓</td></tr></table>
-<p class="notice" style="margin-top:12px"><strong>Demo payment ki baat:</strong> Abhi asli payment setup baki hai, isliye Premium ka payment <strong>demo mode</strong> me hai — koi paisa nahi katega, koi card/UPI detail nahi mangi jayegi. Demo me kholo ya referral reward (3 dost = 1 hafta free) se saari Premium wali cheezein is session me try kar sakte ho. Rank aur cutoff sirf andaaza hai, selection ki koi guarantee nahi. ExamPilot kisi sarkari sanstha ya exam body se juda nahi hai. <a href="#refund" style="color:var(--blue);font-weight:800">Refund note padho →</a></p>
-<div class="sharebar"><button class="btn btn-primary" onclick="openPremium()">Premium Kholo (Demo)</button><button class="btn btn-wa" onclick="go('referral')">3 Dosto se 1 Hafta FREE Paao</button><button class="btn btn-soft hidden" id="premResetBtn" onclick="lockPremium()">↩️ Demo Reset — Free View Dekho</button></div>
+<p class="notice"><strong>Seedhi baat:</strong> Abhi koi payment nahi hai. <strong>Sab kuch FREE hai — launch offer.</strong> Upar wale prices Premium aane par ke hain, abhi kuch lena nahi hai. Jo chahiye kholo aur padho.</p>
+<div class="cmp-wrap"><h3>Abhi kya-kya free hai</h3><p class="notice">Neeche wali saari cheezein abhi FREE khuli hain — launch offer. Premium jald aa raha hai, tab kya free rahega pehle saaf bata dunga.</p>
+<table class="cmp-table"><tr><th>Cheez</th><th>Abhi — launch offer</th><th>Premium (jald aa raha hai)</th></tr><tr class="grp"><td colspan="3">Abhi free hai, bina paise ke</td></tr><tr><td>9 exam — topic ke hisaab se practice</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Board Class 8–12 chapter practice + mini mock</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Board full mock, sample sets, important notes, PYQ-pattern Board papers</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Naya Paper Banao (20/30 sawal set)</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Daily Free Quiz (roz 10 questions)</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Roz ke 100 vocab words + 150 sawal ka mock</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Purane pattern wala mock</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Doubt Solver — basic</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Notes — preview</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Roz ka Current Affairs</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>60 second me kitne sawal?</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Hindi / Hinglish switch + Dark Mode</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Install (Add to Home Screen) + WhatsApp sharing</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Mock Interview — free me 3 sawal + score</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>GD Practice, JAM aur Resume Checklist</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Learn — shuru ke lessons</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr class="grp"><td colspan="3">Ye bhi abhi free hai — launch offer</td></tr><tr><td>Mera plan + Padhai ka timetable + Kamzor topic ka plan</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Syllabus kitna hua</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Formula &amp; Shortcut Notes</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Revision wale card</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Focus Timer (Pomodoro)</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Level ke hisaab se practice — level ke hisaab se sawal</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>21-Day Challenge</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Roz ka revision card</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Apne state ki taiyaari</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Lite Mode + Offline pack</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Ghar walo ko progress dikhao</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Voice Revision — sun ke yaad karo</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Galtiyon wali copy</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Exam Hall jaisa Mock</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Rank ka andaaza (sirf andaaza hai, guarantee nahi)</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Ek page ki revision sheet</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Rank wali list</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Study Coins, Level aur Badges</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Is session ki progress</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Bookmarks</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Mock Interview — poora mock (8 sawal) + har jawab par report</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Learn — aage ke lessons</td><td class="yes">✓</td><td class="yes">✓</td></tr></table>
+<p class="notice" style="margin-top:12px"><strong>Seedhi baat:</strong> Abhi koi payment nahi liya jata, koi card/UPI detail nahi mangi jayegi — sab kuch FREE hai. Rank aur cutoff sirf andaaza hai, selection ki koi guarantee nahi. ExamPilot kisi sarkari sanstha ya exam body se juda nahi hai.</p>
+<div class="sharebar"><button class="btn btn-primary" onclick="go('categories')">Sab kuch kholo — FREE</button><button class="btn btn-wa" onclick="go('referral')">Dosto ko bulao, saath padho</button></div>
 </div>
 </section>
 
@@ -3446,7 +3448,7 @@ footer{font-size:13.5px}
 </section>
 
 <section id="contact" class="legal" aria-label="Contact">
-<div class="sec-head"><div><h2>Contact</h2><p>Kuch galat lage, kuch aur chahiye ho, ya Premium ki baat ho — seedha email kar do, main khud padhta hoon.</p></div></div>
+<div class="sec-head"><div><h2>Contact</h2><p>Kuch galat lage ya kuch aur chahiye ho — seedha email kar do, main khud padhta hoon.</p></div></div>
 <div class="card">
 <p><strong>Email:</strong> <a href="mailto:ssatyamkumar957@gmail.com">ssatyamkumar957@gmail.com</a></p>
 <p>Email me ye likhna madad karega: tum kaunsi exam ki taiyaari kar rahe ho, kya problem aayi (screenshot ho to aur achha), aur tumhara phone/browser kaunsa hai. Feedback aur naye feature ke sujhav bhi isi email par bhejo — Daily Vocab wala 100 + 150 wala tareeka bhi ek student ke suggestion se hi aaya tha.</p>
@@ -3463,7 +3465,7 @@ footer{font-size:13.5px}
 <ul>
 <li><strong>Account optional hai.</strong> Practice, quiz aur mock bina login ke bhi chalte hain. Agar tum Login/Register karte ho, to is web version me tumhara account (naam, email, exam aur password ka salted mazboot hash (PBKDF2) — asli password nahi) <strong>sirf isi browser me</strong> save hota hai, humare server par nahi bheja jata. Dusre phone/device par wahi account abhi nahi khulega — account sync app/backend phase me aayega. Apna koi important password (bank, email wala) yahan mat use karo.</li>
 <li><strong>Progress isi session me rehta hai.</strong> Page band karne par is web edition me tumhara score, plan aur progress save nahi hota — hum use apne server par nahi bhejte.</li>
-<li><strong>Koi payment nahi liya jata.</strong> Premium abhi demo hai; is page par card, UPI ya bank detail kabhi mat dalo — hum maangte bhi nahi.</li>
+<li><strong>Koi payment nahi liya jata.</strong> Abhi sab kuch FREE hai, Premium jald aa raha hai; is page par card, UPI ya bank detail kabhi mat dalo — hum maangte bhi nahi.</li>
 <li><strong>Voice Revision</strong> tumhare phone/browser ki apni text-to-speech use karta hai. Koi recording nahi hoti, awaaz bahar nahi jati.</li>
 <li><strong>WhatsApp sharing</strong> sirf tab hota hai jab tum khud Forward/Share button dabate ho. Hum tumhare contacts nahi dekhte.</li>
 <li><strong>Exam dates aur doubts</strong> jo tum is page me likhte ho, wo isi session me rehte hain.</li>
@@ -3496,7 +3498,7 @@ footer{font-size:13.5px}
 </ul>
 <h3>Paisa aur OTP — sabse zaroori</h3>
 <ul>
-<li><strong>Is demo me koi payment nahi liya jata.</strong> Card, UPI ya bank detail yahan kabhi mat dalo — hum maangte bhi nahi.</li>
+<li><strong>Abhi koi payment nahi liya jata, sab kuch FREE hai.</strong> Card, UPI ya bank detail yahan kabhi mat dalo — hum maangte bhi nahi.</li>
 <li><strong>ExamPilot AI kabhi OTP, password ya bank jaankari phone, email ya WhatsApp par nahi maangta.</strong> Koi maange to samajh lo wo nakli hai.</li>
 <li>Sirf official link use karo: <strong>shanyamkumar9430.github.io/exampilot-ai-web</strong> — milte-julte naam wali nakli site se bacho.</li>
 </ul>
@@ -3516,7 +3518,7 @@ footer{font-size:13.5px}
 <li><strong>Demo wali cheezein saaf likhi hain:</strong> Leaderboard ke dusre naam example hain, Community/Study Room demo hai, Current Affairs me aam GK topics hain (taaza khabrein official sources se confirm karo), aur Exam ki dates me dates student khud dalta hai.</li>
 <li><strong>Doubt Solver / Tutor se poochho</strong> ke jawab study-note based hain — important topics book aur official syllabus se verify kar lena.</li>
 <li><strong>Content ka istemal:</strong> ExamPilot AI ka content © 2026 Shanyam Kumar ke paas hai. Apni padhai ke liye use karo, dosto ko link forward karo — lekin content ko copy karke apne naam se bechna ya publish karna mana hai.</li>
-<li><strong>Premium:</strong> Is web edition me sab free hai aur koi payment nahi liya jata. Paid Premium (₹99/month, ₹699/year) launch hone par kya free rahega aur kya Premium me milega, ye pehle saaf bataya jayega.</li>
+<li><strong>Premium:</strong> Abhi sab kuch FREE hai — launch offer, koi payment nahi liya jata. Premium jald aa raha hai; launch hone par kya free rahega aur kya Premium me milega, ye pehle saaf bataya jayega.</li>
 </ul>
 <h3 id="refund">Refund wali baat (Premium)</h3>
 <p>Abhi koi payment nahi liya jata, isliye abhi refund ka sawal hi nahi uthta. Jab paid Premium launch hoga, to payment lene se pehle refund policy payment lene se pehle saaf dikhayi jayegi. Agar kabhi galat ya duplicate charge ho jaye, to <a href="mailto:ssatyamkumar957@gmail.com">ssatyamkumar957@gmail.com</a> par payment ki detail ke saath email karo — verify karke refund process kiya jayega. Koi auto-charge ya chhupa charge nahi hoga.</p>
@@ -3575,6 +3577,7 @@ footer{font-size:13.5px}
 <h1>ExamPilot <span>AI</span></h1>
 <p class="gate-tag">Roz thodi practice — bas yahi kaam aayegi.</p>
 <p class="gate-hindi" data-en="Maine ye apne jaise students ke liye banaya hai" data-hi="मैंने ये अपने जैसे छात्रों के लिए बनाया है">Maine ye apne jaise students ke liye banaya hai</p>
+<div class="freebanner" style="margin:12px 0" data-en-html="<strong>Abhi sab kuch FREE hai — launch offer.</strong> Jo feature chahiye kholo, koi lock nahi hai aur paisa bhi nahi lagega. Premium baad me aayega, pehle saaf bata dunga." data-hi-html="<strong>अभी सब कुछ FREE है — launch offer।</strong> जो feature चाहिए खोलो, कोई lock नहीं है और पैसा भी नहीं लगेगा। Premium बाद में आएगा, पहले साफ़ बता दूँगा।"><strong>Abhi sab kuch FREE hai — launch offer.</strong> Jo feature chahiye kholo, koi lock nahi hai aur paisa bhi nahi lagega. Premium baad me aayega, pehle saaf bata dunga.</div>
 <div class="gate-chips"><span>SSC</span><span>Railways</span><span data-en="State Govt" data-hi="राज्य सरकार">State Govt</span><span>NEET</span><span>JEE</span></div>
 <div class="gate-tools"><button type="button" id="gateLangEn" class="on" aria-pressed="true" onclick="setLang('en')">English</button><button type="button" id="gateLangHi" aria-pressed="false" onclick="setLang('hi')">हिंदी</button><button type="button" onclick="toggleTheme()" aria-label="Toggle dark mode" data-en-aria="Toggle dark mode" data-hi-aria="डार्क मोड चालू या बंद करो"><span data-en="Dark" data-hi="डार्क">Dark</span></button></div>
 </div>
@@ -3639,9 +3642,9 @@ footer{font-size:13.5px}
 <div class="prem-modal">
 <div class="prem-mhead">
 <button class="prem-close" onclick="closePremium()" aria-label="Close Premium screen" data-en-aria="Close Premium screen" data-hi-aria="Premium स्क्रीन बंद करो">✕</button>
-<span class="prem-badge">PREMIUM</span>
-<h2 id="premTitle">Ye Premium me hai</h2>
-<p id="premSub">Daily Quiz, Daily Vocab, 9-track practice and the PYQ-Based Mock stay free. All the baaki cheezein below Premium se khulti hain.</p>
+<span class="prem-badge">ABHI SAB FREE</span>
+<h2 id="premTitle">Abhi sab kuch FREE hai — launch offer</h2>
+<p id="premSub">Jo chahiye kholo, koi lock nahi hai. Premium jald aa raha hai.</p>
 </div>
 <div class="prem-mbody">
 <div id="premMain">
@@ -3659,24 +3662,24 @@ footer{font-size:13.5px}
 <li>Is session ki progress + Bookmarks</li>
 <li data-en="Mock Interview — Full Mock (8 questions) + detailed report" data-hi="Mock Interview — Full Mock (8 सवाल) + विस्तृत रिपोर्ट">Mock Interview — Full Mock (8 questions) + detailed report</li>
 <li>Learn — aage ke lessons</li>
-<li data-en="Invite 3 friends = 1 week Premium FREE (demo)" data-hi="3 दोस्तों को बुलाओ = 1 हफ़्ता Premium मुफ़्त (demo)">Invite 3 friends = 1 week Premium FREE (demo)</li>
+<li data-en="Dosto ko bulao, saath padho" data-hi="दोस्तों को बुलाओ, साथ पढ़ो">Dosto ko bulao, saath padho</li>
 </ul>
 <div class="prem-plans" role="group" aria-label="Choose a Premium plan" data-en-aria="Choose a Premium plan" data-hi-aria="Premium प्लान चुनो">
-<button class="prem-plan sel" id="planMonthly" onclick="selectPremPlan('monthly')"><span class="prem-badge">Monthly</span><span class="pamt">₹99<small style="display:inline;font-size:14px">/month</small></span><small data-en="Har mahina, jab chaaho band kar do. Premium wali saari cheezein milengi." data-hi="हर महीना, जब चाहो बंद करो। सारी Premium सुविधाएँ।">Har mahina, jab chaaho band kar do. Premium wali saari cheezein milengi.</small></button>
-<button class="prem-plan" id="planYearly" onclick="selectPremPlan('yearly')"><span class="prem-badge">SABSE SAHI RAHEGA</span> <span class="yearly-free" style="font-size:12px;padding:4px 10px" data-en="2 MAHINE FREE" data-hi="2 महीने मुफ़्त">2 MAHINE FREE</span><span class="pamt">₹699<small style="display:inline;font-size:14px">/year</small></span><small data-en="= only ₹58/month • jitne chaaho mock, offline packs, streak rukegi nahi + more" data-hi="= सिर्फ़ ₹58/महीना • jitne chaaho mock, offline packs, streak rukegi nahi + और भी">= only ₹58/month • jitne chaaho mock, offline packs, streak rukegi nahi + more</small><small data-en="Poora saal Premium wali saari cheezein." data-hi="पूरा साल सारी Premium सुविधाएँ।">Poora saal Premium wali saari cheezein.</small><span class="psave" data-en="Monthly se ₹489 bachenge" data-hi="Monthly से ₹489 की बचत">Monthly se ₹489 bachenge</span></button>
+<button class="prem-plan sel" id="planMonthly" onclick="selectPremPlan('monthly')"><span class="prem-badge">Monthly</span><span class="pamt">₹99<small style="display:inline;font-size:14px">/month</small></span><small data-en="Premium aane par aisa hoga. Abhi sab FREE hai." data-hi="Premium आने पर ऐसा होगा। अभी सब FREE है।">Premium aane par aisa hoga. Abhi sab FREE hai.</small></button>
+<button class="prem-plan" id="planYearly" onclick="selectPremPlan('yearly')"><span class="prem-badge">PREMIUM JALD AA RAHA HAI</span> <span class="yearly-free" style="font-size:12px;padding:4px 10px" data-en="Abhi sab FREE" data-hi="अभी सब FREE">Abhi sab FREE</span><span class="pamt">₹699<small style="display:inline;font-size:14px">/year</small></span><small data-en="= only ₹58/month • jitne chaaho mock, offline packs, streak rukegi nahi + more" data-hi="= सिर्फ़ ₹58/महीना • jitne chaaho mock, offline packs, streak rukegi nahi + और भी">= only ₹58/month • jitne chaaho mock, offline packs, streak rukegi nahi + more</small><small data-en="Premium aane par poora saal. Abhi sab FREE hai." data-hi="Premium आने पर पूरा साल। अभी सब FREE है।">Premium aane par poora saal. Abhi sab FREE hai.</small><span class="psave" data-en="Monthly se ₹489 bachenge" data-hi="Monthly से ₹489 की बचत">Monthly se ₹489 bachenge</span></button>
 </div>
-<div class="prem-demo" data-en-html="<b>Demo payment — real payment is not set up yet.</b><br>So <strong>no money will be charged</strong> and no card/UPI details will be asked. Tap the button below and Premium wali cheezein khulti hain in demo mode so you can try everything. When real payment launches it will be announced clearly first — no auto-charge." data-hi-html="<b>Demo payment — असली भुगतान अभी setup नहीं है।</b><br>इसलिए अभी <strong>कोई पैसा नहीं कटेगा</strong> और कोई card/UPI जानकारी नहीं माँगी जाएगी। नीचे वाला बटन दबाते ही Premium सुविधाएँ demo mode में खुल जाएँगी, ताकि तुम सब आज़मा सको। असली भुगतान शुरू होने पर पहले साफ़ बताया जाएगा — कोई auto-charge नहीं।"><b>Demo payment — real payment is not set up yet.</b><br>So <strong>no money will be charged</strong> and no card/UPI details will be asked. Tap the button below and Premium wali cheezein khulti hain in demo mode so you can try everything. When real payment launches it will be announced clearly first — no auto-charge.</div>
+<div class="prem-demo"><b>Abhi sab kuch FREE hai — launch offer.</b><br>Koi payment nahi hai, koi card/UPI detail nahi mangi jayegi. Premium jald aa raha hai, aayega to pehle saaf bata dunga.</div>
 <div class="prem-actions">
-<button class="btn btn-primary" id="premCheckoutBtn" onclick="demoCheckout()">Demo payment — ₹99/month Kholo</button>
-<button class="btn btn-wa" onclick="closePremium();go('referral')" data-en="1 Week FREE with 3 Friends" data-hi="3 दोस्तों से 1 हफ़्ता मुफ़्त">1 Week FREE with 3 Friends</button>
-<button class="btn btn-soft" onclick="closePremium()" data-en="Stay Free for Now" data-hi="अभी मुफ़्त में रहो">Stay Free for Now</button>
+<button class="btn btn-primary" id="premCheckoutBtn" onclick="closePremium();go('categories')">Sab kuch kholo — FREE</button>
+<button class="btn btn-wa" onclick="closePremium();go('referral')" data-en="Dosto ko bulao" data-hi="दोस्तों को बुलाओ">Dosto ko bulao</button>
+<button class="btn btn-soft" onclick="closePremium()" data-en="Band karo" data-hi="बंद करो">Band karo</button>
 </div>
 <p class="notice" style="margin-top:14px" data-en="The Rank ka andaaza gives only an estimate — no guarantee of selection. ExamPilot is not affiliated with any government institution, board or exam body." data-hi="Rank ka andaaza सिर्फ़ अनुमान देता है — चयन की कोई गारंटी नहीं। ExamPilot किसी सरकारी संस्था, बोर्ड या परीक्षा निकाय से जुड़ा नहीं है।">The Rank ka andaaza gives only an estimate — no guarantee of selection. ExamPilot is not affiliated with any government institution, board or exam body.</p>
 </div>
 <div id="premSuccess" class="prem-success hidden">
 <span class="big">🎉</span>
-<h3 style="font-size:22px;margin:6px 0" data-en="Premium khul gaya (demo hai)" data-hi="Premium खुल गया! (Demo)">Premium khul gaya (demo hai)</h3>
-<p class="notice" id="premSuccessTxt" style="font-size:14.5px">All ⭐ Premium wali cheezein are now open. No money was charged — this is a demo me kholna.</p>
+<h3 style="font-size:22px;margin:6px 0" data-en="Abhi sab kuch FREE hai" data-hi="अभी सब कुछ FREE है">Abhi sab kuch FREE hai</h3>
+<p class="notice" id="premSuccessTxt" style="font-size:14.5px">Saari cheezein khuli hain, koi paisa nahi lagega.</p>
 <div class="prem-actions"><button class="btn btn-primary" id="premGoBtn" onclick="premGoFeature()">▶️ Kholo</button><button class="btn btn-soft" onclick="closePremium()" data-en="Close" data-hi="बंद करो">Close</button></div>
 </div>
 </div>
@@ -3882,7 +3885,7 @@ var PYQM_EXAMS=[
 ["Maths","Probability","A fair coin is tossed once. Probability of getting a head is:",["1","1/2","1/4","0"],1,"One favourable outcome out of two: P(head) = 1/2.","Do sambhavnaon me ek anukool — P = 1/2.","A fair die is thrown once. Probability of getting an even number is:",["1/6","1/3","1/2","2/3"],2,"Even numbers: 2, 4, 6 — 3 out of 6, so P = 3/6 = 1/2.","Sam sankhyayein 2, 4, 6 — 6 me se 3, P = 1/2."]]}
 ];
 var LB_DEMO=[{n:"Priya S.",s:"Bihar",sc:96},{n:"Rahul K.",s:"Uttar Pradesh",sc:92},{n:"Anjali V.",s:"Rajasthan",sc:89},{n:"Amit R.",s:"Madhya Pradesh",sc:86},{n:"Sneha P.",s:"Maharashtra",sc:83},{n:"Vikash Y.",s:"Bihar",sc:79},{n:"Pooja M.",s:"West Bengal",sc:76},{n:"Suraj T.",s:"Jharkhand",sc:72},{n:"Neha G.",s:"Delhi",sc:69},{n:"Arjun D.",s:"Gujarat",sc:65}];
-var LANG={en:{tagline:"Roz thodi practice — bas yahi kaam aayegi.",heroSub:"Main bhi student hoon, isliye ye apne jaise students ke liye banaya hai. Board, SSC, Railway, State Govt, NEET, JEE — practice, mock aur revision yahin hai. Daily Quiz, 100 vocab words aur pehla mock free hai.",cta1:"Today\u2019s Free Quiz — 10 Questions",cta2:"▶️ Practice shuru karo",dailyH:"Daily Free Quiz",pyqH:"PYQ Style Practice",lbH:"Leaderboard & Your Rank",cdH:"Exam Countdown",tipsH:"Study Tips from Toppers",refH:"Invite Friends, Get Premium",vocabH:"Vocab — topic ke hisaab se seekho",pyqmH:"PYQ-Based Mock Test — Old Pattern + New Questions"},hi:{tagline:"रोज़ थोड़ी प्रैक्टिस — यही काम आएगी।",heroSub:"SSC, रेलवे, राज्य सरकार, NEET और JEE के छात्रों के लिए मुफ़्त प्रैक्टिस, मॉक टेस्ट, रोज़ का प्लान और रिवीज़न। Daily Quiz, 100 Vocab शब्द और पहला मॉक बिल्कुल मुफ़्त है।",cta1:"आज का मुफ़्त quiz (10 सवाल)",cta2:"▶️ मुफ़्त प्रैक्टिस शुरू करो",dailyH:"रोज़ का मुफ़्त Quiz",pyqH:"PYQ शैली प्रैक्टिस",lbH:"लीडरबोर्ड और तुम्हारी रैंक",cdH:"परीक्षा में कितने दिन बचे?",tipsH:"टॉपर्स की पढ़ाई टिप्स",refH:"दोस्तों को बुलाओ, Premium पाओ",vocabH:"Vocab — विषय अनुसार सीखो",pyqmH:"PYQ-आधारित मॉक — पुराने पैटर्न के सवाल + उसी विषय पर नए सवाल"}};
+var LANG={en:{tagline:"Roz thodi practice — bas yahi kaam aayegi.",heroSub:"Main bhi student hoon, isliye ye apne jaise students ke liye banaya hai. Board, SSC, Railway, State Govt, NEET, JEE — practice, mock aur revision yahin hai. Abhi launch offer me sab kuch FREE hai — mock, notes, plan, sab khula hai.",cta1:"Today\u2019s Free Quiz — 10 Questions",cta2:"▶️ Practice shuru karo",dailyH:"Daily Free Quiz",pyqH:"PYQ Style Practice",lbH:"Leaderboard & Your Rank",cdH:"Exam Countdown",tipsH:"Study Tips from Toppers",refH:"Invite Friends, Study Together",vocabH:"Vocab — topic ke hisaab se seekho",pyqmH:"PYQ-Based Mock Test — Old Pattern + New Questions"},hi:{tagline:"रोज़ थोड़ी प्रैक्टिस — यही काम आएगी।",heroSub:"SSC, रेलवे, राज्य सरकार, NEET और JEE के छात्रों के लिए मुफ़्त प्रैक्टिस, मॉक टेस्ट, रोज़ का प्लान और रिवीज़न। अभी launch offer में सब कुछ FREE है — mock, notes, plan, सब खुला है।",cta1:"आज का मुफ़्त quiz (10 सवाल)",cta2:"▶️ मुफ़्त प्रैक्टिस शुरू करो",dailyH:"रोज़ का मुफ़्त Quiz",pyqH:"PYQ शैली प्रैक्टिस",lbH:"लीडरबोर्ड और तुम्हारी रैंक",cdH:"परीक्षा में कितने दिन बचे?",tipsH:"टॉपर्स की पढ़ाई टिप्स",refH:"दोस्तों को बुलाओ, साथ पढ़ो",vocabH:"Vocab — विषय अनुसार सीखो",pyqmH:"PYQ-आधारित मॉक — पुराने पैटर्न के सवाल + उसी विषय पर नए सवाल"}};
 function setLang(l){state.lang=l;$("langEn").classList.toggle("on",l==="en");$("langHi").classList.toggle("on",l==="hi");var d=LANG[l];$("tTagline").textContent=d.tagline;$("tHeroSub").textContent=d.heroSub;$("tCta1").textContent=d.cta1;$("tCta2").textContent=d.cta2;$("tDailyH").textContent=d.dailyH;$("tPyqH").textContent=d.pyqH;$("tLbH").textContent=d.lbH;$("tCountdownH").textContent=d.cdH;$("tTipsH").textContent=d.tipsH;$("tRefH").textContent=d.refH;if($("tVocabH"))$("tVocabH").textContent=d.vocabH;if($("tPyqmH")&&d.pyqmH)$("tPyqmH").textContent=d.pyqmH;toast(l==="hi"?"भाषा हिंदी हो गई — सवाल, नोट्स और जवाब अब हिंदी में दिखेंगे":"Language set to English — explanations will show English first");if(state.pAnswered||true){}}
 function addCoins(n,why){state.coins+=n;updateRewards();if(why)toast("+"+n+" coins — "+why)}
 function updateRewards(){$("coinCount").textContent=state.coins;$("coinStreak").textContent=state.streak+(state.streak===1?" day":" days");var earned=0;var badges=[{e:"🌱",n:"Pehla Kadam",d:"Pehla question attempt karo",ok:state.attempted>=1},{e:"🔥",n:"Streak wala",d:"Daily Quiz complete karo",ok:state.dailyDone},{e:"🎯",n:"Nishana Pakka",d:"20 sahi jawab do (abhi "+Math.min(state.correct,20)+"/20)",ok:state.correct>=20},{e:"🏆",n:"Mock pura kiya",d:"Ek mock test pura karo",ok:state.mockDone>=1},{e:"📚",n:"Vocab wala",d:"150-question vocab mock pura karo",ok:state.vocabDone},{e:"🗂️",n:"Purana pattern",d:"Ek PYQ-Based Mock pura karo (PYQ + New sawal)",ok:state.pyqMockDone},{e:"📋",n:"Syllabus shuru",d:"Syllabus kitna hua me 3 topics mark karo",ok:(state.sylMarked||0)>=3},{e:"🍅",n:"Focus wala",d:"Ek Pomodoro focus session pura karo",ok:state.focusDone},{e:"🔁",n:"Revision wala",d:"5 revision cards mark karo",ok:(state.revMarked||0)>=5},{e:"🎧",n:"Sun ke seekha",d:"Voice Revision me 10 items suno",ok:state.voiceDone},{e:"📕",n:"Galti sudhari",d:"Galtiyon wali copy ki 5 galtiyan theek karo (abhi "+Math.min(state.mistakesCleared||0,5)+"/5)",ok:(state.mistakesCleared||0)>=5},{e:"🏫",n:"Exam hall wala",d:"Ek Exam Hall jaisa Mock test pura karo",ok:state.hallDone},{e:"🤔",n:"Doubt Solver",d:"Doubt Solver se ek doubt solve karo",ok:state.doubtDone},{e:"🗞️",n:"Khabar wala",d:"Roz ka Current Affairs quiz pura karo",ok:state.caDone},{e:"⚡",n:"Tez wala",d:"60 second wala challenge me 8+ sahi jawab (best "+Math.min(state.speedBest||0,8)+"/8)",ok:(state.speedBest||0)>=8},{e:"✍️",n:"Likhne wala",d:"Likhne ki practice puri karo",ok:state.writingDone},{e:"🎚️",n:"Level wala",d:"Level ke hisaab se practice me Level 4 tak pahuncho",ok:(state.adaptiveBest||1)>=4},{e:"📅",n:"Roz wala",d:"21-Day Challenge ke 7 din pure karo",ok:(state.ch21Days||0)>=7},{e:"🏆",n:"21 din pure",d:"Poora 21-Day Challenge pura karo",ok:(state.ch21Days||0)>=21},{e:"🃏",n:"Card bheja",d:"Roz ka revision card dosto ko share karo",ok:!!state.cardShared},{e:"🗺️",n:"Apne state wala",d:"State Special Pack me 10 sawal sahi karo ("+Math.min(state.stateCorrect||0,10)+"/10)",ok:(state.stateCorrect||0)>=10},{e:"👨‍👩‍👧",n:"Ghar walo ki report",d:"Progress report mummy-papa ko bhejo",ok:!!state.parentShared}];badges.forEach(function(b){if(b.ok)earned++});$("coinBadges").textContent=earned+" / "+badges.length;var g=$("badgeGrid");if(g){g.innerHTML="";badges.forEach(function(b){var div=document.createElement("div");div.className="badge "+(b.ok?"earned":"locked");div.innerHTML='<div class="be">'+b.e+'</div><b>'+b.n+'</b><small>'+b.d+'</small><small style="margin-top:5px;font-weight:800">'+(b.ok?"Mil gaya!":"Abhi baki hai")+"</small>";g.appendChild(div)})}}
@@ -3932,8 +3935,8 @@ function renderLeaderboard(){var body=$("lbBody");if(!body)return;var trackSel=$
 function buildLeaderboard(){var sel=$("lbTrack");sel.innerHTML=TRACKS.map(function(t){return '<option value="'+t.id+'">'+t.name+" — "+t.full+"</option>"}).join("");sel.addEventListener("change",renderLeaderboard);$("lbState").addEventListener("change",renderLeaderboard);renderLeaderboard()}
 function updateCountdown(){var v=$("cdDate").value;if(!v){$("cdDays").textContent="—";return}var exam=$("cdExam").value;var target=new Date(v+"T00:00:00");if(isNaN(target.getTime())){$("cdDays").textContent="—";$("cdLabel").textContent="sahi date chuno";return}var now=new Date();now.setHours(0,0,0,0);var days=Math.round((target-now)/86400000);if(days<0){$("cdDays").textContent="0";$("cdLabel").textContent="ye date beet gayi hai — nayi date chuno";$("cdTip").textContent="Ye target date nikal gayi hai. Apni agli exam / agla attempt ki date set karo aur phir se countdown shuru karo.";return}if(days===0){$("cdDays").textContent="0";$("cdLabel").textContent="Aaj hi exam hai — All the best!";$("cdTip").textContent=exam+": Aaj ka din hai! Halka revision karo, achhi neend lo, admit card aur documents ready rakho.";return}$("cdDays").textContent=days;$("cdLabel").textContent="din bache hain — "+exam;var perDay=days>60?"Roz 10 questions + 1 topic revision ka target rakho — time kaafi hai, bas consistency chahiye.":days>20?"Roz 15 questions + hafte me 2 mock tests — ab speed badhane ka time hai.":"Aakhri stretch! Roz 1 mock + galtiyon ki revision. Naya topic ab mat uthao, purana pakka karo.";$("cdTip").textContent=perDay+" (Target date: "+target.toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})+")"}
 function copyRef(){var code=$("refCode").textContent;function done(){toast("Referral code copy ho gaya: "+code)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done,function(){toast("Tumhara code: "+code+" — ise note karke dosto ko bhejo")})}else{toast("Tumhara code: "+code)}}
-function simulateJoin(){if(state.refJoins>=3){toast("Teen dost pehle hi jud chuke hain — Premium demo khula hai!");return}state.refJoins++;$("refBar").style.width=(state.refJoins/3*100)+"%";$("refStatus").textContent="Invites joined: "+state.refJoins+" / 3 — "+(state.refJoins>=3?"ho gaya! Premium khul gaya":"abhi "+(3-state.refJoins)+" aur dost chahiye Premium ke liye!");if(state.refJoins>=3){$("refDone").classList.remove("hidden");addCoins(100,"Referral reward — 3 dost jude!")}else{toast("Ek dost aur juda! "+state.refJoins+"/3 — aise hi 3 pure karo")}}
-function initReferral(){var code="EP-"+Math.random().toString(36).slice(2,7).toUpperCase();$("refCode").textContent=code;var msg=encodeURIComponent("Hi! Main ExamPilot AI se exam ki taiyaari kar raha hoon — roz FREE Daily Quiz, mock tests aur Hindi explanations ke saath. Mere referral code "+code+" se join karo, hum dono ko fayda hoga: https://shanyamkumar9430.github.io/exampilot-ai-web/");$("waShare").href="https://wa.me/?text="+msg;$("waShare").addEventListener("click",function(){toast("WhatsApp khul raha hai — dost ko bhej do, join karte hi count badhega (demo me neeche wala button dekho)")})}
+function simulateJoin(){if(state.refJoins>=3){toast("Teen dost pehle hi jud chuke hain — saath padho, sab FREE hai!");return}state.refJoins++;$("refBar").style.width=(state.refJoins/3*100)+"%";$("refStatus").textContent="Invites joined: "+state.refJoins+" / 3 — "+(state.refJoins>=3?"ho gaya! Teen dost jud gaye":"abhi "+(3-state.refJoins)+" aur dost bulao, saath padho!");if(state.refJoins>=3){$("refDone").classList.remove("hidden");addCoins(100,"Referral reward — 3 dost jude!")}else{toast("Ek dost aur juda! "+state.refJoins+"/3 — aise hi 3 pure karo")}}
+function initReferral(){var code="EP-"+Math.random().toString(36).slice(2,7).toUpperCase();$("refCode").textContent=code;var msg=encodeURIComponent("Hi! Main ExamPilot AI se exam ki taiyaari kar raha hoon — abhi sab kuch FREE hai, Daily Quiz, mock tests aur Hindi explanations ke saath. Mere referral code "+code+" se join karo, saath padhte hain: https://shanyamkumar9430.github.io/exampilot-ai-web/");$("waShare").href="https://wa.me/?text="+msg;$("waShare").addEventListener("click",function(){toast("WhatsApp khul raha hai — dost ko bhej do, join karte hi count badhega (demo me neeche wala button dekho)")})}
 function initCountdown(){var d=new Date();d.setDate(d.getDate()+90);$("cdDate").value=d.toISOString().slice(0,10);$("cdDate").addEventListener("change",updateCountdown);$("cdExam").addEventListener("change",updateCountdown);updateCountdown();$("dailyDate").textContent=""+new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}
 function $(id){return document.getElementById(id)}
 function trackById(id){for(var i=0;i<TRACKS.length;i++)if(TRACKS[i].id===id)return TRACKS[i];return TRACKS[0]}
@@ -6885,7 +6888,7 @@ var b1=$("liteBtn"),b2=$("liteHeroBtn"),pill=$("litePill");
 if(b1)b1.textContent=on?"Lite Mode OFF Karo":"Lite Mode ON Karo";
 if(b2){b2.textContent=on?"Lite: ON":"Lite Mode";b2.classList.toggle("on",on)}
 if(pill)pill.textContent="Lite Mode: "+(on?"ON":"OFF");
-toast(on?"Lite Mode ON — page halka ho gaya, slow network par bhi tez chalega":"Lite Mode OFF — poora premium look wapas");
+toast(on?"Lite Mode ON — page halka ho gaya, slow network par bhi tez chalega":"Lite Mode OFF — poora look wapas");
 }
 function stripTags(t){return String(t||"").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&")}
 function downloadPack(kind){
@@ -7145,93 +7148,40 @@ var PREM_FEATURES={
  "hub-timer":"Focus Timer",
  "hub-weak":"Kamzor topic ka plan"
 };
-var premState={unlocked:false,source:"",plan:"monthly",want:null,wantHub:null};
+/* Launch offer: abhi sab kuch FREE hai, koi lock nahi. Premium jald aa raha hai. */
+var premState={unlocked:true,source:"launch offer — sab kuch FREE",plan:"monthly",want:null,wantHub:null};
 function isPremium(){return premState.unlocked}
 function premLockCard(id,label){
  var d=document.createElement("div");d.className="prem-lockcard";d.id="lock-"+id;
- d.innerHTML='<span class="plock"></span><span class="prem-badge">PREMIUM</span><h3>'+label+' — Premium me hai</h3><p>Ye cheez Premium students ke liye hai. Premium me Mera plan, Syllabus kitna hua, Formula Notes, Revision wale card, Focus Timer, Level ke hisaab se practice, 21-Day Challenge, Voice Revision, Galtiyon wali copy, Exam Hall, Rank ka andaaza, Leaderboard, coins, level, badges, progress aur bookmarks — sab khul jata hai.</p><div class="sharebar"><button class="btn btn-primary" onclick="openPremium(\''+id+'\')">Premium Kholo — ₹99/month</button><button class="btn btn-ghost" onclick="go(\'premium\')">Free vs Premium Dekho</button><button class="btn btn-wa" onclick="go(\'referral\')">3 Dosto se 1 Hafta FREE</button></div><p style="font-size:12.5px;opacity:.85;margin-top:12px">Abhi demo payment hai — koi paisa nahi katega. Free me Daily Quiz, Daily Vocab, 9 tracks practice aur PYQ-Based Mock milta rahega.</p>';
+ d.innerHTML='<span class="prem-badge">ABHI SAB FREE</span><h3>'+label+' — abhi FREE hai</h3><p>Abhi sab kuch FREE hai — launch offer. Koi lock nahi hai.</p>';
  return d;
 }
 function applyPremiumLocks(){
- Object.keys(PREM_FEATURES).forEach(function(id){
-   if(id.indexOf("hub-")===0||id==="bookmarks")return;
-   var sec=$(id);if(!sec)return;
-   var head=sec.querySelector(".sec-head");
-   if(head&&!head.querySelector(".prem-badge")){
-     var b=document.createElement("span");b.className="prem-badge";b.textContent="Premium";head.appendChild(b);
-   }
-   if(!premState.unlocked){
-     sec.classList.add("prem-locked");
-     if(!$("lock-"+id))sec.appendChild(premLockCard(id,PREM_FEATURES[id]));
-   }else{
-     sec.classList.remove("prem-locked");
-     var lc=$("lock-"+id);if(lc)lc.remove();
-   }
- });
- /* Padhai wala hissa premium tabs */
- ["syllabus","notes","revision","timer","weak"].forEach(function(n){
-   var btn=$("hubTab-"+n);
-   if(btn&&!btn.querySelector(".prem-tag")){
-     var s=document.createElement("span");s.className="prem-tag";s.textContent="Premium";btn.appendChild(s);
-   }
-   var panel=$("hub-"+n);
-   if(panel&&!premState.unlocked)panel.classList.add("hidden");
- });
- if(!premState.unlocked){
-   /* free user lands on the one free hub tab */
-   ["syllabus","notes","revision","timer","weak"].forEach(function(n){
-     var p=$("hub-"+n),b=$("hubTab-"+n);
-     if(p)p.classList.toggle("hidden",n!=="weak");
-     if(b)b.classList.toggle("on",n==="weak");
-   });
- }
- /* entry-point badges: category / quick / result buttons that go to a premium section */
- document.querySelectorAll("button[onclick]").forEach(function(btn){
-   var oc=btn.getAttribute("onclick")||"";
-   var mm=oc.match(/go\('([a-z0-9]+)'\)/);
-   if(mm&&PREM_FEATURES[mm[1]]&&!btn.querySelector(".prem-tag")&&!(btn.closest&&btn.closest("#homedash"))){
-     var s=document.createElement("span");s.className="prem-tag";s.textContent="Premium";btn.appendChild(s);
-   }
- });
- var bm=$("bmBtn");if(bm)bm.classList.toggle("prem-entry",!premState.unlocked);
- var lh=$("liteHeroBtn");if(lh)lh.classList.toggle("prem-entry",!premState.unlocked);
- /* coins / level / badges bar + bookmarks stat cover */
- [["coinsbar","Coins, ⭐ Level aur 🏅 Badges","rewards"],["statBookCard","Bookmarks","bookmarks"],["statAttemptedCard","Is session ki progress","analytics"],["statAccCard","Session Accuracy","analytics"]].forEach(function(cfg){
-   var el=document.querySelector("."+cfg[0])||$(cfg[0]);if(!el)return;
-   var cov=el.querySelector(".prem-cover");
-   if(!premState.unlocked&&!cov){
-     cov=document.createElement("div");cov.className="prem-cover";
-     cov.innerHTML='<span class="prem-badge">PREMIUM</span><b>'+cfg[1]+'</b><span>Ye Premium cheez hai. Coins peeche judte rehte hain — Premium ya referral unlock karte hi coins, level, badges aur bookmarks dikh jayenge.</span><button class="btn btn-primary" style="padding:9px 16px" onclick="openPremium(\''+cfg[2]+'\')">Premium Kholo</button>';
-     el.appendChild(cov);el.classList.add("prem-covered");
-     el.querySelectorAll("button").forEach(function(b){if(!cov.contains(b))b.disabled=true});
-   }else if(premState.unlocked&&cov){cov.remove();el.classList.remove("prem-covered");el.querySelectorAll("button").forEach(function(b){b.disabled=false})}
- });
- var lt=$("levelText");if(lt){var lp=lt.closest(".pill");if(lp)lp.style.display=premState.unlocked?"":"none"}
+ premState.unlocked=true;
+ document.querySelectorAll(".prem-locked").forEach(function(el){el.classList.remove("prem-locked")});
+ document.querySelectorAll(".prem-lockcard,.prem-cover").forEach(function(el){el.remove()});
+ document.querySelectorAll(".sec-head .prem-badge,.hubtabs .prem-tag,button .prem-tag").forEach(function(el){el.remove()});
+ document.querySelectorAll(".prem-covered").forEach(function(el){el.classList.remove("prem-covered");el.querySelectorAll("button").forEach(function(b){b.disabled=false})});
+ var bm=$("bmBtn");if(bm)bm.classList.remove("prem-entry");
+ var lh=$("liteHeroBtn");if(lh)lh.classList.remove("prem-entry");
+ var lt=$("levelText");if(lt){var lp=lt.closest(".pill");if(lp)lp.style.display=""}
  updatePremStatus();
 }
 function updatePremStatus(){
  var st=$("premStatus"),hb=$("heroPremBtn"),rb=$("premResetBtn");
- if(premState.unlocked){
-   if(st){st.classList.add("on");st.innerHTML="<strong>Premium active hai (demo"+(premState.source?" — "+premState.source:"")+").</strong> Premium wali saari cheezein khul gayi hain — Mera plan, Voice Revision, Galtiyon wali copy, Exam Hall, Leaderboard, coins, badges, sab. Koi paisa nahi kata, ye demo me kholna hai."}
-   if(hb)hb.textContent="Premium Active (Demo)";
-   if(rb)rb.classList.remove("hidden");
- }else{
-   if(st){st.classList.remove("on");st.innerHTML="Abhi tum <strong>Free</strong> par ho. ⭐ Premium wali cheezein par lock laga hai — kisi par bhi tap karo, Premium screen khul jayegi. Ya 3 dosto ko invite karke 1 hafta Premium FREE kholo (demo)."}
-   if(hb)hb.textContent="Premium — ₹99/month";
-   if(rb)rb.classList.add("hidden");
- }
+ if(st){st.classList.add("on");st.innerHTML="<strong>Abhi sab kuch FREE hai — launch offer.</strong> Jo chahiye kholo, koi lock nahi hai aur paisa bhi nahi lagega. Premium jald aa raha hai, aayega to pehle saaf bata dunga."}
+ if(hb)hb.textContent="Sab kuch FREE hai — dekho";
+ if(rb)rb.classList.add("hidden");
 }
 function openPremium(featureId,plan){
- if(premState.unlocked){toast("Premium pehle se active hai (demo) — saari cheezein khuli hain!");return}
+ if(premState.unlocked){toast("Abhi sab kuch FREE hai — launch offer. Jo chahiye kholo, koi lock nahi hai!");return}
  premState.want=featureId||null;
  if(!featureId||featureId.indexOf("hub-")!==0)premState.wantHub=null;
  if(plan)selectPremPlan(plan);
  var label=featureId&&PREM_FEATURES[featureId]?PREM_FEATURES[featureId]:null;
  var _hi=(typeof state!=="undefined"&&state.lang==="hi");
- $("premTitle").textContent=label?label+(_hi?" — Premium में है":" — is in Premium"):"ExamPilot Premium";
- $("premSub").textContent=label?
-   (_hi?"तुमने "+label+" खोलने की कोशिश की — यह Premium सुविधा है। Premium खुलते ही यह और बाकी सारी उन्नत सुविधाएँ खुल जाएँगी। मुफ़्त में Daily Quiz, Daily Vocab, 9 tracks प्रैक्टिस और PYQ-Based Mock मिलता रहेगा।":"You tried to open "+label+" — this is a Premium cheez. Unlock Premium and this plus every other advanced cheez opens up. Daily Quiz, Daily Vocab, 9-track practice and the PYQ-Based Mock stay free."):
-   (_hi?"मुफ़्त में Daily Quiz, Daily Vocab, 9 tracks प्रैक्टिस और PYQ-Based Mock मिलता रहेगा। नीचे वाली सारी उन्नत सुविधाएँ Premium खुलते ही खुल जाएँगी।":"Daily Quiz, Daily Vocab, 9-track practice and the PYQ-Based Mock stay free. All the baaki cheezein below Premium se khulti hain.");
+ $("premTitle").textContent="Abhi sab kuch FREE hai — launch offer";
+ $("premSub").textContent="Jo chahiye kholo, koi lock nahi hai. Premium jald aa raha hai.";
  $("premMain").classList.remove("hidden");
  $("premSuccess").classList.add("hidden");
  $("premOverlay").classList.add("open");
@@ -7246,15 +7196,15 @@ function selectPremPlan(plan){
  premState.plan=plan;
  $("planMonthly").classList.toggle("sel",plan==="monthly");
  $("planYearly").classList.toggle("sel",plan==="yearly");
- $("premCheckoutBtn").textContent=plan==="yearly"?"Demo payment — ₹699/year Kholo":"Demo payment — ₹99/month Kholo";
+ $("premCheckoutBtn").textContent="Sab kuch kholo — FREE";
 }
 function demoCheckout(){
  var planTxt=premState.plan==="yearly"?"Premium Yearly ₹699/year":"Premium Monthly ₹99/month";
- unlockPremium("demo payment — "+planTxt);
+ unlockPremium("launch offer");
  $("premMain").classList.add("hidden");
  $("premSuccess").classList.remove("hidden");
- $("premSuccessTxt").textContent=planTxt+" demo mode me khul gaya — koi paisa nahi kata, koi card/UPI detail nahi li gayi. Premium wali saari cheezein ab is session me khuli hain.";
- $("premGoBtn").textContent=premState.want&&PREM_FEATURES[premState.want]?"▶️ "+PREM_FEATURES[premState.want]+" Kholo":"▶️ Premium dekho";
+ $("premSuccessTxt").textContent="Abhi sab kuch FREE hai — launch offer. Koi paisa nahi lagega, saari cheezein khuli hain.";
+ $("premGoBtn").textContent=premState.want&&PREM_FEATURES[premState.want]?"▶️ "+PREM_FEATURES[premState.want]+" Kholo":"▶️ Sab kuch dekho";
 }
 function premGoFeature(){
  var want=premState.want,hub=premState.wantHub;
@@ -7268,13 +7218,13 @@ function unlockPremium(source){
  if(premState.unlocked)return;
  premState.unlocked=true;premState.source=source||"demo";
  applyPremiumLocks();
- toast("Premium khul gaya (demo) — saari ⭐ cheezein khul gayi hain!");
+ toast("Abhi sab kuch FREE hai — launch offer, saari cheezein khuli hain!");
 }
 function lockPremium(){
- premState.unlocked=false;premState.source="";
- if(document.documentElement.classList.contains("lite")&&typeof _toggleLite==="function")_toggleLite();
+ /* Launch offer chal raha hai — lock wapas nahi lagega. */
+ premState.unlocked=true;premState.source="launch offer — sab kuch FREE";
  applyPremiumLocks();
- toast("↩️ Demo reset — ab Free view hai, Premium wali cheezein par lock lag gaya.");
+ toast("Abhi sab kuch FREE hai — launch offer, koi lock nahi hai!");
  _go("premium");
 }
 /* ---- gate the entry points ---- */
@@ -7310,7 +7260,7 @@ if(typeof showPredictInto==="function"){
  showPredictInto=function(elId,d){
    if(!premState.unlocked){
      var el=$(elId);
-     if(el)el.innerHTML='<div class="prem-demo" style="text-align:left"><span class="prem-badge">PREMIUM</span><p style="margin:9px 0"><b>Rank ka andaaza (estimate)</b> Premium me hai — is score par percentile, rank range aur cutoff chance ka estimate wahi milega. Ye sirf estimate hai, guarantee nahi.</p><button class="btn btn-primary" onclick="openPremium(\'predictor\')">Premium Kholo — ₹99/month</button></div>';
+     if(el)el.innerHTML='<div class="prem-demo" style="text-align:left"><span class="prem-badge">ABHI SAB FREE</span><p style="margin:9px 0"><b>Rank ka andaaza</b> abhi FREE hai — launch offer. Ye sirf estimate hai, guarantee nahi.</p></div>';
      return;
    }
    _showPredictInto(elId,d);
@@ -7319,8 +7269,8 @@ if(typeof showPredictInto==="function"){
 var _simulateJoin=simulateJoin;
 simulateJoin=function(){
  _simulateJoin();
- if(state.refJoins>=3&&!premState.unlocked){
-   unlockPremium("referral reward — 3 dost, 1 hafta FREE");
+ if(state.refJoins>=3){
+   unlockPremium("launch offer");
    var rd=$("refDone");if(rd)rd.classList.remove("hidden");
  }
 };
@@ -7582,7 +7532,7 @@ function showGate(){
 function guestEnter(){
   try{sessionStorage.setItem(AUTH_GUEST_KEY,"1")}catch(e){}
   enterApp();
-  toast(authL("Guest mode hai — bina login ke free wali cheezein dekho. Account banaoge to naam aur exam yaad rahega.","गेस्ट मोड चालू है — बिना लॉगिन सभी मुफ़्त सुविधाएँ देखो। खाता बनाने से नाम और परीक्षा व्यक्तिगत हो जाएगी।"));
+  toast(authL("Guest mode hai — bina login ke sab kuch FREE dekho, launch offer hai. Account banaoge to naam aur exam yaad rahega.","गेस्ट मोड चालू है — बिना लॉगिन सब कुछ FREE देखो, launch offer है। खाता बनाने से नाम और परीक्षा व्यक्तिगत हो जाएगी।"));
 }
 function escHtml(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
 document.addEventListener("click",function(e){if(e.target===$("authOverlay"))closeAuth()});
@@ -7702,7 +7652,7 @@ function ivRenderTracks(){
   box.appendChild(b);
  });
  var fc=$("ivFullCta");
- if(fc)fc.textContent=(typeof isPremium==="function"&&isPremium())?"▶ Full Mock Shuru Karo (Premium Active ✓)":"Premium me Khulega — ₹99/month";
+ if(fc)fc.textContent="▶ Full Mock Shuru Karo — FREE";
 }
 function ivSetLang(l){
  iv.lang=l;
@@ -7717,8 +7667,8 @@ function ivOpen(trackId){
 }
 function ivStart(mode){
  if(mode==="full"&&!(typeof isPremium==="function"&&isPremium())){
-  if(typeof openPremium==="function"){openPremium("interview");var t=$("premTitle");if(t)t.textContent="Full Mock Interview — Premium me hai";}
-  toast("Full Mock (8 sawal + detailed report) Premium me hai — Free Short Mock abhi de sakte ho");
+  if(typeof openPremium==="function"){openPremium("interview");var t=$("premTitle");if(t)t.textContent="Abhi sab kuch FREE hai";}
+  toast("Abhi sab kuch FREE hai — launch offer");
   return;
  }
  iv.mode=mode;
@@ -7907,7 +7857,7 @@ function ivFinish(){
    return '<div class="iv-perq"><b>'+(i+1)+'. '+escHtml(a.q[iv.lang]||a.q.en)+(a.follow?' <span class="pill iv-follow">follow-up</span>':'')+'</b><p><span class="pill">Score '+a.score.overall+'/100</span> <span class="pill">'+a.score.words+' shabd</span> <span class="pill">'+Math.floor(a.sec/60)+':'+(a.sec%60<10?"0":"")+(a.sec%60)+' minute</span></p><p>'+escHtml(fb)+'</p>'+(a.text?'<p style="font-style:italic">“'+escHtml(a.text.slice(0,220))+(a.text.length>220?"…":"")+'”</p>':"")+'</div>';
   }).join("");
  }else{
-  perQ='<div class="iv-locked"><b>Detailed Report Premium me hai</b><p>Full Mock (8 sawal) me har jawab par alag feedback milta hai — kahan atke, kya sudharna hai, aur majboot jawab kaise banta hai. Premium ₹99/month ya ₹699/year, ya 3 dosto ko invite karke 1 hafta free.</p><button class="btn btn-primary" onclick="ivStart(\'full\')">Full Mock + Detailed Report Kholo</button></div>';
+  perQ='<div class="iv-locked"><b>Detailed Report bhi FREE hai</b><p>Full Mock (8 sawal) me har jawab par alag feedback milta hai — kahan atke, kya sudharna hai, aur majboot jawab kaise banta hai. Abhi launch offer me ye bhi bilkul FREE hai.</p><button class="btn btn-primary" onclick="ivStart(\'full\')">Full Mock + Detailed Report Kholo — FREE</button></div>';
  }
  $("ivLive").classList.add("hidden");
  var rep=$("ivReport");
@@ -8170,15 +8120,15 @@ function learnRender(){
   var card=document.createElement("button");card.className="learn-card";
   card.innerHTML='<span class="top"><span class="sic" style="background:'+s.color+'">'+s.icon+'</span>'
    +'<span class="learn-tag">'+escHtml(s.name)+'</span>'
-   +(l.prem?'<span class="learn-tag prem">Premium</span>':'<span class="learn-tag">FREE</span>')
+   +'<span class="learn-tag">FREE</span>'
    +(learn.done[l.id]?'<span class="learn-tag done">Complete</span>':"")
    +'</span><b>'+escHtml(l.title)+'</b><p>'+escHtml(l.desc)+'</p>'
-   +'<span class="cta">'+(locked?"Premium me khulega":"▶ Lesson padho")+' • '+l.mins+' minute • 3 sawal ka check</span>';
+   +'<span class="cta">'+"▶ Lesson padho — FREE"+' • '+l.mins+' minute • 3 sawal ka check</span>';
   card.onclick=function(){learnOpen(l.id)};
   var cell=document.createElement("div");cell.className="learn-cell";cell.appendChild(card);
   var vb=document.createElement("button");vb.className="vtut-btn"+(locked?" locked":"");
-  vb.textContent=locked?"▶ Video Tutorial — Premium":"▶ Video Tutorial Dekho";
-  vb.setAttribute("aria-label",(locked?"Video tutorial Premium me hai: ":"Video tutorial dekho: ")+l.title);
+  vb.textContent="▶ Video Tutorial Dekho — FREE";
+  vb.setAttribute("aria-label","Video tutorial dekho: "+l.title);
   (function(id){vb.onclick=function(){vtutOpen(id)}})(l.id);
   cell.appendChild(vb);grid.appendChild(cell);
  });
@@ -8192,8 +8142,8 @@ function learnRender(){
 function learnOpen(id){
  var l=null;LESSONS.forEach(function(x){if(x.id===id)l=x});if(!l)return;
  if(l.prem&&!learnIsPrem()){
-  if(typeof openPremium==="function"){openPremium("learn");var t=$("premTitle");if(t)t.textContent="Aage ke lessons Premium me hain";}
-  toast("Ye advanced lesson Premium me hai — basic lessons bilkul free padho");
+  if(typeof openPremium==="function"){openPremium("learn");var t=$("premTitle");if(t)t.textContent="Abhi sab kuch FREE hai";}
+  toast("Abhi sab kuch FREE hai — launch offer");
   return;
  }
  learn.openId=id;learn.answered={};
@@ -8206,7 +8156,7 @@ function learnOpen(id){
  $("learnDetail").innerHTML=
   '<button class="btn btn-soft" onclick="learnBack()">← Saare Lessons</button>'
   +'<div style="margin-top:16px"><span class="learn-tag">'+s.icon+' '+escHtml(s.name)+'</span> '
-  +(l.prem?'<span class="learn-tag prem">Premium Lesson</span>':'<span class="learn-tag">FREE Lesson</span>')
+  +'<span class="learn-tag">FREE Lesson</span>'
   +' <span class="pill">'+l.mins+' minute</span></div>'
   +'<h3 style="font-size:23px;margin:12px 0 14px;line-height:1.3">'+escHtml(l.title)+'</h3>'
   +'<button class="vtut-btn detail" onclick="vtutOpen(\''+l.id+'\')">▶ Video Tutorial Dekho — awaaz ke saath, slide by slide</button>'
@@ -9113,8 +9063,8 @@ function vtutGoLesson(){var id=vtut.id;vtutClose();if(id)learnOpen(id)}
 function vtutOpen(id){
  var l=vtutLesson(id);if(!l)return;
  if(l.prem&&!learnIsPrem()){
-  if(typeof openPremium==="function"){openPremium("learn");var t=$("premTitle");if(t)t.textContent="Aage ke lessons Premium me hain";}
-  toast("Ye advanced lesson ka video tutorial Premium me hai — basic lessons ke tutorial bilkul free dekho");
+  if(typeof openPremium==="function"){openPremium("learn");var t=$("premTitle");if(t)t.textContent="Abhi sab kuch FREE hai";}
+  toast("Abhi sab kuch FREE hai — launch offer");
   return;
  }
  vtut.id=id;
@@ -9182,8 +9132,8 @@ var HEADS={
   [["Daily Free Quiz","daily"],["Daily 100 Vocab","vocab"],["Roz ka revision card","dailycard"],["Current Affairs","current"],["21-Day Challenge","challenge21"],["Exam Countdown","countdown"],["Leaderboard","leaderboard"],["Coins & Badges","rewards"]]],
  study:["Padhai ki cheezein","Notes, doubts and revision — all here.",
   [["Padhai wala hissa","studyhub"],["Learn Lessons","learn"],["Mera plan","start"],["Notes","noteslib"],["Doubt Solver","doubt"],["Tutor se poochho","tutor"],["Voice Revision","voice"],["Galtiyon wali copy","mistakes"],["One-Page Sheet","sheet"],["Analytics","analytics"],["Exam Dates","alerts"]]],
- premium:["Premium","Free vs Premium, clearly explained.",
-  [["Premium Plans","premium"],["Referral — 1 Hafta Free","referral"]]],
+ premium:["Premium jald aa raha hai","Abhi sab kuch FREE hai — launch offer.",
+  [["Premium jald aa raha hai","premium"],["Dosto ko bulao","referral"]]],
  legal:["ℹ️ Information","About, Contact, Privacy Policy, Security & Privacy and Terms of Use.",
   [["ℹ️ About","about"],["Contact","contact"],["Privacy Policy","privacy"],["Security & Privacy","security"],["Terms of Use","terms"],["Refund Note","refund"]]]
 };
@@ -9840,19 +9790,19 @@ function wpRender(){
  var pct=Math.round(doneN/WPSESS.length*100);
  var html='<div class="wp-prog"><div class="wp-prog-top"><b>Tumhari progress: '+doneN+' / '+WPSESS.length+' sessions complete</b><span class="pill">'+pct+'%</span></div>'
   +'<div class="progress"><i style="width:'+pct+'%"></i></div>'
-  +'<p class="notice" style="margin-top:8px">Session 1–2 bilkul <strong>FREE</strong> hain. Session 3–8 <strong>Premium</strong> me khulenge. Har session me words, Hindi matlab, synonym, ulta/jodi shabd, example, memory trick aur 5 sawal ka mini quiz hai. Kuch noun words ka seedha antonym nahi hota, wahan jodi-shabd diya hai taaki jodi yaad rahe.</p></div>'
+  +'<p class="notice" style="margin-top:8px">Saare 8 sessions abhi bilkul <strong>FREE</strong> hain — launch offer, koi lock nahi hai. Har session me words, Hindi matlab, synonym, ulta/jodi shabd, example, memory trick aur 5 sawal ka mini quiz hai. Kuch noun words ka seedha antonym nahi hota, wahan jodi-shabd diya hai taaki jodi yaad rahe.</p></div>'
   +'<input type="search" class="wp-search" id="wpSearch" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Saare sessions me word ya matlab search karo" aria-label="Word Power sessions me search karo" value="'+vEsc(wpState.search)+'" oninput="wpSearchChanged(this.value)">'
   +'<div id="wpSearchOut"></div>'
   +'<div class="wp-grid" id="wpGrid">'
   +WPSESS.map(function(s){
     var locked=wpLocked(s),done=!!p.done[s.id],best=p.best[s.id];
-    return '<button class="wp-card'+(done?" done":"")+'" onclick="wpOpen(\''+s.id+'\')" aria-label="Session '+s.n+': '+vEsc(s.t)+(locked?", Premium me hai":"")+'">'
+    return '<button class="wp-card'+(done?" done":"")+'" onclick="wpOpen(\''+s.id+'\')" aria-label="Session '+s.n+': '+vEsc(s.t)+""+'">'
      +'<span class="wp-card-top"><span class="wp-num">'+s.n+'</span><span class="wp-ic">'+s.icon+'</span>'
-     +(s.free?'<span class="wp-tag free">FREE</span>':'<span class="wp-tag prem">Premium</span>')
+     +'<span class="wp-tag free">FREE</span>'
      +(done?'<span class="wp-tag done">Complete</span>':"")+'</span>'
      +'<b>Session '+s.n+' — '+vEsc(s.t)+'</b><small>'+vEsc(s.sub)+'</small>'
      +'<span class="wp-meta">'+s.words.length+' words • 5 sawal quiz'+(best!=null?' • Best score: '+best+'/5':"")+'</span>'
-     +'<span class="wp-cta">'+(locked?"Premium me khulega":done?"Dobara padho":"▶ Session shuru karo")+'</span></button>';
+     +'<span class="wp-cta">'+(done?"Dobara padho":"▶ Session shuru karo — FREE")+'</span></button>';
    }).join("")
   +'</div>';
  box.innerHTML=html;
@@ -9875,7 +9825,7 @@ function wpSearchRender(){
  out.innerHTML='<p class="notice" style="margin-top:12px">'+hits.length+' word mile — tap karke us session me jao:</p><div class="wp-hits">'
   +hits.map(function(h){
     var locked=wpLocked(h.s);
-    return '<button class="wp-hit" onclick="wpOpen(\''+h.s.id+'\')"><span><b>'+vEsc(h.w[0])+'</b> '+(locked?'<small>Premium session</small>':'<small>'+vEsc(h.w[2])+'</small>')+'</span><span class="pill">Session '+h.s.n+' • '+vEsc(h.s.t)+'</span></button>';
+    return '<button class="wp-hit" onclick="wpOpen(\''+h.s.id+'\')"><span><b>'+vEsc(h.w[0])+'</b> '+'<small>'+vEsc(h.w[2])+'</small>'+'</span><span class="pill">Session '+h.s.n+' • '+vEsc(h.s.t)+'</span></button>';
    }).join("")+'</div>';
 }
 function wpOpen(id){
@@ -9883,10 +9833,10 @@ function wpOpen(id){
  if(wpLocked(s)){
   if(typeof openPremium==="function"){
    openPremium("vocab");
-   var t=$("premTitle");if(t)t.textContent="Word Power Sessions 3–8 — Premium me hain";
-   var sub=$("premSub");if(sub)sub.textContent="Session 1 (Personality) aur Session 2 (Doctors & Health) bilkul free hain. Session 3–8 — Science, Law, Business, Feelings, Root Words aur Prefix/Suffix — Premium khul gaya karte hi khul jayenge, saari baaki ⭐ cheezein ke saath.";
+   var t=$("premTitle");if(t)t.textContent="Abhi sab kuch FREE hai";
+   var sub=$("premSub");if(sub)sub.textContent="Saare 8 sessions abhi FREE hain — launch offer.";
   }
-  if(typeof toast==="function")toast("Ye session Premium me hai — Session 1–2 bilkul free padho");
+  if(typeof toast==="function")toast("Abhi sab kuch FREE hai — launch offer");
   return;
  }
  wpState.openId=id;wpState.detailSearch="";wpState.quiz=null;
@@ -9912,7 +9862,7 @@ function wpRenderDetail(){
  box.innerHTML='<button class="btn btn-soft" onclick="wpBack()">← Saare Sessions</button>'
   +'<div class="wp-detail-head"><span class="wp-ic big">'+s.icon+'</span><div><h3>Session '+s.n+' — '+vEsc(s.t)+'</h3><p>'+vEsc(s.sub)+'</p>'
   +'<div class="wp-chips" style="margin-top:8px"><span class="wp-chip">'+s.words.length+' words</span>'
-  +(s.free?'<span class="wp-chip syn">FREE session</span>':'<span class="wp-chip ant">Premium session</span>')
+  +'<span class="wp-chip syn">FREE session</span>'
   +(done?'<span class="wp-chip syn">Complete</span>':"")
   +(best!=null?'<span class="wp-chip">Quiz best: '+best+'/5</span>':"")+'</div></div></div>'
   +'<input type="search" class="wp-search" id="wpDetailSearch" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Is session me word ya matlab search karo" aria-label="Is session me search karo" value="'+vEsc(wpState.detailSearch)+'" oninput="wpDetailSearchChanged(this.value)">'
@@ -10927,11 +10877,7 @@ function bdPickMixed(pool,n,rng){
  return out;
 }
 function bdLockHTML(title,text,cta){
- return '<div class="bd-lockbox"><span class="prem-badge">PREMIUM</span><h4 style="margin-top:9px">'+bdEsc(title)+'</h4><p>'+text+'</p>'
- +'<div class="sharebar" style="margin-top:0"><button class="btn btn-primary" onclick="bdOpenPrem()">'+(cta||"Unlock Premium")+'</button>'
- +'<button class="btn btn-soft" onclick="showTab(\'premium\')">See Plans — Board ₹49 onwards</button>'
- +'<button class="btn btn-wa" onclick="go(\'referral\')">1 Week FREE with 3 Friends</button></div>'
- +'<p class="notice" style="margin-top:10px">This is a demo payment — no money will be charged.</p></div>';
+ return '<div class="bd-lockbox"><span class="prem-badge">ABHI SAB FREE</span><h4 style="margin-top:9px">Abhi sab kuch FREE hai — launch offer</h4><p>Jo chahiye kholo, koi lock nahi hai.</p></div>';
 }
 var bdWantBoard=false;
 function bdOpenPrem(){bdWantBoard=true;if(typeof openPremium==="function")openPremium()}
@@ -11146,14 +11092,14 @@ function bdRender(){
  }).join("");
  var modes=[
   ["practice","Chapter Practice","Chapter-wise MCQ, turant checking + Hindi/English explanation","FREE"],
-  ["mock","Board-Pattern Mock","Timer + palette, MCQ + short answer — asli board jaisa","PREM"],
-  ["notes","Important Qs + Notes","Har chapter ke important sawal aur revision notes","PREM"],
-  ["sample","Sample-Paper Style","Paper ke sections ke hisaab se set — original practice","PREM"]
+  ["mock","Board-Pattern Mock","Timer + palette, MCQ + short answer — asli board jaisa","FREE"],
+  ["notes","Important Qs + Notes","Har chapter ke important sawal aur revision notes","FREE"],
+  ["sample","Sample-Paper Style","Paper ke sections ke hisaab se set — original practice","FREE"]
  ];
  document.getElementById("bdModes").innerHTML=modes.map(function(mo){
   return '<button class="bd-mode'+(BD.mode===mo[0]?" on":"")+'" onclick="bdSetMode(\''+mo[0]+'\')" aria-pressed="'+(BD.mode===mo[0])+'">'
    +'<b>'+mo[1]+'</b><small>'+mo[2]+'</small>'
-   +(mo[3]==="FREE"?'<span class="bd-free">FREE</span>':'<span class="bd-prem">PREMIUM • mini FREE</span>')
+   +'<span class="bd-free">FREE</span>'
    +'</button>';
  }).join("");
  bdRenderPanel();
@@ -11231,7 +11177,7 @@ function bdPanelNotes(p){
  var chaps=bdChapters(),prem=bdIsPrem();
  var html='<div class="infobox"><strong>'+bdEsc(bdBoardLabel())+' • Class '+BD.cls+bdStreamLabel()+' • '+BD_SUBJ[BD.subj].icon+' '+BD_SUBJ[BD.subj].name+' — Important Questions + Revision Notes</strong>'
   +'<br><span class="notice">The most important short question of every chapter, its model answer points and a one-line revision note. '
-  +(prem?"Premium is active — everything is open.":"The first chapter is a FREE preview; the rest open in Premium.")+'</span></div>';
+  +"Abhi sab kuch FREE hai — launch offer, saare notes khule hain."+'</span></div>';
  chaps.forEach(function(ch,i){
   if(i===0||prem){
    html+='<div class="bd-note"><h4>'+(i+1)+'. '+bdEsc(ch[0])+(i===0&&!prem?' <span class="bd-free">FREE PREVIEW</span>':"")+'</h4>'
@@ -11239,7 +11185,7 @@ function bdPanelNotes(p){
     +'<p><strong>Important question:</strong> '+bdEsc(ch[2])+'</p>'
     +'<p><strong>Model answer points:</strong> '+bdEsc(ch[3])+'</p></div>';
   }else{
-   html+='<div class="bd-note"><h4>'+(i+1)+'. '+bdEsc(ch[0])+' <span class="bd-prem">PREMIUM</span></h4>'
+   html+='<div class="bd-note"><h4>'+(i+1)+'. '+bdEsc(ch[0])+' <span class="bd-free">FREE</span></h4>'
     +'<p>This chapter\'s important question, model answer points and revision note are in Premium.</p></div>';
   }
  });
@@ -11256,7 +11202,7 @@ function bdMockConfig(kind){
  if(kind==="mini"){
   return{qs:bdPickMixed(pool,5,rng),shorts:[],mins:8,caseFrom:-1,
    title:"Board Mini Mock — Class "+BD.cls+bdStreamLabel()+" ("+bdBoardLabel()+")",
-   sub:"FREE mini mock: 5 MCQ, 8 minute. Full mock (20 MCQ + case study + short answers) Premium me hai."};
+   sub:"Mini mock: 5 MCQ, 8 minute. Full mock (20 MCQ + case study + short answers) bhi abhi FREE hai."};
  }
  if(kind==="mock"){
   var n=isCbse?16:20;
@@ -11297,9 +11243,9 @@ function bdPanelMock(p){
   +'<button class="btn btn-soft" onclick="bdStartMock(\'mini\')">▶️ FREE Mini Mock — 5 MCQ</button>'
   +(prem
      ?'<button class="btn btn-primary" onclick="bdStartMock(\'mock\')">Full Board Mock Shuru Karo — 20 MCQ + 5 Short</button>'
-     :'<button class="btn btn-primary" onclick="bdStartMock(\'mock\')">Full Board Mock — Premium</button>')
+     :'<button class="btn btn-primary" onclick="bdStartMock(\'mock\')">Full Board Mock — FREE</button>')
   +'</div>'
-  +(prem?"":bdLockHTML("Full Board Mock Premium me hai",
+  +(prem?"":bdLockHTML("Full Board Mock abhi FREE hai",
      "20 MCQ"+(BD.board==="cbse"?" + case-study":"")+", 5 short answers, timer, palette aur subject-wise result. Board Student Plan <strong>₹49/month</strong> se shuru hai — pehle FREE mini mock try karo.",
      "Board Plan — ₹49/month"));
 }
@@ -11319,9 +11265,9 @@ function bdPanelSample(p){
   +(prem
      ?'<button class="btn btn-primary" onclick="bdStartMock(\'sample\')">Sample-Paper Style Set Shuru Karo</button>'
      :'<button class="btn btn-soft" onclick="bdStartMock(\'mini\')">▶️ FREE Mini Set — 5 MCQ</button>'
-      +'<button class="btn btn-primary" onclick="bdStartMock(\'sample\')">Poora Sample Set — Premium</button>')
+      +'<button class="btn btn-primary" onclick="bdStartMock(\'sample\')">Poora Sample Set — FREE</button>')
   +'</div>'
-  +(prem?"":bdLockHTML("Poora sample-paper style set Premium me hai",
+  +(prem?"":bdLockHTML("Poora sample-paper style set abhi FREE hai",
      "Section-wise poora set, case-study"+(BD.board==="cbse"?"":" (CBSE pattern me)")+", short answers aur review. Board Student Plan <strong>₹49/month</strong> se shuru hai.",
      "Board Plan — ₹49/month"));
 }
@@ -11412,9 +11358,9 @@ function ppRender(){
   return '<div class="bd-paper"><h3>'+p.icon+' '+bdEsc(p.name)+'</h3><p>'+bdEsc(p.desc)+'</p>'
    +'<div class="meta"><span class="pill">20 MCQ'+(p.cls?" + 5 Short":"")+'</span><span class="pill">30 minute</span>'
    +(p.board==="cbse"?'<span class="pill">Case-study samet</span>':"")
-   +(locked?'<span class="bd-prem">PREMIUM</span>':'<span class="bd-free">FREE</span>')+'</div>'
+   +'<span class="bd-free">FREE</span>'+'</div>'
    +'<button class="btn '+(locked?"btn-primary":"btn-blue")+'" onclick="ppStart(\''+p.id+'\')">'
-   +(locked?"Premium me Paper Kholo":"▶️ Paper Shuru Karo")+'</button></div>';
+   +"▶️ Paper Shuru Karo — FREE"+'</button></div>';
  }).join("");
 }
 function ppStart(id){
@@ -11485,7 +11431,7 @@ function rtGenerate(){
   sub:"Seed: "+seed+" • Har seed ka alag paper • "+qs.length+" MCQ"+(exam==="board"?" + 3 short answer":"")+" • "+mins+" minute",
   onClose:function(){document.getElementById("rtPanel").innerHTML=""}});
 }
-/* ===== Student-wise subscription plans (demo payment) ===== */
+/* ===== Student-wise plans (Premium jald aa raha hai, abhi sab FREE) ===== */
 var BD_PLANS={
  board:{name:"Board Student Plan",monthly:49,yearly:399},
  govt:{name:"Govt Exam Plan",monthly:99,yearly:699},
@@ -11509,14 +11455,14 @@ function bdPlanPeriod(per){
 }
 function bdChoosePlan(key){
  bdPlan.key=key;bdPlan.chosen=true;bdWantBoard=(key==="board"||key==="all");
- if(bdIsPrem()){if(typeof toast==="function")toast("Premium pehle se active hai (demo) — saari cheezein khuli hain!");return}
+ if(bdIsPrem()){if(typeof toast==="function")toast("Abhi sab kuch FREE hai — launch offer, kuch lena nahi hai!");return}
  if(typeof openPremium==="function")openPremium(null,bdPlan.period);
  var plan=BD_PLANS[key],amt=plan[bdPlan.period];
  var btn=document.getElementById("premCheckoutBtn");
- if(btn)btn.textContent="Demo payment — "+plan.name+" ₹"+amt+"/"+(bdPlan.period==="monthly"?"month":"year")+" Kholo";
+ if(btn)btn.textContent="Abhi sab FREE hai — "+plan.name+" ₹"+amt+"/"+(bdPlan.period==="monthly"?"month":"year")+" jald aa raha hai";
  var sub=document.getElementById("premSub");
  if(sub)sub.textContent=plan.name+" — ₹"+amt+"/"+(bdPlan.period==="monthly"?"month":"year")
-  +" (demo payment, koi paisa nahi katega). Unlock karte hi Board mocks, notes, sample sets aur saari Premium wali cheezein khul jayengi.";
+  +" — Premium jald aa raha hai. Abhi sab kuch FREE hai, kuch lena nahi hai.";
 }
 /* ===== Stream tools: Commerce formula/journal, Arts timeline/map cards ===== */
 var JR={idx:0,score:0,att:0,done:{}};
@@ -11595,7 +11541,7 @@ function cuetRender(){
    +BD_SUBJ[sk].icon+' '+BD_SUBJ[sk].name+'</button>';
  }).join("");
  var fb=document.getElementById("cuetFullBtn");
- if(fb)fb.textContent=bdIsPrem()?"Full CUET Mock Shuru Karo — 25 Sawal":"Full CUET Mock — Premium";
+ if(fb)fb.textContent="Full CUET Mock Shuru Karo — 25 Sawal, FREE";
 }
 function cuetGtPool(){
  return CUET_GT.map(function(g){
@@ -11641,7 +11587,7 @@ function cuetStart(kind,sk){
   b.className="track";b.id="boardTrackCard";
   b.setAttribute("aria-label","Board Exams Class 8 to 12 — start CBSE, State Board, ICSE practice");
   b.innerHTML='<div class="ic" style="background:linear-gradient(135deg,#d9c8fb,#f6c6dc)">🎓</div>'
-   +'<h3>Board Exams 8–12</h3><p>CBSE, State Board and ICSE — every subject of the Science, Commerce and Arts streams in Class 11–12. Chapter practice FREE, full mock + notes Premium.</p>'
+   +'<h3>Board Exams 8–12</h3><p>CBSE, State Board and ICSE — every subject of the Science, Commerce and Arts streams in Class 11–12. Chapter practice, full mock aur notes — sab abhi FREE.</p>'
    +'<span class="meta">Class 8–12 • Chapter practice FREE →</span>';
   b.onclick=function(){go("board")};
   tg.appendChild(b);
@@ -11673,7 +11619,7 @@ function cuetStart(kind,sk){
     var plan=BD_PLANS[bdPlan.key],amt=plan[bdPlan.period];
     var txt=document.getElementById("premSuccessTxt");
     if(txt)txt.textContent=plan.name+" (₹"+amt+"/"+(bdPlan.period==="monthly"?"month":"year")
-     +") demo mode me khul gaya — koi paisa nahi kata, koi card/UPI detail nahi li gayi. Board mocks, notes, sample sets aur saari Premium wali cheezein ab is session me khuli hain.";
+     +") — Premium jald aa raha hai. Abhi sab kuch FREE hai, koi paisa nahi lagega.";
    }
    if(bdWantBoard){
     var gb=document.getElementById("premGoBtn");
@@ -13833,7 +13779,7 @@ hiqQueue();
   mock:["Timer, question palette and negative marking — like the real exam.","Timer, सवाल palette और negative marking — असली परीक्षा जैसा।"],
   daily:["Your daily quiz, vocab and streak.","रोज़ का quiz, vocab और streak।"],
   study:["Notes, doubts and revision — all here.","नोट्स, doubt और रिवीज़न — सब यहीं।"],
-  premium:["Free vs Premium, clearly explained.","Free बनाम Premium, साफ़-साफ़।"],
+  premium:["Abhi sab kuch FREE hai — launch offer.","अभी सब कुछ FREE है — launch offer।"],
   legal:["About, Contact, Privacy Policy, Security & Privacy and Terms of Use.","परिचय, संपर्क, Privacy Policy, Security & Privacy और Terms of Use।"]
  };
  function cur(){return (typeof state!=="undefined"&&state.lang==="hi")?"hi":"en"}
