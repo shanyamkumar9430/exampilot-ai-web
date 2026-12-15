@@ -2169,6 +2169,8 @@ html[data-theme="dark"] .gate-free strong{color:#5ee0ae}
 .bp-states{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 @media(min-width:620px){.bp-states{grid-template-columns:repeat(3,1fr)}}
 .bp-classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:12px}
+.dp-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+@media(min-width:560px){.dp-grid{grid-template-columns:1fr 1fr}}
 .bp-chip{position:relative;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px;color:var(--ink);min-height:56px;width:100%}
 .goal-box .bp-chip{background:var(--surface2)}
 .bp-chip b{display:block;font-size:15px;line-height:1.3}
@@ -2816,30 +2818,30 @@ html[data-theme="dark"] .gate-free strong{color:#5ee0ae}
 <div class="bd-modes" id="bdModes" role="group" aria-label="Choose how you want to practice"></div>
 <div id="bdPanel"></div>
 <div id="bdExtra"></div>
-<h3 style="font-size:17px;margin:22px 0 4px" data-en="Useful things for board exams" data-hi="बोर्ड परीक्षा टूलकिट">Board ke liye kaam ki cheezein</h3>
-<p class="notice">Paper me number sirf padhai se nahi, sahi presentation aur samay ke bantware se bhi aate hain. Ye dono guide har board student ke kaam ki hain — bilkul FREE.</p>
+<h3 style="font-size:17px;margin:22px 0 4px" data-en="Useful things for board exams" data-hi="बोर्ड परीक्षा के लिए काम की चीज़ें">Useful things for board exams</h3>
+<p class="notice" data-en="Marks in the paper come not only from studying, but also from good presentation and dividing your time well. Both these guides help every board student — completely FREE." data-hi="पेपर में नंबर सिर्फ़ पढ़ाई से नहीं, सही प्रस्तुति और समय के सही बँटवारे से भी आते हैं। ये दोनों गाइड हर बोर्ड छात्र के काम की हैं — बिल्कुल मुफ़्त।">Marks in the paper come not only from studying, but also from good presentation and dividing your time well. Both these guides help every board student — completely FREE.</p>
 <details class="fold">
 <summary data-en="Board Answer-Writing Tips — presentation and time management" data-hi="बोर्ड उत्तर-लेखन टिप्स — प्रस्तुति और समय का बँटवारा">Board Answer-Writing Tips — presentation and time management</summary>
 <div class="tool-grid">
-<div class="fcard"><b data-en="Dividing your time (3-hour paper)" data-hi="समय का बँटवारा (3 घंटे का पेपर)">Dividing your time (3-hour paper)</b><span class="fx">Pehle 15 min: poora paper padho, aasan sawal nishan lagao</span><small>Phir har sawal ko uske number ke hisaab se samay do — 1 mark ≈ 1.5 minute, 5 marks ≈ 8-9 minute. Aakhri 15 minute sirf revision ke liye rakho, naya sawal shuru mat karo.</small></div>
-<div class="fcard"><b data-en="Presentation that earns more marks" data-hi="प्रस्तुति जो नंबर बढ़ाए">Presentation that earns more marks</b><span class="fx">Heading, points aur underline — examiner ko jawab turant dikhe</span><small>Har jawab naye page/section se saaf shuru karo. Mukhya shabd (key words) underline karo. Jahan ho sake chhota diagram, flowchart ya table banao — ek diagram aadha page ke shabdon ke barabar hota hai.</small></div>
-<div class="fcard"><b data-en="Structure of a long answer" data-hi="लंबे जवाब का ढाँचा">Structure of a long answer</b><span class="fx">Bhoomika (2 line) → Mukhya bindu (points me) → Nishkarsh (1-2 line)</span><small>Paragraph ki deewar mat banao. Har bindu alag line me, udaharan ke saath. Jo sawal poochha hai wahi jawab do — ghuma-fira kar likhne se number katte hain.</small></div>
-<div class="fcard"><b data-en="Numerical / Accountancy questions" data-hi="न्यूमेरिकल / अकाउंटेंसी सवाल">Numerical / Accountancy questions</b><span class="fx">Formula pehle, phir steps, ant me unit ke saath jawab</span><small>Har step alag line me likho taaki galti ho to bhi step ke number milein. Working notes side me saaf banao. Jawab ko box/underline karke dikhao.</small></div>
-<div class="fcard"><b data-en="Strategy for the MCQ section" data-hi="MCQ सेक्शन की रणनीति">Strategy for the MCQ section</b><span class="fx">Pehle pakke wale, phir sochne wale — ek sawal par atko mat</span><small>Jo sawal turant aaye pehle woh karo. Mushkil sawal par nishan lagakar aage badho, samay bache to wapas aao. Case-study pehle sawal padho, phir passage me jawab dhundo.</small></div>
-<div class="fcard"><b data-en="Map and diagram questions" data-hi="मानचित्र और आरेख वाले सवाल">Map and diagram questions</b><span class="fx">Sthan sahi, naam saaf — pencil se halka nishan, pen se label</span><small>Map me sthan bilkul sahi jagah par lagao aur naam saaf likho. Diagram me hamesha label karo — bina label ka diagram aadhe number deta hai.</small></div>
+<div class="fcard"><b data-en="Dividing your time (3-hour paper)" data-hi="समय का बँटवारा (3 घंटे का पेपर)">Dividing your time (3-hour paper)</b><span class="fx" data-en="First 15 minutes: read the full paper, mark the easy questions" data-hi="पहले 15 मिनट: पूरा पेपर पढ़ो, आसान सवालों पर निशान लगाओ">First 15 minutes: read the full paper, mark the easy questions</span><small data-en="Then give each question time according to its marks — 1 mark ≈ 1.5 minutes, 5 marks ≈ 8–9 minutes. Keep the last 15 minutes only for revision; do not start a new question then." data-hi="फिर हर सवाल को उसके नंबर के हिसाब से समय दो — 1 अंक ≈ 1.5 मिनट, 5 अंक ≈ 8–9 मिनट। आख़िरी 15 मिनट सिर्फ़ रिवीज़न के लिए रखो, नया सवाल शुरू मत करो।">Then give each question time according to its marks — 1 mark ≈ 1.5 minutes, 5 marks ≈ 8–9 minutes. Keep the last 15 minutes only for revision; do not start a new question then.</small></div>
+<div class="fcard"><b data-en="Presentation that earns more marks" data-hi="प्रस्तुति जो नंबर बढ़ाए">Presentation that earns more marks</b><span class="fx" data-en="Headings, points and underlining — the examiner sees your answer at once" data-hi="शीर्षक, बिंदु और अंडरलाइन — परीक्षक को जवाब तुरंत दिखे">Headings, points and underlining — the examiner sees your answer at once</span><small data-en="Start every answer cleanly on a new page or section. Underline the key words. Wherever possible, make a small diagram, flowchart or table — one diagram is worth half a page of words." data-hi="हर जवाब नए पेज या भाग से साफ़ शुरू करो। मुख्य शब्दों को अंडरलाइन करो। जहाँ हो सके छोटा आरेख, फ़्लोचार्ट या तालिका बनाओ — एक आरेख आधे पेज के शब्दों के बराबर होता है।">Start every answer cleanly on a new page or section. Underline the key words. Wherever possible, make a small diagram, flowchart or table — one diagram is worth half a page of words.</small></div>
+<div class="fcard"><b data-en="Structure of a long answer" data-hi="लंबे जवाब का ढाँचा">Structure of a long answer</b><span class="fx" data-en="Introduction (2 lines) → Main points (in points) → Conclusion (1–2 lines)" data-hi="भूमिका (2 पंक्ति) → मुख्य बिंदु (बिंदुओं में) → निष्कर्ष (1–2 पंक्ति)">Introduction (2 lines) → Main points (in points) → Conclusion (1–2 lines)</span><small data-en="Do not build a wall of paragraphs. Write each point on a separate line, with an example. Answer exactly what is asked — writing in a roundabout way loses marks." data-hi="अनुच्छेद की दीवार मत बनाओ। हर बिंदु अलग पंक्ति में, उदाहरण के साथ लिखो। जो सवाल पूछा है वही जवाब दो — घुमा-फिराकर लिखने से नंबर कटते हैं।">Do not build a wall of paragraphs. Write each point on a separate line, with an example. Answer exactly what is asked — writing in a roundabout way loses marks.</small></div>
+<div class="fcard"><b data-en="Numerical / Accountancy questions" data-hi="न्यूमेरिकल / अकाउंटेंसी सवाल">Numerical / Accountancy questions</b><span class="fx" data-en="Formula first, then the steps, answer with its unit at the end" data-hi="सूत्र पहले, फिर चरण, अंत में इकाई के साथ जवाब">Formula first, then the steps, answer with its unit at the end</span><small data-en="Write every step on a separate line, so even if there is a mistake you get step marks. Make working notes neatly on the side. Box or underline the final answer." data-hi="हर चरण अलग पंक्ति में लिखो ताकि गलती हो तो भी चरण के नंबर मिलें। वर्किंग नोट्स किनारे साफ़ बनाओ। जवाब को बॉक्स या अंडरलाइन करके दिखाओ।">Write every step on a separate line, so even if there is a mistake you get step marks. Make working notes neatly on the side. Box or underline the final answer.</small></div>
+<div class="fcard"><b data-en="Strategy for the MCQ section" data-hi="MCQ सेक्शन की रणनीति">Strategy for the MCQ section</b><span class="fx" data-en="Sure ones first, thinking ones later — do not get stuck on one question" data-hi="पहले पक्के वाले, फिर सोचने वाले — एक सवाल पर अटको मत">Sure ones first, thinking ones later — do not get stuck on one question</span><small data-en="First do the questions that come to you at once. Mark the tough ones and move ahead; come back if time is left. In case-study questions, read the question first, then search the passage for the answer." data-hi="जो सवाल तुरंत आएँ पहले वो करो। मुश्किल सवाल पर निशान लगाकर आगे बढ़ो, समय बचे तो वापस आओ। केस-स्टडी में पहले सवाल पढ़ो, फिर गद्यांश में जवाब ढूँढो।">First do the questions that come to you at once. Mark the tough ones and move ahead; come back if time is left. In case-study questions, read the question first, then search the passage for the answer.</small></div>
+<div class="fcard"><b data-en="Map and diagram questions" data-hi="मानचित्र और आरेख वाले सवाल">Map and diagram questions</b><span class="fx" data-en="Right place, clear name — light mark in pencil, label in pen" data-hi="स्थान सही, नाम साफ़ — पेंसिल से हल्का निशान, पेन से नाम">Right place, clear name — light mark in pencil, label in pen</span><small data-en="Mark the place at exactly the right spot on the map and write the name clearly. Always label a diagram — an unlabelled diagram gets only half the marks." data-hi="मानचित्र में स्थान बिल्कुल सही जगह पर लगाओ और नाम साफ़ लिखो। आरेख में हमेशा नाम लिखो — बिना नाम का आरेख आधे नंबर देता है।">Mark the place at exactly the right spot on the map and write the name clearly. Always label a diagram — an unlabelled diagram gets only half the marks.</small></div>
 </div>
-<p class="notice"><strong>Aam galtiyan jo number katwati hain:</strong> sawal aadha padhkar jawab shuru karna, unit na likhna, jawab me ghumav, aakhri sawal ke liye samay na bachana, aur revision bilkul na karna. In paanch se bacho, 5-10 number yahi se badhenge.</p>
+<p class="notice" data-en-html="<strong>Common mistakes that lose marks:</strong> starting the answer after reading only half the question, not writing the unit, going round in circles in the answer, not saving time for the last question, and not revising at all. Avoid these five and 5–10 marks will rise from here itself." data-hi-html="<strong>आम गलतियाँ जो नंबर कटवाती हैं:</strong> सवाल आधा पढ़कर जवाब शुरू करना, इकाई न लिखना, जवाब में घुमाव, आख़िरी सवाल के लिए समय न बचाना, और रिवीज़न बिल्कुल न करना। इन पाँच से बचो, 5–10 नंबर यहीं से बढ़ेंगे।"><strong>Common mistakes that lose marks:</strong> starting the answer after reading only half the question, not writing the unit, going round in circles in the answer, not saving time for the last question, and not revising at all. Avoid these five and 5–10 marks will rise from here itself.</p>
 </details>
 <details class="fold">
 <summary data-en="How to choose your stream after Class 10 — Science / Commerce / Arts guide" data-hi="कक्षा 10 के बाद स्ट्रीम कैसे चुनें? — विज्ञान / वाणिज्य / कला गाइड">How to choose your stream after Class 10 — Science / Commerce / Arts guide</summary>
-<p class="notice" style="margin-top:10px">Stream doston ko dekh kar ya sirf number dekh kar mat chuno. Apni ruchi, apni taakat aur aage ka lakshya — teeno milakar chuno. Teeno streams se achha bhavishya banta hai, galat stream se do saal bojh lagte hain.</p>
+<p class="notice" style="margin-top:10px" data-en="Do not choose a stream by looking at friends or only at marks. Choose by combining three things — your interest, your strength and your goal ahead. Every stream can build a good future; the wrong stream makes two years feel like a burden." data-hi="स्ट्रीम दोस्तों को देखकर या सिर्फ़ नंबर देखकर मत चुनो। अपनी रुचि, अपनी ताक़त और आगे का लक्ष्य — तीनों मिलाकर चुनो। तीनों स्ट्रीम से अच्छा भविष्य बनता है, गलत स्ट्रीम से दो साल बोझ लगते हैं।">Do not choose a stream by looking at friends or only at marks. Choose by combining three things — your interest, your strength and your goal ahead. Every stream can build a good future; the wrong stream makes two years feel like a burden.</p>
 <div class="stream3">
-<div class="streamcard sc-science"><h4>Science</h4><p><strong>Subjects:</strong> Physics, Chemistry, Biology / Maths, English</p><p><strong>Kiske liye:</strong> Jise prayog, ganit aur 'kyun hota hai' wale sawal pasand hain. Doctor, engineer, scientist, data/AI ki ore jana hai.</p><ul><li><strong>Aage ke raaste:</strong> NEET, JEE, B.Sc, B.Tech, research, defence technical</li><li><strong>Dhyan do:</strong> Maths kamzor hai to Biology wala vikalp bhi hai; sirf 'sab le rahe hain' isliye mat lo</li></ul></div>
-<div class="streamcard sc-commerce"><h4>Commerce</h4><p><strong>Subjects:</strong> Accountancy, Business Studies, Economics, Maths/Applied Maths, English</p><p><strong>Kiske liye:</strong> Jise hisaab-kitaab, paisa, bazaar aur business samajhna pasand hai. CA, bank, apna business ka sapna hai.</p><ul><li><strong>Aage ke raaste:</strong> CA/CS, B.Com, BBA, banking, finance, CUET se DU jaise vishvavidyalaya</li><li><strong>Dhyan do:</strong> Maths lene se vikalp zyada khulte hain; Applied Maths halka aur vyavharik vikalp hai</li></ul></div>
-<div class="streamcard sc-arts"><h4>Arts / Humanities</h4><p><strong>Subjects:</strong> History, Political Science, Geography, Psychology, Sociology, Economics, Hindi/English</p><p><strong>Kiske liye:</strong> Jise samaj, itihaas, rajneeti aur manav vyavhar padhna pasand hai. UPSC/PCS, law, teaching ka lakshya hai.</p><ul><li><strong>Aage ke raaste:</strong> UPSC/State PCS, BA, law (CLAT), journalism, psychology, teaching</li><li><strong>Dhyan do:</strong> Ye 'kamzor students ki stream' bilkul nahi hai — Civil Services me Arts wale badi sankhya me safal hote hain</li></ul></div>
+<div class="streamcard sc-science"><h4 data-en="Science" data-hi="विज्ञान">Science</h4><p data-en-html="<strong>Subjects:</strong> Physics, Chemistry, Biology / Maths, English" data-hi-html="<strong>विषय:</strong> भौतिकी, रसायन विज्ञान, जीव विज्ञान / गणित, अंग्रेज़ी"><strong>Subjects:</strong> Physics, Chemistry, Biology / Maths, English</p><p data-en-html="<strong>Who it is for:</strong> students who like experiments, maths and why-does-this-happen questions, and who want to become a doctor, engineer, scientist or go towards data/AI." data-hi-html="<strong>किसके लिए है:</strong> जिसे प्रयोग, गणित और यह-क्यों-होता-है वाले सवाल पसंद हैं, और जो डॉक्टर, इंजीनियर, वैज्ञानिक या डेटा/AI की ओर जाना चाहता है।"><strong>Who it is for:</strong> students who like experiments, maths and why-does-this-happen questions, and who want to become a doctor, engineer, scientist or go towards data/AI.</p><ul><li data-en-html="<strong>Paths ahead:</strong> NEET, JEE, B.Sc, B.Tech, research, defence technical" data-hi-html="<strong>आगे के रास्ते:</strong> NEET, JEE, बी.एससी, बी.टेक, शोध, रक्षा तकनीकी"><strong>Paths ahead:</strong> NEET, JEE, B.Sc, B.Tech, research, defence technical</li><li data-en-html="<strong>Keep in mind:</strong> if Maths is weak, the Biology option is also there; do not take it only because everyone else is taking it" data-hi-html="<strong>ध्यान दो:</strong> गणित कमज़ोर है तो जीव विज्ञान वाला विकल्प भी है; सिर्फ़ सब ले रहे हैं इसलिए मत लो"><strong>Keep in mind:</strong> if Maths is weak, the Biology option is also there; do not take it only because everyone else is taking it</li></ul></div>
+<div class="streamcard sc-commerce"><h4 data-en="Commerce" data-hi="वाणिज्य">Commerce</h4><p data-en-html="<strong>Subjects:</strong> Accountancy, Business Studies, Economics, Maths/Applied Maths, English" data-hi-html="<strong>विषय:</strong> लेखाशास्त्र, व्यवसाय अध्ययन, अर्थशास्त्र, गणित/अनुप्रयुक्त गणित, अंग्रेज़ी"><strong>Subjects:</strong> Accountancy, Business Studies, Economics, Maths/Applied Maths, English</p><p data-en-html="<strong>Who it is for:</strong> students who like accounts, money, markets and understanding business, and who dream of CA, banking or their own business." data-hi-html="<strong>किसके लिए है:</strong> जिसे हिसाब-किताब, पैसा, बाज़ार और व्यवसाय समझना पसंद है, और जिसका सपना सीए, बैंक या अपना व्यवसाय है।"><strong>Who it is for:</strong> students who like accounts, money, markets and understanding business, and who dream of CA, banking or their own business.</p><ul><li data-en-html="<strong>Paths ahead:</strong> CA/CS, B.Com, BBA, banking, finance, universities like DU through CUET" data-hi-html="<strong>आगे के रास्ते:</strong> सीए/सीएस, बी.कॉम, बीबीए, बैंकिंग, वित्त, CUET से दिल्ली विश्वविद्यालय जैसे विश्वविद्यालय"><strong>Paths ahead:</strong> CA/CS, B.Com, BBA, banking, finance, universities like DU through CUET</li><li data-en-html="<strong>Keep in mind:</strong> taking Maths opens more options; Applied Maths is a lighter, practical option" data-hi-html="<strong>ध्यान दो:</strong> गणित लेने से विकल्प ज़्यादा खुलते हैं; अनुप्रयुक्त गणित हल्का और व्यावहारिक विकल्प है"><strong>Keep in mind:</strong> taking Maths opens more options; Applied Maths is a lighter, practical option</li></ul></div>
+<div class="streamcard sc-arts"><h4 data-en="Arts / Humanities" data-hi="कला / मानविकी">Arts / Humanities</h4><p data-en-html="<strong>Subjects:</strong> History, Political Science, Geography, Psychology, Sociology, Economics, Hindi/English" data-hi-html="<strong>विषय:</strong> इतिहास, राजनीति विज्ञान, भूगोल, मनोविज्ञान, समाजशास्त्र, अर्थशास्त्र, हिंदी/अंग्रेज़ी"><strong>Subjects:</strong> History, Political Science, Geography, Psychology, Sociology, Economics, Hindi/English</p><p data-en-html="<strong>Who it is for:</strong> students who like reading about society, history, politics and human behaviour, and whose goal is UPSC/PCS, law or teaching." data-hi-html="<strong>किसके लिए है:</strong> जिसे समाज, इतिहास, राजनीति और मानव व्यवहार पढ़ना पसंद है, और जिसका लक्ष्य यूपीएससी/पीसीएस, विधि या शिक्षण है।"><strong>Who it is for:</strong> students who like reading about society, history, politics and human behaviour, and whose goal is UPSC/PCS, law or teaching.</p><ul><li data-en-html="<strong>Paths ahead:</strong> UPSC/State PCS, BA, law (CLAT), journalism, psychology, teaching" data-hi-html="<strong>आगे के रास्ते:</strong> यूपीएससी/राज्य पीसीएस, बीए, विधि (CLAT), पत्रकारिता, मनोविज्ञान, शिक्षण"><strong>Paths ahead:</strong> UPSC/State PCS, BA, law (CLAT), journalism, psychology, teaching</li><li data-en-html="<strong>Keep in mind:</strong> this is not a stream for weak students at all — Arts students succeed in large numbers in the Civil Services" data-hi-html="<strong>ध्यान दो:</strong> यह कमज़ोर छात्रों की स्ट्रीम बिल्कुल नहीं है — सिविल सेवा में कला वाले बड़ी संख्या में सफल होते हैं"><strong>Keep in mind:</strong> this is not a stream for weak students at all — Arts students succeed in large numbers in the Civil Services</li></ul></div>
 </div>
-<p class="notice"><strong>Khud se ye 4 sawal poochho:</strong> 1) Kaunse subjects padhne me samay ka pata nahi chalta? 2) Class 10 me kin subjects me mehnat ke bina bhi achhe number aaye? 3) 5 saal baad main khud ko kahan dekhna chahta/chahti hoon? 4) Kya main ye stream doston/rishtedaron ke dabav me le raha/rahi hoon? Jawab imaandari se do — stream wahi sahi hai jo tumhari ruchi se mile.</p>
-<div class="sharebar"><button class="btn btn-blue" onclick="bdTryStream('science')">Science try karo</button><button class="btn btn-soft" onclick="bdTryStream('commerce')">Commerce try karo</button><button class="btn btn-soft" onclick="bdTryStream('arts')">Arts try karo</button></div>
+<p class="notice" data-en-html="<strong>Ask yourself these 4 questions:</strong> 1) In which subjects does time fly while studying? 2) In Class 10, in which subjects did you score well even without much effort? 3) Where do I see myself after 5 years? 4) Am I taking this stream under pressure from friends or relatives? Answer honestly — the right stream is the one that matches your interest." data-hi-html="<strong>खुद से ये 4 सवाल पूछो:</strong> 1) किन विषयों को पढ़ने में समय का पता नहीं चलता? 2) कक्षा 10 में किन विषयों में मेहनत के बिना भी अच्छे नंबर आए? 3) 5 साल बाद मैं खुद को कहाँ देखना चाहता/चाहती हूँ? 4) क्या मैं यह स्ट्रीम दोस्तों या रिश्तेदारों के दबाव में ले रहा/रही हूँ? जवाब ईमानदारी से दो — स्ट्रीम वही सही है जो तुम्हारी रुचि से मिले।"><strong>Ask yourself these 4 questions:</strong> 1) In which subjects does time fly while studying? 2) In Class 10, in which subjects did you score well even without much effort? 3) Where do I see myself after 5 years? 4) Am I taking this stream under pressure from friends or relatives? Answer honestly — the right stream is the one that matches your interest.</p>
+<div class="sharebar"><button class="btn btn-blue" onclick="bdTryStream('science')" data-en="Try Science" data-hi="विज्ञान आज़माओ">Try Science</button><button class="btn btn-soft" onclick="bdTryStream('commerce')" data-en="Try Commerce" data-hi="वाणिज्य आज़माओ">Try Commerce</button><button class="btn btn-soft" onclick="bdTryStream('arts')" data-en="Try Arts" data-hi="कला आज़माओ">Try Arts</button></div>
 </details>
 </div>
 </section>
@@ -2847,15 +2849,15 @@ html[data-theme="dark"] .gate-free strong{color:#5ee0ae}
 <section id="cuet" aria-label="CUET UG Practice">
 <div class="sec-head"><div><h2 data-en="CUET UG Practice — for university after Class 12" data-hi="CUET UG प्रैक्टिस — कक्षा 12 के बाद विश्वविद्यालय">CUET UG Practice — Class 12 ke baad university ke liye</h2><p data-en-html="CUET UG gives admission to many central universities including Delhi University. Here is original practice for the <strong>General Test</strong> (reasoning, quant, GK, English) and <strong>Domain subjects</strong> (your stream’s Class 12 subjects) — with timer and palette, like the real pattern." data-hi-html="CUET UG से दिल्ली विश्वविद्यालय समेत कई केंद्रीय विश्वविद्यालयों में दाख़िला मिलता है। यहाँ <strong>General Test</strong> (reasoning, quant, GK, अंग्रेज़ी) और <strong>Domain subjects</strong> (तुम्हारी stream के कक्षा 12 विषयों) की मूल प्रैक्टिस है — timer और palette के साथ, असली पैटर्न की तरह।">CUET UG gives admission to many central universities including Delhi University. Here is original practice for the <strong>General Test</strong> (reasoning, quant, GK, English) and <strong>Domain subjects</strong> (your stream’s Class 12 subjects) — with timer and palette, like the real pattern.</p></div><span class="pill" data-en="General + Domain practice and full mock — all FREE right now" data-hi="General + Domain प्रैक्टिस और full मॉक — सब अभी मुफ़्त">General + Domain practice aur full mock — sab abhi FREE</span></div>
 <div class="card">
-<div class="infobox" style="margin-top:0"><strong>Saaf baat:</strong> Ye ExamPilot ki <strong>original practice</strong> hai — NTA ka asli paper nahi aur ExamPilot NTA se affiliated nahi hai. Asli CUET me galat jawab par negative marking hoti hai, isliye andaze se jawab lagane ki aadat yahan mat banao. Pattern aur syllabus ki antim jaankari NTA ki official website se hi lo.</div>
-<h3 style="font-size:16px;margin:14px 0 8px">1. General Test practice (sabke liye)</h3>
-<p class="notice">Reasoning, sankhyaatmak kshamata, samanya gyaan aur English — 15 sawal, 15 minute.</p>
-<div class="sharebar"><button class="btn btn-blue" onclick="cuetStart('gt')">▶️ General Test Set Shuru Karo — FREE</button></div>
-<h3 style="font-size:16px;margin:18px 0 8px">2. Domain subject practice (apni stream ka subject chuno)</h3>
+<div class="infobox" style="margin-top:0" data-en-html="<strong>One clear thing:</strong> this is ExamPilot's <strong>original practice</strong> — not a real NTA paper, and ExamPilot is not affiliated with NTA. The real CUET has negative marking for wrong answers, so do not build a habit of guessing here. Take the final pattern and syllabus information only from NTA's official website." data-hi-html="<strong>एक साफ़ बात:</strong> यह ExamPilot की <strong>मूल प्रैक्टिस</strong> है — NTA का असली पेपर नहीं, और ExamPilot NTA से संबद्ध नहीं है। असली CUET में गलत जवाब पर ऋणात्मक अंकन होता है, इसलिए यहाँ अंदाज़े से जवाब लगाने की आदत मत बनाओ। पैटर्न और पाठ्यक्रम की अंतिम जानकारी NTA की आधिकारिक वेबसाइट से ही लो।"><strong>One clear thing:</strong> this is ExamPilot's <strong>original practice</strong> — not a real NTA paper, and ExamPilot is not affiliated with NTA. The real CUET has negative marking for wrong answers, so do not build a habit of guessing here. Take the final pattern and syllabus information only from NTA's official website.</div>
+<h3 style="font-size:16px;margin:14px 0 8px" data-en="1. General Test practice (for everyone)" data-hi="1. जनरल टेस्ट प्रैक्टिस (सबके लिए)">1. General Test practice (for everyone)</h3>
+<p class="notice" data-en="Reasoning, quantitative ability, general knowledge and English — 15 questions, 15 minutes." data-hi="रीज़निंग, संख्यात्मक क्षमता, सामान्य ज्ञान और अंग्रेज़ी — 15 सवाल, 15 मिनट।">Reasoning, quantitative ability, general knowledge and English — 15 questions, 15 minutes.</p>
+<div class="sharebar"><button class="btn btn-blue" onclick="cuetStart('gt')" data-en="▶️ Start General Test Set — FREE" data-hi="▶️ जनरल टेस्ट सेट शुरू करो — मुफ़्त">▶️ Start General Test Set — FREE</button></div>
+<h3 style="font-size:16px;margin:18px 0 8px" data-en="2. Domain subject practice (choose your stream subject)" data-hi="2. डोमेन विषय प्रैक्टिस (अपनी स्ट्रीम का विषय चुनो)">2. Domain subject practice (choose your stream subject)</h3>
 <div class="bd-subjs" id="cuetSubjs" role="group" aria-label="CUET domain subject chuno"></div>
-<h3 style="font-size:16px;margin:18px 0 8px">3. Full CUET Mini Mock — General + Domain mix</h3>
-<p class="notice">25 sawal (General Test + saari streams ke domain subjects), 30 minute. Board ke saath CUET ki taiyaari ek saath ho jayegi.</p>
-<div class="sharebar"><button class="btn btn-primary" id="cuetFullBtn" onclick="cuetStart('full')">Full CUET Mock — FREE</button><button class="btn btn-soft" onclick="go('board')">Board Practice par wapas</button></div>
+<h3 style="font-size:16px;margin:18px 0 8px" data-en="3. Full CUET Mini Mock — General + Domain mix" data-hi="3. पूरा CUET मिनी मॉक — जनरल + डोमेन मिक्स">3. Full CUET Mini Mock — General + Domain mix</h3>
+<p class="notice" data-en="25 questions (General Test + domain subjects of all streams), 30 minutes. CUET preparation will happen along with your Board preparation." data-hi="25 सवाल (जनरल टेस्ट + सारी स्ट्रीम के डोमेन विषय), 30 मिनट। बोर्ड के साथ CUET की तैयारी एक साथ हो जाएगी।">25 questions (General Test + domain subjects of all streams), 30 minutes. CUET preparation will happen along with your Board preparation.</p>
+<div class="sharebar"><button class="btn btn-primary" id="cuetFullBtn" onclick="cuetStart('full')">Full CUET Mock — FREE</button><button class="btn btn-soft" onclick="go('board')" data-en="Back to Board Practice" data-hi="बोर्ड प्रैक्टिस पर वापस">Back to Board Practice</button></div>
 <div id="cuetPanel"></div>
 </div>
 </section>
@@ -3305,7 +3307,7 @@ html[data-theme="dark"] .gate-free strong{color:#5ee0ae}
 
 
 <section id="sheet">
-<div class="sec-head no-print"><div><h2 data-en="Ek page ki revision sheet" data-hi="Ek page ki रिवीज़न sheet — डाउनलोड करो, रिवाइज़ करो">Ek page ki revision sheet</h2><p>Exam se pehle wali raat poori kitaab nahi khulti — ek page khulta hai. Ye sheet tumhare <strong>weak topics, galat vocab words, formula aur galtiyon</strong> se khud banti hai. Jitni practice karoge, sheet utni personal hogi.</p></div><span class="pill">Ek page • Download / PDF</span></div>
+<div class="sec-head no-print"><div><h2 data-en="One-page revision sheet" data-hi="एक पेज की रिवीज़न शीट">One-page revision sheet</h2><p>Exam se pehle wali raat poori kitaab nahi khulti — ek page khulta hai. Ye sheet tumhare <strong>weak topics, galat vocab words, formula aur galtiyon</strong> se khud banti hai. Jitni practice karoge, sheet utni personal hogi.</p></div><span class="pill">Ek page • Download / PDF</span></div>
 <div class="card no-print" style="margin-bottom:14px">
 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
 <button class="btn btn-primary" onclick="makeSheet(true)">Meri Sheet Banao / Refresh Karo</button>
@@ -3456,7 +3458,7 @@ html[data-theme="dark"] .gate-free strong{color:#5ee0ae}
 </section>
 
 <section id="writing">
-<div class="sec-head"><div><h2 data-en="Likhne ki practice" data-hi="वर्णनात्मक लेखन प्रैक्टिस">Likhne ki practice</h2><p data-en="For the SSC and State PSC descriptive paper — essay, letter and paragraph practice with a timer. You get basic feedback right after writing." data-hi="SSC और राज्य PSC के वर्णनात्मक पेपर के लिए — निबंध, पत्र और अनुच्छेद की प्रैक्टिस timer के साथ। लिखने के बाद तुरंत बुनियादी feedback मिलेगा।">For the SSC and State PSC descriptive paper — essay, letter and paragraph practice with a timer. You get basic feedback right after writing.</p></div><span class="pill">SSC • State PSC</span></div>
+<div class="sec-head"><div><h2 data-en="Writing practice" data-hi="वर्णनात्मक लेखन प्रैक्टिस">Writing practice</h2><p data-en="For the SSC and State PSC descriptive paper — essay, letter and paragraph practice with a timer. You get basic feedback right after writing." data-hi="SSC और राज्य PSC के वर्णनात्मक पेपर के लिए — निबंध, पत्र और अनुच्छेद की प्रैक्टिस timer के साथ। लिखने के बाद तुरंत बुनियादी feedback मिलेगा।">For the SSC and State PSC descriptive paper — essay, letter and paragraph practice with a timer. You get basic feedback right after writing.</p></div><span class="pill">SSC • State PSC</span></div>
 <div class="card">
 <div class="formgrid c3">
 <div><label class="lbl" for="wrType" style="margin-top:0">Type chuno</label><select id="wrType" onchange="newWritingTopic()"><option value="essay">Essay</option><option value="letter">Letter / Application</option><option value="paragraph">Paragraph</option></select></div>
@@ -3971,6 +3973,7 @@ html[data-theme="dark"] .gate-free strong{color:#5ee0ae}
 <button type="button" class="gate-goal" data-goal="csit" onclick="gatePickGoal('csit',this)"><b>CS / IT</b><small data-en="GATE CS / Technical" data-hi="गेट सीएस / तकनीकी">GATE CS / Technical</small></button>
 </div>
 <div id="gateBoardPick" class="bp-wrap" data-no-lang hidden></div>
+<div id="gateDetailPick" class="bp-wrap" data-no-lang hidden></div>
 </div>
 <div class="prem-mhead">
 <button class="prem-close" onclick="closeAuth()" aria-label="Close login screen" data-en-aria="Close login screen" data-hi-aria="लॉगिन स्क्रीन बंद करो">✕</button>
@@ -4013,9 +4016,11 @@ html[data-theme="dark"] .gate-free strong{color:#5ee0ae}
 <option value="csit" data-en="CS / IT — GATE CS / Technical" data-hi="सीएस / आईटी — गेट सीएस / तकनीकी">CS / IT — GATE CS / Technical</option>
 <option value="med" data-en="Medical — NEET UG / Nursing" data-hi="मेडिकल — नीट यूजी / नर्सिंग">Medical — NEET UG / Nursing</option>
 <option value="eng" data-en="Engineering — GATE / JEE / PSU" data-hi="इंजीनियरिंग — गेट / जेईई / पीएसयू">Engineering — GATE / JEE / PSU</option>
+<option value="cuet" data-en="CUET — University admission after Class 12" data-hi="सीयूईटी — कक्षा 12 के बाद विश्वविद्यालय प्रवेश">CUET — University admission after Class 12</option>
 <option value="board" data-en="Board — Class 8 to 12 (CBSE / State / ICSE)" data-hi="बोर्ड — कक्षा 8 से 12 (सीबीएसई / राज्य / आईसीएसई)">Board — Class 8 to 12 (CBSE / State / ICSE)</option>
 </select>
 <div id="rgBoardPick" class="bp-wrap" data-no-lang hidden></div>
+<div id="rgDetailPick" class="bp-wrap" data-no-lang hidden></div>
 <div class="prem-actions"><button class="btn btn-primary" type="submit" data-en="Join for free — create my account" data-hi="मुफ़्त जुड़ो — मेरा खाता बनाओ">Join for free — create my account</button><button class="btn btn-soft" type="button" onclick="authTab('login')" data-en="Already have an account? Log in" data-hi="खाता है? लॉगिन करो">Already have an account? Log in</button></div>
 </form>
 
@@ -4108,7 +4113,7 @@ var TRACKS=[
 {q:"Simple interest on ₹5,000 at 8% per year for 2 years is:",o:["₹800","₹700","₹900","₹750"],a:0,t:"Maths",e:"SI = 5000 × 8 × 2 / 100 = ₹800.",h:"SI = P×R×T/100 = 800 rupaye."},
 {q:"The first President of India, Dr. Rajendra Prasad, belonged to which state?",o:["Uttar Pradesh","Bihar","West Bengal","Madhya Pradesh"],a:1,t:"History GK",e:"Dr. Rajendra Prasad was born in Ziradei, Siwan district of Bihar.",h:"Dr. Rajendra Prasad Bihar ke Siwan jile se the."},
 {q:"Which crop is Bihar most famous for among these fruits?",o:["Mango (Malda)","Litchi (Shahi)","Apple","Banana"],a:1,t:"Bihar GK",e:"Muzaffarpur's Shahi Litchi is GI-tagged and famous across India.",h:"Muzaffarpur ki Shahi Litchi GI tag wali mashhoor hai."}]},
-{id:"states",name:"Saare state Govt",full:"State PSC / Police / Teaching / Clerk",icon:"🗺️",color:"#7c3aed",desc:"UP, MP, Rajasthan, Maharashtra, WB, TN, Karnataka, Gujarat, Punjab, Haryana, Odisha, Jharkhand, Assam, Kerala, Telangana, Delhi — for every state.",mark:"+1 correct • −0.25 wrong",qs:[
+{id:"states",name:"All State Govt",full:"State PSC / Police / Teaching / Clerk",icon:"🗺️",color:"#7c3aed",desc:"UP, MP, Rajasthan, Maharashtra, WB, TN, Karnataka, Gujarat, Punjab, Haryana, Odisha, Jharkhand, Assam, Kerala, Telangana, Delhi — for every state.",mark:"+1 correct • −0.25 wrong",qs:[
 {q:"The Panchayati Raj system was first implemented in which state?",o:["Andhra Pradesh","Rajasthan","Bihar","Uttar Pradesh"],a:1,t:"Polity",e:"Panchayati Raj was first inaugurated in Nagaur district of Rajasthan on 2 October 1959.",h:"Panchayati Raj sabse pehle Rajasthan ke Nagaur se shuru hua (1959)."},
 {q:"Lucknow is situated on the bank of which river?",o:["Yamuna","Gomti","Sarayu","Ganga"],a:1,t:"State GK",e:"Lucknow stands on the banks of the Gomti river.",h:"Lucknow Gomti nadi ke kinare hai."},
 {q:"Which state is the largest producer of wheat in India?",o:["Punjab","Madhya Pradesh","Uttar Pradesh","Haryana"],a:2,t:"Geography",e:"Uttar Pradesh is India's largest wheat-producing state.",h:"Gehun utpadan me Uttar Pradesh pehle number par hai."},
@@ -7689,7 +7694,7 @@ applyPremiumLocks();
 <script>
 /* ===== Login / Register — browser-only account (web version) ===== */
 var AUTH_USERS_KEY="exampilot_users_v1", AUTH_SESSION_KEY="exampilot_session_v1";
-var EXAM_NAMES={ssc:"SSC",rail:"Railways",bihar:"Bihar Govt",states:"Saare state Govt",apt:"Aptitude",csit:"CS / IT",med:"Medical (NEET)",eng:"Engineering",board:"Board Class 8–12"};
+var EXAM_NAMES={ssc:"SSC",rail:"Railways",bihar:"Bihar Govt",states:"All State Govt",apt:"Aptitude",csit:"CS / IT",med:"Medical (NEET)",eng:"Engineering",board:"Board Class 8–12",cuet:"CUET"};
 var currentUser=null;
 var AUTH_PBKDF2_ITER=310000, AUTH_GUARD_KEY="exampilot_login_guard_v1", authBusy=false;
 function authLoadUsers(){
@@ -13318,7 +13323,7 @@ function qbBuild(){
 }
 function qbInit(){
  var sel=document.getElementById("qbExam");if(!sel)return;
- var exams=["Board","SSC","Railways","Bihar Govt","Saare state Govt","Aptitude","CS / IT","Medical","Engineering","PYQ Style"];
+ var exams=["Board","SSC","Railways","Bihar Govt","All State Govt","Aptitude","CS / IT","Medical","Engineering","PYQ Style"];
  sel.innerHTML='<option value="">'+((typeof state!=="undefined"&&state.lang==="hi")?"सभी परीक्षाएँ / ट्रैक":"All exams / tracks")+'</option>'+exams.map(function(e){
   return '<option value="'+bdEsc(e)+'">'+(e==="Board"?"Board — Class 8 to 12":bdEsc(e))+'</option>';
  }).join("");
@@ -15659,6 +15664,91 @@ function engText(raw){
 }
 var ENG_UI={}; /* UI strings ka pakka English (hash se) */
 ENG_UI={"3119650638":"Shall we start today's study?","2321245809":"Just do 10 questions today; that is where the start happens.","60579579":"Everything is FREE right now — launch offer.","3663956715":"Open any feature you need; there is no lock and no money is needed. Premium will come later, and I will tell you clearly before that.","2721354142":"Start again from where you left off","412204017":"Just tap the next step, do not overthink. What is done will turn green, and the next step will show clearly.","3720807486":"Send today's challenge to a friend","744076811":"Studying together builds a strong habit. Send today's quiz or the daily revision card to a friend — see who gets more answers right.","4236865271":"Send the challenge on WhatsApp","2040886773":"Daily revision card","997414117":"Choose your exam","1964900980":"Chapter-wise study:","3203115354":"Practice and get your score too. The short 3-question mock and the full 8-question mock are both FREE right now.","2526779084":"Everything","4022078890":"Install the app","455241698":"A little practice every day — that is what works.","4227183024":"Study, practice and revision — you will find it all here.","2394144461":"I am a student too, so I made this for students like me. Board, SSC, Railway, State Govt, NEET, JEE — practice, mocks and revision are all here. Right now everything is FREE in the launch offer — mocks, notes, plans, all open.","1458344153":"Questions made by me","86486683":"▶️ Start Practice","4222547562":"Today's free quiz (10 questions)","1296469001":"See everything","538605888":"Send to friends","2078435801":"Everything is FREE — take a look","2920362612":"Log in / create a new account","2691164759":"Board 8–12, SSC, Railway, NEET, JEE — all included","635804897":"questions, including old-pattern style","3636331430":"daily words, then a 150-question mock","1645729329":"everything is FREE right now, no money needed","1111175860":"for students of every state","2733469750":"questions are not copied, they are made by me","1707944152":"no false guarantee of selection","1489595913":"What is here — divided into 5 parts","4262425533":"Open only what you need.","1249665193":"There is no lock and no money is needed. Premium is coming soon, but right now everything is open.","573861177":"See the full list","1084851939":"Study tools","3811884079":"Daily habit","480383154":"More things","2428555668":"Daily questions, at your own level.","1372237400":"Topic-wise questions","1886002200":"Level-wise practice","1850908940":"Old-pattern style questions","1668002666":"Your state preparation","3325018076":"With timer and negative marking, like the real exam.","1714635209":"Make a New Paper","1284406969":"150-question vocab mock","1254315382":"Notes, doubts and revision — your study material is here.","3301577507":"Study section","1942986646":"Exam-day checklist","3355211524":"Study a little every day and the habit will form on its own.","800117189":"My plan","2230629535":"Study timetable","3806396315":"Days left for the exam","470439914":"Rank, coins and a report for your family, and more.","3576651737":"My progress","3054246268":"Study with friends","3944721664":"Invite friends, study together","1839044854":"What is special about ExamPilot?","3061483480":"My biggest problem with other apps was this — questions were available, but nobody told me what to study today. That is why there is a small daily plan here, and revision too.","929512185":"What I did not get in other apps","4238715390":"“What should I study today?” — figure it out yourself","2891710477":"Personal daily plan — made from your exam, date and weak subjects","1283899998":"Only an MCQ list, no account of revision","1802697140":"Spaced revision — today, tomorrow and after 7 days, with your mistakes","823145309":"Cram vocab, then forget it","1150518215":"100 words daily + 150Q mock (100 new + 50 old) — strong memory","1454633079":"Nothing like the old paper","2496054260":"PYQ pattern + new questions on the same topic, in one timed mock","73194755":"Only English, Hindi-medium students left behind","679386185":"Hindi + English — explanations in your language","1785222606":"Study alone, motivation ends","2120975058":"Streak, coins, levels, badges and rank — a reason to return daily","2861464636":"Mistake notebook — every mistake is added automatically, practice only your mistakes","2433616010":"Revision only by reading, eyes get tired","2059611974":"Voice Revision — listen and remember vocab, formulas and mistakes, in Hindi or English","1445481738":"Exam Hall Mock — OMR bubbles, section timer and lock, just like the real hall","2518755830":"Same difficulty for everyone — the weak give up, the fast get bored","3753541150":"Level-wise practice — questions get easier or harder based on your answers, from easy to the hardest","3818577109":"Studied for two days, then the habit broke","3335158385":"21-Day Challenge + Daily revision card — streak shield, certificate and a daily shareable card","3505449241":"Heavy app, hangs on a slow phone; no state GK either","940808263":"Lite Mode + offline packs + your state preparation + family report — for every student","3285319797":"One day can look like this","990391200":"Daily Free Quiz + today's revision cards. Streak strong, day started.","688803716":"Study — with a focus timer","2987394071":"Weak subject first, formula notes alongside. Phone distraction away.","1965625363":"Give a PYQ-Based Mock, see the pattern report, mistakes go to the revision list.","85531356":"Send your score on WhatsApp, compare ranks. Studying together = a long race.","2558389236":"All the things above — My Plan, Mistake Notebook, Voice Revision, Exam Hall, Level-wise Practice, 21-Day Challenge, Lite Mode, State Packs, Family Report, coins/levels/badges —","3952290884":"everything is FREE right now, it is the launch offer.","848004867":"There is no lock.","2152074731":"See when Premium will come →","712113448":"This routine is only an example; I am not making up any student's story. And yes — the Daily Vocab 100 + 150 method was suggested by a student, so I added exactly that.","2112223487":"How many were correct","2611179434":"Every correct answer = +10 coins • Daily Quiz complete = +50 coins • PYQ-Based Mock complete = +50 coins • Vocab Mock (150Q) complete = +100 coins","2972107849":"Practice, Mock, Study Tools, Daily Habit, More","1475354807":"Make your plan for today","3344639641":"Tell your exam, target date, daily time and weak subjects. ExamPilot will make today's plan, daily target and “what to study now” — everything.","848096309":"3. How much time will you give daily?","1054003323":"4 hours — full preparation","1407273560":"4. Choose weak subjects (as many as you want)","2684297888":"Make My Plan for Today","433038178":"Open the study section","3004271599":"The plan stays in this session — progress is not saved when you close the page. Always confirm the real exam date from the official notification.","3251115466":"Choose your exam date — how many days are left will show here daily. Seeing the countdown brings consistency to study.","3567298031":"days left","3298999754":"Which exam are you preparing for?","40897031":"Your target exam date","1351652916":"As soon as you set the date, the countdown and daily target will be made here. Always confirm the real exam date from the official notification only.","3563308801":"How much syllabus is done, what was the formula, when is revision, how to keep focus — no need to open another app.","3155447273":"How much syllabus is done","2628141743":"Choose exam","3455834105":"Left → In progress → Done","3961211447":". These are the main topics of the common syllabus — match the final syllabus with your official notification. Progress stays in this session.","2645807565":"For the night before the exam — the most useful formulas and tricks, in one place. Search or choose a subject.","2310152788":"Search","2605506185":"Percentage — the most useful","1192787043":"First find 10% (move the decimal one place back), then double/half it to make 20%, 5%, 15%.","2653176883":"If you increase by x% and then decrease by x%, it is always","2446769493":"a loss.","1616263519":"For 2 years, CI − SI = P(R/100)². This small formula makes big questions easy.","2381407987":"Add one day's work — A 10 days, B 15 days → 1/10+1/15 = 1/6 → together 6 days.","2271277920":"Average = Total sum ÷ Total number","3492731926":"Average of the first n even numbers = n+1. Average of the first n odd numbers = n.","4261034010":"Share in ratio a:b = total × a/(a+b).","3272424032":"First see the difference, then multiplication, then the square/cube pattern.","1654988623":"Remember A=1…Z=26; EJOTY (5-10-15-20-25) gives the position instantly.","3161349017":"Make a Venn diagram — the “all” circle inside, the “some” one overlapping.","469918639":"Use the word in a sentence; do not just cram the meaning. That is why Daily Vocab has examples + a 150Q mock.","1619742083":"bene = good, mal = bad, dict = to say, port = to carry — you can guess a new word's meaning.","168706256":"Polity — sure questions","2902086355":"= Constitutional remedy (the soul of the Constitution).","3291844744":"Fundamental Rights: Part III, Articles 12–35, 6 rights in total. Governor: Article 153.","1081787963":"O(log n) — only on a sorted list.","2596096442":"No note found in this search — try another word.","2569228195":"Revision cards — with spaced revision","678475455":"First think of the answer yourself, then open the card. Mark what you remember as “I remember ✓” and what you get stuck on as “Revise again” — a today / tomorrow / 7-day revision schedule will be made below.","3247473267":"See Answer","969869232":"I remember","1835713462":"Keep the phone aside, only one topic. Timer ends = a short break. This habit separates toppers.","3917876654":"Focus session is ready","2172653067":"Today's focus sessions (in this session): 0","4049504405":"▶ Start Focus","1963476120":"Have a doubt? Ask the tutor","3162748163":"A 3-day improvement plan is made from your chosen weak subjects and this session's accuracy. Solve some questions first; the plan will keep getting better.","3172213693":"Make My Weak-Topic Plan","1072809919":"10 questions • No negative marking • On completion +50 coins will be added and streak +1 day. Students who quiz daily have the strongest revision.","824366256":"See Your Rank","142236677":"Share Result on WhatsApp","911342988":"Copy Result","1245811310":"Send a photo of the result","3894269290":"Vocab — learn topic by topic","154199277":"Nothing found in this search — clear the search and look.","1279524384":"Mini Quiz — 5 questions","2514478722":"This compilation is made specially for ExamPilot, in my own words — with session-wise words, Hindi meanings, examples and memory tricks. The daily 100 words and 150Q mock are in Daily 100 below.","1950893944":"How Daily 100 works — 3 steps","3473351972":"Learn","2211491489":"Read today's 100 words in flashcards or the list — with English meaning, Hindi meaning, synonym, antonym and example. Mark what you remember as “Learned”.","3230110941":"100 questions on today's words + 50 questions on old words (revision), all mixed. Meaning, synonym, antonym and fill-in-the-blank — all four types of questions.","1929748246":"Repeat Daily","336676260":"Tomorrow 100 new words will come and today's will go into the revision pool. This daily cycle is what makes vocabulary strong — do not break the streak!","4146198109":"Search word or meaning","3915344617":"Still to learn","4276161828":"Words that went wrong in the mock are showing — learn them again.","2027782505":"See Meaning","2093557226":"Trick: First try to remember the meaning yourself, then tap “See Meaning”. Mark a word Learned when you remember it without looking.","2363342696":"No word found in this search / filter. Clear the search or change the filter and look.","3890737457":"100 questions — today's words","2013974950":"50 questions — old words (revision)","346479920":"+10 coins per correct answer","1597823179":"Questions will be of four types:","1524303435":"(same meaning),","2733832105":"(opposite meaning) and","2454184236":"(choose the correct word). Every answer gets an instant English + Hindi explanation. 150 questions are long — you can Pause in between and take a break; the mock will resume from there.","2002926333":"▶ Start 150-Question Vocab Mock","3855526766":"Resume Paused Mock","612758238":"Learn Words First","1561003434":"Listen and Learn Words","1581969156":"End the Mock Here","316047608":"Give the 150Q Mock Again","3546143009":"Words change daily by date — today's 100 words will stay the same all day, tomorrow a new 100 will come and today's will join the previous days' revision pool. Learned marks and mock progress stay in this session.","2192087630":"Voice Revision — listen and remember","140095936":"In the bus, on a walk, while eating — the phone will speak, you will listen. Today's","1035395202":"100 vocab words with Hindi meanings","274553817":", formula notes, revision cards or your mistakes — whatever you want, in Hindi or English.","25635150":"What do you want to listen to?","395574332":"Today's Vocab Words (with Hindi meanings)","330157091":"My mistakes","1142688303":"How many words / items?","2709834438":"25 — daily target","256214865":"Hindi first","2190747715":"Tap Play, start listening","1174075206":"The first item will show here — you can read while listening, or keep the phone in your pocket and just listen.","3949026912":"▶ Play — Start Listening","446674465":"Close","2143030723":"The voice is your phone/browser's own text-to-speech — there is no recording and no data goes out. If there is no voice, check the phone volume and the browser's sound permission; in some browsers one tap on the page is needed first.","1331443798":"Original practice questions based on the pattern and difficulty of previous-year exams — so you get practice like the real exam.","2800800304":"These are NOT real previous-year papers and are not official papers of any exam body. These are original practice questions made only by looking at previous years' exam style, topics and difficulty — no copyrighted paper has been copied.","1788927522":"Choose exam style","1150641466":"PYQ-Based Mock Test — Old Pattern + New Questions","4289211432":"Two kinds of questions in one timed mock:","3957092181":"(based on the pattern, topics and difficulty of previous-year exams) and","3799282424":"(a completely new question on the same topic, with new numbers / a new angle). In the exam the question is new, the pattern is old — this mock teaches exactly that.","2528161684":"PYQ Style Questions","2786367955":"Original questions made from previous-year pattern topics — like Percentage in SSC, Genetics in NEET. Recognise by the tag: this topic comes again and again in the exam.","3107011305":"A new question on the same topic — numbers and angle changed. If this is also correct, it means the concept is strong, not just cramming.","4228811386":"In the result, a separate PYQ vs New score, subject-wise breakdown and English + Hindi review of every question — you will know how ready you are when the pattern repeats.","1556247129":"All questions in this mock","1438122577":"are made by looking at the style, topics and difficulty of previous-year exams. These","2301638104":"are not real previous-year papers","1027106394":", no copyrighted paper has been copied. ExamPilot AI has","3797954656":"no official connection (affiliation) with SSC, Railways (RRB), NEET, JEE or any exam body / government institution","72195380":", and this mock gives","3529941694":"no guarantee of success in the exam","1657267539":". Always confirm the real syllabus and pattern from the official notification.","3581476869":"▶ Start PYQ-Based Mock","325522904":"First do PYQ Practice without a timer","2976952605":"There is a bank of 30 questions for every exam (15 topic pairs: in each pair 1 PYQ-style + 1 new question on the same topic). In every attempt the pairs, question order and options are shuffled — so the mock will be a little different every time, the same 4–5 questions will not repeat.","2436456836":"Yes, Submit","318265552":"No, Let Me Solve More","2045289597":"Give the Mock Again (new questions will be shuffled)","3013309448":"Choose Another Exam","2317740055":"See all answers — every question, in English + Hindi","2817461857":"Read the wrong and skipped questions first — that is your next revision list. See the PYQ Style and the New question on the same topic together; the pattern will start showing itself.","2582524593":"All Questions","3903034670":"Only PYQ Style","4243481495":"Only New Based on PYQ","1169645097":"Topic-wise practice","1949717691":"All these questions, notes and sample-paper style sets","139679704":"are original — not a copy of any real board paper. ExamPilot AI is not affiliated with","1539417604":"CBSE, ICSE/CISCE or any State Board","2979511906":". Treat your board's official book and syllabus as final; here, understand the pattern and practice.","4170653419":"1. Choose your board","3987065523":"In State Boards the core of chapters is almost the same — here is practice of the common core chapters. Match it with your state book's chapter order and study; a Hindi explanation will be with every question.","1816342238":"2. Choose your class","508563430":"3. Choose your stream (Class 11–12)","2723714361":"3. Choose your subject","3375177862":"4. What do you want to do?","912194183":"Useful things for board exams","555055156":"Marks in the paper come not only from study, but also from correct presentation and distribution of time. Both these guides are useful for every board student — completely FREE.","126622657":"First 15 min: read the full paper, mark the easy questions","1797717919":"Then give every question time according to its marks — 1 mark ≈ 1.5 minutes, 5 marks ≈ 8-9 minutes. Keep the last 15 minutes only for revision; do not start a new question.","2879493491":"Heading, points and underline — the examiner should see the answer instantly","2056908430":"Start every answer cleanly from a new page/section. Underline the key words. Where possible make a small diagram, flowchart or table — one diagram equals half a page of words.","1894904017":"Do not make a wall of paragraphs. Every point on a separate line, with an example. Answer only what is asked — writing in a roundabout way loses marks.","3054868438":"Formula first, then steps, in the end the answer with units","146934953":"Write every step on a separate line so that even if there is a mistake, you get step marks. Make working notes neatly on the side. Show the answer boxed/underlined.","3233066660":"First the sure ones, then the thinking ones — do not get stuck on one question","1105369945":"Do first the questions that come instantly. Mark the difficult question and move ahead; if time is left, come back. In case-study, read the question first, then find the answer in the passage.","3877109546":"Place correct, name clear — light mark with pencil, label with pen","2902730746":"In the map, mark the place at exactly the right spot and write the name clearly. Always label the diagram — a diagram without labels gives half marks.","2249889122":"Common mistakes that lose marks:","1134583408":"starting the answer after reading half the question, not writing units, roundabout answers, not saving time for the last question, and not revising at all. Avoid these five and 5-10 marks will increase from here.","2084933492":"Do not choose a stream by looking at friends or only marks. Choose by combining your interest, your strength and your future goal. A good future is made from all three streams; with the wrong stream two years feel like a burden.","166115849":"For those who like experiments, maths and 'why does it happen' questions. Want to go towards doctor, engineer, scientist, data/AI.","3239095097":"If Maths is weak, there is also the Biology option; do not take it only because 'everyone is taking it'","3200051467":"For those who like accounts, money, markets and understanding business. Dream of CA, bank, your own business.","2608431321":"Taking Maths opens more options; Applied Maths is a light and practical option","1646795056":"For those who like studying society, history, politics and human behaviour. Goal of UPSC/PCS, law, teaching.","1979753402":"This is not at all a 'stream for weak students' — Arts students succeed in large numbers in Civil Services","3536587833":"Ask yourself these 4 questions:","1615242015":"1) In which subjects do you lose track of time while studying? 2) In Class 10, in which subjects did you get good marks even without much effort? 3) Where do I want to see myself after 5 years? 4) Am I taking this stream under pressure from friends/relatives? Answer honestly — the right stream is the one that matches your interest.","3369307747":"Try Science","56947706":"Try Commerce","1520526805":"Try Arts","4053229261":"CUET UG Practice — for university after Class 12","289573246":"General + Domain practice and full mock — all FREE right now","2748586196":"This is ExamPilot's","3693809799":"— not NTA's real paper, and ExamPilot is not affiliated with NTA. In the real CUET there is negative marking for wrong answers, so do not build a habit of guessing here. Take the final information on pattern and syllabus from NTA's official website only.","3446919826":"Reasoning, numerical ability, general knowledge and English — 15 questions, 15 minutes.","895397602":"▶️ Start General Test Set — FREE","3980932500":"2. Domain subject practice (choose your stream's subject)","1170270918":"25 questions (General Test + domain subjects of all streams), 30 minutes. CUET preparation will happen along with board preparation.","1286672458":"These notes and questions","1136383838":"are original practice material made in my own words","1104257243":"— not a copy of any coaching, book or app. ExamPilot AI has no connection with NTA, NEET, JEE or CUET. Always take the final information on syllabus and pattern from the official notification.","1285729378":"Keep a one-chapter-a-day rule — first the notes, then 5 questions without looking. If you make a mistake, read the explanation; that is real study. You get 20 coins for completing a chapter.","1505991298":"Question Bank — all questions in one place","3239234367":"Class (for Board)","2765502344":"Mock Interview — practice and get your score","1919619391":". Everything is FREE right now — launch offer, including the full mock.","1504262292":"1. What is the interview for?","292958886":"2. Questions in which language?","496164235":"Answer in Hindi or English — whichever you are comfortable in.","3454658924":"3. Start the mock","3524432550":"3 panel questions, with follow-ups. In the end an overall score, confidence / clarity / structure / length scores, your strengths and 3 improvements — completely free, without payment.","2796614677":"▶ Start Free Mock","399390372":"Full panel round: 8 questions, deep follow-ups and","1366266799":"— separate feedback on every answer and tips to build strong answers. In the launch offer this is also completely FREE right now.","3506893332":"▶ Start Full Mock — FREE","1248579527":"Listen to the question too","3021704800":"With every question there is a “Listen to Question” button — the phone will speak the question, like a real panel.","2911121258":"Speak or write","2370662474":"In a browser with mic support, answer by speaking; otherwise type — both work, there is no compulsion.","2613099870":"The report is made by looking at every answer's length, clean structure and confidence. This is a practice score, not a guarantee of selection.","405564875":"In this web version your typed answers stay only in your browser — they are not sent or saved anywhere. They disappear as soon as you close the page. On tapping the mic, voice becomes text through your browser's own speech service.","1035397027":"Chairperson • Subject Expert • HR Member — stay calm, think and answer","1698898376":"↪ Follow-up question","4144965098":"Listen to Question","3274960646":"Answer by Speaking","2162653562":"Your answer","3519856554":"Answer, Next Question →","2736106493":"Stop Mock","3651761523":"Free tools for interviews — GD, JAM and Resume","2658200049":"Along with the interview, group discussion, 1-minute speaking and resume — practice all three here, completely free.","671344171":"You will get a topic, the timer will run. First think of points on both sides, then start speaking — like in a real GD.","2892900986":"▶ Start GD","1539119298":"Think for the first 30 seconds","1216274452":"— shouting immediately is not GD.","3604125230":"Do not cut others' points; present your point by saying “adding to your point…”.","2431356047":"The one who gives the summary in the end is often remembered the most.","617012813":"One topic, only 60 seconds. Speak without stopping, without “umm… I mean…”. The best practice before campus and bank GDs.","1203763444":"▶ Start 60 Seconds","20198352":"topic in the first line, 2 points in the middle, a one-line conclusion in the end.","2125232450":"3 topics daily = in one week the fear of speaking starts ending.","1215289794":"Before sending your resume, match this checklist once — small mistakes stop the most interviews.","2260947877":"— for a fresher 1 page is enough, at most 2.","937652905":"at the very top, clear and correct.","3550963713":"Write only the skills you know","3635248861":"what you made, which technology, what you learned — in 2 lines.","2998147448":"— “made a 150-question mock” is stronger than just “made a project”.","4036184629":"latest first, with year and board/university.","3240878174":"Do not write false skills or fake certificates","253096710":"— you will be caught in one question.","3513120055":"is not necessary — save space.","3195126209":"— get a friend to read it before sending.","152015310":"Keep “YourName_Resume.pdf”, not “final_final2”.","1609536581":"PYQ-Pattern Papers — Old Pattern, New Questions","3018958426":"Full papers based on the","1897070184":"pattern of previous years' papers — for Board Class 10/12 (CBSE + State), SSC and Railway. With a timer, like a real paper.","2263407115":"All papers are FREE right now — launch offer","2841148697":"and not a copy of any board/exam body's paper either. The pattern is kept like old papers, but","2036575624":"every question is ExamPilot's original","3969893350":". ExamPilot AI is not affiliated with CBSE, any State Board, SSC or Railways.","296498969":"Make a new paper — different questions every time","2014233864":"is made — every student, every attempt, a new set. Note the paper's","2505422349":": entering the same code will make the same paper again; you can also compete with a friend on the same paper.","1250345135":"10, 20 or 30 questions — all FREE right now","4061400135":"How many questions?","1459320686":"10 questions — FREE","1946411679":"20 questions — FREE","1617129340":"30 questions — FREE","1522022897":"Stream (for Class 11–12)","3460477693":"Make My Paper","1628272854":"Everything is FREE right now — launch offer. All mock tests are open, there is no lock and no money is needed.","161024093":"Exam Hall Mock — like a real exam hall","3157600144":"will run and as soon as the section's time ends it","113916499":"will lock. No right-wrong will show in between — result only after submit, just like the real exam.","4148734346":"A B C D bubbles in front of every question — tap and fill, just like OMR. To change the answer, fill another bubble.","1878352063":"Separate time for every subject-section. Time ends or section submit = lock, you cannot go back. That is why learn to divide time.","4018783171":"On every answer, tell whether it is sure or a guess. In the result, Sure vs Guess — the account will tell how many marks guesses ate.","3656723482":"A little slower — for the first time (1.5× time)","1487604800":"Section will lock","3246122433":"No feedback in between","2195419861":"Sit in the Exam Hall — Start Test","2119740229":"First give a normal PYQ Mock","758465675":"Questions come from the same original PYQ-pattern bank (PYQ Style + New Based on PYQ mix) — it is not a real paper, there is no affiliation with any exam body. Wrong answers will automatically join the mistake notebook.","620670504":"This answer:","1022325221":"Sure","3275785316":"Mark for review","2020666255":"Yes, sure","600234526":"No, wait","2789557483":"Submit the Full Test","1903584913":"Answers will not change after submit — the OMR will be submitted.","4003362425":"Tap a bubble to fill the answer. 🚩 = review mark, 🔒 = section lock.","884036656":"Give the Hall Test Again","1894124212":"See Mistakes in the Notebook","4259317133":"Sure vs Guess — the account","1330892230":"Wrong questions have joined the mistake notebook — from there you can practice only your mistakes.","2792714117":"Toppers' biggest strength is their mistake notebook. Here it","2597932455":"is made automatically","1221177240":"— Practice, Daily Quiz, Vocab Mock, PYQ Mock and Exam Hall, wherever a mistake happens, it will join here subject-wise.","920590833":"Practice Only My Mistakes","1608244209":"Listen to Mistakes and Revise","24026242":"Clear Notebook","1700423467":"The rule is simple: the question that becomes correct in revise practice will leave the notebook — meaning the concept is strong. The one that goes wrong again will stay and its count will increase. The notebook stays in this session.","1024576588":"Leaderboard & Your Rank","244919843":"See where you stand according to your exam and state. Competition is the biggest motivation to practice daily!","2735331170":"Your state","3239057465":"Note: This leaderboard is a demo — other students' names and scores are only examples so you can see the format. Your own row (in blue) is made from your real session score. As soon as you solve some questions, your rank here will change live.","718168601":"Rank estimate — honest, not a guarantee","2607600269":"The biggest question after a mock: “What rank will this score make? Will the cutoff clear?” Enter your score and accuracy here — or give a mock, the estimate will come here automatically.","1207979933":"It is an estimate, not a guarantee","2077617242":"Clear talk first:","3491372425":"This is only your","1716038444":"— it is not an official rank or cutoff prediction","2368532979":"not","679632555":", and it gives","2630872334":"no guarantee of selection","3585858117":". The real rank depends on the paper's difficulty, total students, category and state, and the official cutoff changes every year. Use this only to understand the direction of your preparation.","553507192":"Your score (% of maximum):","3715458093":"Accuracy (correct % of attempted):","1429467636":"Maths shortcuts, Reasoning, English, GK, Computer and Interview speaking — every lesson","551589459":"with examples, and in the end","3934470813":"a 3-question mini check","1834837066":". All lessons are completely FREE right now — launch offer, the advanced ones too.","2000491906":"All lessons are FREE right now","513743028":"Your Learn progress","2252828784":"No lesson is complete yet — start the first lesson!","1677990800":"Note: In this web version lesson progress stays in this session — it resets when you close the page. Read 2-3 lessons daily, then practice the same topic; only then will it become strong.","2827989001":"Listen Again","2483843381":"Choose Voice (Voice Picker)","438122769":"All the phone's voices are here — the most natural, human-like voice (Natural / Neural / Google / Microsoft) is kept at the top. Choose the one you like; your choice will be saved in this browser.","2950843197":"Understand the concept in simple Hindi + English. Write a topic below or choose a ready question.","3594839467":"What is photosynthesis?","387526200":"Tell me the Fundamental Rights","1902058426":"How do I remember vocab?","13659456":"Tell me a revision plan","2164889828":"Write your question","3851225775":"The tutor's answers are for study help — do verify important facts from your book / official syllabus.","3906033377":"Namaste! 🙏 I am your Ask the Tutor. Choose a topic above or write your question — I will explain in simple language with an example.","3474091930":"Based on your practice in this session — which track is strong, where improvement is needed.","259798148":"No question has been attempted yet. As soon as you finish practice or a mock test, track-wise accuracy, weak topics and suggestions will show here.","3871027062":"The night before the exam, the whole book does not open — one page opens. This sheet is made automatically from your","629822567":"weak topics, wrong vocab words, formulas and mistakes","1413578099":". The more you practice, the more personal the sheet will be.","690467377":"Make / Refresh My Sheet","1862707445":"Download Sheet File","746700995":"Download Sheet","3754436727":"Copy Sheet Text","1537131046":"Send on WhatsApp","3644662983":"On tapping Print only the sheet will print, not the whole website. If you want a PDF, choose “Save as PDF” in the print box. If print does not open inside this app, then","747752392":"and open that file in the browser — print/PDF will surely work from there.","3679150779":"Make study a game — coins on correct answers, streak badges for coming daily. Small wins make big preparation.","1358139717":"Choose your track and daily hours — a 7-day revision plan will be made instantly.","3445051707":"How many hours can you study daily?","1911079682":"Daily reminder tip: Keep a target of 10 questions at a fixed time every morning — small target, long streak.","3539303493":"These are the common study habits that toppers often tell in their interviews and guidance sessions — no shortcut, only the right method.","3073544150":"1. A little daily, surely daily","3047027759":"Better than 10 hours in one day is 3–4 hours daily without a gap. That is why a small daily habit like the Daily Quiz works the most — revision is not forgotten.","3987538700":"The question that goes wrong automatically joins ExamPilot's mistake notebook — revise that. At the end of the week revise only that notebook — toppers' weakness list is their biggest strength.","1700535235":"3. Analysis after the mock, surely","2358590279":"Giving a mock is half the work — in which topics mistakes happened, where time went, seeing this is real improvement. After every mock give 30 minutes only to analysis.","4136061608":"4. Understand the pattern from PYQ style","3630957228":"In the exam questions are new, but topics and style come from the old pattern. From PYQ style practice you learn how many questions come from which topic — study that first.","1294432637":"5. Make the phone a friend, not an enemy","178630895":"Fix social media time, and from the same phone fix daily quiz + revision time too. One device can do both works — the decision is yours.","2851497123":"6. Sleep and health are also syllabus","1490477481":"In the month before the exam, 7 hours of sleep and a light walk — for both memory and concentration. A tired mind forgets cramming.","3310534560":"Invite Friends, Study Together","3877714572":"Studying together makes preparation strong — and here there is a benefit too!","1055674549":"Invite friends, study together","4035740566":"Everything is FREE right now — launch offer, so there is no need to open any lock. Share your code with friends; studying together makes preparation strong. Send an invite on WhatsApp below in one tap.","1974701942":"Invites joined: 0 / 3 — invite friends, study together!","253573575":"Send Invite on WhatsApp","1868260860":"Copy Code","2516199083":"Note: No payment is taken right now, everything is FREE. The “Friend Joined” button is only to show how the invite count will increase.","4292957882":"Congratulations! 3 friends have joined. Anyway everything is FREE right now anyway — try My Plan, Voice Revision, Mistake Notebook, Exam Hall, Leaderboard, coins, badges, all!","2979093060":"Some questions, straight answers","976786010":"What is true is written. No big claim, no hidden charge.","3362306912":"No. ExamPilot AI has no official affiliation with SSC, Railways (RRB), NEET, JEE, any State PSC or government institution.","1466591435":"No. All questions are original practice questions. “PYQ Style” means based on the previous-year pattern — a real paper is not copied.","474472195":"No guarantee. ExamPilot gives the right system and daily practice — your hard work, your result.","675613990":"Is the leaderboard real?","1360405408":"It is a demo — other names are examples, your row is made from your real session score. It is written clearly, not hidden.","1819659743":"Is the rank prediction sure?","3837890541":"No. The rank estimate is an estimate based only on practice performance — not an official prediction, no guarantee of selection.","2594518138":"Is there recording in Voice Revision?","2919938529":"No. The voice is your phone/browser's own text-to-speech — no recording, no data goes out.","1373856670":"Everything is FREE right now — launch offer. No payment is taken. Premium is coming soon; when it comes it will be told clearly first.","898361236":"How is ExamPilot different from other apps?","1734804028":"A full system in one place: personal plan, Daily Quiz, 100 Vocab + 150Q mock, PYQ pattern mock, syllabus tracker, formula notes, spaced revision, focus timer, Ask the Tutor, rank and badges. Not only questions — a habit of studying daily.","412309632":"Can this app be installed on the phone?","795724852":"Yes — add it to the home screen from the “Install App” button above. Install in Android Chrome, Share → Add to Home Screen in iPhone Safari. Without Play Store, without a big download.","4159162199":"Is it for Hindi-medium students?","2041946418":"Absolutely. There is a Hindi switch above — explanations show in Hindi first, and the whole app's language is simple so that students of Bihar, UP, MP also understand instantly.","3263647476":"How much time should be given daily?","2997815477":"Start with 30–60 minutes: 10 minutes Daily Quiz + revision, the rest weak subject and mock. A little daily, surely daily — better than one day's 10 hours.","746794191":"Is my progress saved?","2738687794":"In this web edition progress stays in this session — on closing the page, coins, streak and syllabus marks are not saved. That is why complete the daily target the same day. When the account version comes, progress will be saved.","3997687245":"How does Mock Interview work?","883148940":"Choose your track in the Practice tab — SSC, Railway, Bank, Teaching, Police, State PSC, IT Job or Campus Placement. The panel will ask questions one by one; you can also listen to the question and answer by speaking or typing. A follow-up question also comes on your answer. In the end, with the overall score you get a report of confidence, clarity, structure and answer length. This is a practice score — no guarantee of selection, and ExamPilot is not affiliated with any government institution.","1960977622":"Are Mock Interview answers saved or sent anywhere?","1119469519":"No. In this web version your typed answers stay only in your browser — they are not sent or saved anywhere; they disappear as soon as you close the page. On tapping the mic, voice becomes text through your browser's own speech service; using the mic is completely your choice, typing will always work.","3961285832":"Is Mock Interview free or will money be needed?","858044192":"Everything is FREE right now — launch offer. Short Mock (3 questions), Full Mock (8 questions), detailed report on every answer and GD/JAM/Resume tools — all open, no money will be needed.","967816158":"Will selection become sure from Mock Interview?","3071807434":"No, there is no guarantee. Mock Interview gives you practice of the panel atmosphere, answer length and structure so that nervousness is less in the real interview. Selection depends on your hard work and real performance.","1526537860":"One friend's preparation can also change","2814203517":"Send this link to the student who is studying alone. Studying together builds both streak and a rank race.","2583483648":"Forward on WhatsApp","3758204861":"Copy Link","2654757078":"Doubt Solver — write the doubt, understand step by step","3132849332":"Maths, Reasoning, English, GK, Science or Computer — write your doubt in simple language. You will get the answer in Hindi + English, with an example and a practice question.","4163663554":"Write your doubt","1274510477":"Solve Doubt","1045083887":"Try an example doubt","41104675":"Answer made from notes:","3706712539":"This answer is made from notes made by me for ExamPilot. Always verify important formulas and facts from your","4035224023":". If the topic is not found in ready notes, the solver will tell you the right method and study path — it will not make a wrong answer.","1396384216":"Choose a ready doubt above or write your doubt and tap","4031893594":"“Solve Doubt”","2015458855":". The answer will come here step-by-step.","3171856743":"Daily Current Affairs","1333473028":"A small page daily — useful GK topics, why they are useful, main points, and 5 questions in the end. It will be done in 10 minutes.","4039410482":"that are useful in exams every year.","808160848":"Always verify fresh news, exam notifications and dates from official sources","2535376479":"(exam body's website, PIB, government gazette). ExamPilot does not invent any exam notification.","751020510":"Today's 5 questions","2226936944":"+10 coins on every correct answer. Bonus coins will be given on completing the quiz.","1165024306":"Notes — short notes subject-wise","3678765227":"Short, clean notes for the night before the exam. Search, choose a subject, open the note, and if you want, download and keep it in the phone.","2203478585":"Search notes","3450782190":"Choose subject","168537015":"No note found in this search — try another word or make the subject “All subjects”.","912130908":"Download All Notes (.txt)","2219796526":"Copy Notes","1051969332":"The downloaded file will be saved in your phone/computer — you can read even without internet. To print, open the file and print from the browser.","1000143573":"Remember exam dates","2112675385":"Add your exam's important dates yourself — form's last date, admit card, exam day. Countdown and the reminder of the nearest date will show here.","2407160656":"Add My Date","4207967848":"does not invent any official exam date or notification","2538493663":"entries are there, they are only for explaining — add your real dates yourself after seeing the official notification. In this web version dates stay in this session; saved reminders with account will come in the backend phase.","3235249040":"Choose type","1172594986":"▶ Start Timer","1285410384":"See Outline / Structure","2794184639":"Write here","3506652825":"Download My Writing","2921532165":"Clear","3273464518":"Feedback is basic — on length, structure, paragraph, sentence and common mistakes. The real examiner sees both content and language, so show your writing to a teacher or friend too.","332703261":"How many questions in 60 seconds?","3643463301":"One minute, fast questions — maths, vocab and reasoning. Be fast and correct. Send your score to friends and see who is faster.","3704370612":"Only Calculation","3044437274":"Only Vocab","1219835253":"Only Reasoning","3199106636":"60 seconds • Every correct answer = +5 coins • On wrong, time will not stop, the next question will come instantly. Carefully, but fast!","2152260226":"Start Challenge — 60 Seconds","1021315106":"How high can the cutoff go","50696925":"Understand from the chart why the cutoff goes up-down year by year, and from your mock score make your","646268656":".","3766998497":"Choose exam (illustrative trend)","2353742245":"is an illustrative estimate only for explaining — this is not the official cutoff","2492110155":"and does not claim any year's real cutoff. The real cutoff depends every year on the paper's difficulty, vacancies and candidates. Always see the official cutoff on the exam body's website.","2118945764":"There is no guarantee","1010452909":"— safe score means a preparation target, not a promise of selection.","2634440463":"Make My Safe Score Target","742196320":"My mock score (%)","3935309464":"How does the paper feel?","553850941":"Easy — cutoff will go up","4166254423":"Hard — cutoff will go down","3462533589":"Make Target","3356131846":"Study with friends (demo)","2709901654":"Post your doubt, see companions' answers, and study in a group with friends through a study room code — with a group streak.","3558756810":"This is a demo.","2789073895":"Backend accounts have not come yet, so the companions and answers below","3096622992":"are examples and your post will show in this session. The real community, saved posts and live room with friends will come in the account phase. Do not write your personal information (phone, address) here.","1299223798":"Post your doubt","3986143810":"Post","2176415814":"Post Doubt (Demo)","5986085":"Make a room code and send it to friends, or enter a friend's code and join. Group streak means if the whole group studies daily, the streak increases.","805860595":"Make New Room Code","2117031093":"Send Room on WhatsApp","595942820":"Join","3991865869":"Join Room (Demo)","3198411855":"Exam-day checklist and 7-day plan","225814182":"End last-moment nervousness — keep documents ready, understand the pattern, and make a smart plan for the final 7 days.","869949408":"What to take on exam day","1346845785":"This is a common checklist. What to take in your exam","212136807":"will be final in the admit card — read that and pack.","3520035310":"Understand Exam Pattern (Common Guide)","3387935051":"Make a 7-day plan","11000977":"How many hours daily?","518671934":"Make My 7-Day Plan","3800156393":"Download Plan","3561744218":"0 questions • Accuracy —","1162488162":"Choose a subject or keep Mixed. On every correct answer","3303103705":"will go. On reaching Level 4","1172965710":"will be given.","2101669714":"Start Level-wise Practice","319296836":"Next Question →","429840021":"End Session","2208216425":"Only 3 small tasks daily. Doing it continuously for 21 days makes study a habit. If one day is missed,","815836210":"will save the streak. 21 days complete = your","3803067929":", to show friends.","893734059":"Your name (for the certificate)","92109192":"Which exam's preparation?","2214809637":"Start My 21-Day Challenge","4048274050":"Shield: 1 left","1226314895":"As soon as you start the challenge, Day 1 tasks will open. In this web version progress stays in this session — come daily and tick that day's tasks, just like a diary.","1107363047":"Send Challenge to Friends","765704673":"See Certificate Preview","1527159094":"A new card every day: today's vocab word, one formula, one GK fact and one question. Take a screenshot of the card and put it on","2158517133":"or forward it to friends — your revision will also happen, friends will also join.","3604272840":"Send Card on WhatsApp","2843852282":"Copy Card Text","4241709692":"Download Card","2691651843":"Send a photo of the card","2819168291":"will be given. Read the card every morning, put it on status — in 30 days, 30 vocab, 30 formulas and 30 GK facts strong.","2845800517":"Whether it is a village's slow network, an old phone or less data — study should not stop.","1896718817":"heavy pictures and animation stop, the page becomes light and fast. Download study packs and revise","2573155417":"also.","2840345376":"Turn Lite Mode ON","3150822728":"There is a Lite button in the hero above too — you can turn it on/off anytime.","1545499364":"After the page loads once, practice, quiz and mock run without loading again and again. The packs below download into the phone — you can study in bus, train or without network too. This is not a separate app download, so storage also does not fill.","658018090":"The most useful formulas and tricks — for the night before the exam.","1045420243":"Word, Hindi meaning, synonym-antonym and example — the full list in one file.","1849382216":"My Mistakes Pack","1417167958":"All the mistakes of your mistake notebook with correct answers.","1636222758":"Tasks of the full 21 days in one file — print and put on the wall.","2458472832":"Your state preparation, in Hindi","402694409":"Note: All this content is original study material. ExamPilot has no connection with any government, board or commission. Always confirm form, date, syllabus and pattern from your state's","1337269694":". Packs of the remaining states are coming soon — till then practice from","2281807597":".","3566851648":"Parents want to see that study is really happening. Make a clean report card of your progress and","2904737098":"— streak, questions, accuracy, mocks and next goal, all in one place.","2828756528":"For family","2286687147":"Make My Report Card","2213373097":"Become a little calm — reduce exam fear","493703677":"Keeping the mind calm along with study is also preparation. If there is nervousness, sleep does not come or the heart beats fast before a mock — do this breathing exercise. No medicine, no false promise, just a habit that helps calm the mind.","2824289802":"Ready? Sit straight, leave shoulders loose.","3504843258":"4 seconds breath in • 4 seconds hold • 4 seconds slowly out. Total 5 rounds, about 1 minute.","2473050169":"Start Breathing","1908588420":"Marks are not your value, only a report. Open the mistake notebook, see whether the mistake was of concept or hurry — improve only that. Every topper has had low-marks mocks.","3339375810":"Stop comparing with others","2482809214":"On social media everyone looks prepared. Your competition is with yesterday's you — today one topic more, one mistake less. That is why the 21-Day Challenge is there.","3266249891":"Sleep is also study","2079449126":"What is studied becomes strong in sleep. The night before the exam, no new topic, only revision card and light sleep.","2062783676":"Asking for help is not weakness","3306001969":"If too much nervousness stays continuously, talk to family, friend or teacher. Talking makes the mind light — this is also a study skill.","31793830":"Keep it like an app in the phone, no need for Play Store","2623981980":"Add ExamPilot to the home screen. Then it will open daily in one tap — Daily Quiz, Vocab and Mock, without searching for the link. This is a web app, so no big download or storage will be needed either.","769050936":"tap","2092906358":"choose","3453209012":"3️⃣ Open ExamPilot from the home screen and start studying","2485281251":"The app is ready to install","2477415165":"After install, ExamPilot will open like an app from the home screen. Even if there is no internet, for study","4243570272":"download and keep beforehand — revision will happen without internet. The full app opening without internet will come in the next app phase.","2755227118":"Install App / Add to Home Screen","4197299137":"If the Install button does not work? Manual method","3849254815":"Note: Some browsers (like a link opened inside WhatsApp) do not give install — open the link in Chrome/Safari and try.","3277504349":"Today's plan is ready","521646901":"Premium is coming soon","3234343140":"Daily Quiz, mock, notes, My Plan, Voice Revision, Mistake Notebook, Exam Hall, Leaderboard — all open, there is no lock and no money will be needed. Premium will come later; then I will tell clearly first.","78717442":"Open whatever you need, there is no lock.","918112568":"I am showing these prices only for the future; nothing is to be taken right now — everything is open FREE. Board plan for school board students, Govt plan for government job students, and if both are needed, All-in-One will be there.","2099427801":"Yearly — more saving","2329597412":"of every class","1497640056":"Make a New Paper — 20/30 question sets","1258860621":"Open Board practice — FREE","38916624":"My Plan + Study timetable","2553048012":"Level-wise practice + 21-Day Challenge","2996526979":"Your state preparation + Lite Mode offline","1486220141":"Open everything — FREE","2793735244":"EVERYTHING","2474711996":"One plan, full preparation","3193365333":"PREMIUM IS COMING SOON","3104861846":"Everything is FREE right now","4114284551":"When Yearly Premium comes — pay for 10 months, study for 12 months","2001416913":"When Premium comes, Yearly will be cheaper than Monthly and will have special benefits. For now everything is FREE, nothing is to be taken.","114686813":"When Premium comes, Yearly will include:","1901301077":"Everything is FREE — start studying","3898034105":"There is no payment right now — everything is FREE, no card/UPI details will be asked.","572011228":"There is no payment right now.","4241218577":"Everything is FREE — launch offer.","1752444687":"The prices above are for when Premium comes; nothing is to be taken right now. Open whatever you need and study.","1607142004":"What all is free right now","2289852203":"All the things below are open FREE right now — launch offer. Premium is coming soon; then what will remain free, I will tell clearly first.","3753205144":"Premium (coming soon)","1603240643":"It is free right now, without money","2225625853":"9 exams — topic-wise practice","1624902006":"Make a New Paper (20/30 question set)","3995936831":"Daily Free Quiz (10 questions daily)","2946465348":"Daily 100 vocab words + 150-question mock","1602150110":"Mock Interview — 3 questions + score free","2425931579":"Learn — starting lessons","2373034207":"This is also free right now — launch offer","1253729773":"My Plan + Study timetable + Weak-topic plan","3886077378":"Level-wise practice — questions according to level","1739215386":"Rank estimate (only an estimate, not a guarantee)","739223254":"Mock Interview — full mock (8 questions) + report on every answer","3800408895":"No payment is taken right now, no card/UPI details will be asked — everything is FREE. Rank and cutoff are only estimates, there is no guarantee of selection. ExamPilot is not connected with any government institution or exam body.","3310143917":"Why I made this website","3935983629":"Straight talk, without big words.","3447620917":". I am a B.Tech CSE student, from Amity University Rajasthan.","1140280102":"I made this for students like me","255588755":"— who are preparing for SSC, Railway, State Govt, NEET, JEE or Board, and who do not have expensive coaching or a big phone.","1079078034":"I myself had difficulty in study — what to study today, where to write mistakes, when to revise. That is why here I kept a small daily plan, Daily Quiz, 100 vocab words, mock tests and mistake notebook, all in one place. It is in Hindi too, because many friends are from Hindi medium.","2549345158":"I made the questions myself, did not copy from anywhere. I cannot give a guarantee of selection — nobody can give that. The hard work will be yours; I am just trying to make the path a little easier. If something feels wrong or you want something else, email me; I read it myself.","1073629930":"Start practice","167537218":"Email","2765791669":"If something feels wrong or you want something else — email directly, I read it myself.","4109932492":"Writing this in the email will help: which exam you are preparing for, what problem came (a screenshot is even better), and which phone/browser you have. Send feedback and new feature suggestions also on this email — the Daily Vocab 100 + 150 method also came from a student's suggestion.","1844801953":"Send Email","169666191":"Copy Email","3980492146":"Forward to Friends","2961840051":"Your data is yours, straight talk.","157523115":"ExamPilot AI (website and Android app — the same policy applies to both)","275924617":"ExamPilot AI does not collect, share or sell your personal data. Account and progress stay only in your own phone/browser — nothing is sent to our server. That is why this Privacy Policy opens even without logging in:","2373430830":"What happens in this web edition","2189965616":"Account is optional.","2322603229":"Practice, quiz and mock run even without login. If you Log in/Register, then in this web version your account (name, email, exam and a salted strong hash of the password (PBKDF2) — not the real password)","3033125832":"is saved only in this browser","3087105550":", it is not sent to our server. The same account will not open on another phone/device yet — account sync will come in the app/backend phase. Do not use any important password of yours (bank, email one) here.","2611505863":"Progress stays in this session.","2508220495":"On closing the page, in this web edition your score, plan and progress are not saved — we do not send them to our server.","1331870407":"No payment is taken.","3683145011":"Everything is FREE right now, Premium is coming soon; never enter card, UPI or bank details on this page — we do not ask either.","666219670":"uses your phone/browser's own text-to-speech. There is no recording, voice does not go out.","1652117660":"happens only when you yourself tap the Forward/Share button. We do not see your contacts.","3629160586":"that you write on this page stay in this session.","1386916070":"What can change ahead","981137563":"When account, saved progress or paid Premium launches, before that this Privacy Policy will be updated and it will be told clearly what data will be taken, why, and how you can delete it. There will be no hidden data collection without telling.","1750377245":"If there is any question related to privacy, email:","3839056457":"A website made keeping security in mind — clear talk, no false claim.","857108673":"ExamPilot AI has been made keeping security in mind.","2245070646":"The truth is that no website is 100% unhackable, so we do not make such a claim. Below it is written clearly what security is applied and what you should keep in mind.","3088777772":"The site runs on a secure HTTPS connection — nobody in between can read the talk between your phone and the website.","2297653610":"Only necessary things are allowed. Unknown or outside scripts, fake frames/objects and sending data outside the website — the browser itself stops all this.","3874897573":"Your written text is safe:","1139489662":"Name, doubt, writing, community post and exam dates — before showing on the page every input is escaped/sanitised, so that nobody can insert a script in it and run it.","1889983729":"No secret in the code:","1572084663":"There is no secret key, API key or token in the website's code. In future too, the real key of payment or AI will never be kept in the website — it will always stay safe behind the server.","10590651":"Outside links like WhatsApp open in a safe way and your information does not go with them.","2461032249":"Your account and password","3317350004":"Account is saved only in this browser","972894977":"— nothing is sent to our server. That is why the same account does not open on another phone yet.","3595815367":"Password is not saved anywhere in real form.","2268289250":"By changing the password with salt into a strong hash (PBKDF2), only that hash is kept in the browser, and the password is not sent anywhere either.","1669389983":"Still","3813336248":"do not use the important bank or email password here","2486776918":"— make a separate, long password only for ExamPilot (letters + numbers + symbols).","457455975":"After Login/Register the password box clears itself, and on entering a wrong password again and again, login stops for some time.","3404539396":"If you studied on someone else's or a shared phone, after work","2641670101":"do surely.","3282251616":"Money and OTP — most important","341397962":"No payment is taken right now, everything is FREE.","3919012240":"Never enter card, UPI or bank details here — we do not ask either.","3044190602":"ExamPilot AI never asks for OTP, password or bank information on phone, email or WhatsApp.","2865357096":"If someone asks, understand that they are fake.","3050811398":"Use only the official link:","2723694028":"— stay safe from fake sites with similar names.","3086800952":"If you see any security weakness or a fake site in ExamPilot's name, email:","498934213":". What happened, on which page it happened — if there is a screenshot send that too, but","2319420539":"never send your password","1003740579":"Read Privacy Policy","2741737982":"Contact","1726118498":"Some straight rules, that's it.","1712461861":"All questions, vocab words, notes and explanations are original practice material. “PYQ Style” and “PYQ-Based Mock” are based on the previous-year pattern — these are not real previous-year papers and no copyrighted paper has been copied.","333706373":"No official affiliation:","660112927":"ExamPilot AI has no connection with SSC, Railways/RRB, NEET, JEE, any State PSC or any government exam body. Always confirm the exam's real date, syllabus and rules from the official notification only.","1524864451":"No success guarantee:","4151572364":"Rank estimate, Cutoff Trend and Safe Score are estimates based only on practice performance — not an official prediction or guarantee of selection.","664580218":"Demo things are written clearly:","3923393863":"The leaderboard's other names are examples, Community/Study Room is a demo, Current Affairs has common GK topics (confirm fresh news from official sources), and in Exam Dates the student enters dates themselves.","3032709685":"answers are study-note based — verify important topics from the book and official syllabus.","3415532545":"ExamPilot AI's content © 2026 is with Shanyam Kumar. Use it for your study, forward the link to friends — but copying the content and selling or publishing it in your name is prohibited.","742674278":"Everything is FREE right now — launch offer, no payment is taken. Premium is coming soon; on launch, what will remain free and what will be in Premium will be told clearly first.","3324454254":"No payment is taken right now, so the question of refund does not arise right now. When paid Premium launches, before taking payment the refund policy will be shown clearly. If ever a wrong or duplicate charge happens, then","658752709":"email with payment details — after verifying, refund will be processed. There will be no auto-charge or hidden charge.","2873872891":"I made this for students like me. Board, SSC, Railway, State Govt, NEET, JEE — practice, mock and revision in Hindi and English.","768242109":"What all is here","2646889324":"Why I made this","3114952445":"Copy link","2438051390":"The true thing is","3534417896":"that ExamPilot AI is not connected with any government institution or exam board (SSC, Railway/RRB, NEET, JEE, CBSE, ICSE, any State Board), and I do not give a guarantee of selection. Questions are practice questions made by me; \"PYQ Style\" ones are also like the old pattern, not real old papers. Rank and cutoff are only estimates. Always check the exam date and syllabus from the official notification.","757233672":"— I made it, for students like me.","2245472388":"Create an account and your name and exam will be remembered. You will stay logged in even after refreshing.","2918502557":"No account yet? Register","913441750":"Your name","1122262504":"Create a password (at least 8 characters, letters + numbers)","2328548234":"Register and your account will be created","2287183617":"Already have an account? Log in","2629633853":"Continue without logging in","502094479":"Forgot your password? On this website your account is only in this browser, so password reset is not possible here — please create a new account.","968071260":"One honest thing — where is your account saved?","2581326495":"On this website your account is saved","4041844682":"The same account will not open on another phone yet.","2295701301":"ExamPilot AI is not connected with any government institution or exam board, and it does not guarantee selection. The questions are made by me.","2430348759":"Everything is FREE right now — launch offer","960942100":"Open whatever you need, there is no lock. Premium is coming soon.","524165735":"Daily revision card + your state preparation","2756694800":"Rank estimate + one-page revision sheet","1561756611":"This is how it will be when Premium comes. Right now everything is FREE.","2984332519":"= only ₹58/month • unlimited mocks, offline packs, streak protection + more","710600588":"A full year when Premium comes. Right now everything is FREE.","2835428655":"There is no payment, no card/UPI details will be asked. Premium is coming soon; when it comes I will tell clearly first.","2214180417":"Close","3906269303":"All things are open, no money will be needed.","4249556883":"▶️ Open","3672633083":"Today's path — 6 steps for today","591200512":"Today's Path","2503438788":"Send a challenge to a friend","1158251959":"NEET JEE CUET chapter-wise study","3236049715":"Will run even on a slow phone","3963623389":"What all is in ExamPilot","4232355793":"Study section parts","866449175":"This week's streak","1699424722":"Choose vocab topic","2061633878":"Speaking speed","334478875":"List of items to listen to","1378763608":"PYQ mock pattern and instructions","910391029":"Board Exam — Class 8 to 12","3379976073":"Choose CUET domain subject","456277852":"Choose exam — NEET, JEE or CUET","4071309866":"Choose interview track","1352838076":"Time spent on this question","3539350174":"GD, JAM and Resume tools","3193941377":"e.g. EP-20261214-K7X2 — enter a friend's code, you will get the same paper","2303494042":"Mock pattern and instructions","2611348900":"Exam Hall pattern and instructions","4205924951":"This section's time","3639064186":"Is the answer sure or a guess","1507117510":"Mistake notebook","2215995906":"Maths chapter-wise notes and practice","377097244":"Close video tutorial","2894687094":"Choose Sir teacher","423065069":"Choose Ma'am teacher","1248617303":"Test Sir or Ma'am's voice","895867255":"Listen to this slide again","1988048516":"Listen slowly and clearly","785571469":"Choose Sir and Ma'am's voice","2169984854":"Choose Sir's voice","2982530049":"Test Sir's chosen voice","2851428115":"Choose Ma'am's voice","2019017128":"Test Ma'am's chosen voice","2910375167":"e.g. Tell the formula and trick of Simple Interest","2235493474":"One-page revision sheet","1230720095":"e.g. Keep photo and signature ready","934038005":"Writing Practice","3794206428":"e.g. When is the LCM method used in Time and Work questions?","2308004009":"21-day calendar","3127136795":"Choose state","277376235":"Install and share","2748760591":"Choose monthly or yearly","1111619660":"Register — new account","2727888291":"All FREE now","871227441":"You will save ₹489 compared to Monthly","2952868173":"Invite friends","1535599705":"Register — create a new account","597617860":"Log in — open your account","3311251104":"All State Govt","3485952247":"All Three Streams","1384335945":"All Three Tools FREE","1188673698":"Change Topic","4009947599":"Mixed — all subjects","675274543":"All 100 words","602242998":"All subjects","1014864346":"Speed like the real exam","213210913":"Timer + palette, MCQ + short answer — like a real board exam","518095002":"Honest note","2955221711":"Writing","360302456":"Make the formulas sure","3620078699":"Make articles and dates sure","1643891258":"What does the pH scale tell us? If a solution has pH 3, what kind of solution is it?","2721464589":"The pH scale measures how acidic or basic a solution is (0-14). pH 3 means a strongly acidic solution.","1674061885":"An acid has pH less than 7, a base has pH more than 7, and pure water has pH 7. Blue litmus turns red in acid, red litmus turns blue in base. Neutralisation: acid + base → salt + water. For acidity in the stomach, an antacid (a mild base) is taken.","3246984333":"All classes","1247655794":"Search subject / topic / word","1023245280":"Honest note:"};
+ENG_UI["1665268720"]="Work from home — the future or a temporary facility?";
+ENG_UI["3587170516"]="Saves time and rent";
+ENG_UI["929301649"]="More time with family";
+ENG_UI["3492894077"]="Big-company work even from a small town";
+ENG_UI["3507103693"]="Less connection with the team";
+ENG_UI["533733595"]="Attention wanders at home";
+ENG_UI["2731325306"]="On the bank of which river is the capital of Bihar?";
+ENG_UI["4137918854"]="Patna is on the southern bank of the Ganga.";
+ENG_UI["934038005"]="Writing practice";
+ENG_UI["1584657232"]="Online study vs classroom study — which is better?";
+ENG_UI["1365595643"]="Saves time and money";
+ENG_UI["1202662891"]="You can learn at your own pace";
+ENG_UI["3353794315"]="Education reaches far-off villages";
+ENG_UI["188631406"]="Attention wanders, discipline is less";
+ENG_UI["619302671"]="No direct contact with friends and teachers";
+ENG_UI["993377649"]="Not everyone has internet and a phone";
+ENG_UI["674009874"]="Is a government job the only path to success?";
+ENG_UI["557084063"]="It gives security and stability";
+ENG_UI["3003324219"]="It brings respect in society";
+ENG_UI["4163738163"]="Family responsibilities become easier";
+ENG_UI["1317167992"]="Private jobs and business also have big opportunities";
+ENG_UI["4254925611"]="Years of preparation take time";
+ENG_UI["3454068055"]="With a skill, you can earn anywhere";
+ENG_UI["1295554875"]="Social media — benefit or harm for students?";
+ENG_UI["3819546597"]="Study videos and notes are available instantly";
+ENG_UI["117515643"]="You stay connected with friends and teachers";
+ENG_UI["3731376318"]="New information arrives first here";
+ENG_UI["2132831823"]="Time is wasted, attention drops";
+ENG_UI["4145287479"]="Comparison increases stress";
+ENG_UI["2199863223"]="Wrong information spreads fast";
+ENG_UI["2881390444"]="Should everyone learn coding after Class 10?";
+ENG_UI["1652687429"]="Every field has computer work";
+ENG_UI["3778035229"]="It builds thinking and problem-solving habits";
+ENG_UI["3844598128"]="Job opportunities increase";
+ENG_UI["3850204150"]="Every child has a different interest";
+ENG_UI["3306524157"]="Without a base, coding can become a burden";
+ENG_UI["1578609674"]="Other subjects are just as important";
+ENG_UI["1800255687"]="Moving from a village to a city to study — the right decision?";
+ENG_UI["2311700007"]="Better colleges and coaching are available";
+ENG_UI["1634970206"]="New opportunities and a new environment";
+ENG_UI["3067099015"]="You learn to become self-reliant";
+ENG_UI["3288899008"]="Higher expenses, away from family";
+ENG_UI["3644067915"]="Risk of losing your way in the city";
+ENG_UI["1714757459"]="Villages now have online facilities too";
+ENG_UI["524587221"]="Should exams have negative marking?";
+ENG_UI["1155601000"]="Blind guessing stops";
+ENG_UI["3903668822"]="It builds the habit of answering thoughtfully";
+ENG_UI["1734165997"]="Truly prepared students stay ahead";
+ENG_UI["2462038158"]="Out of fear, even known questions are left";
+ENG_UI["601980669"]="One mistake gets a double punishment";
+ENG_UI["2511520051"]="Risk-takers fall behind";
+ENG_UI["6925722"]="Not every job can be done from home";
+ENG_UI["292187509"]="Will AI end jobs?";
+ENG_UI["1412336831"]="Machines will do repetitive work";
+ENG_UI["2678164590"]="New jobs and new roles will also be created";
+ENG_UI["3619316379"]="Demand for people who learn AI will grow";
+ENG_UI["132618364"]="Entry-level jobs may reduce";
+ENG_UI["3896768806"]="Not everyone will be able to learn a new skill";
+ENG_UI["679316617"]="Jobs needing human contact will remain";
+ENG_UI["2769892234"]="Digital India: Opportunities and Challenges";
+ENG_UI["1747969326"]="The Role of Youth in Protecting the Environment";
+ENG_UI["1692604997"]="Online Education: Benefits and Limitations";
+ENG_UI["2129804448"]="Women Empowerment in India";
+ENG_UI["1917938266"]="Importance of Sports in Student Life";
+ENG_UI["2580905227"]="Swachh Bharat Mission: Success and the Road Ahead";
+ENG_UI["1059210385"]="Artificial Intelligence and the Future of Employment";
+ENG_UI["565610684"]="Water Conservation: Today's Biggest Need";
+ENG_UI["944396161"]="My favourite festival";
+ENG_UI["983180273"]="Benefits of waking up early";
+ENG_UI["1982828579"]="My mother / my father";
+ENG_UI["667730916"]="One day without a mobile phone";
+ENG_UI["1138463295"]="My village or my city";
+ENG_UI["1094188221"]="Why reading books is important";
+ENG_UI["770557159"]="My dream job";
+ENG_UI["772863110"]="The rainy season";
+ENG_UI["3024460801"]="What a good friend is like";
+ENG_UI["2619903833"]="The value of time";
+ENG_UI["3064060090"]="My biggest lesson";
+ENG_UI["842876554"]="Sports and health";
+ENG_UI["2202930774"]="A train journey";
+ENG_UI["2481741680"]="My favourite teacher";
+ENG_UI["4162108462"]="What success means to me";
+ENG_UI["1585934008"]="One page";
+ENG_UI["2260947877"]=" — for a fresher, 1 page is enough, 2 at most.";
+ENG_UI["447971104"]="The capital Patna is on the bank of the Ganga. Its ancient name was Pataliputra.";
 var ENG_STRONG=/\b(kya|hai|hain|chahiye|karna|karo|sawal|jawab|taiyaari|taiyaar|padhai|shuru|samjho|dekho|likho|padho|chuno|batao|banao|dabao|kholo|bhejo|tumhara|tumhari|mera|meri|mere|apna|apni|apne|hoga|hogi|milega|jayega|aayega|rahega|nahi|kyun|kaise|kahan|kitna|kitni|kitne|kaun|kaunsa|kaunsi|matlab|tareeka|zyada|bahut|sirf|pehle|roz|pakka|dhyaan|zaroor|mushkil|aasan|turant|hamesha|badhiya|vyakhya|paribhasha|udaharan|naya|nayi|purana|purane|achha|achhi|dosto|dost|bhai|behen|maa|pita|ghar|gaon|shahar|bharat|samvidhan|adhikar|pariksha|vishay|adhyay|galat|sahi|kul|samay|saal|mahina|hafta|subah|shaam|raat|aaj|kal|abhi|phir|baad|liye|wala|wali|wale|aur|bhi|agar|jab|kab|kise|kis|ye|yeh|wo|woh|se|ka|ki|ke|ko|tak|bina|saath|upar|neeche|andar|bahar|paas|door|khud|sab|har|koi|kuch|kam|thoda|thodi|poora|poori|pura|sabse|bada|badi|chhota|chhoti|lamba|lambi|tez|dheere|jaldi|der|mano|dabao|banao|kholo|galtiyan|wapas|seva|zimmedari|aaram|dikhao|seekhne|mauke|uljhe|suljhayein|chhata|warna|baare|aas|band|rakho|jao|aao|lagao|chalao|badhiya|ho|ya|lo|zor|unchai|peedhi|parivar|shabdakosh|dhoondhna|hatao|khabar|likh|badhao|haar|nishana|karun|isi|aake)\b/i;
 function engIsHinglish(s){
  var m=String(s).match(new RegExp(ENG_STRONG.source,"gi"))||[];
@@ -16946,7 +17036,7 @@ var KB=[
     "Parivar ka ped banao: upar wali peedhi upar, neeche wali neeche.\n'Meri maa ke bhai' = mama. Rishton ko chhote hisso me todo aur jodo."],
  q:["Pointing to a man, a woman says: 'His mother is my mother's only daughter.' The man is her?","एक पुरुष की ओर इशारा करके महिला कहती है: 'उसकी माँ मेरी माँ की इकलौती बेटी है।' वह पुरुष उसका क्या है?","Aurat kehti hai: 'Uski maa meri maa ki ikloti beti hai.' Wo aadmi uska kya hai?"],o:["Brother","Son","Father","Uncle"],a:1,
  e:["Mother's only daughter = the woman herself, so the man is her son.","माँ की इकलौती बेटी = महिला स्वयं, इसलिए वह पुरुष उसका बेटा है।","Maa ki ikloti beti = aurat khud, matlab aadmi uska beta hai."]},
-{k:"tense grammar english vyakaran काल व्याकरण",t:["English Tense Basics","अंग्रेज़ी काल की मूल बातें","English Tense Basics"],sec:"learn",
+{k:"tense kaal काल",t:["English Tense Basics","अंग्रेज़ी काल की मूल बातें","English Tense Basics"],sec:"learn",
  b:["Daily habit / truth: Present Simple — 'He goes daily.'\nPast time (yesterday): Past Simple — 'He went yesterday.'\nHappening now: Present Continuous — is/am/are + verb-ing. 'She is reading now.'",
     "रोज़ की आदत / सच: Present Simple — 'He goes daily.'\nबीता समय (yesterday): Past Simple — 'He went yesterday.'\nअभी हो रहा है: Present Continuous — is/am/are + verb-ing। 'She is reading now.'",
     "Roz ki aadat: Present Simple — 'He goes daily.'\nYesterday wala samay: Past Simple — 'He went yesterday.'\nAbhi ho raha hai: is/am/are + verb-ing."],
@@ -17029,7 +17119,80 @@ var KB=[
     "मानक रूप: ax² + bx + c = 0।\nमूल: x = [−b ± √(b² − 4ac)] ÷ 2a।\nविवेचक D = b² − 4ac मूलों की प्रकृति बताता है: D > 0 दो वास्तविक मूल, D = 0 बराबर मूल, D < 0 कोई वास्तविक मूल नहीं।",
     "Standard form: ax² + bx + c = 0.\nRoots: x = [−b ± √(b² − 4ac)] ÷ 2a.\nD = b² − 4ac roots ki nature batata hai."],
  q:["Roots of x² − 5x + 6 = 0 are?","x² − 5x + 6 = 0 के मूल कौन-से हैं?","x² − 5x + 6 = 0 ke roots kaun se hain?"],o:["2 and 3","1 and 6","−2 and −3","5 and 6"],a:0,
- e:["x² − 5x + 6 = (x−2)(x−3), so roots 2 and 3.","x² − 5x + 6 = (x−2)(x−3), इसलिए मूल 2 और 3।","(x−2)(x−3) banta hai, roots 2 aur 3."]}
+ e:["x² − 5x + 6 = (x−2)(x−3), so roots 2 and 3.","x² − 5x + 6 = (x−2)(x−3), इसलिए मूल 2 और 3।","(x−2)(x−3) banta hai, roots 2 aur 3."]},
+{k:"noun sangya संज्ञा",t:["Noun (Sangya)","संज्ञा (Noun)","Noun (Sangya)"],sec:"learn",
+ b:["A noun is the name of a person, place, animal or thing.\nExamples: Rahul (person), Delhi (place), dog (animal), book (thing).\nTrick: if you can ask 'who?' or 'what?' and get that word, it is a noun.\nIn 'Rahul reads a book', Rahul and book are nouns.",
+    "संज्ञा किसी व्यक्ति, स्थान, जानवर या वस्तु का नाम है।\nउदाहरण: राहुल (व्यक्ति), दिल्ली (स्थान), कुत्ता (जानवर), किताब (वस्तु)।\nतरकीब: 'कौन?' या 'क्या?' पूछने पर जो शब्द मिले, वही संज्ञा है।\n'Rahul reads a book' में Rahul और book संज्ञा हैं।",
+    "Noun matlab kisi person, place, animal ya thing ka naam.\nExample: Rahul (person), Delhi (place), dog (animal), book (thing).\nTrick: 'kaun?' ya 'kya?' poochhne par jo shabd mile, wahi noun hai.\n'Rahul reads a book' me Rahul aur book noun hain."],
+ q:["In 'The dog runs fast', which word is a noun?","'The dog runs fast' में संज्ञा कौन-सी है?","'The dog runs fast' me noun kaun sa hai?"],o:["runs","fast","dog","The"],a:2,
+ e:["Dog is the name of an animal, so dog is a noun.","Dog एक जानवर का नाम है, इसलिए dog संज्ञा है।","Dog ek animal ka naam hai, isliye dog noun hai."]},
+{k:"pronoun sarvnam सर्वनाम",t:["Pronoun (Sarvnam)","सर्वनाम (Pronoun)","Pronoun (Sarvnam)"],sec:"learn",
+ b:["A pronoun is a word used in place of a noun, so we do not repeat the name again and again.\nExamples: I, you, he, she, it, we, they, him, her, them.\n'Rahul is my friend. He is kind.' — He is used in place of Rahul.",
+    "सर्वनाम वह शब्द है जो संज्ञा की जगह आता है, ताकि नाम बार-बार न दोहराना पड़े।\nउदाहरण: I, you, he, she, it, we, they, him, her, them।\n'Rahul is my friend. He is kind.' — यहाँ He, Rahul की जगह आया है।",
+    "Pronoun woh shabd hai jo noun ki jagah aata hai, taaki naam baar-baar na dohrana pade.\nExample: I, you, he, she, it, we, they.\n'Rahul is my friend. He is kind.' — He, Rahul ki jagah aaya hai."],
+ q:["In 'Sita is happy. She is smiling.', which word is a pronoun?","'Sita is happy. She is smiling.' में सर्वनाम कौन-सा है?","'Sita is happy. She is smiling.' me pronoun kaun sa hai?"],o:["Sita","happy","She","smiling"],a:2,
+ e:["She is used in place of Sita, so she is a pronoun.","She, Sita की जगह आया है, इसलिए she सर्वनाम है।","She, Sita ki jagah aaya hai, isliye she pronoun hai."]},
+{k:"verb kriya क्रिया",t:["Verb (Kriya)","क्रिया (Verb)","Verb (Kriya)"],sec:"learn",
+ b:["A verb is an action word — it tells what someone does or what happens.\nExamples: run, eat, read, write, play, go.\nIn 'She reads a book', reads is the verb.\nTrick: ask 'what is happening?' — the answer word is the verb.",
+    "क्रिया काम बताने वाला शब्द है — कोई क्या करता है या क्या हो रहा है।\nउदाहरण: run, eat, read, write, play, go।\n'She reads a book' में reads क्रिया है।\nतरकीब: 'क्या हो रहा है?' पूछो — जवाब वाला शब्द क्रिया है।",
+    "Verb kaam batane wala shabd hai — koi kya karta hai ya kya ho raha hai.\nExample: run, eat, read, write, play, go.\n'She reads a book' me reads verb hai.\nTrick: 'kya ho raha hai?' poochho — jawab wala shabd verb hai."],
+ q:["In 'They play cricket daily', which word is a verb?","'They play cricket daily' में क्रिया कौन-सी है?","'They play cricket daily' me verb kaun sa hai?"],o:["They","play","cricket","daily"],a:1,
+ e:["Play is the action, so play is the verb.","Play काम है, इसलिए play क्रिया है।","Play kaam hai, isliye play verb hai."]},
+{k:"adjective visheshan विशेषण",t:["Adjective (Visheshan)","विशेषण (Adjective)","Adjective (Visheshan)"],sec:"learn",
+ b:["An adjective describes a noun — it tells how someone or something is.\nExamples: big, small, red, happy, good, tall.\nIn 'a big house', big describes the house. In 'a red pen', red describes the pen.",
+    "विशेषण संज्ञा की विशेषता बताता है — कोई कैसा है।\nउदाहरण: big, small, red, happy, good, tall।\n'a big house' में big, house की विशेषता है। 'a red pen' में red, pen की विशेषता है।",
+    "Adjective noun ki khaasiyat batata hai — koi kaisa hai.\nExample: big, small, red, happy, good, tall.\n'a big house' me big, house ki khaasiyat hai. 'a red pen' me red, pen ki."],
+ q:["In 'She has a beautiful dress', which word is an adjective?","'She has a beautiful dress' में विशेषण कौन-सा है?","'She has a beautiful dress' me adjective kaun sa hai?"],o:["She","has","beautiful","dress"],a:2,
+ e:["Beautiful describes the dress, so beautiful is an adjective.","Beautiful, dress की विशेषता है, इसलिए beautiful विशेषण है।","Beautiful, dress ki khaasiyat hai, isliye beautiful adjective hai."]},
+{k:"adverb kriyavisheshan क्रियाविशेषण",t:["Adverb","क्रियाविशेषण (Adverb)","Adverb"],sec:"learn",
+ b:["An adverb describes a verb — it tells how, when or where the action happens.\nExamples: quickly, slowly, daily, here, very.\nIn 'He runs quickly', quickly tells how he runs.\nMany adverbs end with -ly: slow → slowly, quick → quickly.",
+    "क्रियाविशेषण क्रिया की विशेषता बताता है — काम कैसे, कब या कहाँ हुआ।\nउदाहरण: quickly, slowly, daily, here, very।\n'He runs quickly' में quickly बताता है कि वह कैसे दौड़ता है।\nकई क्रियाविशेषण -ly से ख़त्म होते हैं: slow → slowly।",
+    "Adverb verb ki khaasiyat batata hai — kaam kaise, kab ya kahan hua.\nExample: quickly, slowly, daily, here, very.\n'He runs quickly' me quickly batata hai woh kaise daudta hai.\nKai adverb -ly se khatm hote hain: slow → slowly."],
+ q:["In 'She sings sweetly', which word is an adverb?","'She sings sweetly' में क्रियाविशेषण कौन-सा है?","'She sings sweetly' me adverb kaun sa hai?"],o:["She","sings","sweetly","none"],a:2,
+ e:["Sweetly tells how she sings, so sweetly is an adverb.","Sweetly बताता है वह कैसे गाती है, इसलिए sweetly क्रियाविशेषण है।","Sweetly batata hai woh kaise gaati hai, isliye sweetly adverb hai."]},
+{k:"preposition sambandh संबंधबोधक",t:["Preposition","संबंधबोधक (Preposition)","Preposition"],sec:"learn",
+ b:["A preposition shows the relation of a noun with other words — mostly place or time.\nExamples: in, on, at, under, behind, before, after.\n'The book is on the table.' 'She came before lunch.'\nRemember: in a room, on Monday, at 5 o'clock.",
+    "संबंधबोधक संज्ञा का दूसरे शब्दों से संबंध बताता है — ज़्यादातर स्थान या समय।\nउदाहरण: in, on, at, under, behind, before, after।\n'The book is on the table.' 'She came before lunch.'\nयाद रखो: in a room, on Monday, at 5 o'clock।",
+    "Preposition noun ka dusre shabdon se sambandh batata hai — zyadaatar jagah ya samay.\nExample: in, on, at, under, behind, before, after.\n'The book is on the table.'\nYaad rakho: in a room, on Monday, at 5 o'clock."],
+ q:["Choose the correct preposition: The cat is ___ the table. (under it)","सही संबंधबोधक चुनो: The cat is ___ the table. (उसके नीचे)","Sahi preposition chuno: The cat is ___ the table. (uske neeche)"],o:["under","and","very","runs"],a:0,
+ e:["Under shows the place relation: the cat is under the table.","Under स्थान का संबंध बताता है: बिल्ली मेज़ के नीचे है।","Under jagah ka sambandh batata hai: billi table ke neeche hai."]},
+{k:"conjunction samuchchay समुच्चयबोधक",t:["Conjunction","समुच्चयबोधक (Conjunction)","Conjunction"],sec:"learn",
+ b:["A conjunction joins words or sentences.\nExamples: and, but, or, because, so, if.\n'I like tea and coffee.' 'He is poor but honest.' 'I stayed home because it rained.'",
+    "समुच्चयबोधक शब्दों या वाक्यों को जोड़ता है।\nउदाहरण: and, but, or, because, so, if।\n'I like tea and coffee.' 'He is poor but honest.' 'I stayed home because it rained.'",
+    "Conjunction shabdon ya sentences ko jodta hai.\nExample: and, but, or, because, so, if.\n'I like tea and coffee.' 'He is poor but honest.'"],
+ q:["Choose the conjunction: He is poor ___ honest.","समुच्चयबोधक चुनो: He is poor ___ honest.","Conjunction chuno: He is poor ___ honest."],o:["and","but","very","the"],a:1,
+ e:["Poor and honest are opposite ideas, so but is correct.","गरीब और ईमानदार विपरीत बातें हैं, इसलिए but सही है।","Poor aur honest ulti baatein hain, isliye but sahi hai."]},
+{k:"synonym paryayvachi पर्यायवाची",t:["Synonym (Same Meaning)","पर्यायवाची (एक जैसा अर्थ)","Synonym (Ek Jaisa Arth)"],sec:"vocab",
+ b:["A synonym is a word with the same or nearly the same meaning.\nExamples: happy = glad, big = large, fast = quick, begin = start.\nTrick: do not memorise lists — learn the word in a small sentence, the meaning will stay.",
+    "पर्यायवाची वह शब्द है जिसका अर्थ एक जैसा या लगभग एक जैसा हो।\nउदाहरण: happy = glad, big = large, fast = quick, begin = start।\nतरकीब: सूची रटो मत — शब्द को छोटे वाक्य में सीखो, अर्थ याद रहेगा।",
+    "Synonym matlab ek jaise arth wala shabd.\nExample: happy = glad, big = large, fast = quick, begin = start.\nTrick: list ratto mat — shabd ko chhote sentence me seekho, arth yaad rahega."],
+ q:["Synonym of 'happy' is:","'happy' का पर्यायवाची है:","'happy' ka synonym hai:"],o:["sad","glad","angry","tired"],a:1,
+ e:["Glad means happy — same meaning.","Glad का मतलब खुश है — एक जैसा अर्थ।","Glad matlab khush — ek jaisa arth."]},
+{k:"antonym vilom विलोम",t:["Antonym (Opposite Meaning)","विलोम (उल्टा अर्थ)","Antonym (Ulta Arth)"],sec:"vocab",
+ b:["An antonym is a word with the opposite meaning.\nExamples: hot × cold, big × small, happy × sad, start × finish.\nTrick: learn words in opposite pairs — one pair is easier to remember than two single words.",
+    "विलोम वह शब्द है जिसका अर्थ उल्टा हो।\nउदाहरण: hot × cold, big × small, happy × sad, start × finish।\nतरकीब: शब्दों को उल्टी जोड़ियों में सीखो — एक जोड़ी दो अकेले शब्दों से आसान याद होती है।",
+    "Antonym matlab ulte arth wala shabd.\nExample: hot × cold, big × small, happy × sad, start × finish.\nTrick: shabdon ko ulti jodiyon me seekho — ek jodi do akele shabdon se aasan yaad hoti hai."],
+ q:["Antonym of 'big' is:","'big' का विलोम है:","'big' ka antonym hai:"],o:["large","huge","small","wide"],a:2,
+ e:["Small is the opposite of big.","Small, big का उल्टा है।","Small, big ka ulta hai."]},
+{k:"grammar vyakaran व्याकरण parts speech shabdbhed",t:["English Grammar — Parts of Speech","अंग्रेज़ी व्याकरण — शब्द भेद","English Grammar — Parts of Speech"],sec:"learn",
+ b:["English words have 8 jobs. These are the Parts of Speech:\n1. Noun — name (Rahul, book)\n2. Pronoun — in place of noun (he, she)\n3. Verb — action (run, eat)\n4. Adjective — describes noun (big house)\n5. Adverb — describes verb (runs quickly)\n6. Preposition — relation (on, in, at)\n7. Conjunction — joins (and, but)\n8. Interjection — sudden feeling (Wow!, Oh!)\nAsk me any one by name, like 'noun samjhao', and I will explain it with an example.",
+    "अंग्रेज़ी शब्दों के 8 काम होते हैं। इन्हें शब्द भेद (Parts of Speech) कहते हैं:\n1. संज्ञा (Noun) — नाम (Rahul, book)\n2. सर्वनाम (Pronoun) — संज्ञा की जगह (he, she)\n3. क्रिया (Verb) — काम (run, eat)\n4. विशेषण (Adjective) — संज्ञा की विशेषता (big house)\n5. क्रियाविशेषण (Adverb) — क्रिया की विशेषता (runs quickly)\n6. संबंधबोधक (Preposition) — संबंध (on, in, at)\n7. समुच्चयबोधक (Conjunction) — जोड़ता है (and, but)\n8. विस्मयादिबोधक (Interjection) — अचानक भाव (Wow!, Oh!)\nकिसी एक का नाम लिखकर पूछो, जैसे 'संज्ञा समझाओ', मैं उदाहरण के साथ समझाऊँगा।",
+    "English shabdon ke 8 kaam hote hain. Inhe Parts of Speech kehte hain:\n1. Noun — naam (Rahul, book)\n2. Pronoun — noun ki jagah (he, she)\n3. Verb — kaam (run, eat)\n4. Adjective — noun ki khaasiyat (big house)\n5. Adverb — verb ki khaasiyat (runs quickly)\n6. Preposition — sambandh (on, in, at)\n7. Conjunction — jodta hai (and, but)\n8. Interjection — achanak bhaav (Wow!, Oh!)\nKisi ek ka naam likh kar poochho, jaise 'noun samjhao', main example ke saath samjhaunga."],
+ q:["In 'Wow! She runs fast', 'Wow' is:","'Wow! She runs fast' में 'Wow' है:","'Wow! She runs fast' me 'Wow' hai:"],o:["Noun","Verb","Interjection","Adjective"],a:2,
+ e:["Wow shows a sudden feeling, so it is an interjection.","Wow अचानक भाव दिखाता है, इसलिए यह विस्मयादिबोधक है।","Wow achanak bhaav dikhata hai, isliye ye interjection hai."]},
+{k:"active passive voice वाच्य",t:["Active & Passive Voice","कर्तृवाच्य और कर्मवाच्य (Voice)","Active & Passive Voice"],sec:"learn",
+ b:["Active voice: the doer is important. 'Rahul wrote a letter.'\nPassive voice: the work/object is important. 'A letter was written by Rahul.'\nHow to make passive: object + be-verb (is/was) + third form of the verb + by + doer.\nPresent: 'She sings a song' → 'A song is sung by her.'",
+    "कर्तृवाच्य (Active): करने वाला मुख्य है। 'Rahul wrote a letter.'\nकर्मवाच्य (Passive): काम/वस्तु मुख्य है। 'A letter was written by Rahul.'\nPassive बनाने का तरीका: वस्तु + be-verb (is/was) + क्रिया का तीसरा रूप + by + करने वाला।\n'A song is sung by her.'",
+    "Active voice: karne wala main hai. 'Rahul wrote a letter.'\nPassive voice: kaam/cheez main hai. 'A letter was written by Rahul.'\nPassive banane ka tareeka: object + be-verb (is/was) + verb ki third form + by + karne wala."],
+ q:["Passive of 'She writes a letter' is:","'She writes a letter' का कर्मवाच्य है:","'She writes a letter' ka passive hai:"],o:["A letter is written by her.","A letter was write by her.","A letter writes by her.","Her writes a letter."],a:0,
+ e:["Object + is + third form (written) + by her.","वस्तु + is + तीसरा रूप (written) + by her।","Object + is + third form (written) + by her."]},
+{k:"direct indirect speech narration कथन",t:["Direct & Indirect Speech","प्रत्यक्ष और अप्रत्यक्ष कथन (Narration)","Direct & Indirect Speech"],sec:"learn",
+ b:["Direct speech: exact words in quotes. He said, 'I am happy.'\nIndirect speech: the same thing in our own words. He said that he was happy.\nChanges: I → he/she, am/is → was, today → that day, tomorrow → the next day.",
+    "प्रत्यक्ष कथन (Direct): असली शब्द उद्धरण में। He said, 'I am happy.'\nअप्रत्यक्ष कथन (Indirect): वही बात अपने शब्दों में। He said that he was happy.\nबदलाव: I → he/she, am/is → was, today → that day, tomorrow → the next day।",
+    "Direct speech: asli shabd quotes me. He said, 'I am happy.'\nIndirect speech: wahi baat apne shabdon me. He said that he was happy.\nBadlaav: I → he/she, am/is → was, today → that day, tomorrow → the next day."],
+ q:["Indirect of: He said, 'I am busy.'","अप्रत्यक्ष कथन: He said, 'I am busy.'","Indirect: He said, 'I am busy.'"],o:["He said that he was busy.","He said that I am busy.","He says busy.","He said he is busy yesterday."],a:0,
+ e:["I becomes he, and am becomes was in indirect speech.","अप्रत्यक्ष कथन में I, he बनता है और am, was बनता है।","Indirect me I, he banta hai aur am, was banta hai."]}
+
 ];
 var NAV=[
 {k:"mock test mocktest मॉक टेस्ट",sec:"mock",en:"Mock tests are in the Mock tab — timer and negative marking, like the real exam. Everything is FREE right now.",hi:"मॉक टेस्ट Mock टैब में हैं — टाइमर और ऋणात्मक अंकन के साथ, असली परीक्षा जैसे। अभी सब FREE है।",hg:"Mock test Mock tab me hai — timer aur negative marking ke saath, asli exam jaisa. Abhi sab FREE hai."},
@@ -17065,7 +17228,7 @@ var T={
      thanks:"You are welcome! Keep studying a little every day — that is what works.",
      bye:"All the best for your preparation! Come back anytime you have a doubt.",
      who:"I am ExamPilot Dost, a small helper inside ExamPilot AI. This site was made by Shanyam Kumar, a student, for students like him. I answer from the site's own notes — no outside data is sent.",
-     calc:"Answer:",chips:["Explain Percentage","Give a practice question","Where is the mock test?","Is everything free?"],
+     calc:"Answer:",chips:["Explain Noun","Explain Percentage","Give a practice question","Where is the mock test?","Is everything free?"],
      ph:"Type your doubt…",sub:"Ask a doubt — simple language, free",note:"Answers come from this site's own notes. Please verify important facts from your book.",btn:"Doubt?"},
  hi:{greet:"नमस्ते! मैं ExamPilot दोस्त हूँ। मुझसे कोई विषय पूछो — जैसे प्रतिशत, प्रकाश संश्लेषण या काल — या अभ्यास सवाल माँगो। मैं इस साइट के अपने नोट्स से सरल भाषा में जवाब देता हूँ।",
      unknown:"इस विषय पर मेरे पास अभी तैयार नोट नहीं है, इसलिए मैं गलत जवाब नहीं बनाऊँगा। सिर्फ़ विषय का नाम लिखकर देखो, जैसे 'प्रतिशत' या 'ओम का नियम'। तुम Doubt Solver या Notes भी खोल सकते हो — नीचे बटन दे रहा हूँ।",
@@ -17075,7 +17238,7 @@ var T={
      thanks:"स्वागत है! रोज़ थोड़ी पढ़ाई करते रहो — यही काम आता है।",
      bye:"तुम्हारी तैयारी के लिए शुभकामनाएँ! कोई सवाल हो तो कभी भी आओ।",
      who:"मैं ExamPilot दोस्त हूँ, ExamPilot AI के अंदर का छोटा सहायक। यह साइट शान्यम कुमार, एक छात्र, ने अपने जैसे छात्रों के लिए बनाई है। मैं साइट के अपने नोट्स से जवाब देता हूँ — कोई डेटा बाहर नहीं जाता।",
-     calc:"जवाब:",chips:["प्रतिशत समझाओ","अभ्यास सवाल दो","मॉक टेस्ट कहाँ है?","क्या सब मुफ़्त है?"],
+     calc:"जवाब:",chips:["संज्ञा समझाओ","प्रतिशत समझाओ","अभ्यास सवाल दो","मॉक टेस्ट कहाँ है?","क्या सब मुफ़्त है?"],
      ph:"अपना सवाल लिखो…",sub:"सवाल पूछो — सरल भाषा, मुफ़्त",note:"जवाब इस साइट के अपने नोट्स से आते हैं। महत्त्वपूर्ण तथ्य अपनी किताब से सत्यापित करो।",btn:"सवाल?"},
  hg:{greet:"Namaste! Main ExamPilot Dost hoon. Mujhse koi topic poochho — jaise Percentage, Photosynthesis ya Tense — ya practice sawal maango. Main site ke apne notes se simple bhasha me jawab deta hoon.",
      unknown:"Is topic par mere paas abhi ready note nahi hai, isliye main galat jawab nahi banaunga. Sirf topic ka naam likh kar dekho, jaise 'Percentage' ya 'Ohm law'. Doubt Solver ya Notes bhi khol sakte ho — neeche button de raha hoon.",
@@ -17085,7 +17248,7 @@ var T={
      thanks:"Welcome! Roz thodi padhai karte raho — yahi kaam aati hai.",
      bye:"Taiyaari ke liye all the best! Koi doubt ho to kabhi bhi aao.",
      who:"Main ExamPilot Dost hoon, ExamPilot AI ke andar ka chhota helper. Ye site Shanyam Kumar, ek student, ne apne jaise students ke liye banayi hai. Main site ke apne notes se jawab deta hoon — koi data bahar nahi jata.",
-     calc:"Jawab:",chips:["Percentage samjhao","Practice sawal do","Mock test kahan hai?","Sab free hai kya?"],
+     calc:"Jawab:",chips:["Noun samjhao","Percentage samjhao","Practice sawal do","Mock test kahan hai?","Sab free hai kya?"],
      ph:"Apna doubt likho…",sub:"Doubt poochho — simple bhasha, free",note:"Jawab site ke apne notes se aate hain. Important facts apni book se verify karo.",btn:"Doubt?"}
 };
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
@@ -17093,7 +17256,7 @@ function globalLang(){return (typeof state!=="undefined"&&state.lang==="hi")?"hi
 function detectLang(q){
  if(/[\u0900-\u097F]/.test(q))return "hi";
  var s=" "+q.toLowerCase()+" ";
- var hg=/\b(kya|hai|hain|kaise|kahan|kab|kyun|kitna|kitni|kitne|samjhao|batao|chahiye|karna|karo|sawal|jawab|padhai|taiyaari|mera|meri|tumhara|apna|nahi|hoga|milega|dosto|roz|abhi|phir|baad|liye|wala|wali|aur|bhi|se|ka|ki|ke|ko|me|par|tak|bina|saath|khud|sab|har|koi|kuch|thoda|poora|bada|chhota|tez|galat|sahi|bhejo|rakho|jao|aao|naya|purana|achha|dost|bhai|ghar|gaon|shahar|bharat|samvidhan|adhikar|pariksha|vishay|adhyay|samay|saal|mahina|hafta|subah|shaam|raat|aaj|kal|din|ghante)\b/g;
+ var hg=/\b(merko|mujko|mujhe|samjna|samajhna|samjhana|samjha|kya|hai|hain|kaise|kahan|kab|kyun|kitna|kitni|kitne|samjhao|batao|chahiye|karna|karo|sawal|jawab|padhai|taiyaari|mera|meri|tumhara|apna|nahi|hoga|milega|dosto|roz|abhi|phir|baad|liye|wala|wali|aur|bhi|se|ka|ki|ke|ko|me|par|tak|bina|saath|khud|sab|har|koi|kuch|thoda|poora|bada|chhota|tez|galat|sahi|bhejo|rakho|jao|aao|naya|purana|achha|dost|bhai|ghar|gaon|shahar|bharat|samvidhan|adhikar|pariksha|vishay|adhyay|samay|saal|mahina|hafta|subah|shaam|raat|aaj|kal|din|ghante)\b/g;
  var m=s.match(hg)||[];
  if(m.length>=2)return "hg";
  if(m.length===1&&q.trim().split(/\s+/).length<=4)return "hg";
@@ -18214,6 +18377,468 @@ renderCard();
  /* ---- shuruaat: purana chunaav hai to Board section bhi wahi khule ---- */
  syncStateSelect();
  if(saved)applyBD(saved);
+ renderRegister();
+ if(window.renderHomePath)renderHomePath();
+})();
+</script>
+
+<script>
+/* ===== Exam choose karte hi level / stream / state =====
+   Board ki tarah baaki exam bhi aadhe nahi rahenge:
+   State Govt -> apna state + exam type, SSC/Railway -> level,
+   NEET/JEE -> class (JEE me Main/Advanced bhi), CUET -> stream.
+   Home par wahi label dikhta hai, wahi se badalna asaan hai.
+   EN me full English, Hindi me full Devanagari. Sab FREE.
+   Chunaav isi session me rehta hai; account hai to account me bhi
+   save hota hai, bilkul board/goal ki tarah. */
+(function(){
+ var KEY="exampilot_detail_v1";
+ var STATES=[
+  ["Bihar","बिहार"],["Uttar Pradesh","उत्तर प्रदेश","UP"],["Madhya Pradesh","मध्य प्रदेश","MP"],
+  ["Rajasthan","राजस्थान"],["Maharashtra","महाराष्ट्र"],["West Bengal","पश्चिम बंगाल"],
+  ["Delhi","दिल्ली"],["Jharkhand","झारखंड"],["Chhattisgarh","छत्तीसगढ़"],["Uttarakhand","उत्तराखंड"],
+  ["Haryana","हरियाणा"],["Punjab","पंजाब"],["Gujarat","गुजरात"],["Karnataka","कर्नाटक"],
+  ["Tamil Nadu","तमिलनाडु"],["Kerala","केरल"],["Andhra Pradesh","आंध्र प्रदेश"],["Telangana","तेलंगाना"],
+  ["Odisha","ओडिशा"],["Assam","असम"],["Jammu & Kashmir","जम्मू-कश्मीर","J&K"],["Other State","अन्य राज्य"]
+ ];
+ var PACK={Bihar:"bihar","Uttar Pradesh":"up","Madhya Pradesh":"mp",Rajasthan:"rajasthan",
+           Maharashtra:"maharashtra","West Bengal":"wb"};
+ var CLASS_OPTS=[
+  {k:"11",en:"Class 11",hi:"कक्षा 11",subEn:"Build the base first",subHi:"पहले नींव पक्की करो"},
+  {k:"12",en:"Class 12",hi:"कक्षा 12",subEn:"Board + entrance together",subHi:"बोर्ड + प्रवेश साथ-साथ"},
+  {k:"drop",en:"Dropper / Repeater",hi:"ड्रॉपर / रिपीटर",subEn:"One more full attempt",subHi:"एक और पूरा प्रयास"}
+ ];
+ var DEFS={
+  ssc:{nameEn:"SSC",nameHi:"SSC",changeEn:"Exam / Level",changeHi:"परीक्षा / स्तर",
+   promptEn:"One more thing — which SSC exam are you preparing for? CGL, CHSL, GD or MTS?",
+   promptHi:"एक बात और — तुम किस SSC परीक्षा की तैयारी कर रहे हो? CGL, CHSL, GD या MTS?",
+   steps:[{hEn:"Which SSC exam are you preparing for?",hHi:"तुम किस SSC परीक्षा की तैयारी कर रहे हो?",
+    subEn:"SSC is level-wise — choose yours so Home shows the right level. Free for every level, and you can change it anytime.",
+    subHi:"SSC स्तर के हिसाब से होती है — अपना चुनो ताकि होम पर सही स्तर दिखे। हर स्तर के लिए मुफ़्त है, कभी भी बदल सकते हो।",
+    opts:[
+     {k:"cgl",en:"SSC CGL",hi:"SSC CGL",subEn:"Graduate level",subHi:"स्नातक स्तर"},
+     {k:"chsl",en:"SSC CHSL",hi:"SSC CHSL",subEn:"Class 12 level",subHi:"कक्षा 12 स्तर"},
+     {k:"gd",en:"SSC GD Constable",hi:"SSC GD कॉन्स्टेबल",subEn:"Class 10 level",subHi:"कक्षा 10 स्तर"},
+     {k:"mts",en:"SSC MTS",hi:"SSC MTS",subEn:"Class 10 level",subHi:"कक्षा 10 स्तर"}]}]},
+  rail:{nameEn:"Railways",nameHi:"रेलवे",changeEn:"Exam / Level",changeHi:"परीक्षा / स्तर",
+   promptEn:"One more thing — which Railway exam are you preparing for? NTPC, Group D or ALP?",
+   promptHi:"एक बात और — तुम किस रेलवे परीक्षा की तैयारी कर रहे हो? NTPC, ग्रुप D या ALP?",
+   steps:[{hEn:"Which Railway exam are you preparing for?",hHi:"तुम किस रेलवे परीक्षा की तैयारी कर रहे हो?",
+    subEn:"Railway exams are level-wise — choose yours so Home shows the right level. Free for every level, and you can change it anytime.",
+    subHi:"रेलवे परीक्षाएँ स्तर के हिसाब से होती हैं — अपना चुनो ताकि होम पर सही स्तर दिखे। हर स्तर के लिए मुफ़्त है, कभी भी बदल सकते हो।",
+    opts:[
+     {k:"ntpc-grad",en:"RRB NTPC",hi:"आरआरबी NTPC",subEn:"Graduate level",subHi:"स्नातक स्तर"},
+     {k:"ntpc-12",en:"RRB NTPC",hi:"आरआरबी NTPC",subEn:"Class 12 level",subHi:"कक्षा 12 स्तर"},
+     {k:"groupd",en:"Railway Group D",hi:"रेलवे ग्रुप D",subEn:"Class 10 level",subHi:"कक्षा 10 स्तर"},
+     {k:"alp",en:"RRB ALP / Technician",hi:"आरआरबी ALP / तकनीशियन",subEn:"ITI / Diploma level",subHi:"आईटीआई / डिप्लोमा स्तर"}]}]},
+  states:{nameEn:"State Govt",nameHi:"राज्य सरकार",changeEn:"State / Exam",changeHi:"राज्य / परीक्षा",
+   promptEn:"One more thing — which state are you preparing for? State Govt exams are state-wise.",
+   promptHi:"एक बात और — तुम किस राज्य की तैयारी कर रहे हो? राज्य सरकार की परीक्षाएँ राज्य के हिसाब से होती हैं।",
+   steps:[
+    {stateStep:true,hEn:"Choose your state",hHi:"अपना राज्य चुनो",
+     subEn:"State Govt exams are state-wise — tap your state first, then your exam type. Free for every state, and you can change it anytime.",
+     subHi:"राज्य सरकार की परीक्षाएँ राज्य के हिसाब से होती हैं — पहले अपना राज्य दबाओ, फिर परीक्षा का प्रकार। हर राज्य के लिए मुफ़्त है, कभी भी बदल सकते हो।"},
+    {hEn:"Which exam in your state?",hHi:"अपने राज्य में कौन-सी परीक्षा?",
+     subEn:"Choose your exam type — your Home will be set for that exam. Everything is free.",
+     subHi:"अपनी परीक्षा का प्रकार चुनो — तुम्हारा होम उसी परीक्षा के लिए तैयार हो जाएगा। सब कुछ मुफ़्त है।",
+     opts:[
+      {k:"psc",en:"State PSC",hi:"राज्य पीएससी",subEn:"Civil services",subHi:"सिविल सेवा"},
+      {k:"police",en:"Police",hi:"पुलिस",subEn:"Constable / SI",subHi:"कॉन्स्टेबल / एसआई"},
+      {k:"teaching",en:"Teaching",hi:"शिक्षक",subEn:"Teacher / TET",subHi:"शिक्षक / टीईटी"},
+      {k:"clerk",en:"Clerk / SSC-like",hi:"क्लर्क / SSC जैसी",subEn:"Clerk, Patwari and more",subHi:"क्लर्क, पटवारी और अन्य"},
+      {k:"other",en:"Other State Exam",hi:"अन्य राज्य परीक्षा",subEn:"Any other state post",subHi:"कोई अन्य राज्य पद"}]}]},
+  med:{nameEn:"NEET",nameHi:"NEET",changeEn:"Class",changeHi:"कक्षा",
+   promptEn:"One more thing — which class are you in? Class 11, Class 12, or a dropper?",
+   promptHi:"एक बात और — तुम किस कक्षा में हो? कक्षा 11, कक्षा 12, या ड्रॉपर?",
+   steps:[{hEn:"Which class are you in?",hHi:"तुम किस कक्षा में हो?",
+    subEn:"Choose your class so Home matches where you are. Free for every class, and you can change it anytime.",
+    subHi:"अपनी कक्षा चुनो ताकि होम तुम्हारी स्थिति के हिसाब से हो। हर कक्षा के लिए मुफ़्त है, कभी भी बदल सकते हो।",
+    opts:CLASS_OPTS}]},
+  eng:{nameEn:"JEE",nameHi:"JEE",changeEn:"Class / Target",changeHi:"कक्षा / लक्ष्य",
+   promptEn:"One more thing — which class are you in, and is your target JEE Main or Advanced too?",
+   promptHi:"एक बात और — तुम किस कक्षा में हो, और लक्ष्य JEE मेन है या एडवांस्ड भी?",
+   steps:[
+    {hEn:"Which class are you in?",hHi:"तुम किस कक्षा में हो?",
+     subEn:"Choose your class first, then your target. Free for every class, and you can change it anytime.",
+     subHi:"पहले अपनी कक्षा चुनो, फिर अपना लक्ष्य। हर कक्षा के लिए मुफ़्त है, कभी भी बदल सकते हो।",
+     opts:CLASS_OPTS},
+    {hEn:"What is your JEE target?",hHi:"तुम्हारा JEE लक्ष्य क्या है?",
+     subEn:"Choose your target — your Home will be set for that. Everything is free.",
+     subHi:"अपना लक्ष्य चुनो — तुम्हारा होम उसी के लिए तैयार हो जाएगा। सब कुछ मुफ़्त है।",
+     opts:[
+      {k:"main",en:"JEE Main",hi:"JEE मेन",subEn:"NIT / IIIT / GFTI",subHi:"NIT / IIIT / GFTI"},
+      {k:"adv",en:"JEE Main + Advanced",hi:"JEE मेन + एडवांस्ड",subEn:"IIT target",subHi:"IIT लक्ष्य"}]}]},
+  cuet:{nameEn:"CUET",nameHi:"CUET",changeEn:"Stream",changeHi:"स्ट्रीम",
+   promptEn:"One more thing — which stream are you in? Science, Commerce or Arts?",
+   promptHi:"एक बात और — तुम किस स्ट्रीम में हो? विज्ञान, वाणिज्य या कला?",
+   steps:[{hEn:"Which stream are you in?",hHi:"तुम किस स्ट्रीम में हो?",
+    subEn:"CUET domain subjects come from your stream — choose yours so Home shows the right subjects first. Free for every stream, and you can change it anytime.",
+    subHi:"CUET के डोमेन विषय तुम्हारी स्ट्रीम से आते हैं — अपनी चुनो ताकि होम पर सही विषय पहले दिखें। हर स्ट्रीम के लिए मुफ़्त है, कभी भी बदल सकते हो।",
+    opts:[
+     {k:"science",en:"Science stream",hi:"विज्ञान स्ट्रीम",subEn:"Physics, Chemistry, Biology, Maths",subHi:"भौतिकी, रसायन, जीव विज्ञान, गणित"},
+     {k:"commerce",en:"Commerce stream",hi:"वाणिज्य स्ट्रीम",subEn:"Accountancy, Business, Economics",subHi:"लेखाशास्त्र, व्यवसाय, अर्थशास्त्र"},
+     {k:"arts",en:"Arts / Humanities stream",hi:"कला / मानविकी स्ट्रीम",subEn:"History, Political Science, Geography",subHi:"इतिहास, राजनीति विज्ञान, भूगोल"},
+     {k:"general",en:"General Test only",hi:"सिर्फ़ जनरल टेस्ट",subEn:"Reasoning, Quant, GK, English",subHi:"रीज़निंग, गणित, सामान्य ज्ञान, अंग्रेज़ी"}]}]}
+ };
+ var CUET_STREAM_SUBJ={
+  science:["physics","chemistry","biology","maths","english"],
+  commerce:["accountancy","business","economics","maths","english"],
+  arts:["history","polsci","geography","psychology","sociology","economics","english"],
+  general:[]
+ };
+ function hi(){return typeof state!=="undefined"&&state.lang==="hi"}
+ function L(en,hin){return hi()?hin:en}
+ function stateRow(en){for(var i=0;i<STATES.length;i++)if(STATES[i][0]===en)return STATES[i];return null}
+ function stateLabel(en){var r=stateRow(en);if(!r)return en||"";return hi()?r[1]:(r[0]+(r[2]?" ("+r[2]+")":""))}
+ function stepOpts(def,idx){
+  var st=def.steps[idx];
+  if(st.stateStep)return STATES.map(function(r){return {k:r[0],en:stateLabel(r[0]),hi:stateLabel(r[0]),subEn:"",subHi:""}});
+  return st.opts;
+ }
+ function optOf(goal,idx,k){
+  var def=DEFS[goal];if(!def)return null;
+  var opts=stepOpts(def,idx);
+  for(var i=0;i<opts.length;i++)if(opts[i].k===k)return opts[i];
+  return null;
+ }
+ function valid(sel){
+  if(!sel||!DEFS[sel.goal])return false;
+  if(!optOf(sel.goal,0,sel.a))return false;
+  if(DEFS[sel.goal].steps.length>1&&!optOf(sel.goal,1,sel.b))return false;
+  return true;
+ }
+ function clean(sel){return valid(sel)?{goal:sel.goal,a:sel.a,b:DEFS[sel.goal].steps.length>1?sel.b:null}:null}
+ function load(){
+  try{var s=clean(JSON.parse(sessionStorage.getItem(KEY)||"null"));if(s)return s}catch(e){}
+  try{
+   if(typeof currentUser!=="undefined"&&currentUser&&typeof authLoadUsers==="function"){
+    var users=authLoadUsers(),u=users[String(currentUser.email||"").toLowerCase()];
+    if(u)return clean(u.detailPick);
+   }
+  }catch(e){}
+  return null;
+ }
+ var saved=load(), F=null, completing=false, homeChipGoal=null;
+ function persistAccount(){
+  if(!saved||typeof currentUser==="undefined"||!currentUser)return;
+  currentUser.detailPick=saved;
+  try{
+   var users=authLoadUsers(),key=String(currentUser.email||"").toLowerCase();
+   if(users[key]){users[key].detailPick=saved;authSaveUsers(users)}
+  }catch(e){}
+ }
+ function fullLabel(sel){
+  var def=DEFS[sel.goal],o1=optOf(sel.goal,0,sel.a),o2=sel.b?optOf(sel.goal,1,sel.b):null;
+  if(sel.goal==="states")return stateLabel(sel.a)+" • "+(hi()?o2.hi:o2.en);
+  if(sel.goal==="ssc"||sel.goal==="rail")
+   return (hi()?o1.hi:o1.en)+" • "+(hi()?o1.subHi:o1.subEn);
+  var out=(hi()?def.nameHi:def.nameEn)+" • "+(hi()?o1.hi:o1.en);
+  if(o2)out+=" • "+(hi()?o2.hi:o2.en);
+  return out;
+ }
+ function purposeSub(sel){
+  var label=fullLabel(sel);
+  if(sel.goal==="states"){
+   if(PACK[sel.a])return L("Your "+stateLabel(sel.a)+" GK pack, practice, words, mock test and revision — all in one place.",
+                            "तुम्हारा "+stateLabel(sel.a)+" GK पैक, प्रैक्टिस, शब्द, मॉक टेस्ट और रिवीज़न — सब एक ही जगह।");
+   return L("Your "+stateLabel(sel.a)+" preparation — State Govt practice, words, mock test and revision here. The "+sel.a+" GK pack is coming soon; everything here is free.",
+            "तुम्हारी "+stateLabel(sel.a)+" की तैयारी — राज्य सरकार प्रैक्टिस, शब्द, मॉक टेस्ट और रिवीज़न यहीं है। "+stateLabel(sel.a)+" GK पैक जल्द आ रहा है; यहाँ सब कुछ मुफ़्त है।");
+  }
+  if(sel.goal==="med"||sel.goal==="eng"||sel.goal==="cuet")
+   return L("Your "+label+" chapters, practice, mock test and revision — all in one place.",
+            "तुम्हारे "+label+" अध्याय, प्रैक्टिस, मॉक टेस्ट और रिवीज़न — सब एक ही जगह।");
+  return L("Your "+label+" practice, words, mock test and revision — all in one place.",
+           "तुम्हारी "+label+" प्रैक्टिस, शब्द, मॉक टेस्ट और रिवीज़न — सब एक ही जगह।");
+ }
+ function applyDetail(){
+  if(!saved)return;
+  if(saved.goal==="states"&&PACK[saved.a]&&typeof selectState==="function"){
+   try{selectState(PACK[saved.a])}catch(e){}
+  }
+  var cdMap={ssc:"SSC CGL / CHSL",rail:"RRB NTPC / Railways",states:"State Govt Exam",
+             med:"NEET UG (Medical)",eng:"JEE / GATE (Engineering)"};
+  var cd=$("cdExam");
+  if(cd&&cdMap[saved.goal]&&cd.querySelector('option[value="'+cdMap[saved.goal]+'"]'))
+   cd.value=cdMap[saved.goal];
+  if(saved.goal==="cuet")sortCuetSubjects();
+ }
+ function sortCuetSubjects(){
+  var box=$("cuetSubjs");if(!box||!saved||saved.goal!=="cuet")return;
+  var want=CUET_STREAM_SUBJ[saved.a]||[];
+  var btns=[].slice.call(box.children);
+  btns.forEach(function(b){
+   var m=/cuetStart\('domain','([^']+)'\)/.exec(b.getAttribute("onclick")||"");
+   b._sk=m?m[1]:"";
+   b.classList.toggle("on",want.indexOf(b._sk)>-1);
+  });
+  btns.sort(function(x,y){
+   var xi=want.indexOf(x._sk),yi=want.indexOf(y._sk);
+   return (xi<0?99:xi)-(yi<0?99:yi);
+  }).forEach(function(b){box.appendChild(b)});
+ }
+ function save(sel){
+  saved=clean(sel);if(!saved)return;
+  try{sessionStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}
+  persistAccount();applyDetail();
+ }
+ /* ---- picker UI (gate / home / register teeno jagah ek hi) ---- */
+ function chip(label,sub,on,fn){
+  var b=document.createElement("button");b.type="button";
+  b.className="bp-chip"+(on?" on":"");b.setAttribute("aria-pressed",on?"true":"false");
+  b.innerHTML="<b>"+escHtml(label)+"</b>"+(sub?"<small>"+escHtml(sub)+"</small>":"");
+  b.onclick=fn;return b;
+ }
+ function buildFlow(container){
+  container.innerHTML="";
+  var def=DEFS[F.goal],st=def.steps[F.step];
+  var box=document.createElement("div");box.className="bp-box";
+  box.setAttribute("role","group");
+  var step=document.createElement("div");step.className="bp-step";
+  step.textContent=L("Step "+(F.step+1)+" of "+def.steps.length,
+                     "चरण "+(F.step+1)+" / "+def.steps.length);
+  var h=document.createElement("h3");h.tabIndex=-1;
+  h.textContent=hi()?st.hHi:st.hEn;
+  var sub=document.createElement("p");sub.className="bp-sub";
+  sub.textContent=hi()?st.subHi:st.subEn;
+  box.appendChild(step);box.appendChild(h);box.appendChild(sub);
+  var g=document.createElement("div");
+  g.className=st.stateStep?"bp-states":"dp-grid";
+  stepOpts(def,F.step).forEach(function(o){
+   var cur=F.step===0?F.a:F.b;
+   g.appendChild(chip(hi()?o.hi:o.en,hi()?o.subHi:o.subEn,cur===o.k,function(){
+    if(F.step===0)F.a=o.k;else F.b=o.k;
+    if(F.step<def.steps.length-1){F.step++;rerenderFlow()}
+    else completeFlow();
+   }));
+  });
+  box.appendChild(g);
+  var back=document.createElement("button");back.type="button";back.className="bp-back";
+  back.textContent=F.step>0?L("← Back","← पीछे")
+   :(F.surface==="gate"?L("← All exams","← सारी परीक्षाएँ"):L("← Close","← बंद करो"));
+  back.onclick=function(){
+   if(F.step>0){F.step--;rerenderFlow()}else cancelFlow();
+  };
+  box.appendChild(back);
+  container.appendChild(box);
+  h.focus({preventScroll:true});
+ }
+ function rerenderFlow(){
+  if(!F)return;
+  if(F.surface==="gate")renderGate();
+  else if(F.surface==="register")renderRegister();
+  else if(window.renderHomePath)renderHomePath();
+ }
+ function startFlow(surface,goal){
+  var d=(saved&&saved.goal===goal)?saved:{};
+  F={surface:surface,goal:goal,step:0,a:d.a||null,b:d.b||null};
+  rerenderFlow();
+  var el=surface==="gate"?$("gateDetailPick")
+        :(surface==="register"?$("rgDetailPick"):$("homeGoalBox"));
+  if(el)setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"center"})},60);
+ }
+ function cancelFlow(){
+  var surface=F?F.surface:null;F=null;
+  if(surface==="gate")renderGate();
+  else if(surface==="register")renderRegister();
+  else if(window.renderHomePath)renderHomePath();
+ }
+ function completeFlow(){
+  var surface=F.surface,goal=F.goal;
+  var sel={goal:goal,a:F.a,b:F.b};
+  F=null;completing=true;
+  save(sel);
+  var msg=L("Done — your Home is set for "+fullLabel(saved)+". Everything is free.",
+            "हो गया — तुम्हारा होम "+fullLabel(saved)+" के लिए तैयार है। सब कुछ मुफ़्त है।");
+  if(surface==="gate"){
+   var selEl=$("rgExam");if(selEl)selEl.value=goal;
+   try{sessionStorage.setItem("exampilot_goal_v1",goal);
+       sessionStorage.setItem("exampilot_guest_v1","1")}catch(e){}
+   if(typeof gateSyncGoal==="function")gateSyncGoal(goal);
+   if(typeof currentUser!=="undefined"&&currentUser&&typeof setGoal==="function")setGoal(goal,true);
+   renderGate();renderRegister();
+   enterApp();toast(msg);
+  }else if(surface==="register"){
+   renderRegister();toast(msg);
+  }else{
+   if(typeof setGoal==="function")setGoal(goal,true);
+   if(window.renderHomePath)renderHomePath();
+   toast(msg);
+  }
+  completing=false;
+ }
+ function renderGate(){
+  var c=$("gateDetailPick");if(!c)return;
+  if(F&&F.surface==="gate"){c.hidden=false;buildFlow(c)}
+  else{c.hidden=true;c.innerHTML=""}
+ }
+ function renderRegister(){
+  var c=$("rgDetailPick");if(!c)return;
+  var selEl=$("rgExam");
+  var goal=selEl?selEl.value:null;
+  if(!goal||!DEFS[goal]){
+   if(F&&F.surface==="register")F=null;
+   c.hidden=true;c.innerHTML="";return;
+  }
+  c.hidden=false;
+  if(F&&F.surface==="register"){buildFlow(c);return}
+  c.innerHTML="";
+  var def=DEFS[goal];
+  if(saved&&saved.goal===goal){
+   var sum=document.createElement("div");sum.className="bp-summary";
+   var p=document.createElement("p");
+   p.textContent="✓ "+fullLabel(saved);
+   var ch=document.createElement("button");ch.type="button";ch.className="bp-change";
+   ch.textContent=L("Change","बदलो");
+   ch.setAttribute("aria-label",L("Change your "+def.changeEn.toLowerCase(),
+                                  "अपना "+def.changeHi+" बदलो"));
+   ch.onclick=function(){startFlow("register",goal)};
+   sum.appendChild(p);sum.appendChild(ch);c.appendChild(sum);
+  }else{
+   var pr=document.createElement("div");pr.className="bp-prompt";
+   var pp=document.createElement("p");
+   pp.textContent=hi()?def.promptHi:def.promptEn;
+   var btn=document.createElement("button");btn.type="button";btn.className="bp-change";
+   btn.style.marginLeft="0";
+   btn.textContent=L("Choose "+def.changeEn.toLowerCase(),def.changeHi+" चुनो");
+   btn.onclick=function(){startFlow("register",goal)};
+   pr.appendChild(pp);pr.appendChild(btn);c.appendChild(pr);
+  }
+ }
+ /* ---- Home par level/stream/state dikhe, badalna asaan ---- */
+ function decorateHome(){
+  if(typeof getGoal!=="function")return;
+  var goal=getGoal(),def=DEFS[goal];
+  if(!def)return;
+  var box=$("homeGoalBox");if(!box)return;
+  var wrap=box.querySelector(".goal-box");if(!wrap)return;
+  if(F&&F.surface==="home"&&F.goal===goal){
+   var c=document.createElement("div");c.className="bp-wrap";c.setAttribute("data-no-lang","");
+   wrap.appendChild(c);buildFlow(c);return;
+  }
+  if(saved&&saved.goal===goal){
+   var ph=$("homePurpose");
+   if(ph){ph.setAttribute("data-no-lang","");
+    ph.textContent=L(fullLabel(saved)+" practice, every day.",
+                     fullLabel(saved)+" की प्रैक्टिस, रोज़।");}
+   var ps=$("homePurposeSub");
+   if(ps){ps.setAttribute("data-no-lang","");ps.textContent=purposeSub(saved)}
+   var bar=wrap.querySelector(".goal-bar");
+   if(bar){
+    var txt=bar.querySelector("p");
+    if(txt){txt.setAttribute("data-no-lang","");
+     txt.innerHTML=escHtml(L("Your exam: ","तुम्हारी परीक्षा: "))
+       +"<b>"+escHtml(fullLabel(saved))+"</b>";}
+    var ch=document.createElement("button");ch.type="button";ch.className="goal-change";
+    ch.textContent=hi()?def.changeHi:def.changeEn;
+    ch.setAttribute("aria-label",L("Change your "+def.changeEn.toLowerCase(),
+                                   "अपना "+def.changeHi+" बदलो"));
+    ch.onclick=function(){startFlow("home",goal)};
+    bar.appendChild(ch);
+   }
+  }else{
+   var pr=document.createElement("div");pr.className="bp-prompt";
+   var pp=document.createElement("p");
+   pp.textContent=hi()?def.promptHi:def.promptEn;
+   var btn=document.createElement("button");btn.type="button";btn.className="bp-change";
+   btn.style.marginLeft="0";
+   btn.textContent=L("Choose "+def.changeEn.toLowerCase(),def.changeHi+" चुनो");
+   btn.onclick=function(){startFlow("home",goal)};
+   pr.appendChild(pp);pr.appendChild(btn);wrap.appendChild(pr);
+  }
+ }
+ /* ---- purane raaston se jodo ---- */
+ if(typeof gatePickGoal==="function"&&!gatePickGoal._dpWrapped){
+  var _gatePick=gatePickGoal;
+  gatePickGoal=function(v,btn){
+   if(!DEFS[v]){
+    if(F&&F.surface==="gate")F=null;
+    renderGate();_gatePick(v,btn);return;
+   }
+   var selEl=$("rgExam");if(selEl)selEl.value=v;
+   if(typeof gateSyncGoal==="function")gateSyncGoal(v);
+   startFlow("gate",v);renderRegister();
+  };
+  gatePickGoal._dpWrapped=true;
+ }
+ document.addEventListener("click",function(e){
+  var chipEl=e.target&&e.target.closest?e.target.closest(".goal-chip"):null;
+  if(chipEl&&chipEl.parentNode&&typeof GOAL_ORDER!=="undefined"){
+   homeChipGoal=GOAL_ORDER[[].indexOf.call(chipEl.parentNode.children,chipEl)]||null;
+  }
+ },true);
+ if(typeof setGoal==="function"&&!setGoal._dpWrapped){
+  var _setGoal=setGoal;
+  setGoal=function(v,quiet){
+   _setGoal(v,quiet);
+   var fromChip=homeChipGoal;homeChipGoal=null;
+   if(DEFS[v]&&!completing&&fromChip===v)startFlow("home",v);
+  };
+  setGoal._dpWrapped=true;
+ }
+ if(typeof registerUser==="function"&&!registerUser._dpWrapped){
+  var _register=registerUser;
+  registerUser=function(ev){
+   var selEl=$("rgExam");
+   var goal=selEl?selEl.value:null;
+   if(goal&&DEFS[goal]&&!(saved&&saved.goal===goal)){
+    if(ev&&ev.preventDefault)ev.preventDefault();
+    if(!(F&&F.surface==="register"&&F.goal===goal))startFlow("register",goal);
+    else renderRegister();
+    if(typeof authErr==="function")authErr(L(
+     "Please choose your "+DEFS[goal].changeEn.toLowerCase()+" first — it takes one or two taps.",
+     "पहले अपना "+DEFS[goal].changeHi+" चुनो — बस एक-दो टैप लगेंगे।"));
+    return false;
+   }
+   return _register(ev);
+  };
+  registerUser._dpWrapped=true;
+ }
+ var rgSel=$("rgExam");
+ if(rgSel)rgSel.addEventListener("change",function(){
+  var goal=rgSel.value;
+  if(DEFS[goal]&&!(saved&&saved.goal===goal))startFlow("register",goal);
+  else renderRegister();
+ });
+ if(typeof cuetRender==="function"&&!cuetRender._dpWrapped){
+  var _cuetRender=cuetRender;
+  cuetRender=function(){_cuetRender();sortCuetSubjects()};
+  cuetRender._dpWrapped=true;
+ }
+ if(typeof enterApp==="function"&&!enterApp._dpWrapped){
+  var _enter=enterApp;
+  enterApp=function(keepView){_enter(keepView);persistAccount();applyDetail()};
+  enterApp._dpWrapped=true;
+ }
+ if(typeof setSession==="function"&&!setSession._dpWrapped){
+  var _setSession=setSession;
+  setSession=function(u){_setSession(u);saved=load();applyDetail();renderRegister()};
+  setSession._dpWrapped=true;
+ }
+ if(typeof logoutUser==="function"&&!logoutUser._dpWrapped){
+  var _logout=logoutUser;
+  logoutUser=function(){
+   _logout();
+   try{sessionStorage.removeItem(KEY)}catch(e){}
+   saved=null;F=null;renderGate();renderRegister();
+  };
+  logoutUser._dpWrapped=true;
+ }
+ if(window.renderHomePath&&!window.renderHomePath._dpWrapped){
+  var _rhp=window.renderHomePath;
+  window.renderHomePath=function(){_rhp();decorateHome()};
+  window.renderHomePath._dpWrapped=true;
+ }
+ if(typeof setLang==="function"&&!setLang._dpWrapped){
+  var _setLang=setLang;
+  setLang=function(l){
+   _setLang(l);
+   renderGate();renderRegister();
+   if(window.renderHomePath)renderHomePath();
+  };
+  setLang._dpWrapped=true;
+ }
+ /* ---- shuruaat: purana chunaav hai to wahi lage ---- */
+ applyDetail();
  renderRegister();
  if(window.renderHomePath)renderHomePath();
 })();
