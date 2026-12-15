@@ -2221,6 +2221,7 @@ footer{font-size:13.5px}
 <div class="vtopics" aria-label="Vocab topics">
 <div class="vtopic-grid" role="group" aria-label="Vocab topic chuno">
 <button class="vtopic on" data-vtopic="roots" onclick="vTopic('roots')"><span class="ve">🌱</span><b>Word Power Starter</b><small>8 sessions • topic-wise compilation</small></button>
+<button class="vtopic" data-vtopic="sscvocab" onclick="vTopic('sscvocab')"><span class="ve">📌</span><b>SSC Vocab</b><small data-en="Words that repeat in SSC • FREE" data-hi="SSC में बार-बार आने वाले शब्द • FREE">Words that repeat in SSC • FREE</small></button>
 <button class="vtopic" data-vtopic="syn" onclick="vTopic('syn')"><span class="ve">🟰</span><b>Synonyms</b><small data-en="Words with the same meaning" data-hi="एक जैसे अर्थ वाले शब्द">Words with the same meaning</small></button>
 <button class="vtopic" data-vtopic="ant" onclick="vTopic('ant')"><span class="ve">↔️</span><b>Antonyms</b><small data-en="Words with opposite meanings" data-hi="उल्टे अर्थ वाले शब्द">Words with opposite meanings</small></button>
 <button class="vtopic" data-vtopic="ows" onclick="vTopic('ows')"><span class="ve">1️⃣</span><b>One Word</b><small data-en="The whole idea in one word" data-hi="एक शब्द में पूरी बात">The whole idea in one word</small></button>
@@ -9522,6 +9523,70 @@ function tabChipFilter(inp){
 /* mobile par palette band (bottom-sheet jaisa), desktop par khula */
 if(window.innerWidth<640){document.querySelectorAll(".palwrap").forEach(function(d){d.removeAttribute("open")})}
 
+/* SSC Vocab — SSC me baar-baar aane wale shabd, apne shabdon me.
+   Sirf shabd chune gaye hain; matlab, example aur trick sab yahin ke likhe hain. */
+var SSCVOCAB=[
+["Abandon","to leave something completely","छोड़ देना / त्याग देना","give up, leave","He had to abandon the plan because of heavy rain.","Band baja ke chhod diya — abandon matlab poori tarah chhod dena."],
+["Abundant","present in large quantity","प्रचुर मात्रा में","plenty, plentiful","Our village has abundant water in the rainy season.","A-bun-dant: bun bahut saare hain, matlab bharpoor."],
+["Accurate","completely correct","सटीक / बिल्कुल सही","exact, precise","Give an accurate answer, do not guess.","Accurate = ekdum cure jaisa sahi, galti zero."],
+["Adequate","enough for the need","पर्याप्त","sufficient, enough","Two hours of revision is adequate for today.","Adequate matlab kaam chal jaye, utna kaafi."],
+["Adversity","a difficult time","विपत्ति / कठिन समय","hardship, trouble","He kept studying even in adversity.","Adverse = ulta samay; adversity = mushkil ghadi."],
+["Aggravate","to make a problem worse","और बिगाड़ना","worsen, make worse","Shouting will only aggravate the quarrel.","Gussa (aggro) badha to baat aur bigdi — aggravate."],
+["Allocate","to give a share for a purpose","आवंटित करना / बाँटकर देना","assign, allot","Allocate one hour daily for English.","All ko baant ke diya — allocate."],
+["Ambiguous","not clear; having two meanings","अस्पष्ट, दो अर्थ वाला","unclear, doubtful","His ambiguous answer confused everyone.","Ambi = do; do matlab nikle to ambiguous."],
+["Amend","to correct or improve","सुधारना / संशोधन करना","revise, correct","Please amend the spelling in your notebook.","Amend = galti ko mend (theek) karna."],
+["Ample","more than enough","भरपूर","plenty, abundant","We have ample time before the exam.","Ample = sample se kahin zyada, bharpoor."],
+["Anonymous","whose name is not known","गुमनाम","unnamed, unknown","An anonymous donor helped the school.","A-non-ymous: naam hi nahi — gumnam."],
+["Anticipate","to expect something before it happens","पहले से अंदाज़ा लगाना","expect, foresee","Anticipate the questions and prepare answers.","Anti = pehle; pehle se soch lena anticipate."],
+["Apparent","clearly seen or understood","साफ़ दिखाई देने वाला","obvious, clear","His hard work is apparent from his marks.","Appear ho raha hai saaf — apparent."],
+["Appropriate","right and suitable","उचित / सही","suitable, proper","Wear appropriate clothes for the interview.","Appropriate = mauke ke hisaab se sahi."],
+["Arbitrary","based on personal wish, not rules","मनमाना","random, unfair","Arbitrary decisions make students angry.","Apni marzi se, bina niyam — arbitrary."],
+["Ardent","very eager and passionate","उत्साही / जोशीला","passionate, keen","She is an ardent supporter of girls' education.","Ardent = dil se josh bhara hua."],
+["Assert","to say something firmly","दृढ़ता से कहना","declare, state firmly","Assert your point politely in the debate.","Assert = zor dekar apni baat rakhna."],
+["Assess","to judge the value or level","आकलन करना","evaluate, judge","Assess your weak topics after every mock.","Assess = test karke level napna."],
+["Astute","clever and quick to understand","चतुर / तेज़ दिमाग़ वाला","sharp, clever","An astute student spots the pattern quickly.","Astute = acute (tez) dimaag wala."],
+["Attain","to achieve something","प्राप्त करना","achieve, gain","You can attain good marks with daily practice.","Attain = mehnat karke pa lena."],
+["Audacious","bold and fearless","साहसी / निडर","bold, daring","His audacious plan surprised everyone.","Audacious = dar bina bada kadam."],
+["Authentic","real and true","असली / प्रामाणिक","genuine, real","Buy only authentic books from the shop.","Author ki asli kitab — authentic matlab asli."],
+["Avert","to prevent something bad","टालना / रोकना","prevent, avoid","Timely revision can avert last-day panic.","Avert = buri cheez ko mod ke taal dena."],
+["Bias","unfair favour for one side","पक्षपात","partiality, prejudice","A good judge has no bias.","Bias = ek taraf jhukav, nyay nahi."],
+["Brisk","quick and energetic","तेज़ / फुर्तीला","quick, lively","A brisk walk keeps the mind fresh.","Brisk = bijli jaisi furti."],
+["Candid","honest and direct in speech","स्पष्टवादी / साफ़ बोलने वाला","frank, honest","Give a candid reply in the interview.","Candid camera = bina banawat, jaisa hai waisa."],
+["Cautious","careful to avoid danger","सावधान","careful, alert","Be cautious while filling the OMR sheet.","Caution board dekha? Matlab savdhan — cautious."],
+["Cease","to stop","बंद होना / रुकना","stop, end","The rain ceased after an hour.","Cease = full stop lag gaya."],
+["Coherent","clear and well connected","सुसंगत / साफ़ समझ आने वाला","logical, clear","Write a coherent paragraph in the essay.","Coherent = baatein judi hui, saaf samajh aaye."],
+["Compel","to force someone","मजबूर करना","force, oblige","Poverty compelled him to leave studies.","Compel = majboori me karwana."],
+["Comply","to obey a rule or request","पालन करना / मानना","obey, follow","Students must comply with exam rules.","Comply = rule ko follow karna."],
+["Concise","short but complete","संक्षिप्त","brief, short","Give a concise answer in two lines.","Concise = chhota, par poori baat."],
+["Confine","to limit within bounds","सीमित रखना","limit, restrict","Do not confine your study to one subject.","Confine = chaar deewari me bandh dena."],
+["Consent","permission or agreement","सहमति","permission, approval","Take your parents' consent before the trip.","Consent = haan bolke ijazat dena."],
+["Consistent","steady and regular","लगातार एक जैसा / स्थिर","steady, regular","Consistent practice beats last-day pressure.","Consistent = roz ek jaisa, bina ruke."],
+["Contemplate","to think deeply","गहराई से सोचना","think over, consider","Contemplate your career choice carefully.","Contemplate = baithe-baithe gehri soch."],
+["Contemporary","belonging to the present time","समकालीन / आज के समय का","modern, present-day","Contemporary writers use simple language.","Contemporary = aaj ke samay ka."],
+["Contempt","strong dislike and disrespect","तिरस्कार / घृणा","scorn, disdain","He showed contempt for dishonest means.","Contempt = nafrat bhari nazar se dekhna."],
+["Contrary","opposite in nature","विपरीत / उल्टा","opposite, reverse","Contrary to rumours, the exam is on time.","Contrary = bilkul ulta."],
+["Controversy","a long public disagreement","विवाद","dispute, debate","The new rule created a controversy.","Controversy = sabki alag raay, bada vivad."],
+["Convey","to communicate or carry","पहुँचाना / बताना","communicate, express","Convey my thanks to your teacher.","Convey = baat ko dusre tak pahuncha dena."],
+["Crucial","extremely important","अत्यंत महत्वपूर्ण","vital, essential","Revision is crucial in the last week.","Crucial = ye miss kiya to sab gaya."],
+["Dearth","lack of something","कमी","shortage, scarcity","There is a dearth of good teachers in villages.","Dearth = earth par kami pad gayi."],
+["Deceive","to cheat or mislead","धोखा देना","cheat, mislead","Do not deceive yourself with false hope.","Deceive = dhokha dekar fasana."],
+["Decline","to become less; to refuse politely","गिरावट; विनम्रता से मना करना","decrease; refuse","His marks declined because he stopped revising.","Decline = neeche girna, ya mana karna."],
+["Deduce","to reach a conclusion from facts","निष्कर्ष निकालना","conclude, infer","From the clues, deduce the correct answer.","Deduce = suraag jod ke jawab nikalna."],
+["Deficient","not having enough","कमी वाला / अपर्याप्त","lacking, insufficient","A diet deficient in iron causes weakness.","Deficient = kuch kam pad raha hai."],
+["Deliberate","done on purpose","जानबूझकर किया गया","intentional, planned","It was a deliberate attempt to mislead.","Deliberate = soch-samajh ke jaanboojh kar."],
+["Demolish","to destroy completely","ध्वस्त करना / तोड़ देना","destroy, raze","The old building was demolished last month.","Demolish = tod-phod ke mita dena."],
+["Deprive","to take away something needed","वंचित करना","deny, rob of","Do not deprive children of education.","Deprive = haq chheen lena."],
+["Derive","to get something from a source","प्राप्त करना / निकालना","obtain, get","We derive energy from food.","Derive = kisi cheez se nikal ke pana."],
+["Despise","to hate and look down upon","घृणा करना / तुच्छ समझना","hate, scorn","Honest people despise cheating.","Despise = dil se nafrat karna."],
+["Deteriorate","to become worse","बिगड़ना / खराब होना","worsen, decline","His health deteriorated due to stress.","Deteriorate = dheere-dheere aur kharab hona."],
+["Diligent","hard-working and careful","परिश्रमी / मेहनती","hard-working, sincere","A diligent student revises every day.","Diligent = roz mehnat, bina aalsi."],
+["Diminish","to become smaller or less","कम होना / घटाना","reduce, lessen","Regular practice will diminish your fear.","Diminish = mini hote jana, kam hona."],
+["Disclose","to reveal something secret","प्रकट करना / बताना","reveal, tell","Do not disclose your password to anyone.","Disclose = band baat khol dena."],
+["Discreet","careful in speech and action","विवेकशील / सावधानी से बोलने वाला","careful, tactful","Be discreet while discussing family matters.","Discreet = samajhdaari se chup rehna jahan zaroori ho."],
+["Distinct","clearly different","अलग / स्पष्ट","separate, clear","There is a distinct difference between the two words.","Distinct = alag saaf dikhai de."],
+["Diverse","of many different kinds","विविध","varied, different","India has a diverse culture.","Diverse = kai rang, kai prakar."],
+["Dubious","doubtful, not to be trusted","संदिग्ध / शक भरा","doubtful, suspicious","Avoid dubious websites that promise free answers.","Dubious = shak wala, bharosa mat karo."]
+];
 /* ---------- Vocab topic-wise (original compilation) ---------- */
 var VTOPICS={
 roots:{t:"Word Power Starter — 8 Sessions",sub:"Session-wise compilation: personality se lekar root words aur prefix-suffix tak. Session chuno, words seekho, mini quiz do, complete mark karo.",q:"Root “{w}” ka matlab kya hai?",items:[
@@ -9535,6 +9600,7 @@ roots:{t:"Word Power Starter — 8 Sessions",sub:"Session-wise compilation: pers
 ["geo-","Dharti (earth)","geography, geology, geometry","Geography maps need daily practice."],
 ["bio-","Jeevan (life)","biology, biography, antibiotic","Biology is the study of living things."],
 ["tele-","Door (far)","telephone, telescope, television","A telescope makes far stars look near."]]},
+sscvocab:{t:"SSC Vocab — baar-baar aane wale shabd",sub:"SSC me repeat hone wale important shabd, apne shabdon me — simple English matlab, Hindi arth, synonym, chhota example aur yaad trick ke saath. Poora FREE hai, koi lock nahi. Neeche 5 sawal ka mini quiz bhi hai.",q:"“{w}” ka sahi Hindi arth kya hai?",items:SSCVOCAB.map(function(w){return [w[0],w[2],w[1],w[4],w[5],w[3]]})},
 syn:{t:"Synonyms",sub:"Same matlab wale shabd — exam me sabse zyada puche jaane wala topic.",q:"“{w}” ka synonym (same matlab) kya hai?",items:[
 ["Brave","Valiant","Bahadur","The valiant soldier saved his friend."],
 ["Rapid","Swift","Tez","She made swift progress in maths."],
@@ -9603,7 +9669,20 @@ function vTopicRender(q){
  q=(q||"").toLowerCase();
  $("vTopicTitle").textContent=T.t;$("vTopicSub").textContent=T.sub;
  var list=T.items.filter(function(it){return it.join(" ").toLowerCase().indexOf(q)>-1});
- $("vTopicCount").textContent=list.length+" / "+T.items.length+" words";
+ $("vTopicCount").textContent=list.length+" / "+T.items.length+" words"+(vCur==="sscvocab"?" • FREE":"");
+ if(vCur==="sscvocab"){
+  $("vTopicList").innerHTML='<p class="notice" style="margin-top:14px">Ye shabd SSC me baar-baar aate hain, isliye pehle inhe pakka karo. Saare '+T.items.length+' shabd <strong>FREE</strong> hain — upar search karke koi bhi shabd dhoondh sakte ho.</p>'
+   +(list.length?'<div class="wp-words">'+list.map(function(it){
+     return '<article class="wp-word"><div class="wp-word-top"><div><h4>'+vEsc(it[0])+'</h4></div>'
+      +'<button class="wp-speak" onclick="wpSpeak(\''+vEsc(it[0].replace(/'/g,""))+'\')" aria-label="'+vEsc(it[0])+' ka uchchaaran suno">Suno</button></div>'
+      +'<p class="wp-hindi">'+vEsc(it[1])+'</p><p class="wp-eng">'+vEsc(it[2])+'</p>'
+      +'<div class="wp-chips"><span class="wp-chip syn"><b>Synonym:</b> '+vEsc(it[5])+'</span></div>'
+      +'<p class="wp-ex">“'+vEsc(it[3])+'”</p>'
+      +'<p class="wp-trick"><b>Yaad trick:</b> '+vEsc(it[4])+'</p></article>';
+    }).join("")+'</div>':"");
+  $("vTopicEmpty").classList.toggle("hidden",list.length>0);
+  return;
+ }
  $("vTopicList").innerHTML=list.map(function(it){
   return '<div class="vrow"><div class="vw"><b>'+vEsc(it[0])+'</b><small>'+vEsc(it[1])+'</small></div><div class="vd">'+vEsc(it[2])+'<em>“'+vEsc(it[3])+'”</em></div></div>';
  }).join("");
@@ -9637,7 +9716,7 @@ function vQuizAnswer(i){
  btns.forEach(function(b,k){b.disabled=true;if(k===vQuiz.ans)b.classList.add("correct");else if(k===i)b.classList.add("wrong")});
  $("vQuizScore").textContent="Score: "+vQuiz.score+" / "+vQuiz.qs.length;
  var exp=$("vQuizExp");exp.className="explain show";
- exp.innerHTML="<strong>"+(ok?"Sahi!":"Galat — sahi jawab: "+vEsc(it[1]))+"</strong><br>"+vEsc(it[2])+"<br><em>“"+vEsc(it[3])+"”</em>"+
+ exp.innerHTML="<strong>"+(ok?"Sahi!":"Galat — sahi jawab: "+vEsc(it[1]))+"</strong><br>"+vEsc(it[2])+"<br><em>“"+vEsc(it[3])+"”</em>"+(it[4]?"<br>"+vEsc(it[4]):"")+
   '<div style="margin-top:10px"><button class="btn btn-blue" onclick="vQuiz.idx++;vQuizRender()">'+(vQuiz.idx+1>=vQuiz.qs.length?"Result Dekho →":"Agla Sawal →")+"</button></div>";
 }
 /* ===== Word Power Starter — 8-session original compilation =====
