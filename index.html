@@ -2002,6 +2002,14 @@ html[data-theme="dark"] .mch-fbtn.on{color:#eaf2ff}
 @media(max-width:560px){.ch-exams{grid-template-columns:1fr 1fr 1fr;gap:7px}.ch-exam{font-size:14px;padding:11px 5px}.ch-home button{min-width:84px}}
 </style>
 
+<style>
+/* home: dost ko challenge strip */
+.home-challenge{margin:14px 0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.home-challenge h3{margin:0 0 4px;font-size:17px}
+.home-challenge p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.home-challenge .sharebar{margin-top:12px}
+@media(max-width:560px){.home-challenge .sharebar .btn{flex:1 1 100%}}
+</style>
 </head>
 <body>
 <script>document.documentElement.classList.add("js-tabs","auth-gate")</script>
@@ -2039,6 +2047,11 @@ html[data-theme="dark"] .mch-fbtn.on{color:#eaf2ff}
 </div>
 <div class="path-done hidden" id="homePathDone" data-en-html="<strong>Today’s path complete!</strong> All 6 steps done — streak secured, preparation on track. A new path comes tomorrow; revise calmly today." data-hi-html="<strong>आज का रास्ता पूरा!</strong> 6 के 6 चरण हो गए — streak पक्की, तैयारी पक्की। कल नया रास्ता मिलेगा, आज आराम से रिवीज़न कर लो।"><strong>Today’s path complete!</strong> All 6 steps done — streak secured, preparation on track. A new path comes tomorrow; revise calmly today.</div>
 <button type="button" class="home-weak hidden" id="homeWeak" aria-label="Start one-tap practice of your weak-topic mistakes"></button>
+</div>
+<div class="home-challenge" aria-label="Dost ko challenge bhejo">
+<h3 data-en="Aaj ka challenge dost ko bhejo" data-hi="आज का challenge दोस्त को भेजो">Aaj ka challenge dost ko bhejo</h3>
+<p data-en="Saath padhne se aadat pakki hoti hai. Aaj ka quiz ya roz ka revision card dost ko bhejo — dekho kaun zyada sahi karta hai." data-hi="साथ पढ़ने से आदत पक्की होती है। आज का quiz या रोज़ का revision card दोस्त को भेजो — देखो कौन ज़्यादा सही करता है।">Saath padhne se aadat pakki hoti hai. Aaj ka quiz ya roz ka revision card dost ko bhejo — dekho kaun zyada sahi karta hai.</p>
+<div class="sharebar"><button class="btn btn-wa" onclick="shareHomeChallenge()" data-en="WhatsApp par challenge bhejo" data-hi="WhatsApp पर challenge भेजो">WhatsApp par challenge bhejo</button><button class="btn btn-soft" onclick="go('dailycard')" data-en="Roz ka revision card" data-hi="रोज़ का revision card">Roz ka revision card</button><button class="btn btn-soft" onclick="go('challenge21')" data-en="21-Day Challenge" data-hi="21-Day Challenge">21-Day Challenge</button></div>
 </div>
 <h3 class="home-sec" data-en="Apni exam chuno" data-hi="अपनी exam चुनो">Apni exam chuno</h3>
 <div class="home-tracks" id="homeTracks"></div>
@@ -2307,7 +2320,7 @@ html[data-theme="dark"] .mch-fbtn.on{color:#eaf2ff}
 <div style="font-size:44px">🎉</div>
 <h3 style="font-size:21px;margin:8px 0" id="dDoneTitle">Aaj ka quiz ho gaya</h3>
 <p id="dDoneText" style="line-height:1.7"></p>
-<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button class="btn btn-blue" onclick="go('leaderboard')">Apni Rank Dekho</button><button class="btn btn-soft" onclick="go('mistakes')">Galtiyan Notebook Me</button><button class="btn btn-soft" onclick="shareDailyResult()">Result WhatsApp par Share Karo</button><button class="btn btn-soft" onclick="copyResultText('daily')">Result Copy Karo</button></div>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button class="btn btn-blue" onclick="go('leaderboard')">Apni Rank Dekho</button><button class="btn btn-soft" onclick="go('mistakes')">Galtiyan Notebook Me</button><button class="btn btn-soft" onclick="shareDailyResult()">Result WhatsApp par Share Karo</button><button class="btn btn-soft" onclick="copyResultText('daily')">Result Copy Karo</button><button class="btn btn-soft" onclick="shareResultImage('daily')">Result ki photo bhejo</button></div>
 </div>
 </div>
 </section>
@@ -2650,7 +2663,7 @@ html[data-theme="dark"] .mch-fbtn.on{color:#eaf2ff}
 
 
 <section id="chapterhub" aria-label="NEET JEE CUET chapter-wise notes and practice">
-<div class="sec-head"><div><h2 data-en="NEET, JEE, CUET — chapter by chapter" data-hi="NEET, JEE, CUET — अध्याय अनुसार">NEET, JEE, CUET — chapter by chapter</h2><p data-en-html="One chapter at a time: short notes in simple words, the key formula or point, then practice questions with the answer explained in English and Hindi. <strong>18 chapters, 54 practice questions — everything FREE.</strong> Finish a chapter and send the challenge to a friend." data-hi-html="एक बार में एक अध्याय: आसान शब्दों में छोटे नोट्स, मुख्य formula या बिंदु, फिर अभ्यास सवाल — जवाब English और हिंदी दोनों में समझाया है। <strong>18 अध्याय, 54 अभ्यास सवाल — सब FREE।</strong> अध्याय पूरा करके दोस्त को challenge भेजो।">One chapter at a time: short notes in simple words, the key formula or point, then practice questions with the answer explained in English and Hindi. <strong>18 chapters, 54 practice questions — everything FREE.</strong> Finish a chapter and send the challenge to a friend.</p></div><span class="pill" id="chProgPill">0 / 18 chapter</span></div>
+<div class="sec-head"><div><h2 data-en="NEET, JEE, CUET — chapter by chapter" data-hi="NEET, JEE, CUET — अध्याय अनुसार">NEET, JEE, CUET — chapter by chapter</h2><p data-en-html="One chapter at a time: short notes in simple words, the key formula or point, then practice questions with the answer explained in English and Hindi. <strong>18 chapters, 90 practice questions — everything FREE.</strong> Finish a chapter and send the challenge to a friend." data-hi-html="एक बार में एक अध्याय: आसान शब्दों में छोटे नोट्स, मुख्य formula या बिंदु, फिर अभ्यास सवाल — जवाब English और हिंदी दोनों में समझाया है। <strong>18 अध्याय, 90 अभ्यास सवाल — सब FREE।</strong> अध्याय पूरा करके दोस्त को challenge भेजो।">One chapter at a time: short notes in simple words, the key formula or point, then practice questions with the answer explained in English and Hindi. <strong>18 chapters, 90 practice questions — everything FREE.</strong> Finish a chapter and send the challenge to a friend.</p></div><span class="pill" id="chProgPill">0 / 18 chapter</span></div>
 <div class="card">
 <div class="infobox" style="margin-top:0"><strong>Saaf baat:</strong> Ye notes aur sawal <strong>mere apne shabdon me banaye hue original practice material</strong> hain — kisi coaching, book ya app ki copy nahi. ExamPilot AI ka NTA, NEET, JEE ya CUET se koi sambandh nahi hai. Syllabus aur pattern ki antim jaankari hamesha official notification se lo.</div>
 <div id="chList">
@@ -2661,7 +2674,7 @@ html[data-theme="dark"] .mch-fbtn.on{color:#eaf2ff}
 </div>
 <div class="ch-grid" id="chGrid"></div>
 <p class="notice hidden" id="chEmpty" style="margin-top:10px" data-en="No chapter found — try another name or subject." data-hi="कोई अध्याय नहीं मिला — दूसरा नाम या विषय try करो।">No chapter found — try another name or subject.</p>
-<p class="notice" style="margin-top:14px" data-en="Roz ek chapter ka niyam rakho — pehle notes, phir 3 sawal bina dekhe. Galti ho to explanation padho, wahi asli padhai hai. Chapter complete karne par 20 coins milenge." data-hi="रोज़ एक अध्याय का नियम रखो — पहले नोट्स, फिर 3 सवाल बिना देखे। गलती हो तो explanation पढ़ो, वही असली पढ़ाई है। अध्याय पूरा करने पर 20 coins मिलेंगे।">Roz ek chapter ka niyam rakho — pehle notes, phir 3 sawal bina dekhe. Galti ho to explanation padho, wahi asli padhai hai. Chapter complete karne par 20 coins milenge.</p>
+<p class="notice" style="margin-top:14px" data-en="Roz ek chapter ka niyam rakho — pehle notes, phir 5 sawal bina dekhe. Galti ho to explanation padho, wahi asli padhai hai. Chapter complete karne par 20 coins milenge." data-hi="रोज़ एक अध्याय का नियम रखो — पहले नोट्स, फिर 5 सवाल बिना देखे। गलती हो तो explanation पढ़ो, वही असली पढ़ाई है। अध्याय पूरा करने पर 20 coins मिलेंगे।">Roz ek chapter ka niyam rakho — pehle notes, phir 5 sawal bina dekhe. Galti ho to explanation padho, wahi asli padhai hai. Chapter complete karne par 20 coins milenge.</p>
 </div>
 <div id="chDetail" class="hidden"></div>
 </div>
@@ -3403,7 +3416,7 @@ html[data-theme="dark"] .mch-fbtn.on{color:#eaf2ff}
 <div class="sharebar">
 <button class="btn btn-wa" onclick="shareDailyCard()">WhatsApp par Card Bhejo</button>
 <button class="btn btn-soft" onclick="copyDailyCard()">Card Text Copy Karo</button>
-<button class="btn btn-soft" onclick="downloadDailyCard()">Card Download Karo</button>
+<button class="btn btn-soft" onclick="downloadDailyCard()">Card Download Karo</button><button class="btn btn-soft" onclick="shareResultImage('card')">Card ki photo bhejo</button>
 <button class="btn btn-soft" onclick="newDailyCard()">Dusra Card Dikhao</button>
 </div>
 <p class="notice" style="margin-top:10px">Tip: Card share karne par <strong>Card Sharer badge</strong> milega. Roz subah card padho, status par lagao — 30 din me 30 vocab, 30 formula aur 30 GK fact pakke.</p>
@@ -16001,7 +16014,7 @@ function chRenderDetail(){
   result='<div class="ch-result"><b>'+chL("Chapter complete — ","अध्याय पूरा — ")+sc.right+"/"+c.qs.length+chL(" sahi"," सही")+"</b>"
    +'<p class="notice" style="margin-top:6px">'+(sc.right===c.qs.length?chL("Poora sahi! Ab dost ko challenge bhejo — wo kitne sahi karega?","पूरे सही! अब दोस्त को challenge भेजो — वो कितने सही करेगा?"):chL("Galti wale sawal ka explanation ek baar phir padh lo, phir dost ko challenge bhejo.","गलती वाले सवाल का explanation एक बार फिर पढ़ लो, फिर दोस्त को challenge भेजो।"))+"</p>"
    +'<div class="sharebar" style="justify-content:center"><button class="btn btn-wa" onclick="chShare(\'whatsapp\')">'+chL("Dost ko challenge bhejo","दोस्त को challenge भेजो")+'</button>'
-   +'<button class="btn btn-soft" onclick="chShare(\'copy\')">'+chL("Result copy karo","Result copy करो")+"</button>"
+   +'<button class="btn btn-soft" onclick="chShare(\'copy\')">'+chL("Result copy karo","Result copy करो")+"</button>"+'<button class="btn btn-soft" onclick="chShare(\'image\')">'+chL("Result ki photo bhejo","Result की photo भेजो")+"</button>"
    +(next?'<button class="btn btn-primary" onclick="chOpenChapter(\''+next.id+'\')">'+chL("Agla chapter →","अगला अध्याय →")+"</button>":"")
    +"</div></div>";
  }
@@ -16049,6 +16062,191 @@ if(typeof setLang==="function"&&!setLang._chWrapped){
  var _chPrevSetLang=setLang;
  setLang=function(l){_chPrevSetLang(l);chRefresh()};
  setLang._chWrapped=true;
+}
+</script>
+
+<script>
+/* ===== Batch: chapter sawal gehre (har chapter 3 -> 5) + share photo card =====
+   Sawaal apne shabdon me, jawab jaanch kar likhe hain. */
+(function(){
+ var EXTRA={
+ "neet-cell":[
+  {q:"The main function of the Golgi body is:",o:["Making ATP","Packaging and modifying proteins","Storing DNA","Photosynthesis"],a:1,e:"Golgi body packs proteins and lipids into vesicles and sends them where needed.",h:"गॉल्जी काय प्रोटीन को पैक करके ज़रूरत की जगह भेजता है।"},
+  {q:"The cell membrane is best described as:",o:["Completely rigid","Selectively permeable","Fully impermeable","Dead and inactive"],a:1,e:"It lets some substances pass and stops others — selectively permeable.",h:"यह कुछ पदार्थों को जाने देती है, कुछ को रोकती है — चयनात्मक पारगम्य।"}],
+ "neet-genetics":[
+  {q:"In a cross TT x tt (T = tall, dominant), all offspring will be:",o:["tt and short","Tt and tall","TT and tall","Half tall, half short"],a:1,e:"Every offspring gets T from one parent and t from the other, so all are Tt and tall.",h:"हर संतान को एक तरफ़ से T और दूसरी से t मिलेगा, इसलिए सब Tt और लंबे होंगे।"},
+  {q:"Which base is present in RNA in place of thymine?",o:["Adenine","Guanine","Uracil","Cytosine"],a:2,e:"RNA uses uracil instead of thymine.",h:"RNA में थाइमिन की जगह यूरेसिल होता है।"}],
+ "neet-human":[
+  {q:"Normal resting heart rate of an adult is about:",o:["40 beats per minute","72 beats per minute","120 beats per minute","180 beats per minute"],a:1,e:"A healthy adult heart beats about 72 times per minute at rest.",h:"स्वस्थ वयस्क का हृदय आराम में लगभग 72 बार प्रति मिनट धड़कता है।"},
+  {q:"Bile juice is produced by the:",o:["Pancreas","Liver","Kidney","Spleen"],a:1,e:"The liver makes bile; the gall bladder only stores it.",h:"पित्त रस यकृत (liver) बनाता है; पित्ताशय केवल जमा करता है।"}],
+ "neet-motion":[
+  {q:"A body starts from rest with acceleration 4 m/s². Distance covered in 3 seconds is:",o:["6 m","12 m","18 m","36 m"],a:2,e:"s = ut + (1/2)at² = 0 + (1/2) x 4 x 9 = 18 m.",h:"s = ut + (1/2)at² = 0 + (1/2) × 4 × 9 = 18 m।"},
+  {q:"Newton's action and reaction forces act on:",o:["The same body","Two different bodies","Only the heavier body","Only the lighter body"],a:1,e:"Action acts on one body and reaction on the other, so they never cancel each other.",h:"क्रिया एक वस्तु पर और प्रतिक्रिया दूसरी पर लगती है, इसलिए वे एक-दूसरे को काटती नहीं।"}],
+ "neet-energy":[
+  {q:"A force of 10 N moves a box 5 m in the direction of the force. Work done is:",o:["2 J","15 J","50 J","100 J"],a:2,e:"W = F x s = 10 x 5 = 50 joule.",h:"W = F × s = 10 × 5 = 50 जूल।"},
+  {q:"If the speed of a body is doubled, its kinetic energy becomes:",o:["Double","Four times","Eight times","The same"],a:1,e:"KE depends on v², so doubling v makes KE 2² = 4 times.",h:"KE, v² पर निर्भर है, इसलिए वेग दोगुना तो KE चार गुना।"}],
+ "neet-bonding":[
+  {q:"How many covalent bonds are there in a methane (CH₄) molecule?",o:["1","2","4","8"],a:2,e:"Carbon shares electrons with four hydrogen atoms — four covalent bonds.",h:"कार्बन चार हाइड्रोजन से इलेक्ट्रॉन साझा करता है — चार सहसंयोजक बंध।"},
+  {q:"Ionic compounds conduct electricity when they are:",o:["Solid only","Molten or dissolved in water","Frozen","Never"],a:1,e:"In molten or dissolved state the ions are free to move and carry charge.",h:"पिघली या घुली अवस्था में आयन स्वतंत्र होकर आवेश ले जाते हैं।"}],
+ "jee-kinematics":[
+  {q:"A projectile is thrown at 20 m/s at 30° (g = 10 m/s²). Its time of flight is:",o:["1 s","2 s","4 s","0.5 s"],a:1,e:"T = 2u sinθ/g = 2 x 20 x 0.5 / 10 = 2 seconds.",h:"T = 2u sinθ/g = 2 × 20 × 0.5 / 10 = 2 सेकंड।"},
+  {q:"The slope of a velocity–time graph gives:",o:["Displacement","Acceleration","Force","Mass"],a:1,e:"Slope = change in velocity ÷ time = acceleration.",h:"ढाल = वेग में परिवर्तन ÷ समय = त्वरण।"}],
+ "jee-current":[
+  {q:"An appliance runs at 220 V and draws 2 A current. Its power is:",o:["110 W","220 W","440 W","880 W"],a:2,e:"P = VI = 220 x 2 = 440 watt.",h:"P = VI = 220 × 2 = 440 वाट।"},
+  {q:"Length of a wire is doubled (same material and thickness). Its resistance will:",o:["Become half","Stay the same","Become double","Become four times"],a:2,e:"Resistance is directly proportional to length, so it doubles.",h:"प्रतिरोध लंबाई के समानुपाती है, इसलिए दोगुना हो जाएगा।"}],
+ "jee-thermo":[
+  {q:"For a reaction ΔH is negative and ΔS is positive. The reaction is spontaneous:",o:["Never","At all temperatures","Only at low temperature","Only at high temperature"],a:1,e:"ΔG = ΔH − TΔS; both terms make ΔG negative at every temperature.",h:"ΔG = ΔH − TΔS; दोनों पद हर ताप पर ΔG को ऋणात्मक बनाते हैं।"},
+  {q:"Which of these has the highest entropy?",o:["Ice","Liquid water","Steam","Salt crystal"],a:2,e:"Gas particles are most disordered, so steam has the highest entropy.",h:"गैस के कण सबसे अधिक अव्यवस्थित होते हैं, इसलिए भाप की एंट्रॉपी सबसे अधिक।"}],
+ "jee-organic":[
+  {q:"CH₃COOH belongs to which family?",o:["Alcohol","Aldehyde","Carboxylic acid","Ketone"],a:2,e:"The −COOH group means carboxylic acid; CH₃COOH is acetic acid.",h:"−COOH समूह अर्थात कार्बोक्सिलिक अम्ल; CH₃COOH एसिटिक अम्ल है।"},
+  {q:"Butane is C₄H₁₀. The next member of the alkane series is:",o:["C₅H₁₀","C₅H₁₂","C₆H₁₄","C₄H₈"],a:1,e:"Alkanes follow CₙH₂ₙ₊₂, so for n = 5 it is C₅H₁₂ (pentane).",h:"ऐल्केन CₙH₂ₙ₊₂ का पालन करते हैं, n = 5 पर C₅H₁₂ (पेंटेन)।"}],
+ "jee-calculus":[
+  {q:"Derivative of 5x² + 3 with respect to x is:",o:["5x","10x","10x + 3","5x²"],a:1,e:"Derivative of 5x² is 10x and of the constant 3 is zero.",h:"5x² का अवकलज 10x है और अचर 3 का शून्य।"},
+  {q:"Derivative of cos x is:",o:["sin x","−sin x","cos x","−cos x"],a:1,e:"d/dx (cos x) = −sin x.",h:"d/dx (cos x) = −sin x।"}],
+ "jee-probability":[
+  {q:"One card is drawn from a pack of 52. Probability that it is a king is:",o:["1/52","1/13","1/4","4/13"],a:1,e:"There are 4 kings in 52 cards: 4/52 = 1/13.",h:"52 पत्तों में 4 बादशाह हैं: 4/52 = 1/13।"},
+  {q:"If P(A) = 0.3, then probability that A does not happen is:",o:["0.3","0.7","1.3","0"],a:1,e:"P(not A) = 1 − 0.3 = 0.7.",h:"P(A नहीं) = 1 − 0.3 = 0.7।"}],
+ "cuet-reasoning":[
+  {q:"Series: 2, 5, 10, 17, 26, ?  Next number is:",o:["35","36","37","38"],a:2,e:"Differences are +3, +5, +7, +9, so next is +11: 26 + 11 = 37.",h:"अंतर +3, +5, +7, +9 हैं, अगला +11: 26 + 11 = 37।"},
+  {q:"If CAT is coded as 3120 (letter positions C=3, A=1, T=20), DOG will be coded as:",o:["4157","4715","4156","4517"],a:0,e:"D=4, O=15, G=7, written together: 4157.",h:"D=4, O=15, G=7, साथ लिखने पर 4157।"}],
+ "cuet-quant":[
+  {q:"Simple interest on ₹1,000 at 10% per year for 2 years is:",o:["₹100","₹200","₹210","₹20"],a:1,e:"SI = P x R x T / 100 = 1000 x 10 x 2 / 100 = ₹200.",h:"SI = P × R × T / 100 = 1000 × 10 × 2 / 100 = ₹200।"},
+  {q:"A bus covers 60 km in 1.5 hours. Its speed is:",o:["30 km/h","40 km/h","45 km/h","90 km/h"],a:1,e:"Speed = 60 / 1.5 = 40 km/h.",h:"चाल = 60 / 1.5 = 40 km/h।"}],
+ "cuet-english":[
+  {q:"Choose the antonym of BRAVE:",o:["Bold","Fearless","Cowardly","Strong"],a:2,e:"Cowardly is the opposite of brave.",h:"Cowardly (कायर) brave का विलोम है।"},
+  {q:"Neither Ram nor Shyam ___ present today.",o:["were","was","are","have"],a:1,e:"With neither–nor, the verb agrees with the nearer subject (Shyam, singular): was.",h:"Neither–nor में क्रिया पास वाले कर्ता (Shyam, एकवचन) के अनुसार आती है: was।"}],
+ "cuet-history":[
+  {q:"The Indian National Congress was founded in:",o:["1857","1885","1905","1920"],a:1,e:"The Congress was founded in 1885; its first session was held in Bombay.",h:"कांग्रेस की स्थापना 1885 में हुई; पहला अधिवेशन बंबई में हुआ था।"},
+  {q:"The first Governor-General of independent India was:",o:["C. Rajagopalachari","Lord Mountbatten","Jawaharlal Nehru","Sardar Patel"],a:1,e:"Lord Mountbatten was the first Governor-General after independence; C. Rajagopalachari was the first Indian to hold the post.",h:"स्वतंत्रता के बाद पहले गवर्नर-जनरल लॉर्ड माउंटबेटन थे; सी. राजगोपालाचारी इस पद पर पहले भारतीय थे।"}],
+ "cuet-polity":[
+  {q:"The normal term of the Lok Sabha is:",o:["4 years","5 years","6 years","2 years"],a:1,e:"Lok Sabha is elected for five years, unless dissolved earlier.",h:"लोकसभा पाँच वर्ष के लिए चुनी जाती है, जब तक पहले भंग न हो।"},
+  {q:"Right to Education for children aged 6–14 is given in:",o:["Article 19","Article 21A","Article 32","Article 370"],a:1,e:"Article 21A makes free and compulsory education a fundamental right for ages 6–14.",h:"अनुच्छेद 21A, 6–14 वर्ष के बच्चों के लिए मुफ़्त व अनिवार्य शिक्षा को मौलिक अधिकार बनाता है।"}],
+ "cuet-accounts":[
+  {q:"For a personal account, the golden rule is:",o:["Debit the receiver, credit the giver","Debit what comes in, credit what goes out","Debit expenses, credit incomes","Debit incomes, credit expenses"],a:0,e:"Personal accounts: debit the receiver, credit the giver.",h:"व्यक्तिगत खाते: पाने वाले को डेबिट, देने वाले को क्रेडिट करो।"},
+  {q:"In the books of the business, capital is treated as a:",o:["Asset","Liability","Income","Expense"],a:1,e:"By the business entity concept, capital is what the business owes to the owner — a liability.",h:"व्यवसाय इकाई अवधारणा से पूँजी मालिक के प्रति व्यवसाय का दायित्व है।"}]
+ };
+ if(typeof CHAPTERS!=="undefined"){
+  CHAPTERS.forEach(function(c){
+   var extra=EXTRA[c.id];
+   if(extra&&c.qs.length<5)c.qs=c.qs.concat(extra);
+  });
+  if(typeof chRender==="function"&&!(typeof CH!=="undefined"&&CH.open))chRender();
+ }
+})();
+
+/* ---- share photo card (canvas PNG): result / roz ka card status par lagane ke liye ---- */
+function cardWrap(ctx,text,x,y,maxW,lineH,maxLines){
+ var words=String(text||"").split(/\s+/),line="",lines=0;
+ for(var i=0;i<words.length;i++){
+  var test=line?line+" "+words[i]:words[i];
+  if(ctx.measureText(test).width>maxW&&line){
+   ctx.fillText(line,x,y);y+=lineH;lines++;line=words[i];
+   if(maxLines&&lines>=maxLines)return y;
+  }else line=test;
+ }
+ if(line)ctx.fillText(line,x,y);
+ return y+lineH;
+}
+function resultCardData(kind){
+ var hi=(typeof state!=="undefined"&&state.lang==="hi");
+ if(kind==="daily"){
+  if(typeof daily==="undefined"||!daily||typeof daily.score!=="number"||!(typeof state!=="undefined"&&state.dailyDone))return null;
+  return {title:hi?"Daily Free Quiz — आज का result":"Daily Free Quiz — aaj ka result",
+   big:daily.score+" / 10",
+   lines:[hi?"सही जवाब • streak Day "+state.streak:"sahi jawab • streak Day "+state.streak,
+          hi?"तुम कितने सही करोगे? रोज़ का free quiz try करो।":"Tum kitne sahi karoge? Roz ka free quiz try karo."],
+   file:"exampilot-daily-result.png",
+   text:"Maine ExamPilot AI ke Daily Free Quiz me "+daily.score+"/10 score kiya! Tum bhi try karo, free hai: "+SHARE_URL};
+ }
+ if(kind==="chapter"){
+  if(typeof CH==="undefined"||!CH.open||typeof chById!=="function")return null;
+  var c=chById(CH.open),sc=chScore(c);
+  return {title:chExamName(c.ex)+" • "+(hi?c.th:c.t),
+   big:sc.right+" / "+c.qs.length,
+   lines:[hi?"सही जवाब — chapter complete":"sahi jawab — chapter complete",
+          hi?"Notes + practice bilkul FREE है। तुम कितने सही करोगे?":"Notes + practice bilkul FREE hai. Tum kitne sahi karoge?"],
+   file:"exampilot-chapter-result.png",
+   text:(typeof chShareText==="function"?chShareText():SHARE_URL)};
+ }
+ if(kind==="card"){
+  var cur=(typeof dcCur!=="undefined"&&dcCur)?dcCur:(typeof dcPick==="function"?dcPick():null);
+  if(!cur)return null;
+  return {title:hi?"रोज़ का revision card":"Roz ka revision card",
+   big:cur.word.w,
+   lines:[cur.word.en+" — "+cur.word.hi,
+          "Formula: "+cur.formula[1],
+          "GK: "+cur.gk[1]],
+   file:"exampilot-daily-card.png",
+   text:(typeof dailyCardText==="function"?dailyCardText():SHARE_URL)};
+ }
+ return null;
+}
+function drawResultCard(d){
+ var cv=document.createElement("canvas");cv.width=1080;cv.height=1080;
+ var ctx=cv.getContext("2d");
+ var g=ctx.createLinearGradient(0,0,1080,1080);
+ g.addColorStop(0,"#0b2f7a");g.addColorStop(0.55,"#1450d6");g.addColorStop(1,"#2f7bff");
+ ctx.fillStyle=g;ctx.fillRect(0,0,1080,1080);
+ ctx.fillStyle="rgba(255,176,32,0.9)";ctx.fillRect(0,0,1080,14);
+ ctx.textAlign="center";ctx.fillStyle="#ffffff";
+ ctx.font="800 54px system-ui, sans-serif";
+ ctx.fillText("ExamPilot AI",540,130);
+ ctx.font="600 34px system-ui, sans-serif";ctx.fillStyle="#cfe4ff";
+ ctx.fillText("Roz thodi practice — bas yahi kaam aayegi.",540,185);
+ ctx.fillStyle="#ffffff";ctx.font="700 44px system-ui, sans-serif";
+ var y=cardWrap(ctx,d.title,540,320,920,56,3);
+ ctx.font="800 170px system-ui, sans-serif";ctx.fillStyle="#ffd166";
+ ctx.fillText(d.big,540,Math.max(y+150,560));
+ ctx.fillStyle="#ffffff";ctx.font="600 40px system-ui, sans-serif";
+ var ly=Math.max(y+150,560)+90;
+ d.lines.forEach(function(ln){ly=cardWrap(ctx,ln,540,ly,920,54,3)+14});
+ ctx.font="700 34px system-ui, sans-serif";ctx.fillStyle="#cfe4ff";
+ ctx.fillText((typeof favToday==="function"?favToday()+" • ":"")+"Sab kuch FREE hai — launch offer",540,950);
+ ctx.font="600 32px system-ui, sans-serif";
+ ctx.fillText("shanyamkumar9430.github.io/exampilot-ai-web",540,1005);
+ return cv;
+}
+function shareResultImage(kind){
+ var d=resultCardData(kind);
+ if(!d){if(typeof toast==="function")toast("Pehle quiz ya chapter complete karo, phir result ki photo bhej sakte ho");return}
+ var cv;
+ try{cv=drawResultCard(d)}catch(e){if(typeof copyText==="function")copyText(d.text,"Result copy ho gaya — dost ko bhej do");return}
+ cv.toBlob(function(blob){
+  if(!blob){if(typeof copyText==="function")copyText(d.text,"Result copy ho gaya — dost ko bhej do");return}
+  var file=null;
+  try{file=new File([blob],d.file,{type:"image/png"})}catch(e){}
+  if(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+   navigator.share({title:"ExamPilot AI",text:d.text,files:[file]}).catch(function(){});
+   return;
+  }
+  var u=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=u;a.download=d.file;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(u)},800);
+  if(typeof toast==="function")toast("Photo download ho gayi — WhatsApp status ya dost ko bhej do");
+ },"image/png");
+}
+/* chapter result se photo share */
+if(typeof chShare==="function"&&!chShare._imgWrapped){
+ var _chSharePrev=chShare;
+ chShare=function(channel){
+  if(channel==="image"){shareResultImage("chapter");return}
+  _chSharePrev(channel);
+ };
+ chShare._imgWrapped=true;
+}
+/* home strip: aaj ka challenge */
+function shareHomeChallenge(){
+ var hi=(typeof state!=="undefined"&&state.lang==="hi");
+ var msg;
+ if(typeof state!=="undefined"&&state.dailyDone&&typeof daily!=="undefined"&&daily&&typeof daily.score==="number"){
+  msg=hi?("मैंने आज ExamPilot AI के Daily Free Quiz में "+daily.score+"/10 score किया! तुम कितने सही करोगे? रोज़ का free quiz, vocab और mock — सब FREE है: "+SHARE_URL)
+        :("Maine aaj ExamPilot AI ke Daily Free Quiz me "+daily.score+"/10 score kiya! Tum kitne sahi karoge? Roz ka free quiz, vocab aur mock — sab FREE hai: "+SHARE_URL);
+ }else{
+  msg=hi?("आज का challenge: ExamPilot AI का Daily Free Quiz (10 सवाल) करके अपना score भेजो — देखते हैं कौन ज़्यादा सही करता है! Hindi + English में, बिल्कुल FREE: "+SHARE_URL)
+        :("Aaj ka challenge: ExamPilot AI ka Daily Free Quiz (10 sawal) karke apna score bhejo — dekhen kaun zyada sahi karta hai! Hindi + English me, bilkul FREE: "+SHARE_URL);
+ }
+ window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
+ if(typeof toast==="function")toast(hi?"WhatsApp खुल रहा है — दोस्त को challenge भेज दो!":"WhatsApp khul raha hai — dost ko challenge bhej do!");
 }
 </script>
 
