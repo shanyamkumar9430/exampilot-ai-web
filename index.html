@@ -2092,68 +2092,136 @@ html[data-theme="dark"] .gate-free strong{color:#5ee0ae}
 #authOverlay .guest-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:15px;font-size:15.5px}
 @media(max-width:520px){#authOverlay.gate .gate-hero{padding:24px 18px 4px}#authOverlay.gate .gate-goals{padding:16px 18px 2px}#authOverlay.gate .prem-mhead{padding:20px 18px 0}#authOverlay.gate .prem-mbody{padding:14px 18px 8px}.gate-word{font-size:17px}}
 </style>
+
+<style>
+/* ===== Home saaf redesign: maksad + bada Start, phir chhote hisse ===== */
+#homedash{max-width:760px;margin:18px auto 0}
+.home-top{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 20px 20px}
+#homedash .home-greet{padding:0;align-items:flex-start;background:none}
+#homedash .home-greet h2{font-size:19px}
+#homedash .home-greet p{font-size:13.5px;margin-top:3px}
+#homedash .home-avatar{width:44px;height:44px;font-size:19px}
+.home-purpose{font-size:clamp(27px,6.4vw,38px);line-height:1.18;font-weight:800;letter-spacing:-.02em;margin:18px 0 0;color:var(--ink);max-width:560px}
+.home-purpose-sub{color:var(--muted);font-size:15px;line-height:1.6;margin:10px 0 0;max-width:560px;font-weight:600}
+#homedash .home-motiv{margin-top:12px}
+#homedash .home-start{width:100%;margin-top:18px;padding:17px 18px;font-size:17px;border-radius:12px;text-align:center}
+.home-free-line{text-align:center;color:var(--muted);font-size:13px;font-weight:700;margin:10px 0 0}
+#homedash .home-stats{margin-top:12px}
+#homedash .home-continue2{max-width:none;margin-top:12px;border-radius:14px}
+#homedash .path-wrap{margin-top:30px}
+#homedash .path-head{max-width:none}
+#homedash .path-head h3{font-size:20px}
+#homedash .path-bar{max-width:none;margin:12px 0 0}
+#homedash #homePath{max-width:none;margin:12px 0 0;display:grid;gap:8px}
+#homedash .path-step{padding:0;gap:10px;align-items:center}
+#homedash .path-step::before{display:none}
+#homedash .path-node{width:42px}
+#homedash .path-ic{width:42px;height:42px;font-size:17px;border-width:2px;box-shadow:none}
+#homedash .path-step.done .path-ic{font-size:18px;box-shadow:none}
+#homedash .path-step.current .path-ic{background:var(--grad2);color:var(--on-peach);border-color:#f59e0b;box-shadow:none;animation:none}
+#homedash .path-step.locked .path-ic{opacity:.55;filter:grayscale(.3)}
+#homedash .path-lock{display:none}
+#homedash .path-card{padding:12px 14px;border-radius:14px}
+#homedash .path-step.current .path-card{border-color:#f59e0b;background:var(--surface);box-shadow:none}
+#homedash .path-txt b{font-size:15.5px}
+#homedash .path-txt small{font-size:13px}
+#homedash .path-step.current .path-chip{background:#f59e0b;color:#1c1206;padding:9px 14px;font-size:13px}
+#homedash .path-done,#homedash .home-weak{max-width:none}
+.home-block{margin-top:30px}
+.home-block-head h3{font-size:20px}
+.home-block-head p{color:var(--muted);font-weight:600;font-size:13.5px;margin:4px 0 12px;line-height:1.5}
+#homedash .home-tracks{grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:640px){#homedash .home-tracks{grid-template-columns:repeat(3,1fr)}}
+#homedash .home-track{min-height:62px;padding:12px 14px;border-radius:14px}
+#homedash .home-track b{font-size:15px}
+#homedash .home-track small{font-size:12px;margin-top:2px}
+#homedash .ch-home{margin-top:12px}
+#homedash .ch-home b{flex:1 1 100%}
+#homedash .ch-home button{border-radius:12px}
+#homedash .home-challenge{margin:30px 0 0;padding:18px;border-radius:16px}
+#homedash .freebanner{margin-top:16px}
+#homedash .home-more{margin-top:16px;border-radius:16px}
+@media(max-width:420px){
+ .home-top{padding:18px 16px 16px}
+ .home-purpose{font-size:26px}
+ #homedash .path-node{width:38px}
+ #homedash .path-ic{width:38px;height:38px;font-size:15px}
+ #homedash .path-card{padding:11px 12px}
+ #homedash .home-start{font-size:16px;padding:16px 12px}
+}
+</style>
 </head>
 <body>
 <script>document.documentElement.classList.add("js-tabs","auth-gate")</script>
 <div class="appbar"><div class="appbar-in"><button class="brand" onclick="showTab('home')" aria-label="ExamPilot AI — Home">ExamPilot <span>AI</span></button><div class="langbar" role="group" aria-label="Choose language / भाषा चुनो"><span class="langseg"><button class="langbtn on" id="langEn" onclick="setLang('en')" aria-label="English language" aria-pressed="true"><span class="lang-short">EN</span><span class="lang-full">English</span></button><button class="langbtn" id="langHi" onclick="setLang('hi')" aria-label="Hindi language" aria-pressed="false">हिंदी</button></span><button class="langbtn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle dark mode" data-en-aria="Toggle dark mode" data-hi-aria="डार्क मोड चालू या बंद करो">🌙</button><button class="langbtn" id="liteHeroBtn" onclick="toggleLite()" aria-label="Toggle Lite mode — for slow phones" data-en-aria="Toggle Lite mode — for slow phones" data-hi-aria="लाइट मोड चालू या बंद करो — धीमे फ़ोन के लिए">Lite</button><span class="authbar"><button class="authbtn" id="authBtn" onclick="openAuth('login')">Login</button><button class="authbtn ghost hidden" id="logoutBtn" onclick="logoutUser()">Logout</button></span></div></div></div>
 <div class="wrap" role="main">
 <section id="homedash" aria-label="Home">
+<div class="home-top">
 <div class="home-greet">
-<div><h2 id="homeGreet">Hello, <span>Friend</span></h2><p id="homeSub">Aaj ki padhai shuru karein?</p><p class="home-motiv" id="homeMotiv">Aaj bas 10 sawal kar lo, shuruaat wahi se hoti hai.</p><button class="home-countdown hidden" id="homeCountdown" onclick="go('countdown')" aria-label="View exam countdown"></button></div>
+<div><h2 id="homeGreet">Hello, <span>Friend</span></h2><p id="homeSub">Shall we start today&#x27;s study?</p></div>
 <div class="home-avatar" id="homeAvatar" aria-hidden="true">🎓</div>
 </div>
-<div class="freebanner" style="margin:12px 0" data-en-html="<strong>Everything is FREE right now — launch offer.</strong> Open any feature you need, there is no lock and no money is needed. Premium will come later, and I will tell you clearly before that." data-hi-html="<strong>अभी सब कुछ मुफ़्त है — लॉन्च ऑफ़र।</strong> जो feature चाहिए खोलो, कोई lock नहीं है और पैसा भी नहीं लगेगा। प्रीमियम बाद में आएगा, पहले साफ़ बता दूँगा।"><strong>Everything is FREE right now — launch offer.</strong> Open any feature you need, there is no lock and no money is needed. Premium will come later, and I will tell you clearly before that.</div>
-<div class="home-stats" aria-label="Today’s progress">
-<button class="home-stat" onclick="go('daily')" aria-label="Daily goal — open Daily Quiz"><span class="goal-ring" aria-hidden="true"><svg viewBox="0 0 46 46"><circle class="gr-bg" cx="23" cy="23" r="19"></circle><circle class="gr-fg" id="homeGoalRing" cx="23" cy="23" r="19"></circle></svg><span id="homeGoalRingTxt">0</span></span><span class="hs-txt"><b id="homeGoal">0 / 10</b><small id="homeGoalSub">Today’s goal</small><span class="home-goalbar"><i id="homeGoalBar"></i></span></span></button>
-<button class="home-stat" onclick="go('daily')" aria-label="Streak — open Daily Quiz"><span class="he">🔥</span><span class="hs-txt"><b id="homeStreak">Day 1</b><small id="homeStreakSub">Streak</small></span></button>
-<button class="home-stat" onclick="go('rewards')" aria-label="Study Coins — open Rewards"><span class="he">🪙</span><span class="hs-txt"><b id="homeCoins">0</b><small>Coins</small></span></button>
+<p class="home-purpose" data-en="A little study every day. That is what works." data-hi="रोज़ थोड़ी पढ़ाई। यही काम आती है।">A little study every day. That is what works.</p>
+<p class="home-purpose-sub" data-en="Your daily quiz, words, practice, mock test and revision — all in one place." data-hi="रोज़ का क्विज़, शब्द, प्रैक्टिस, मॉक टेस्ट और रिवीज़न — सब एक ही जगह।">Your daily quiz, words, practice, mock test and revision — all in one place.</p>
+<p class="home-motiv" id="homeMotiv">Just do 10 questions today; that is where the start happens.</p>
+<button class="home-countdown hidden" id="homeCountdown" onclick="go('countdown')" aria-label="View exam countdown" data-en-aria="View exam countdown" data-hi-aria="परीक्षा में कितने दिन बचे हैं, देखो"></button>
+<button type="button" class="home-start" id="homeStartBtn" onclick="go('daily')">Start today&#x27;s work: Daily Quiz →</button>
+<p class="home-free-line" data-en="Everything is free right now — no lock, no payment." data-hi="अभी सब कुछ मुफ़्त है — कोई लॉक नहीं, कोई पैसा नहीं।">Everything is free right now — no lock, no payment.</p>
 </div>
-<button type="button" class="home-continue2 hidden" id="homeContinue" aria-label="Jahan chhoda tha, wahi se shuru karo">
+<div class="home-stats" aria-label="Today&#x27;s progress">
+<button class="home-stat" onclick="go('daily')" aria-label="Daily goal — open Daily Quiz" data-en-aria="Daily goal — open Daily Quiz" data-hi-aria="आज का लक्ष्य — रोज़ का क्विज़ खोलो"><span class="goal-ring" aria-hidden="true"><svg viewBox="0 0 46 46"><circle class="gr-bg" cx="23" cy="23" r="19"></circle><circle class="gr-fg" id="homeGoalRing" cx="23" cy="23" r="19"></circle></svg><span id="homeGoalRingTxt">0</span></span><span class="hs-txt"><b id="homeGoal">0 / 10</b><small id="homeGoalSub">Today&#x27;s goal</small><span class="home-goalbar"><i id="homeGoalBar"></i></span></span></button>
+<button class="home-stat" onclick="go('daily')" aria-label="Streak — open Daily Quiz" data-en-aria="Streak — open Daily Quiz" data-hi-aria="स्ट्रीक — रोज़ का क्विज़ खोलो"><span class="he" aria-hidden="true">🔥</span><span class="hs-txt"><b id="homeStreak">Day 1</b><small id="homeStreakSub">Streak</small></span></button>
+<button class="home-stat" onclick="go('rewards')" aria-label="Study Coins — open Rewards" data-en-aria="Study Coins — open Rewards" data-hi-aria="सिक्के — इनाम वाला हिस्सा खोलो"><span class="he" aria-hidden="true">🪙</span><span class="hs-txt"><b id="homeCoins">0</b><small data-en="Coins" data-hi="सिक्के">Coins</small></span></button>
+</div>
+<button type="button" class="home-continue2 hidden" id="homeContinue" aria-label="Continue where you left off" data-en-aria="Continue where you left off" data-hi-aria="जहाँ छोड़ा था, वहीं से जारी रखो">
 <span class="ci" id="homeContinueIcon" aria-hidden="true">▶️</span>
-<span class="ct"><b id="homeContinueTitle">Jahan chhoda tha, wahi se shuru karo</b><small id="homeRecent"></small></span>
+<span class="ct"><b id="homeContinueTitle">Continue where you left off</b><small id="homeRecent"></small></span>
 <span class="cgo" data-en="Continue →" data-hi="जारी रखो →">Continue →</span>
 </button>
-<div class="path-wrap" aria-label="Today's Path — 6 steps for today">
+<div class="path-wrap" aria-label="Today&#x27;s work — 6 steps">
 <div class="path-head">
-<div><h3 data-en="Today's Path" data-hi="आज का रास्ता">Aaj ka rasta</h3><p data-en="Just tap the next step, do not overthink. What is done will turn green, and the next step will show clearly." data-hi="बस अगला चरण दबाओ, सोचना मत। जो हो गया वो हरा हो जाएगा, अगला वाला साफ़ दिखेगा।">Bas agla step dabao, sochna mat. Jo ho gaya wo hara ho jayega, agla wala saaf dikhega.</p></div>
+<div><h3 data-en="Today&#x27;s work" data-hi="आज का काम">Today&#x27;s work</h3><p data-en="Six small steps. Do them in order, or open any step you like." data-hi="छह छोटे चरण। क्रम से करो, या जो चाहो वो खोलो।">Six small steps. Do them in order, or open any step you like.</p></div>
 <span class="path-pill" id="homePathPill">0 / 6 done</span>
 </div>
 <div class="path-bar" aria-hidden="true"><i id="homePathBar"></i></div>
 <div id="homePath">
-<button type="button" class="path-step current" onclick="go('daily')" aria-current="step" aria-label="Step 1: Daily Quiz. Next step, start now"><span class="path-node"><span class="path-num" aria-hidden="true">1</span></span><span class="path-card"><span class="path-txt"><b>Daily Quiz</b><small>10 questions • streak + 50 coins</small></span><span class="path-chip">▶ Start</span></span></button>
-<button type="button" class="path-step locked" onclick="go('vocab')" aria-label="Step 2: Vocab 100. A later step, you can still open it"><span class="path-node"><span class="path-num" aria-hidden="true">2</span><span class="path-lock" aria-hidden="true"></span></span><span class="path-card"><span class="path-txt"><b>Vocab 100</b><small>Today’s 100 words — step complete at 25 Learned</small></span><span class="path-chip">Later</span></span></button>
-<button type="button" class="path-step locked" onclick="go('practice')" aria-label="Step 3: Practice. A later step, you can still open it"><span class="path-node"><span class="path-num" aria-hidden="true">3</span><span class="path-lock" aria-hidden="true"></span></span><span class="path-card"><span class="path-txt"><b>Practice — SSC</b><small>SSC CGL / CHSL / GD • 0 / 10 questions</small></span><span class="path-chip">Later</span></span></button>
-<button type="button" class="path-step locked" onclick="go('mock')" aria-label="Step 4: Mock Test. A later step, you can still open it"><span class="path-node"><span class="path-num" aria-hidden="true">4</span><span class="path-lock" aria-hidden="true"></span></span><span class="path-card"><span class="path-txt"><b>Mock Test</b><small>Timer + negative marking, like the real exam</small></span><span class="path-chip">Later</span></span></button>
-<button type="button" class="path-step locked" onclick="go('noteslib')" aria-label="Step 5: Revision Notes. A later step, you can still open it"><span class="path-node"><span class="path-num" aria-hidden="true">5</span><span class="path-lock" aria-hidden="true"></span></span><span class="path-card"><span class="path-txt"><b>Revision Notes</b><small>Revise with short notes — free</small></span><span class="path-chip">Later</span></span></button>
-<button type="button" class="path-step locked" onclick="go('learn')" aria-label="Step 6: Learn Lesson. A later step, you can still open it"><span class="path-node"><span class="path-num" aria-hidden="true">6</span><span class="path-lock" aria-hidden="true"></span></span><span class="path-card"><span class="path-txt"><b>Learn Lesson</b><small>1 short lesson • 3-question check</small></span><span class="path-chip">Later</span></span></button>
+<button type="button" class="path-step current" onclick="go('daily')" aria-current="step" aria-label="Step 1: Daily Quiz. Next step, start now"><span class="path-node"><span class="path-ic" aria-hidden="true">1</span></span><span class="path-card"><span class="path-txt"><b>Daily Quiz</b><small>10 questions • streak + 50 coins</small></span><span class="path-chip">▶ Start</span></span></button>
+<button type="button" class="path-step locked" onclick="go('vocab')" aria-label="Step 2: Vocab 100. A later step, you can still open it"><span class="path-node"><span class="path-ic" aria-hidden="true">2</span></span><span class="path-card"><span class="path-txt"><b>Vocab 100</b><small>Today&#x27;s 100 words — step complete at 25 learned</small></span><span class="path-chip">Later</span></span></button>
+<button type="button" class="path-step locked" onclick="go('practice')" aria-label="Step 3: Practice. A later step, you can still open it"><span class="path-node"><span class="path-ic" aria-hidden="true">3</span></span><span class="path-card"><span class="path-txt"><b>Practice — SSC</b><small>SSC CGL / CHSL / GD • 0 / 10 questions</small></span><span class="path-chip">Later</span></span></button>
+<button type="button" class="path-step locked" onclick="go('mock')" aria-label="Step 4: Mock Test. A later step, you can still open it"><span class="path-node"><span class="path-ic" aria-hidden="true">4</span></span><span class="path-card"><span class="path-txt"><b>Mock Test</b><small>Timer and negative marking, like the real exam</small></span><span class="path-chip">Later</span></span></button>
+<button type="button" class="path-step locked" onclick="go('noteslib')" aria-label="Step 5: Revision Notes. A later step, you can still open it"><span class="path-node"><span class="path-ic" aria-hidden="true">5</span></span><span class="path-card"><span class="path-txt"><b>Revision Notes</b><small>Revise with short notes — 5 minutes</small></span><span class="path-chip">Later</span></span></button>
+<button type="button" class="path-step locked" onclick="go('learn')" aria-label="Step 6: Learn a Lesson. A later step, you can still open it"><span class="path-node"><span class="path-ic" aria-hidden="true">6</span></span><span class="path-card"><span class="path-txt"><b>Learn a Lesson</b><small>1 short lesson • 3-question check</small></span><span class="path-chip">Later</span></span></button>
 </div>
-<div class="path-done hidden" id="homePathDone" data-en-html="<strong>Today’s path complete!</strong> All 6 steps done — streak secured, preparation on track. A new path comes tomorrow; revise calmly today." data-hi-html="<strong>आज का रास्ता पूरा!</strong> 6 के 6 चरण हो गए — स्ट्रीक पक्की, तैयारी पक्की। कल नया रास्ता मिलेगा, आज आराम से रिवीज़न कर लो।"><strong>Today’s path complete!</strong> All 6 steps done — streak secured, preparation on track. A new path comes tomorrow; revise calmly today.</div>
+<div class="path-done hidden" id="homePathDone" data-en-html="<strong>Today&#x27;s work is complete!</strong> All 6 steps done — streak secured, preparation on track. A new path comes tomorrow; revise calmly today." data-hi-html="<strong>आज का काम पूरा!</strong> 6 के 6 चरण हो गए — स्ट्रीक पक्की, तैयारी पक्की। कल नया रास्ता मिलेगा, आज आराम से रिवीज़न कर लो।"><strong>Today&#x27;s work is complete!</strong> All 6 steps done — streak secured, preparation on track. A new path comes tomorrow; revise calmly today.</div>
 <button type="button" class="home-weak hidden" id="homeWeak" aria-label="Start one-tap practice of your weak-topic mistakes"></button>
 </div>
-<div class="home-challenge" aria-label="Dost ko challenge bhejo">
-<h3 data-en="Send today&#x27;s challenge to a friend" data-hi="आज का चैलेंज दोस्त को भेजो">Aaj ka challenge dost ko bhejo</h3>
-<p data-en="Studying together builds a strong habit. Send today&#x27;s quiz or the daily revision card to a friend — see who gets more answers right." data-hi="साथ पढ़ने से आदत पक्की होती है। आज का क्विज़ या रोज़ का रिवीज़न कार्ड दोस्त को भेजो — देखो कौन ज़्यादा सही करता है।">Saath padhne se aadat pakki hoti hai. Aaj ka quiz ya roz ka revision card dost ko bhejo — dekho kaun zyada sahi karta hai.</p>
-<div class="sharebar"><button class="btn btn-wa" onclick="shareHomeChallenge()" data-en="Send the challenge on WhatsApp" data-hi="व्हाट्सएप पर चैलेंज भेजो">WhatsApp par challenge bhejo</button><button class="btn btn-soft" onclick="go('dailycard')" data-en="Daily revision card" data-hi="रोज़ का रिवीज़न कार्ड">Roz ka revision card</button><button class="btn btn-soft" onclick="go('challenge21')" data-en="21-Day Challenge" data-hi="21-Day चैलेंज">21-Day Challenge</button></div>
-</div>
-<h3 class="home-sec" data-en="Choose your exam" data-hi="अपनी परीक्षा चुनो">Apni exam chuno</h3>
+<div class="home-block">
+<div class="home-block-head"><h3 data-en="Choose your exam" data-hi="अपनी परीक्षा चुनो">Choose your exam</h3><p data-en="Tap your exam to start practice." data-hi="अपनी परीक्षा दबाओ, प्रैक्टिस शुरू हो जाएगी।">Tap your exam to start practice.</p></div>
 <div class="home-tracks" id="homeTracks"></div>
-<div class="ch-home" aria-label="NEET JEE CUET chapter-wise padhai">
-<b data-en="Chapter-wise study:" data-hi="अध्याय अनुसार पढ़ाई:">Chapter-wise padhai:</b>
-<button onclick="chOpenExam('neet')" aria-label="NEET chapter-wise notes and practice">NEET<small data-en="Medical • 6 chapter" data-hi="मेडिकल • 6 अध्याय">Medical • 6 chapter</small></button>
-<button onclick="chOpenExam('jee')" aria-label="JEE chapter-wise notes and practice">JEE<small data-en="Engineering • 6 chapter" data-hi="इंजीनियरिंग • 6 अध्याय">Engineering • 6 chapter</small></button>
-<button onclick="chOpenExam('cuet')" aria-label="CUET chapter-wise notes and practice">CUET<small data-en="University • 6 chapter" data-hi="विश्वविद्यालय • 6 अध्याय">University • 6 chapter</small></button>
+<div class="ch-home" aria-label="NEET JEE CUET chapter-wise study">
+<b data-en="Chapter-wise study:" data-hi="अध्याय अनुसार पढ़ाई:">Chapter-wise study:</b>
+<button onclick="chOpenExam('neet')" aria-label="NEET chapter-wise notes and practice">NEET<small data-en="Medical • 6 chapters" data-hi="मेडिकल • 6 अध्याय">Medical • 6 chapters</small></button>
+<button onclick="chOpenExam('jee')" aria-label="JEE chapter-wise notes and practice">JEE<small data-en="Engineering • 6 chapters" data-hi="इंजीनियरिंग • 6 अध्याय">Engineering • 6 chapters</small></button>
+<button onclick="chOpenExam('cuet')" aria-label="CUET chapter-wise notes and practice">CUET<small data-en="University • 6 chapters" data-hi="विश्वविद्यालय • 6 अध्याय">University • 6 chapters</small></button>
 </div>
+</div>
+<div class="home-challenge" aria-label="Send today&#x27;s challenge to a friend">
+<h3 data-en="Send today&#x27;s challenge to a friend" data-hi="आज का चैलेंज दोस्त को भेजो">Send today&#x27;s challenge to a friend</h3>
+<p data-en="Studying together builds a strong habit. Send today&#x27;s quiz or the daily revision card to a friend — see who gets more answers right." data-hi="साथ पढ़ने से आदत पक्की होती है। आज का क्विज़ या रोज़ का रिवीज़न कार्ड दोस्त को भेजो — देखो कौन ज़्यादा सही करता है।">Studying together builds a strong habit. Send today&#x27;s quiz or the daily revision card to a friend — see who gets more answers right.</p>
+<div class="sharebar"><button class="btn btn-wa" onclick="shareHomeChallenge()" data-en="Send the challenge on WhatsApp" data-hi="व्हाट्सएप पर चैलेंज भेजो">Send the challenge on WhatsApp</button><button class="btn btn-soft" onclick="go('dailycard')" data-en="Daily revision card" data-hi="रोज़ का रिवीज़न कार्ड">Daily revision card</button><button class="btn btn-soft" onclick="go('challenge21')" data-en="21-Day Challenge" data-hi="21 दिन का चैलेंज">21-Day Challenge</button></div>
+</div>
+<div class="freebanner" data-en-html="<strong>Everything is FREE right now — launch offer.</strong> Open any feature you need, there is no lock and no money is needed. Premium will come later, and I will tell you clearly before that." data-hi-html="<strong>अभी सब कुछ मुफ़्त है — लॉन्च ऑफ़र।</strong> जो चाहिए खोलो, कोई लॉक नहीं है और पैसा भी नहीं लगेगा। प्रीमियम बाद में आएगा, पहले साफ़ बता दूँगा।"><strong>Everything is FREE right now — launch offer.</strong> Open any feature you need, there is no lock and no money is needed. Premium will come later, and I will tell you clearly before that.</div>
 <details class="home-more">
 <summary><span data-en="More" data-hi="और देखो">More</span><small data-en="Interview, Doubt, Notes and more" data-hi="इंटरव्यू, डाउट, नोट्स और बाकी सब">Interview, Doubt, Notes and more</small></summary>
 <div class="home-more-in">
-<button class="iv-banner" onclick="go('interview')" aria-label="Mock Interview — start the free short mock"><span class="mic">🎤</span><span class="grow"><b>Mock Interview</b><small data-en="Practice and get your score too. The short 3-question mock and the full 8-question mock are both FREE right now." data-hi="प्रैक्टिस करो, score भी मिलेगा। 3 सवाल का छोटा मॉक, और 8 सवाल वाला full मॉक भी अभी मुफ़्त है।">Practice karo, score bhi milega. 3 sawal ka chhota mock, aur 8 sawal wala full mock bhi abhi FREE hai.</small></span><span class="go" data-en="Start →" data-hi="शुरू करो →">Start →</span></button>
+<button class="iv-banner" onclick="go('interview')" aria-label="Mock Interview — start the free short mock"><span class="mic" aria-hidden="true">🎤</span><span class="grow"><b data-en="Mock Interview" data-hi="मॉक इंटरव्यू">Mock Interview</b><small data-en="Practice and get your score too. The short 3-question mock and the full 8-question mock are both FREE right now." data-hi="प्रैक्टिस करो, स्कोर भी मिलेगा। 3 सवाल का छोटा मॉक और 8 सवाल वाला पूरा मॉक — दोनों अभी मुफ़्त हैं।">Practice and get your score too. The short 3-question mock and the full 8-question mock are both FREE right now.</small></span><span class="go" data-en="Start →" data-hi="शुरू करो →">Start →</span></button>
 <div class="home-more-links">
-<button onclick="go('doubt')" data-en="Doubt Solver" data-hi="डाउट Solver">Doubt Solver</button>
+<button onclick="go('doubt')" data-en="Doubt Solver" data-hi="डाउट सॉल्वर">Doubt Solver</button>
 <button onclick="go('noteslib')" data-en="Notes" data-hi="नोट्स">Notes</button>
 <button onclick="go('tools')" data-en="GD / JAM / Resume" data-hi="GD / JAM / रिज़्यूमे">GD / JAM / Resume</button>
 <button onclick="showTab('premium')" data-en="Premium" data-hi="प्रीमियम">Premium</button>
-<button onclick="go('categories')" data-en="Everything" data-hi="सारी सुविधाएँ">Sab kuch</button>
-<button onclick="go('install')" data-en="Install App" data-hi="ऐप इंस्टॉल करो">App install karo</button>
+<button onclick="go('categories')" data-en="Everything" data-hi="सारी सुविधाएँ">Everything</button>
+<button onclick="go('install')" data-en="Install App" data-hi="ऐप इंस्टॉल करो">Install App</button>
 </div>
 </div>
 </details>
@@ -2164,7 +2232,7 @@ html[data-theme="dark"] .gate-free strong{color:#5ee0ae}
 <h1>ExamPilot <span>AI</span></h1>
 <p class="tagline" id="tTagline">Roz thodi practice — bas yahi kaam aayegi.</p>
 <p class="hero-hindi" data-en="Study, practice and revision — you will find it all here." data-hi="पढ़ाई, प्रैक्टिस और रिवीज़न — सब यहीं मिल जाएगा।">Padhai, practice aur revision — sab yahin mil jayega.</p>
-<div class="freebanner" style="margin:12px 0" data-en-html="<strong>Everything is FREE right now — launch offer.</strong> Open any feature you need, there is no lock and no money is needed. Premium will come later, and I will tell you clearly before that." data-hi-html="<strong>अभी सब कुछ मुफ़्त है — लॉन्च ऑफ़र।</strong> जो feature चाहिए खोलो, कोई lock नहीं है और पैसा भी नहीं लगेगा। प्रीमियम बाद में आएगा, पहले साफ़ बता दूँगा।"><strong>Everything is FREE right now — launch offer.</strong> Open any feature you need, there is no lock and no money is needed. Premium will come later, and I will tell you clearly before that.</div>
+<div class="freebanner" style="margin:12px 0" data-en-html="<strong>Everything is FREE right now — launch offer.</strong> Open any feature you need, there is no lock and no money is needed. Premium will come later, and I will tell you clearly before that." data-hi-html="<strong>अभी सब कुछ मुफ़्त है — लॉन्च ऑफ़र।</strong> जो चाहिए खोलो, कोई लॉक नहीं है और पैसा भी नहीं लगेगा। प्रीमियम बाद में आएगा, पहले साफ़ बता दूँगा।"><strong>Everything is FREE right now — launch offer.</strong> Open any feature you need, there is no lock and no money is needed. Premium will come later, and I will tell you clearly before that.</div>
 <p class="sub" id="tHeroSub">Main bhi student hoon, isliye ye apne jaise students ke liye banaya hai. Board, SSC, Railway, State Govt, NEET, JEE — practice, mock aur revision yahin hai. Abhi launch offer me sab kuch FREE hai — mock, notes, plan, sab khula hai.</p>
 <div class="chips"><span class="chip">Hindi + English</span><span class="chip" data-en="Saare state" data-hi="सारे राज्य">Saare state</span><span class="chip">Sawal khud banaye hain</span><span class="chip">Daily Free Quiz</span><span class="chip">Daily 100 Vocab</span><span class="chip" data-en="Slow phone par bhi chalega" data-hi="धीमे फ़ोन पर भी चलेगा">Slow phone par bhi chalega</span></div>
 <div class="cta-row"><button class="btn btn-primary" id="tCta2" onclick="go('practice')">▶️ Practice shuru karo</button><button class="btn btn-ghost" id="tCta1" onclick="go('daily')">Aaj ka free quiz (10 sawal)</button><button class="btn btn-outline-light" onclick="go('categories')" data-en="See everything" data-hi="सब कुछ देखो">Sab kuch dekho</button><button class="btn btn-wa" onclick="shareApp('whatsapp')" data-en="Send to friends" data-hi="दोस्तों को भेजो">Dosto ko bhejo</button><button class="btn btn-primary" id="heroPremBtn" onclick="go('premium')">Sab kuch FREE hai — dekho</button><button class="btn btn-ghost" id="heroAuthBtn" onclick="openAuth('register')">Login / naya account banao</button></div><div class="hero-greet" id="heroGreet" aria-live="polite"></div>
@@ -9493,7 +9561,7 @@ else showTab("home",{noHash:true});
   TRACKS.forEach(function(t){
    var b=document.createElement("button");b.className="home-track";
    b.setAttribute("aria-label",t.name+" — start "+t.full+" practice");
-   b.innerHTML='<span><b>'+t.name+'</b><small>'+t.qs.length+' sawal</small></span>';
+   b.innerHTML='<span><b>'+t.name+'</b><small>'+t.qs.length+' questions</small></span>';
    b.onclick=function(){$("pTrack").value=t.id;restartPractice();go("practice")};
    ht.appendChild(b);
   });
@@ -9510,9 +9578,10 @@ else showTab("home",{noHash:true});
   $("homeGoal").textContent=goal+" / 10";
   $("homeGoalSub").textContent=state.attempted>=10?(hi?"लक्ष्य पूरा":"Goal complete"):(hi?"आज का लक्ष्य":"Today’s goal");
   $("homeGoalBar").style.width=(goal*10)+"%";
-  $("homeStreak").textContent="Day "+state.streak+(state.dailyDone?"":"");
-  $("homeStreakSub").textContent=state.dailyDone?(hi?"आज हो गया":"Done today"):"Streak";
+  $("homeStreak").textContent=(hi?"दिन ":"Day ")+state.streak;
+  $("homeStreakSub").textContent=state.dailyDone?(hi?"आज हो गया":"Done today"):(hi?"स्ट्रीक":"Streak");
   $("homeCoins").textContent=state.coins;
+  if(typeof TRACKS!=="undefined")document.querySelectorAll("#homeTracks .home-track small").forEach(function(el,i){if(TRACKS[i])el.textContent=TRACKS[i].qs.length+(hi?" सवाल":" questions")});
   var cont=$("homeContinue");
   if(state.attempted>0){
    cont.classList.remove("hidden");
@@ -9550,15 +9619,15 @@ else showTab("home",{noHash:true});
  ];
  var MOTIV_HI=[
   "आज का एक कदम, कल की मंज़िल।",
-  "Streak तोड़ना मत — रोज़ थोड़ा, पक्का ज़्यादा।",
+  "स्ट्रीक तोड़ना मत — रोज़ थोड़ा, पक्का ज़्यादा।",
   "मुश्किल सवाल ही रैंक बनाता है, भागो मत।",
   "रटना नहीं, समझना है — उदाहरण से याद करो।",
   "एक दिन में सब नहीं, पर रोज़ कुछ पक्का।",
   "सुबह का पहला चरण पूरा दिन बना देता है।",
   "गलती नोटबुक में है तो समझो सुधार पक्का है।",
-  "Speed प्रैक्टिस से आती है, घबराहट से नहीं।",
+  "गति प्रैक्टिस से आती है, घबराहट से नहीं।",
   "जो रिवाइज़ नहीं किया, वो परीक्षा में याद नहीं आएगा।",
-  "टॉपर भी कभी beginner था — बस रुका नहीं।",
+  "टॉपर भी कभी शुरुआत करने वाला था — बस रुका नहीं।",
   "रोज़ 10 सवाल = साल भर में हज़ारों सवाल।",
   "अपने कल से आगे बढ़ो, बस इतना ही काफ़ी है।"
  ];
@@ -9578,23 +9647,23 @@ else showTab("home",{noHash:true});
   var mist=(typeof mistakes!=="undefined"&&mistakes)?mistakes.length:0;
   var learnN=(typeof learn!=="undefined"&&learn&&learn.done)?Object.keys(learn.done).length:0;
   var steps=[
-   {id:"daily",icon:"🎯",title:"Daily Quiz",done:!!state.dailyDone,
-    sub:state.dailyDone?homeL("Done — streak secured","हो गया — streak पक्की"):homeL("10 questions • streak + 50 coins","10 सवाल • streak + 50 coins"),
+   {id:"daily",icon:"🎯",title:homeL("Daily Quiz","रोज़ का क्विज़"),done:!!state.dailyDone,
+    sub:state.dailyDone?homeL("Done — streak secured","हो गया — स्ट्रीक पक्की"):homeL("10 questions • streak + 50 coins","10 सवाल • स्ट्रीक + 50 सिक्के"),
     go:function(){go("daily")}},
-   {id:"vocab",icon:"📚",title:"Vocab 100",done:vocabN>=25||!!state.vocabDone,
-    sub:vocabN>=100?homeL("All 100 words Learned","सारे 100 शब्द Learned"):(vocabN>0?homeL(vocabN+" / 100 words Learned — step complete at 25",vocabN+" / 100 शब्द Learned — 25 पर चरण पूरा"):homeL("Today’s 100 words — step complete at 25 Learned","आज के 100 शब्द — 25 Learned पर चरण पूरा")),
+   {id:"vocab",icon:"📚",title:homeL("Vocab 100","शब्द 100"),done:vocabN>=25||!!state.vocabDone,
+    sub:vocabN>=100?homeL("All 100 words learned","सारे 100 शब्द याद हो गए"):(vocabN>0?homeL(vocabN+" / 100 words learned — step complete at 25",vocabN+" / 100 शब्द याद — 25 पर चरण पूरा"):homeL("Today’s 100 words — step complete at 25 learned","आज के 100 शब्द — 25 याद करने पर चरण पूरा")),
     go:function(){go("vocab")}},
    {id:"practice",icon:"✏️",title:homeL("Practice — ","प्रैक्टिस — ")+t.name,done:prac>=10,
     sub:prac>=10?homeL(prac+" questions done",prac+" सवाल हो गए"):t.full+" • "+Math.min(prac,10)+homeL(" / 10 questions"," / 10 सवाल"),
     go:function(){var el=$("pTrack");if(el&&el.value!==t.id){el.value=t.id;if(typeof restartPractice==="function")restartPractice()}go("practice")}},
    {id:"mock",icon:"🗂️",title:homeL("Mock Test","मॉक टेस्ट"),done:(state.mockDone||0)>=1,
-    sub:(state.mockDone||0)>=1?homeL("Mock ho gaya — score Meri progress me dekho","मॉक हो गया — score मेरी progress में देखो"):homeL("Timer + negative marking, like the real exam","Timer + negative marking, असली परीक्षा जैसा"),
+    sub:(state.mockDone||0)>=1?homeL("Mock done — see your score in My Progress","मॉक हो गया — अपना स्कोर मेरी प्रगति में देखो"):homeL("Timer and negative marking, like the real exam","समय और निगेटिव मार्किंग, असली परीक्षा जैसा"),
     go:function(){go("mock")}},
    {id:"revision",icon:"📕",title:homeL("Revision Notes","रिवीज़न नोट्स"),done:rev>=5||cleared>=3||!!state.notesDone,
-    sub:(rev>=5||cleared>=3||state.notesDone)?homeL("Revision done","रिवीज़न हो गया"):(mist>0?homeL(mist+" mistakes in your notebook — revise the notes first",mist+" गलतियाँ नोटबुक में — पहले नोट्स रिवाइज़ करो"):homeL("Revise with short notes — free, 5 minutes","छोटे नोट्स से रिवाइज़ करो — मुफ़्त, 5 मिनट")),
+    sub:(rev>=5||cleared>=3||state.notesDone)?homeL("Revision done","रिवीज़न हो गया"):(mist>0?homeL(mist+" mistakes in your notebook — revise the notes first",mist+" गलतियाँ नोटबुक में हैं — पहले नोट्स रिवाइज़ करो"):homeL("Revise with short notes — 5 minutes","छोटे नोट्स से रिवाइज़ करो — 5 मिनट")),
     go:function(){state.notesDone=true;go("noteslib");renderHomePath()}},
-   {id:"learn",icon:"📖",title:homeL("Learn Lesson","Learn Lesson"),done:learnN>=1,
-    sub:learnN>=1?homeL(learnN+" lesson complete",learnN+" lesson पूरा"):homeL("1 short lesson • 3-question check","1 छोटा lesson • 3 सवाल का check"),
+   {id:"learn",icon:"📖",title:homeL("Learn a Lesson","एक पाठ सीखो"),done:learnN>=1,
+    sub:learnN>=1?homeL(learnN+(learnN===1?" lesson complete":" lessons complete"),learnN+" पाठ पूरा"):homeL("1 short lesson • 3-question check","1 छोटा पाठ • 3 सवाल की जाँच"),
     go:function(){go("learn")}}
   ];
   return {t:t,vocabN:vocabN,prac:prac,mist:mist,learnN:learnN,steps:steps};
@@ -9618,7 +9687,7 @@ else showTab("home",{noHash:true});
  function celebrate(doneSteps,nextTitle){
   confetti();
   var msg=nextTitle
-   ?homeL("Step complete: "+doneSteps+" — agla step khul gaya: "+nextTitle+" ▶","चरण पूरा: "+doneSteps+" — अगला चरण खुल गया: "+nextTitle+" ▶")
+   ?homeL("Step complete: "+doneSteps+" — next step is open: "+nextTitle+" ▶","चरण पूरा: "+doneSteps+" — अगला चरण खुल गया: "+nextTitle+" ▶")
    :homeL("Today’s whole path complete! All 6 steps — well done, friend!","आज का पूरा रास्ता पूरा! 6 के 6 चरण — शाबाश दोस्त!");
   setTimeout(function(){if(typeof toast==="function")toast(msg)},3400);
  }
@@ -9649,13 +9718,13 @@ else showTab("home",{noHash:true});
    var cand=null;
    if(state.mock)cand={icon:"🗂️",title:homeL("Mock Test in progress","मॉक टेस्ट जारी है"),sub:homeL("Pick up right where you left off","वहीं से आगे बढ़ो जहाँ छोड़ा था"),go:function(){go("mock")}};
    else if(typeof daily!=="undefined"&&daily.list&&daily.list.length&&daily.idx>0&&!state.dailyDone)
-    cand={icon:"🎯",title:homeL("Daily Quiz half done","Daily Quiz आधा रह गया"),sub:homeL(daily.idx+" / 10 questions done — secure your streak",daily.idx+" / 10 सवाल हो गए — streak पक्की करो"),go:function(){go("daily")}};
+    cand={icon:"🎯",title:homeL("Daily Quiz half done","रोज़ का क्विज़ आधा रह गया"),sub:homeL(daily.idx+" / 10 questions done — secure your streak",daily.idx+" / 10 सवाल हो गए — स्ट्रीक पक्की करो"),go:function(){go("daily")}};
    else if(snap.vocabN>0&&snap.vocabN<100)
-    cand={icon:"📚",title:homeL("Keep going with Vocab","Vocab जारी रखो"),sub:homeL(snap.vocabN+" / 100 words Learned — a little more!",snap.vocabN+" / 100 शब्द Learned — थोड़ा और!"),go:function(){go("vocab")}};
+    cand={icon:"📚",title:homeL("Keep going with Vocab","शब्द जारी रखो"),sub:homeL(snap.vocabN+" / 100 words learned — a little more!",snap.vocabN+" / 100 शब्द याद — थोड़ा और!"),go:function(){go("vocab")}};
    else if(snap.prac>0&&snap.prac<10)
     cand={icon:"✏️",title:homeL("Practice — ","प्रैक्टिस — ")+snap.t.name,sub:homeL(snap.prac+" / 10 questions done",snap.prac+" / 10 सवाल हो गए"),go:snap.steps[2].go};
    else if(snap.learnN>0&&typeof LESSONS!=="undefined"&&snap.learnN<LESSONS.length)
-    cand={icon:"📖",title:homeL("Keep going with Learn","Learn जारी रखो"),sub:homeL(snap.learnN+" lesson complete — read the next one",snap.learnN+" lesson पूरा — अगला पढ़ो"),go:function(){go("learn")}};
+    cand={icon:"📖",title:homeL("Keep going with Learn","पाठ जारी रखो"),sub:homeL(snap.learnN+(snap.learnN===1?" lesson complete":" lessons complete")+" — read the next one",snap.learnN+" पाठ पूरा — अगला पढ़ो"),go:function(){go("learn")}};
    else if(snap.mist>0)
     cand={icon:"📕",title:homeL("Fix your mistakes","गलतियाँ सुधारो"),sub:homeL(snap.mist+" mistakes are waiting in your notebook",snap.mist+" गलतियाँ नोटबुक में इंतज़ार कर रही हैं"),go:function(){go("noteslib")}};
    else if(hasActivity&&!allDone)
@@ -9675,7 +9744,7 @@ else showTab("home",{noHash:true});
     var bySubj={},topSubj="",topN=0;
     mistakes.forEach(function(m){bySubj[m.subject]=(bySubj[m.subject]||0)+1;
      if(bySubj[m.subject]>topN){topN=bySubj[m.subject];topSubj=m.subject}});
-    weak.innerHTML=homeL("Weak topic: <b>"+escHtml(topSubj)+"</b> — practise my "+snap.mist+" mistakes in one tap ▶","कमज़ोर विषय: <b>"+escHtml(topSubj)+"</b> — मेरी "+snap.mist+" गलतियों की प्रैक्टिस, एक tap में ▶");
+    weak.innerHTML=homeL("Weak topic: <b>"+escHtml(topSubj)+"</b> — practise my "+snap.mist+" mistakes in one tap ▶","कमज़ोर विषय: <b>"+escHtml(topSubj)+"</b> — मेरी "+snap.mist+" गलतियों की प्रैक्टिस, एक टैप में ▶");
     weak.onclick=function(){if(typeof startNbRevise==="function")startNbRevise();else go("mistakes")};
     weak.classList.remove("hidden");
    }else weak.classList.add("hidden");
@@ -9703,6 +9772,11 @@ else showTab("home",{noHash:true});
    b.onclick=st.go;
    box.appendChild(b);
   });
+  var startBtn=$("homeStartBtn");
+  if(startBtn){
+   if(cur>=0){startBtn.textContent=homeL("Start today's work: ","आज का काम शुरू करो: ")+steps[cur].title+" →";startBtn.onclick=steps[cur].go}
+   else{startBtn.textContent=homeL("Today's work is done — revise once more →","आज का काम पूरा — एक बार रिवीज़न करो →");startBtn.onclick=function(){go("noteslib")}}
+  }
   renderExtras(snap,cur);
   /* step complete celebration (pehli render par nahi) */
   var nowDone={};steps.forEach(function(st){nowDone[st.id]=st.done});
