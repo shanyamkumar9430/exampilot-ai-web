@@ -2045,6 +2045,52 @@ html[data-theme="dark"] .chatbot-send{color:#0d1b2e}
 .chatbot-note{margin:0;padding:0 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:11.5px;color:var(--muted);line-height:1.5;background:var(--surface)}
 @media(max-width:480px){.chatbot-wrap{right:10px}.chatbot-panel{width:calc(100vw - 20px)}}
 @media print{.chatbot-wrap{display:none!important}}
+
+/* ===== saaf login page (gate) — badi heading, Join for free, goal select ===== */
+html.auth-gate body{background:var(--bg)}
+html.auth-gate .chatbot-wrap{display:none!important}
+.gate-top,.gate-hero,.gate-goals{display:none}
+#authOverlay.gate{background:var(--bg);backdrop-filter:none;align-items:flex-start;justify-content:center;padding:0;overflow-y:auto}
+#authOverlay.gate .prem-modal{max-width:680px;width:100%;max-height:none;overflow:visible;border-radius:0;background:var(--surface);animation:none;padding-bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:700px){#authOverlay.gate{padding:26px 16px}#authOverlay.gate .prem-modal{border:1px solid var(--line);border-radius:18px}}
+#authOverlay.gate .gate-top{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);z-index:3;border-radius:inherit}
+.gate-word{font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
+.gate-word span{color:var(--blue)}
+.gate-top-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-left:auto}
+.gate-lang{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.gate-lang button{border:0;background:var(--surface);color:var(--muted);padding:7px 12px;min-height:38px;font-weight:800;font-size:13px}
+.gate-lang button.on{background:var(--blue);color:#fff}
+.gate-dark{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:40px;font-weight:700;font-size:13.5px}
+.gate-login-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 16px;min-height:42px;font-weight:800;font-size:14.5px}
+.gate-join-btn{border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:10px;padding:9px 16px;min-height:42px;font-weight:800;font-size:14.5px}
+#authOverlay.gate .gate-hero{display:block;padding:30px 22px 6px}
+.gate-hero h1{font-size:clamp(30px,7.2vw,44px);line-height:1.16;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin:0}
+.gate-sub{color:var(--muted);font-size:16px;line-height:1.65;margin:14px 0 0;max-width:560px}
+.gate-free{color:var(--ink);font-size:15px;line-height:1.65;margin:14px 0 0}
+.gate-free strong{color:#0a6e4c}
+html[data-theme="dark"] .gate-free strong{color:#5ee0ae}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gate-free strong{color:#5ee0ae}}
+.gate-art{display:block;width:min(420px,100%);height:auto;margin:20px auto 4px}
+#authOverlay.gate .gate-goals{display:block;padding:18px 22px 4px}
+.gate-goals h2{font-size:clamp(21px,5vw,27px);font-weight:800;letter-spacing:-.01em;color:var(--ink);margin:0}
+.gate-goals p{color:var(--muted);font-size:14.5px;line-height:1.6;margin:7px 0 14px}
+.gate-goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:620px){.gate-goal-grid{grid-template-columns:repeat(4,1fr)}}
+.gate-goal{position:relative;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px 13px;color:var(--ink);min-height:74px}
+.gate-goal b{display:block;font-size:15.5px;line-height:1.3}
+.gate-goal small{display:block;color:var(--muted);font-weight:600;font-size:12.5px;line-height:1.45;margin-top:3px}
+.gate-goal.on{border-color:var(--blue);background:var(--surface2)}
+.gate-goal.on::after{content:"✓";position:absolute;top:8px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+#authOverlay.gate .prem-mhead{background:transparent!important;border:0;color:var(--ink);text-align:left;padding:22px 22px 0}
+#authOverlay.gate .prem-mhead h2{margin:0;font-size:clamp(21px,5vw,26px);scroll-margin-top:168px}
+@media(min-width:700px){#authOverlay.gate .prem-mhead h2{scroll-margin-top:92px}}
+#authOverlay.gate .prem-mbody{padding:16px 22px 8px}
+#authOverlay .auth-tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#authOverlay input[type=email],#authOverlay input[type=password],#authOverlay input[type=text],#authOverlay select{padding:13px 14px;border-radius:12px;font-size:16px;min-height:52px}
+#authOverlay .prem-actions .btn-primary{flex:1 1 100%;padding:15px;font-size:16.5px;border-radius:12px}
+#authOverlay .prem-actions .btn-soft{flex:1 1 100%}
+#authOverlay .guest-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:15px;font-size:15.5px}
+@media(max-width:520px){#authOverlay.gate .gate-hero{padding:24px 18px 4px}#authOverlay.gate .gate-goals{padding:16px 18px 2px}#authOverlay.gate .prem-mhead{padding:20px 18px 0}#authOverlay.gate .prem-mbody{padding:14px 18px 8px}.gate-word{font-size:17px}}
 </style>
 </head>
 <body>
@@ -3759,68 +3805,107 @@ html[data-theme="dark"] .chatbot-send{color:#0d1b2e}
 <div id="toastBox"></div>
 <div class="prem-overlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
 <div class="prem-modal">
-<div class="gate-brand">
-<div class="gate-logo" aria-hidden="true">🚀</div>
-<h1>ExamPilot <span>AI</span></h1>
-<p class="gate-tag">Roz thodi practice — bas yahi kaam aayegi.</p>
-<p class="gate-hindi" data-en="I made this for students like me" data-hi="मैंने ये अपने जैसे छात्रों के लिए बनाया है">Maine ye apne jaise students ke liye banaya hai</p>
-<div class="freebanner" style="margin:12px 0" data-en-html="<strong>Everything is FREE right now — launch offer.</strong> Open any feature you need, there is no lock and no money is needed. Premium will come later, and I will tell you clearly before that." data-hi-html="<strong>अभी सब कुछ मुफ़्त है — लॉन्च ऑफ़र।</strong> जो feature चाहिए खोलो, कोई lock नहीं है और पैसा भी नहीं लगेगा। प्रीमियम बाद में आएगा, पहले साफ़ बता दूँगा।"><strong>Everything is FREE right now — launch offer.</strong> Open any feature you need, there is no lock and no money is needed. Premium will come later, and I will tell you clearly before that.</div>
-<div class="gate-chips"><span>SSC</span><span>Railways</span><span data-en="State Govt" data-hi="राज्य सरकार">State Govt</span><span>NEET</span><span>JEE</span></div>
-<div class="gate-tools"><button type="button" id="gateLangEn" class="on" aria-pressed="true" onclick="setLang('en')">English</button><button type="button" id="gateLangHi" aria-pressed="false" onclick="setLang('hi')">हिंदी</button><button type="button" onclick="toggleTheme()" aria-label="Toggle dark mode" data-en-aria="Toggle dark mode" data-hi-aria="डार्क मोड चालू या बंद करो"><span data-en="Dark" data-hi="डार्क">Dark</span></button></div>
+<div class="gate-top">
+<div class="gate-word">ExamPilot <span>AI</span></div>
+<div class="gate-top-actions">
+<span class="gate-lang"><button type="button" id="gateLangEn" class="on" aria-pressed="true" onclick="setLang('en')">English</button><button type="button" id="gateLangHi" aria-pressed="false" onclick="setLang('hi')">हिंदी</button></span>
+<button type="button" class="gate-dark" onclick="toggleTheme()" aria-label="Toggle dark mode" data-en-aria="Toggle dark mode" data-hi-aria="डार्क मोड चालू या बंद करो"><span data-en="Dark" data-hi="डार्क">Dark</span></button>
+<button type="button" class="gate-login-btn" onclick="gateGo('login')" data-en="Log in" data-hi="लॉगिन">Log in</button>
+<button type="button" class="gate-join-btn" onclick="gateGo('register')" data-en="Join for free" data-hi="मुफ़्त जुड़ो">Join for free</button>
+</div>
+</div>
+<div class="gate-hero">
+<h1 data-en="Your exam. Your daily practice. Completely free." data-hi="तुम्हारी परीक्षा। रोज़ की प्रैक्टिस। बिल्कुल मुफ़्त।">Your exam. Your daily practice. Completely free.</h1>
+<p class="gate-sub" data-en="Board, SSC, Railways, NEET, JEE and more — daily quiz, mock tests, notes and vocabulary in one place. I made this for students like me." data-hi="बोर्ड, एसएससी, रेलवे, नीट, जेईई और भी बहुत कुछ — रोज़ का क्विज़, मॉक टेस्ट, नोट्स और शब्दावली एक ही जगह। मैंने ये अपने जैसे छात्रों के लिए बनाया है।">Board, SSC, Railways, NEET, JEE and more — daily quiz, mock tests, notes and vocabulary in one place. I made this for students like me.</p>
+<p class="gate-free" data-en-html="<strong>Everything is FREE right now — launch offer.</strong> No lock, no payment. Premium will come later, and I will tell you clearly before that." data-hi-html="<strong>अभी सब कुछ मुफ़्त है — लॉन्च ऑफ़र।</strong> कोई ताला नहीं, कोई पैसा नहीं। प्रीमियम बाद में आएगा, उससे पहले साफ़ बता दूँगा।"><strong>Everything is FREE right now — launch offer.</strong> No lock, no payment. Premium will come later, and I will tell you clearly before that.</p>
+<svg class="gate-art" viewBox="0 0 360 170" aria-hidden="true" focusable="false">
+<circle cx="86" cy="86" r="64" fill="#dbeafe"/>
+<circle cx="196" cy="70" r="52" fill="#fef3c7"/>
+<circle cx="288" cy="98" r="56" fill="#d1fae5"/>
+<path d="M48 118c14-8 26-8 38 0v-52c-12-8-24-8-38 0z" fill="#ffffff" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
+<path d="M124 118c-14-8-26-8-38 0v-52c12-8 24-8 38 0z" fill="#ffffff" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
+<path d="M58 80h18M58 92h18M96 80h18M96 92h18" stroke="#93c5fd" stroke-width="4" stroke-linecap="round"/>
+<rect x="172" y="34" width="48" height="80" rx="9" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+<path d="M182 52h28M182 64h28M182 76h18" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+<circle cx="196" cy="98" r="9" fill="#0e9f6e"/>
+<path d="M191.5 98.5l3.2 3.2 5.8-6.2" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="288" cy="98" r="30" fill="#ffffff" stroke="#0e9f6e" stroke-width="3"/>
+<circle cx="288" cy="98" r="18" fill="none" stroke="#6ee7b7" stroke-width="4"/>
+<circle cx="288" cy="98" r="6" fill="#f59e0b"/>
+<path d="M306 66l14-14" stroke="#1c2b3a" stroke-width="4" stroke-linecap="round"/>
+<path d="M320 52l-2 10-8-8z" fill="#f59e0b"/>
+<circle cx="140" cy="140" r="5" fill="#f59e0b"/>
+<circle cx="238" cy="140" r="5" fill="#2563eb"/>
+<circle cx="330" cy="40" r="5" fill="#0e9f6e"/>
+</svg>
+</div>
+<div class="gate-goals">
+<h2 data-en="Select your goal / exam" data-hi="अपना लक्ष्य / परीक्षा चुनो">Select your goal / exam</h2>
+<p data-en="Tap your exam — it will be set in your free account." data-hi="अपनी परीक्षा दबाओ — मुफ़्त खाते में वही लग जाएगी।">Tap your exam — it will be set in your free account.</p>
+<div class="gate-goal-grid" id="gateGoalGrid">
+<button type="button" class="gate-goal" data-goal="board" onclick="gatePickGoal('board',this)"><b data-en="Board Class 8–12" data-hi="बोर्ड कक्षा 8–12">Board Class 8–12</b><small data-en="CBSE / State / ICSE" data-hi="सीबीएसई / राज्य / आईसीएसई">CBSE / State / ICSE</small></button>
+<button type="button" class="gate-goal on" data-goal="ssc" onclick="gatePickGoal('ssc',this)"><b>SSC</b><small data-en="CGL / CHSL / GD" data-hi="सीजीएल / सीएचएसएल / जीडी">CGL / CHSL / GD</small></button>
+<button type="button" class="gate-goal" data-goal="rail" onclick="gatePickGoal('rail',this)"><b data-en="Railways" data-hi="रेलवे">Railways</b><small data-en="RRB NTPC / Group D" data-hi="आरआरबी एनटीपीसी / ग्रुप डी">RRB NTPC / Group D</small></button>
+<button type="button" class="gate-goal" data-goal="states" onclick="gatePickGoal('states',this)"><b data-en="State Govt" data-hi="राज्य सरकार">State Govt</b><small data-en="PSC / Police / Teaching" data-hi="पीएससी / पुलिस / शिक्षक">PSC / Police / Teaching</small></button>
+<button type="button" class="gate-goal" data-goal="med" onclick="gatePickGoal('med',this)"><b>NEET</b><small data-en="Medical / Nursing" data-hi="मेडिकल / नर्सिंग">Medical / Nursing</small></button>
+<button type="button" class="gate-goal" data-goal="eng" onclick="gatePickGoal('eng',this)"><b>JEE</b><small data-en="Engineering / GATE" data-hi="इंजीनियरिंग / गेट">Engineering / GATE</small></button>
+<button type="button" class="gate-goal" data-goal="apt" onclick="gatePickGoal('apt',this)"><b data-en="Bank / Aptitude" data-hi="बैंक / एप्टीट्यूड">Bank / Aptitude</b><small data-en="Bank / Placement" data-hi="बैंक / प्लेसमेंट">Bank / Placement</small></button>
+<button type="button" class="gate-goal" data-goal="csit" onclick="gatePickGoal('csit',this)"><b>CS / IT</b><small data-en="GATE CS / Technical" data-hi="गेट सीएस / तकनीकी">GATE CS / Technical</small></button>
+</div>
 </div>
 <div class="prem-mhead">
 <button class="prem-close" onclick="closeAuth()" aria-label="Close login screen" data-en-aria="Close login screen" data-hi-aria="लॉगिन स्क्रीन बंद करो">✕</button>
 <span class="prem-badge" data-en="Free account" data-hi="मुफ़्त खाता">Free account</span>
 <h2 id="authTitle">Log In</h2>
-<p data-en="Create an account and your name and exam will be remembered. You will stay logged in even after refreshing." data-hi="खाता बना लो तो तुम्हारा नाम और परीक्षा याद रहेगा। Refresh करने पर भी login बना रहेगा।">Account bana lo to tumhara naam aur exam yaad rahega. Refresh karne par bhi login bana rahega.</p>
+<p data-en="Create an account and your name and exam will be remembered. You will stay logged in even after refreshing." data-hi="खाता बना लो तो तुम्हारा नाम और परीक्षा याद रहेगा। पेज दोबारा खोलने पर भी लॉगिन बना रहेगा।">Create an account and your name and exam will be remembered. You will stay logged in even after refreshing.</p>
 </div>
 <div class="prem-mbody">
 <div class="auth-tabs" role="group" aria-label="Choose Login or Register" data-en-aria="Choose Login or Register" data-hi-aria="लॉगिन या रजिस्टर चुनो">
 <button id="authTabLogin" class="on" onclick="authTab('login')" data-en="Login" data-hi="लॉगिन">Login</button>
-<button id="authTabRegister" onclick="authTab('register')" data-en="Register — new account" data-hi="रजिस्टर — नया खाता">Register — naya account</button>
+<button id="authTabRegister" onclick="authTab('register')" data-en="Join for free" data-hi="मुफ़्त जुड़ो">Join for free</button>
 </div>
 <div class="auth-err" id="authErr" role="alert"></div>
 <div class="auth-ok" id="authOk" aria-live="polite"></div>
 
 <form id="loginForm" onsubmit="return loginUser(event)" novalidate>
-<label class="lbl" for="liEmail">Email</label>
-<input type="email" id="liEmail" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="e.g. rahul@gmail.com" style="width:100%;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px">
-<label class="lbl" for="liPass">Password</label>
+<label class="lbl" for="liEmail" data-en="Email" data-hi="ईमेल">Email</label>
+<input type="email" id="liEmail" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="e.g. rahul@gmail.com" data-en-ph="e.g. rahul@gmail.com" data-hi-ph="जैसे rahul@gmail.com">
+<label class="lbl" for="liPass" data-en="Password" data-hi="पासवर्ड">Password</label>
 <div class="pwrow"><input type="password" id="liPass" autocomplete="current-password" maxlength="256" placeholder="Enter your password" data-en-ph="Enter your password" data-hi-ph="अपना पासवर्ड लिखो"><button type="button" onclick="togglePw('liPass',this)" aria-label="Show or hide password" data-en-aria="Show or hide password" data-hi-aria="पासवर्ड दिखाओ या छिपाओ"><span data-en="Show" data-hi="दिखाओ">Show</span></button></div>
-<div class="prem-actions"><button class="btn btn-primary" type="submit" data-en="Log In" data-hi="लॉगिन करो">Log In</button><button class="btn btn-soft" type="button" onclick="authTab('register')" data-en="No account yet? Register" data-hi="खाता नहीं है? रजिस्टर करो">Account nahi hai? Register karo</button></div>
+<div class="prem-actions"><button class="btn btn-primary" type="submit" data-en="Log in" data-hi="लॉगिन करो">Log in</button><button class="btn btn-soft" type="button" onclick="authTab('register')" data-en="No account yet? Join for free" data-hi="खाता नहीं है? मुफ़्त जुड़ो">No account yet? Join for free</button></div>
 </form>
 
 <form id="registerForm" class="hidden" onsubmit="return registerUser(event)" novalidate>
-<label class="lbl" for="rgName" data-en="Your name" data-hi="तुम्हारा नाम">Tumhara naam</label>
-<input type="text" id="rgName" autocomplete="name" spellcheck="false" placeholder="e.g. Rahul Kumar" maxlength="60">
-<label class="lbl" for="rgEmail">Email</label>
-<input type="email" id="rgEmail" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="e.g. rahul@gmail.com" style="width:100%;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px">
-<label class="lbl" for="rgPass" data-en="Create a password (at least 8 characters, letters + numbers)" data-hi="पासवर्ड बनाओ (कम से कम 8 अक्षर, अक्षर + नंबर)">Password banao (kam se kam 8 akshar, akshar + number)</label>
+<label class="lbl" for="rgName" data-en="Your name" data-hi="तुम्हारा नाम">Your name</label>
+<input type="text" id="rgName" autocomplete="name" spellcheck="false" placeholder="e.g. Rahul Kumar" data-en-ph="e.g. Rahul Kumar" data-hi-ph="जैसे राहुल कुमार" maxlength="60">
+<label class="lbl" for="rgEmail" data-en="Email" data-hi="ईमेल">Email</label>
+<input type="email" id="rgEmail" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="e.g. rahul@gmail.com" data-en-ph="e.g. rahul@gmail.com" data-hi-ph="जैसे rahul@gmail.com">
+<label class="lbl" for="rgPass" data-en="Create a password (at least 8 characters, letters + numbers)" data-hi="पासवर्ड बनाओ (कम से कम 8 अक्षर, अक्षर + नंबर)">Create a password (at least 8 characters, letters + numbers)</label>
 <div class="pwrow"><input type="password" id="rgPass" autocomplete="new-password" maxlength="128" oninput="pwStrength()" placeholder="Create a new password — for example Study2026!Friend" data-en-ph="Create a new password — for example Study2026!Friend" data-hi-ph="नया पासवर्ड बनाओ — जैसे Padhai2026!Dost"><button type="button" onclick="togglePw('rgPass',this)" aria-label="Show or hide password" data-en-aria="Show or hide password" data-hi-aria="पासवर्ड दिखाओ या छिपाओ"><span data-en="Show" data-hi="दिखाओ">Show</span></button></div>
 <div class="pw-meter" aria-hidden="true"><i id="pwMeterBar"></i></div>
 <p class="pw-hint" id="pwHint" data-en="Strong password: 8+ characters with upper- and lower-case letters, a number and a symbol (! @ #). Do not use an important bank/email password here — make a separate password only for ExamPilot." data-hi="मज़बूत पासवर्ड: 8+ अक्षर, बड़े-छोटे अक्षर, नंबर और निशान (! @ #) मिलाओ। बैंक/ईमेल वाला महत्त्वपूर्ण पासवर्ड यहाँ मत इस्तेमाल करो — सिर्फ़ ExamPilot के लिए अलग पासवर्ड बनाओ।">Strong password: 8+ characters with upper- and lower-case letters, a number and a symbol (! @ #). Do not use an important bank/email password here — make a separate password only for ExamPilot.</p>
-<label class="lbl" for="rgExam" data-en="Which exam are you preparing for?" data-hi="किस परीक्षा की तैयारी है?">Kaunsi exam ki taiyaari hai?</label>
-<select id="rgExam">
-<option value="ssc">SSC — CGL / CHSL / GD</option>
-<option value="rail">Railways — RRB NTPC / Group D</option>
-<option value="bihar">Bihar Govt — BPSC / Bihar Police</option>
-<option value="states">Saare state Govt — PSC / Police / Teaching</option>
-<option value="apt">Aptitude — Bank / Placement</option>
-<option value="csit">CS / IT — GATE CS / Technical</option>
-<option value="med">Medical — NEET UG / Nursing</option>
-<option value="eng">Engineering — GATE / JEE / PSU</option>
-<option value="board">Board — Class 8 to 12 (CBSE / State / ICSE)</option>
+<label class="lbl" for="rgExam" data-en="Which exam are you preparing for?" data-hi="किस परीक्षा की तैयारी है?">Which exam are you preparing for?</label>
+<select id="rgExam" onchange="gateSyncGoal(this.value)">
+<option value="ssc" data-en="SSC — CGL / CHSL / GD" data-hi="एसएससी — सीजीएल / सीएचएसएल / जीडी">SSC — CGL / CHSL / GD</option>
+<option value="rail" data-en="Railways — RRB NTPC / Group D" data-hi="रेलवे — आरआरबी एनटीपीसी / ग्रुप डी">Railways — RRB NTPC / Group D</option>
+<option value="bihar" data-en="Bihar Govt — BPSC / Bihar Police" data-hi="बिहार सरकार — बीपीएससी / बिहार पुलिस">Bihar Govt — BPSC / Bihar Police</option>
+<option value="states" data-en="All State Govt — PSC / Police / Teaching" data-hi="सभी राज्य सरकार — पीएससी / पुलिस / शिक्षक">All State Govt — PSC / Police / Teaching</option>
+<option value="apt" data-en="Aptitude — Bank / Placement" data-hi="एप्टीट्यूड — बैंक / प्लेसमेंट">Aptitude — Bank / Placement</option>
+<option value="csit" data-en="CS / IT — GATE CS / Technical" data-hi="सीएस / आईटी — गेट सीएस / तकनीकी">CS / IT — GATE CS / Technical</option>
+<option value="med" data-en="Medical — NEET UG / Nursing" data-hi="मेडिकल — नीट यूजी / नर्सिंग">Medical — NEET UG / Nursing</option>
+<option value="eng" data-en="Engineering — GATE / JEE / PSU" data-hi="इंजीनियरिंग — गेट / जेईई / पीएसयू">Engineering — GATE / JEE / PSU</option>
+<option value="board" data-en="Board — Class 8 to 12 (CBSE / State / ICSE)" data-hi="बोर्ड — कक्षा 8 से 12 (सीबीएसई / राज्य / आईसीएसई)">Board — Class 8 to 12 (CBSE / State / ICSE)</option>
 </select>
-<div class="prem-actions"><button class="btn btn-primary" type="submit" data-en="Register and your account will be created" data-hi="रजिस्टर करो — मुफ़्त खाता बनाओ">Register karo, account ban jayega</button><button class="btn btn-soft" type="button" onclick="authTab('login')" data-en="Already have an account? Log in" data-hi="खाता है तो login करो">Account hai to login karo</button></div>
+<div class="prem-actions"><button class="btn btn-primary" type="submit" data-en="Join for free — create my account" data-hi="मुफ़्त जुड़ो — मेरा खाता बनाओ">Join for free — create my account</button><button class="btn btn-soft" type="button" onclick="authTab('login')" data-en="Already have an account? Log in" data-hi="खाता है? लॉगिन करो">Already have an account? Log in</button></div>
 </form>
 
 <div class="guest-or" data-en="or" data-hi="या">or</div>
-<button class="guest-btn" type="button" onclick="guestEnter()" data-en="Continue without logging in" data-hi="बिना login के देखो">Bina login ke dekho</button>
-<p class="notice" style="margin-top:12px" data-en="Forgot your password? On this website your account is only in this browser, so password reset is not possible here — please create a new account." data-hi="पासवर्ड भूल गए? इस web version में खाता सिर्फ़ इसी ब्राउज़र में है, इसलिए पासवर्ड reset यहाँ नहीं हो सकता — नया खाता बना लो। ऐप/backend चरण में ईमेल से reset आएगा।">Password bhool gaye? Is website par account sirf isi browser me hai, isliye password reset yahan nahi ho sakta — naya account bana lo.</p>
+<button class="guest-btn" type="button" onclick="guestEnter()" data-en="Continue as guest — no account needed" data-hi="मेहमान की तरह आगे बढ़ो — खाता ज़रूरी नहीं">Continue as guest — no account needed</button>
+<p class="notice" style="margin-top:12px" data-en="Forgot your password? On this website your account is only in this browser, so password reset is not possible here — please create a new account." data-hi="पासवर्ड भूल गए? इस वेबसाइट पर खाता सिर्फ़ इसी ब्राउज़र में है, इसलिए पासवर्ड दोबारा बनाना यहाँ संभव नहीं है — नया खाता बना लो।">Forgot your password? On this website your account is only in this browser, so password reset is not possible here — please create a new account.</p>
 
-<div class="auth-note" data-en-html="<b>One honest thing — where is your account saved?</b><br>On this website your account is saved <strong>only in this browser</strong> — your password is never stored in plain form, only as a strong salted hash (PBKDF2), and nothing is sent to our server. That is why you stay logged in after refreshing, but the same account will not open on another phone/device yet. <strong>The same account will not open on another phone yet.</strong> Do <strong>not</strong> use an important password (bank or email) here — make a separate password only for ExamPilot." data-hi-html="<b>एक सच बात — खाता कहाँ सेव होता है?</b><br>इस web version में तुम्हारा खाता <strong>सिर्फ़ इसी ब्राउज़र में</strong> सेव होता है — पासवर्ड असली रूप में कहीं नहीं रखा जाता, सिर्फ़ salt के साथ मज़बूत hash (PBKDF2) बनकर रहता है, और हमारे सर्वर पर कुछ नहीं भेजा जाता। इसीलिए refresh करने पर लॉगिन बना रहता है, लेकिन दूसरे फ़ोन/device पर वही खाता अभी नहीं खुलेगा। <strong>पूरा खाता sync ऐप/backend चरण में आएगा।</strong> अपना कोई महत्त्वपूर्ण पासवर्ड (बैंक या ईमेल वाला) यहाँ <strong>मत</strong> इस्तेमाल करो — सिर्फ़ ExamPilot के लिए अलग पासवर्ड बनाओ।"><b>One honest thing — where is your account saved?</b><br>On this website your account is saved <strong>only in this browser</strong> — your password is never stored in plain form, only as a strong salted hash (PBKDF2), and nothing is sent to our server. That is why you stay logged in after refreshing, but the same account will not open on another phone/device yet. <strong>The same account will not open on another phone yet.</strong> Do <strong>not</strong> use an important password (bank or email) here — make a separate password only for ExamPilot.</div>
-<p class="gate-disc" style="margin-bottom:6px"><a href="#privacy" style="color:var(--blue);font-weight:800">Privacy Policy</a> &nbsp;•&nbsp; <a href="#terms" style="color:var(--blue);font-weight:800">Terms of Use</a> &nbsp;•&nbsp; <a href="#contact" style="color:var(--blue);font-weight:800">Contact</a></p>
-<p class="gate-disc" data-en="ExamPilot AI is not connected with any government body or exam board, and it does not guarantee selection. The questions are made by me." data-hi="ExamPilot AI किसी सरकारी संस्था या परीक्षा निकाय से जुड़ा नहीं है, और चयन की कोई गारंटी नहीं देता। सारे सवाल मूल अभ्यास सवाल हैं।">ExamPilot AI kisi sarkari sanstha ya exam board se juda nahi hai, aur selection ki guarantee nahi deta. Sawal mere khud ke banaye hue hain.</p>
+<div class="auth-note" data-en-html="<b>One honest thing — where is your account saved?</b><br>On this website your account is saved <strong>only in this browser</strong> — your password is never stored in plain form, only as a strong salted hash (PBKDF2), and nothing is sent to our server. That is why you stay logged in after refreshing, but the same account will not open on another phone/device yet. <strong>The same account will not open on another phone yet.</strong> Do <strong>not</strong> use an important password (bank or email) here — make a separate password only for ExamPilot." data-hi-html="<b>एक सच बात — खाता कहाँ सेव होता है?</b><br>इस वेबसाइट पर तुम्हारा खाता <strong>सिर्फ़ इसी ब्राउज़र में</strong> सेव होता है — पासवर्ड असली रूप में कहीं नहीं रखा जाता, सिर्फ़ मज़बूत हैश बनकर रहता है, और हमारे सर्वर पर कुछ नहीं भेजा जाता। इसीलिए पेज दोबारा खोलने पर लॉगिन बना रहता है, लेकिन दूसरे फ़ोन पर वही खाता अभी नहीं खुलेगा। अपना कोई महत्त्वपूर्ण पासवर्ड (बैंक या ईमेल वाला) यहाँ <strong>मत</strong> इस्तेमाल करो — सिर्फ़ ExamPilot के लिए अलग पासवर्ड बनाओ।"><b>One honest thing — where is your account saved?</b><br>On this website your account is saved <strong>only in this browser</strong> — your password is never stored in plain form, only as a strong salted hash (PBKDF2), and nothing is sent to our server. That is why you stay logged in after refreshing, but the same account will not open on another phone/device yet. <strong>The same account will not open on another phone yet.</strong> Do <strong>not</strong> use an important password (bank or email) here — make a separate password only for ExamPilot.</div>
+<p class="gate-disc" style="margin-bottom:6px"><a href="#privacy" style="color:var(--blue);font-weight:800" data-en="Privacy Policy" data-hi="गोपनीयता नीति">Privacy Policy</a> &nbsp;•&nbsp; <a href="#terms" style="color:var(--blue);font-weight:800" data-en="Terms of Use" data-hi="उपयोग की शर्तें">Terms of Use</a> &nbsp;•&nbsp; <a href="#contact" style="color:var(--blue);font-weight:800" data-en="Contact" data-hi="संपर्क">Contact</a></p>
+<p class="gate-disc" data-en="ExamPilot AI is not connected with any government body or exam board, and it does not guarantee selection. The questions are made by me." data-hi="ExamPilot AI किसी सरकारी संस्था या परीक्षा निकाय से जुड़ा नहीं है, और चयन की कोई गारंटी नहीं देता। सारे सवाल मेरे खुद के बनाए हुए हैं।">ExamPilot AI is not connected with any government body or exam board, and it does not guarantee selection. The questions are made by me.</p>
 </div>
 </div>
 </div>
@@ -7598,7 +7683,7 @@ function authTab(tab){
   $("authTabRegister").classList.toggle("on",tab==="register");
   $("loginForm").classList.toggle("hidden",tab!=="login");
   $("registerForm").classList.toggle("hidden",tab!=="register");
-  $("authTitle").textContent=tab==="register"?authL("Create New Account","नया खाता बनाओ"):authL("Log In","लॉगिन करो");
+  $("authTitle").textContent=tab==="register"?authL("Create your free account","अपना मुफ़्त खाता बनाओ"):authL("Log In","लॉगिन करो");
   authClearMsg();authClearPw();
 }
 function togglePw(id,btn){var i=$(id);var show=i.type==="password";i.type=show?"text":"password";btn.innerHTML=show?'<span data-en="Hide" data-hi="छिपाओ">'+authL("Hide","छिपाओ")+"</span>":'<span data-en="Show" data-hi="दिखाओ">'+authL("Show","दिखाओ")+"</span>";btn.setAttribute("aria-pressed",show?"true":"false");i.focus()}
@@ -7717,6 +7802,9 @@ function showGate(){
   authTab("login");authClearMsg();
   var ov=$("authOverlay");ov.classList.add("open","gate");document.body.style.overflow="hidden";
 }
+function gateSyncGoal(v){document.querySelectorAll(".gate-goal").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-goal")===v)})}
+function gateGo(tab){authTab(tab);var t=$("authTitle");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});var f=$(tab==="register"?"rgName":"liEmail");if(f)setTimeout(function(){f.focus({preventScroll:true})},450)}
+function gatePickGoal(v,btn){var sel=$("rgExam");if(sel)sel.value=v;gateSyncGoal(v);gateGo("register")}
 function guestEnter(){
   try{sessionStorage.setItem(AUTH_GUEST_KEY,"1")}catch(e){}
   enterApp();
@@ -15463,7 +15551,7 @@ hiqQueue();
   var reg=document.getElementById("registerForm");
   if(title&&reg){
    var isReg=!reg.classList.contains("hidden");
-   title.textContent=isReg?(hi?"नया खाता बनाओ":"Create New Account"):(hi?"लॉगिन करो":"Log In");
+   title.textContent=isReg?(hi?"अपना मुफ़्त खाता बनाओ":"Create your free account"):(hi?"लॉगिन करो":"Log In");
   }
   var authBtn=document.getElementById("authBtn");
   if(authBtn&&!(typeof currentUser!=="undefined"&&currentUser))authBtn.textContent=hi?"लॉगिन":"Login";
