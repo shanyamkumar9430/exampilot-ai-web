@@ -17232,6 +17232,564 @@ syncChrome(globalLang());
 })();
 </script>
 
+<style>
+/* ===== 15 Minute Sprint ===== */
+.sprint-card{display:flex;align-items:center;gap:14px;width:100%;margin-top:16px;padding:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface2);color:var(--ink);text-align:left}
+.sprint-card .sp-clock{flex:none;width:52px;height:52px;border-radius:50%;border:3px solid var(--orange);display:grid;place-items:center;font-family:"Sora";font-weight:800;font-size:15px;line-height:1;color:var(--ink)}
+.sprint-card .sp-clock small{display:block;font-size:9.5px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+.sprint-card .sp-txt{flex:1;min-width:0}
+.sprint-card .sp-txt b{display:block;font-family:"Sora";font-size:18px;line-height:1.25}
+.sprint-card .sp-txt small{display:block;color:var(--muted);font-weight:600;font-size:13.5px;line-height:1.5;margin-top:3px}
+.sprint-card .sp-go{flex:none;background:#f59e0b;color:#1c1206;border:1px solid #d97706;border-radius:999px;padding:11px 18px;font-weight:800;font-size:14.5px}
+.sprint-card:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media(max-width:420px){.sprint-card{padding:14px;gap:11px}.sprint-card .sp-go{padding:10px 14px}.sprint-card .sp-txt b{font-size:16.5px}}
+.sprint-ov{position:fixed;inset:0;z-index:130;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sprint-ov[hidden]{display:none}
+.sprint-in{max-width:680px;margin:0 auto;padding:18px 16px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sprint-top{display:flex;align-items:center;gap:12px}
+.sprint-top h2{font-size:22px;flex:1;min-width:0}
+.sprint-top .sp-exam{display:block;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:13.5px;font-weight:700;color:var(--muted);margin-top:2px}
+.sprint-x{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:17px;font-weight:800}
+.sprint-bar{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:16px 0 6px}
+.sprint-bar i{display:block;height:100%;width:0;background:var(--orange);border-radius:99px;transition:width .35s ease}
+.sprint-step{color:var(--muted);font-weight:700;font-size:13.5px;margin:0 0 14px}
+.sprint-cardbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.sprint-cardbox h3{font-size:19px;line-height:1.35}
+.sprint-cardbox p{color:var(--muted);font-weight:600;line-height:1.65;margin:10px 0 0}
+.sprint-parts{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.sprint-parts li{display:flex;gap:12px;align-items:flex-start;background:var(--surface2);border-radius:12px;padding:13px 14px}
+.sprint-parts .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.sprint-parts b{display:block;font-size:15.5px}
+.sprint-parts small{color:var(--muted);font-weight:600;line-height:1.5}
+.sprint-big{width:100%;margin-top:18px;border:1px solid #d97706;border-radius:12px;padding:16px;background:#f59e0b;color:#1c1206;font-family:"Sora";font-size:17px;font-weight:800}
+.sprint-ghost{width:100%;margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:14px;background:var(--surface);color:var(--ink);font-weight:800;font-size:15px}
+.sprint-wa{width:100%;margin-top:10px;border:0;border-radius:12px;padding:14px;background:#1faa55;color:#fff;font-weight:800;font-size:15px;display:block;text-align:center;text-decoration:none}
+.sprint-qmeta{color:var(--muted);font-weight:700;font-size:13px;margin:0 0 8px}
+.sprint-q{font-size:19px;font-weight:800;line-height:1.45;margin:0}
+.sprint-opts{display:grid;gap:10px;margin-top:16px}
+.sprint-opt{display:flex;gap:11px;align-items:center;width:100%;text-align:left;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-weight:700;font-size:15.5px;line-height:1.45}
+.sprint-opt .ltr{flex:none;width:30px;height:30px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-weight:800;font-size:13.5px}
+.sprint-opt.right{border-color:var(--green);background:rgba(14,159,110,.1)}
+.sprint-opt.wrong{border-color:var(--red);background:rgba(229,72,77,.09)}
+.sprint-opt:disabled{opacity:1;color:var(--ink)}
+.sprint-exp{margin-top:16px;border-radius:12px;padding:14px 16px;background:var(--surface2);line-height:1.65;font-weight:600}
+.sprint-exp b{display:block;margin-bottom:4px}
+.sprint-word{font-family:"Sora";font-size:30px;font-weight:800;line-height:1.2;margin:0}
+.sprint-mean{font-size:17px;font-weight:700;line-height:1.6;margin:12px 0 0}
+.sprint-sub{color:var(--muted);font-weight:600;line-height:1.65;margin:10px 0 0}
+.sprint-timer{font-family:"Sora";font-size:52px;font-weight:800;text-align:center;line-height:1.1;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.sprint-timer-lbl{text-align:center;color:var(--muted);font-weight:700;margin:0 0 16px}
+.sprint-recap{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sprint-recap li{background:var(--surface2);border-radius:12px;padding:12px 14px;line-height:1.6;font-weight:600}
+.sprint-recap li b{display:block}
+.sprint-recap li.miss{border:1.5px solid var(--red)}
+.sprint-score{font-family:"Sora";font-size:56px;font-weight:800;text-align:center;line-height:1.05;margin:4px 0}
+.sprint-score small{font-size:22px;color:var(--muted)}
+.sprint-rows{display:grid;gap:10px;margin-top:16px}
+.sprint-rows div{display:flex;justify-content:space-between;gap:14px;background:var(--surface2);border-radius:12px;padding:12px 14px;font-weight:700}
+.sprint-rows span{color:var(--muted)}
+.sprint-tom{margin-top:16px;border:1.5px dashed var(--orange);border-radius:12px;padding:14px 16px;line-height:1.65;font-weight:600}
+.sprint-tom b{display:block;margin-bottom:3px}
+.sprint-goals{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.sprint-goals button{text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px;color:var(--ink)}
+.sprint-goals b{display:block;font-size:14.5px}
+.sprint-goals small{color:var(--muted);font-weight:600;font-size:12px}
+.sprint-leave{display:flex;gap:10px;margin-top:14px}
+.sprint-leave button{flex:1;border-radius:12px;padding:13px;font-weight:800;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.sprint-leave .yes{border-color:var(--red);color:var(--red)}
+@media(prefers-reduced-motion:reduce){.sprint-bar i{transition:none}}
+</style>
+<script>
+/* ===== 15 Minute Sprint =====
+   Ek tap me poora session, student ki apni exam (goal) ke hisaab se:
+   Part 1: 5 sawal (goal ke apne sawal, roz naye)
+   Part 2: 5 shabd ya note points
+   Part 3: 5 minute revision (timer ke saath)
+   Ant me score, coins aur kal ka kaam. Sab FREE.
+   EN = full English, Hindi = full Devanagari (sawal site ke Hindi
+   layer se aate hain, jaise baaki practice me hota hai). */
+(function(){
+"use strict";
+var T={
+ en:{title:"15 Minute Sprint",min:"MIN",start:"Start →",again:"Do it again →",
+  cardSub:function(exam,items){return "For your "+exam+": 5 questions, 5 "+items+", 5-minute revision."},
+  cardNoGoal:"5 questions, 5 words or notes, then 5 minutes of revision. First pick your exam — the Sprint is made only for you.",
+  cardDone:function(exam){return "Today's Sprint for "+exam+" is done. Well done — one more round?"},
+  free:"Free, like everything here right now.",
+  pickGoal:"Which exam are you preparing for?",pickSub:"Pick once. Your Sprint, questions and revision will all be for this exam only.",
+  introH:function(exam){return "Your "+exam+" Sprint is ready"},
+  introSub:"About 15 minutes. Three small parts, one after the other. No need to think what to study — just start.",
+  p1:"5 questions",p1s:"From your exam. Answer, see the explanation right away.",
+  p2w:"5 words",p2ws:"New words with meaning and an example. Say each one out loud once.",
+  p2n:"5 note points",p2ns:"Short points from your chapters. Read slowly, understand, move on.",
+  p3:"5 minutes revision",p3s:"Everything from today in one list, with a timer. This is what makes it stick.",
+  begin:"Start the Sprint →",part:"Part",of:"of",qOf:function(a,b){return "Question "+a+" of "+b},
+  wordOf:function(a,b){return "Word "+a+" of "+b},noteOf:function(a,b){return "Note "+a+" of "+b},
+  right:"Correct!",wrong:"Not this one.",correctAns:"Correct answer: ",
+  next:"Next →",toWords:"Part 1 done — now the words →",toNotes:"Part 1 done — now the notes →",
+  toRev:"Now 5 minutes of revision →",knowIt:"I have read it — next →",
+  similar:"Similar words: ",example:"Example: ",trick:"Easy way to remember: ",
+  revH:"Revise today's work",revSub:"Read each line once. The red ones are today's mistakes — give those one extra look.",
+  revLeft:"revision time left",revDone:"Revision done — see my result →",timeUp:"Time is up — revision complete!",
+  resH:"Sprint complete!",resSub:function(exam){return "15 minutes for your "+exam+", done properly."},
+  scoreLbl:"questions correct",wordsDone:"Words learned",notesDone:"Note points read",
+  revUsed:"Revision time",totalTime:"Total time",coins:"Coins earned",
+  tomorrow:"Tomorrow's work",home:"Back to Home",share:"Send my score to a friend on WhatsApp",
+  leaveQ:"Leave the Sprint in the middle?",leaveYes:"Yes, leave",leaveNo:"No, continue",
+  close:"Close the Sprint",bonusWhy:"15 Minute Sprint complete",
+  msg:function(exam,score){return "I just finished my 15 Minute Sprint for "+exam+" on ExamPilot AI — score "+score+"/5. 5 questions, 5 words/notes and 5 minutes revision, all free. Try yours:"},
+  tomWeak:function(topics){return "First revise today's weak topics: "+topics+". Then one fresh Sprint."},
+  tom:[function(exam){return "One more Sprint for "+exam+", then 10 practice questions."},
+       function(exam){return "Revise today's mistakes first, then a fresh Sprint for "+exam+"."},
+       function(exam){return "One mock test for "+exam+" — and check every wrong answer after it."}]},
+ hi:{title:"15 मिनट स्प्रिंट",min:"मिनट",start:"शुरू करो →",again:"एक बार और →",
+  cardSub:function(exam,items){return "तुम्हारी "+exam+" के लिए: 5 सवाल, 5 "+items+", 5 मिनट रिवीज़न।"},
+  cardNoGoal:"5 सवाल, 5 शब्द या नोट्स, फिर 5 मिनट रिवीज़न। पहले अपनी परीक्षा चुनो — स्प्रिंट सिर्फ़ तुम्हारे लिए बनेगा।",
+  cardDone:function(exam){return "आज का "+exam+" स्प्रिंट हो गया। बहुत बढ़िया — एक दौर और?"},
+  free:"मुफ़्त है, जैसे यहाँ अभी सब कुछ मुफ़्त है।",
+  pickGoal:"तुम किस परीक्षा की तैयारी कर रहे हो?",pickSub:"एक बार चुनो। तुम्हारा स्प्रिंट, सवाल और रिवीज़न — सब सिर्फ़ इसी परीक्षा के होंगे।",
+  introH:function(exam){return "तुम्हारा "+exam+" स्प्रिंट तैयार है"},
+  introSub:"लगभग 15 मिनट। तीन छोटे भाग, एक के बाद एक। क्या पढ़ूँ, यह सोचना नहीं है — बस शुरू करो।",
+  p1:"5 सवाल",p1s:"तुम्हारी परीक्षा के सवाल। जवाब दो, व्याख्या तुरंत देखो।",
+  p2w:"5 शब्द",p2ws:"नए शब्द, अर्थ और उदाहरण के साथ। हर शब्द एक बार बोलकर पढ़ो।",
+  p2n:"5 नोट बिंदु",p2ns:"तुम्हारे अध्यायों के छोटे बिंदु। धीरे पढ़ो, समझो, आगे बढ़ो।",
+  p3:"5 मिनट रिवीज़न",p3s:"आज का सारा काम एक सूची में, समय के साथ। यही याद पक्का करता है।",
+  begin:"स्प्रिंट शुरू करो →",part:"भाग",of:"/",qOf:function(a,b){return "सवाल "+a+" / "+b},
+  wordOf:function(a,b){return "शब्द "+a+" / "+b},noteOf:function(a,b){return "नोट "+a+" / "+b},
+  right:"सही जवाब!",wrong:"यह वाला नहीं।",correctAns:"सही जवाब: ",
+  next:"अगला →",toWords:"भाग 1 हो गया — अब शब्द →",toNotes:"भाग 1 हो गया — अब नोट्स →",
+  toRev:"अब 5 मिनट रिवीज़न →",knowIt:"पढ़ लिया — अगला →",
+  similar:"मिलते-जुलते शब्द: ",example:"उदाहरण: ",trick:"याद रखने का आसान तरीका: ",
+  revH:"आज का काम रिवाइज़ करो",revSub:"हर पंक्ति एक बार पढ़ो। लाल वाली आज की गलतियाँ हैं — उन पर एक नज़र ज़्यादा डालो।",
+  revLeft:"रिवीज़न का समय बचा है",revDone:"रिवीज़न हो गया — मेरा परिणाम देखो →",timeUp:"समय पूरा — रिवीज़न हो गया!",
+  resH:"स्प्रिंट पूरा!",resSub:function(exam){return "तुम्हारी "+exam+" के लिए 15 मिनट, ठीक से हो गए।"},
+  scoreLbl:"सवाल सही",wordsDone:"शब्द सीखे",notesDone:"नोट बिंदु पढ़े",
+  revUsed:"रिवीज़न का समय",totalTime:"कुल समय",coins:"सिक्के मिले",
+  tomorrow:"कल का काम",home:"होम पर वापस जाओ",share:"अपना स्कोर दोस्त को व्हाट्सएप पर भेजो",
+  leaveQ:"स्प्रिंट बीच में छोड़ दें?",leaveYes:"हाँ, छोड़ दो",leaveNo:"नहीं, जारी रखो",
+  close:"स्प्रिंट बंद करो",bonusWhy:"15 मिनट स्प्रिंट पूरा",
+  msg:function(exam,score){return "मैंने ExamPilot AI पर "+exam+" का 15 मिनट स्प्रिंट पूरा किया — स्कोर "+score+"/5। 5 सवाल, 5 शब्द/नोट्स और 5 मिनट रिवीज़न, सब मुफ़्त। तुम भी करके देखो:"},
+  tomWeak:function(topics){return "पहले आज के कमज़ोर विषय रिवाइज़ करो: "+topics+"। फिर एक नया स्प्रिंट।"},
+  tom:[function(exam){return exam+" का एक और स्प्रिंट, फिर 10 अभ्यास सवाल।"},
+       function(exam){return "पहले आज की गलतियाँ रिवाइज़ करो, फिर "+exam+" का नया स्प्रिंट।"},
+       function(exam){return exam+" का एक मॉक टेस्ट — और उसके बाद हर ग़लत जवाब ज़रूर देखो।"}]}
+};
+function hi(){return (typeof state!=="undefined"&&state.lang==="hi")}
+function t(){return hi()?T.hi:T.en}
+function esc(s){return (typeof escHtml==="function")?escHtml(s):String(s||"")}
+function hin(s){try{return (window.ExamPilotLang&&ExamPilotLang.hin)?ExamPilotLang.hin(String(s||"")):String(s||"")}catch(e){return String(s||"")}}
+function eng(s){try{return (window.ExamPilotLang&&ExamPilotLang.eng)?ExamPilotLang.eng(String(s||"")):String(s||"")}catch(e){return String(s||"")}}
+function loc(s){return hi()?hin(s):eng(s)}
+function goal(){return (typeof getGoal==="function")?getGoal():null}
+function goalName(g){return (typeof GOAL_INFO!=="undefined"&&GOAL_INFO[g])?GOAL_INFO[g][hi()?"hi":"en"]:g}
+function isWordGoal(g){return ["ssc","rail","states","bihar","apt","cuet"].indexOf(g)>-1}
+function itemsWord(g){return isWordGoal(g)?(hi()?"शब्द":"words"):(g==="board"?(hi()?"अध्याय नोट्स":"chapter notes"):(hi()?"नोट बिंदु":"note points"))}
+function daySeed(){var d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)}
+function rng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}}
+function pick(pool,n,seed){
+ var arr=pool.slice(),r=rng(seed),i,j,tmp;
+ for(i=arr.length-1;i>0;i--){j=Math.floor(r()*(i+1));tmp=arr[i];arr[i]=arr[j];arr[j]=tmp}
+ if(hi()&&arr.length&&arr[0]&&arr[0].q){
+  arr.sort(function(x,y){return (hin(y.q)!==y.q?1:0)-(hin(x.q)!==x.q?1:0)});
+ }
+ return arr.slice(0,Math.min(n,arr.length));
+}
+function seedFor(g,round){var h=0,i;for(i=0;i<g.length;i++)h=(h*31+g.charCodeAt(i))>>>0;return daySeed()*7919+h+round*104729}
+
+/* ---- Part 1: goal ke sawal ---- */
+function questionPool(g){
+ var pool=[];
+ if(g==="board"&&typeof BD_DATA!=="undefined"){
+  Object.keys(BD_DATA).forEach(function(cls){
+   Object.keys(BD_DATA[cls]).forEach(function(subj){
+    BD_DATA[cls][subj].forEach(function(ch){
+     for(var i=4;i<ch.length;i++){
+      var p=String(ch[i]).split("|");
+      if(p.length>=8)pool.push({q:p[0],o:[p[1],p[2],p[3],p[4]],a:+p[5],e:p[6],h:p[7],topic:ch[0]});
+     }
+    });
+   });
+  });
+  return pool;
+ }
+ if((g==="med"||g==="eng"||g==="cuet")&&typeof CHAPTERS!=="undefined"){
+  var ex=g==="med"?"neet":(g==="eng"?"jee":"cuet");
+  CHAPTERS.forEach(function(c){
+   if(c.ex!==ex)return;
+   (c.qs||[]).forEach(function(q){pool.push({q:q.q,o:q.o,a:q.a,e:q.e,h:q.h,topic:c.t})});
+  });
+  if(g==="cuet"&&typeof CUET_GT!=="undefined"){
+   CUET_GT.forEach(function(r){pool.push({q:r[0],o:[r[1],r[2],r[3],r[4]],a:r[5],e:r[6],h:r[7],topic:r[8]})});
+  }
+  return pool;
+ }
+ if(typeof TRACKS!=="undefined"){
+  for(var i=0;i<TRACKS.length;i++){
+   if(TRACKS[i].id===g){
+    return TRACKS[i].qs.map(function(q){return{q:q.q,o:q.o,a:q.a,e:q.e,h:q.h,topic:q.t}});
+   }
+  }
+ }
+ return pool;
+}
+/* ---- Part 2: shabd ya notes ---- */
+function itemPool(g){
+ var pool=[];
+ if(isWordGoal(g)&&typeof SSCVOCAB!=="undefined"){
+  SSCVOCAB.forEach(function(r){
+   pool.push({kind:"word",head:r[0],en:r[1],hiMean:r[2],syn:r[3],ex:r[4],trick:r[5]});
+  });
+  return pool;
+ }
+ if(g==="board"&&typeof BD_DATA!=="undefined"){
+  Object.keys(BD_DATA).forEach(function(cls){
+   Object.keys(BD_DATA[cls]).forEach(function(subj){
+    BD_DATA[cls][subj].forEach(function(ch){
+     pool.push({kind:"note",head:ch[0],body:ch[1]});
+    });
+   });
+  });
+  return pool;
+ }
+ if((g==="med"||g==="eng")&&typeof CHAPTERS!=="undefined"){
+  var ex=g==="med"?"neet":"jee";
+  CHAPTERS.forEach(function(c){
+   if(c.ex!==ex)return;
+   (c.n||[]).forEach(function(line,i){
+    pool.push({kind:"note",head:c.t,headHi:c.th||c.t,bodyEn:line,bodyHi:(c.nh&&c.nh[i])||line});
+   });
+  });
+  return pool;
+ }
+ if(g==="csit"&&typeof NOTES_LIB!=="undefined"){
+  NOTES_LIB.forEach(function(n){
+   if(n.s!=="Computer")return;
+   String(n.b).split("\n").forEach(function(line){
+    var clean=line.replace(/<[^>]+>/g,"").trim();
+    if(clean.length>25)pool.push({kind:"note",head:n.t,body:clean});
+   });
+  });
+  return pool;
+ }
+ return pool;
+}
+
+/* ---- Home card ---- */
+var card=null;
+function renderCard(){
+ if(!card)return;
+ var L=t(),g=goal();
+ var sub=!g?L.cardNoGoal:((typeof state!=="undefined"&&state.sprintDone)?L.cardDone(goalName(g)):L.cardSub(goalName(g),itemsWord(g)));
+ card.innerHTML='<span class="sp-clock" aria-hidden="true"><span>15<small>'+esc(L.min)+'</small></span></span>'
+  +'<span class="sp-txt"><b>'+esc(L.title)+'</b><small>'+esc(sub)+'</small></span>'
+  +'<span class="sp-go">'+esc((typeof state!=="undefined"&&state.sprintDone&&g)?L.again:L.start)+'</span>';
+ card.setAttribute("aria-label",L.title+". "+sub);
+}
+function mountCard(){
+ var anchor=document.querySelector("#homedash .home-free-line");
+ if(!anchor||document.getElementById("sprintCard"))return;
+ card=document.createElement("button");
+ card.type="button";card.id="sprintCard";card.className="sprint-card";
+ card.setAttribute("data-no-lang","");
+ card.addEventListener("click",function(){openSprint()});
+ anchor.parentNode.insertBefore(card,anchor.nextSibling);
+ renderCard();
+}
+
+/* ---- Session ---- */
+var ov=null,body=null,S=null;
+function ensureOv(){
+ if(ov)return;
+ ov=document.createElement("div");
+ ov.className="sprint-ov";ov.hidden=true;
+ ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");
+ ov.setAttribute("data-no-lang","");
+ ov.innerHTML='<div class="sprint-in"><div class="sprint-top"><h2 id="sprintTitle"></h2>'
+  +'<button type="button" class="sprint-x" id="sprintX">✕</button></div>'
+  +'<div class="sprint-bar" aria-hidden="true"><i id="sprintBar"></i></div>'
+  +'<p class="sprint-step" id="sprintStep"></p><div id="sprintBody"></div></div>';
+ document.body.appendChild(ov);
+ body=ov.querySelector("#sprintBody");
+ ov.querySelector("#sprintX").addEventListener("click",askLeave);
+ document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&ov&&!ov.hidden)askLeave();
+ });
+}
+function setHead(stepText,pct){
+ var L=t();
+ ov.querySelector("#sprintTitle").innerHTML=esc(L.title)
+  +(S&&S.goal?'<span class="sp-exam">'+esc(goalName(S.goal))+'</span>':"");
+ ov.querySelector("#sprintX").setAttribute("aria-label",L.close);
+ ov.querySelector("#sprintStep").textContent=stepText||"";
+ ov.querySelector("#sprintBar").style.width=Math.max(0,Math.min(100,pct||0))+"%";
+}
+function openSprint(){
+ ensureOv();
+ var g=goal();
+ S={goal:g,round:(S&&S.round)||0,stage:g?"intro":"pick",qi:0,wi:0,score:0,answers:[],
+    qs:[],items:[],startedAt:0,revLeft:300,revTimer:null,revUsed:0,bonusGiven:false,leaveAsk:false};
+ ov.hidden=false;
+ document.body.style.overflow="hidden";
+ render();
+ var x=ov.querySelector("#sprintX");if(x)x.focus();
+}
+function closeSprint(){
+ stopRevTimer();
+ if(S&&S.tick){clearInterval(S.tick);S.tick=null}
+ if(ov)ov.hidden=true;
+ document.body.style.overflow="";
+ renderCard();
+}
+function askLeave(){
+ if(!S||S.stage==="result"||S.stage==="pick"||S.stage==="intro"){closeSprint();return}
+ S.leaveAsk=true;render();
+}
+function stopRevTimer(){if(S&&S.revTimer){clearInterval(S.revTimer);S.revTimer=null}}
+function startSession(){
+ var g=S.goal;
+ S.qs=pick(questionPool(g),5,seedFor(g,S.round));
+ S.items=pick(itemPool(g),5,seedFor(g,S.round)+17);
+ S.qi=0;S.wi=0;S.score=0;S.answers=[];S.revLeft=300;S.revUsed=0;
+ S.bonusGiven=false;S.startedAt=Date.now();S.elapsed=0;S.stage="q";
+ if(S.tick)clearInterval(S.tick);
+ S.tick=setInterval(function(){S.elapsed++},1000);
+ render();
+}
+function fmtTime(sec){
+ sec=Math.max(0,Math.round(sec));
+ var m=Math.floor(sec/60),s=sec%60;
+ return m+":"+(s<10?"0":"")+s;
+}
+function render(){
+ if(!ov||ov.hidden||!S)return;
+ var L=t();
+ if(S.leaveAsk){
+  setHead("",progressPct());
+  body.innerHTML='<div class="sprint-cardbox"><h3>'+esc(L.leaveQ)+'</h3>'
+   +'<div class="sprint-leave"><button type="button" class="yes" id="spLeaveYes">'+esc(L.leaveYes)+'</button>'
+   +'<button type="button" id="spLeaveNo">'+esc(L.leaveNo)+'</button></div></div>';
+  body.querySelector("#spLeaveYes").addEventListener("click",function(){S.leaveAsk=false;closeSprint()});
+  body.querySelector("#spLeaveNo").addEventListener("click",function(){S.leaveAsk=false;render()});
+  return;
+ }
+ if(S.stage==="pick")return renderPick();
+ if(S.stage==="intro")return renderIntro();
+ if(S.stage==="q")return renderQ();
+ if(S.stage==="w")return renderItem();
+ if(S.stage==="rev")return renderRev();
+ if(S.stage==="result")return renderResult();
+}
+function progressPct(){
+ if(!S)return 0;
+ if(S.stage==="q")return (S.qi+(S.answers.length>S.qi?1:0))/11*100;
+ if(S.stage==="w")return (5+S.wi)/11*100;
+ if(S.stage==="rev")return 10/11*100;
+ if(S.stage==="result")return 100;
+ return 0;
+}
+function renderPick(){
+ var L=t();
+ setHead("",0);
+ var chips="";
+ (typeof GOAL_ORDER!=="undefined"?GOAL_ORDER:[]).forEach(function(g){
+  var info=GOAL_INFO[g];
+  chips+='<button type="button" data-g="'+g+'"><b>'+esc(info[hi()?"hi":"en"])+'</b><small>'
+   +esc(info[hi()?"subHi":"subEn"])+'</small></button>';
+ });
+ body.innerHTML='<div class="sprint-cardbox"><h3>'+esc(L.pickGoal)+'</h3><p>'+esc(L.pickSub)+'</p>'
+  +'<div class="sprint-goals">'+chips+'</div><p>'+esc(L.free)+'</p></div>';
+ body.querySelectorAll("[data-g]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var g=b.getAttribute("data-g");
+   if(typeof setGoal==="function")setGoal(g,true);
+   S.goal=g;S.stage="intro";renderCard();render();
+  });
+ });
+}
+function renderIntro(){
+ var L=t(),g=S.goal,word=isWordGoal(g);
+ setHead("",0);
+ body.innerHTML='<div class="sprint-cardbox"><h3>'+esc(L.introH(goalName(g)))+'</h3><p>'+esc(L.introSub)+'</p>'
+  +'<ul class="sprint-parts">'
+  +'<li><span class="n">1</span><span><b>'+esc(L.p1)+'</b><small>'+esc(L.p1s)+'</small></span></li>'
+  +'<li><span class="n">2</span><span><b>'+esc(word?L.p2w:L.p2n)+'</b><small>'+esc(word?L.p2ws:L.p2ns)+'</small></span></li>'
+  +'<li><span class="n">3</span><span><b>'+esc(L.p3)+'</b><small>'+esc(L.p3s)+'</small></span></li></ul>'
+  +'<button type="button" class="sprint-big" id="spBegin">'+esc(L.begin)+'</button>'
+  +'<p style="text-align:center">'+esc(L.free)+'</p></div>';
+ body.querySelector("#spBegin").addEventListener("click",startSession);
+}
+function renderQ(){
+ var L=t(),q=S.qs[S.qi];
+ if(!q){S.stage="w";return render()}
+ setHead(L.part+" 1 "+L.of+" 3 • "+L.qOf(S.qi+1,S.qs.length),progressPct());
+ var answered=S.answers.length>S.qi;
+ var chosen=answered?S.answers[S.qi]:-1;
+ var opts=q.o.map(function(op,i){
+  var cls="sprint-opt"+(answered?(i===q.a?" right":(i===chosen?" wrong":"")):"");
+  return '<button type="button" class="'+cls+'" data-i="'+i+'"'+(answered?" disabled":"")
+   +'><span class="ltr" aria-hidden="true">'+"ABCD"[i]+'</span><span>'+esc(op)+'</span></button>';
+ }).join("");
+ var exp="";
+ if(answered){
+  var ok=chosen===q.a;
+  exp='<div class="sprint-exp" aria-live="polite"><b>'+esc(ok?L.right:L.wrong+" "+L.correctAns+q.o[q.a])+'</b>'
+   +esc(hi()?hin(q.h||q.e):eng(q.e||q.h))+'</div>'
+   +'<button type="button" class="sprint-big" id="spNext">'
+   +esc(S.qi+1<S.qs.length?L.next:(isWordGoal(S.goal)?L.toWords:L.toNotes))+'</button>';
+ }
+ body.innerHTML='<div class="sprint-cardbox">'
+  +(q.topic?'<p class="sprint-qmeta">'+esc(loc(q.topic))+'</p>':"")
+  +'<p class="sprint-q">'+esc(loc(q.q))+'</p>'
+  +'<div class="sprint-opts">'+opts+'</div>'+exp+'</div>';
+ body.querySelectorAll(".sprint-opt").forEach(function(b){
+  b.addEventListener("click",function(){answerQ(+b.getAttribute("data-i"))});
+ });
+ var nx=body.querySelector("#spNext");
+ if(nx)nx.addEventListener("click",function(){
+  if(S.qi+1<S.qs.length){S.qi++}else{S.stage="w";S.wi=0}
+  render();ov.scrollTop=0;
+ });
+}
+function answerQ(i){
+ var q=S.qs[S.qi];
+ if(!q||S.answers.length>S.qi)return;
+ S.answers[S.qi]=i;
+ var ok=i===q.a;
+ if(ok)S.score++;
+ var trackId=(S.goal==="board"||S.goal==="cuet")?"ssc":S.goal;
+ if(typeof record==="function"){try{record(trackId,ok)}catch(e){}}
+ if(typeof nbCapture==="function"){
+  try{nbCapture({source:"15 Minute Sprint",subject:goalName(S.goal),topic:q.topic||"",q:q.q,o:q.o,a:q.a,chosen:i,e:q.e,h:q.h,ok:ok,trackId:trackId})}catch(e){}
+ }
+ render();
+}
+function trickLine(it,L){
+ if(!it.trick)return "";
+ var txt=loc(it.trick);
+ if(!hi()&&/\b(nikle|matlab|hai|hain|karo|wala|wali|bhi|phir|toh|chahiye|samjho|dekho|yaad|baja|diya|liya|gaya|hota|hoti|karna|rakho|banao)\b/i.test(txt))return "";
+ return '<p class="sprint-sub">'+esc(L.trick+txt)+'</p>';
+}
+function renderItem(){
+ var L=t(),it=S.items[S.wi];
+ if(!it){return startRev()}
+ var word=it.kind==="word";
+ setHead(L.part+" 2 "+L.of+" 3 • "+(word?L.wordOf(S.wi+1,S.items.length):L.noteOf(S.wi+1,S.items.length)),progressPct());
+ var inner="";
+ if(word){
+  inner='<p class="sprint-word">'+esc(it.head)+'</p>'
+   +'<p class="sprint-mean">'+esc(hi()?it.hiMean:it.en)+'</p>'
+   +(hi()&&it.en?'<p class="sprint-sub">'+esc(it.en)+'</p>':"")
+   +(it.syn?'<p class="sprint-sub">'+esc(L.similar+it.syn)+'</p>':"")
+   +(it.ex?'<p class="sprint-sub">'+esc(L.example+it.ex)+'</p>':"")
+   +trickLine(it,L);
+ }else{
+  var head=hi()?(it.headHi||hin(it.head)):eng(it.head);
+  var text=it.bodyEn?(hi()?it.bodyHi:it.bodyEn):loc(it.body);
+  inner='<h3>'+esc(head)+'</h3><p class="sprint-mean" style="font-weight:600">'+esc(text)+'</p>';
+ }
+ body.innerHTML='<div class="sprint-cardbox">'+inner
+  +'<button type="button" class="sprint-big" id="spItemNext">'
+  +esc(S.wi+1<S.items.length?L.knowIt:L.toRev)+'</button></div>';
+ body.querySelector("#spItemNext").addEventListener("click",function(){
+  if(S.wi+1<S.items.length){S.wi++;render()}else startRev();
+  ov.scrollTop=0;
+ });
+}
+function startRev(){
+ S.stage="rev";S.revLeft=300;S.revUsed=0;
+ render();ov.scrollTop=0;
+ stopRevTimer();
+ S.revTimer=setInterval(function(){
+  S.revLeft--;S.revUsed++;
+  var el=body.querySelector("#spTimer");
+  if(el)el.textContent=fmtTime(S.revLeft);
+  if(S.revLeft<=0){
+   stopRevTimer();
+   if(typeof toast==="function")toast(t().timeUp);
+   finishSprint();
+  }
+ },1000);
+}
+function renderRev(){
+ var L=t();
+ setHead(L.part+" 3 "+L.of+" 3",progressPct());
+ var rows=[];
+ S.qs.forEach(function(q,i){
+  var ok=S.answers[i]===q.a;
+  rows.push({miss:!ok,head:loc(q.q),sub:L.correctAns+q.o[q.a]});
+ });
+ rows.sort(function(a,b){return (b.miss?1:0)-(a.miss?1:0)});
+ S.items.forEach(function(it){
+  if(it.kind==="word")rows.push({miss:false,head:it.head,sub:hi()?it.hiMean:it.en});
+  else rows.push({miss:false,head:hi()?(it.headHi||hin(it.head)):eng(it.head),
+    sub:it.bodyEn?(hi()?it.bodyHi:it.bodyEn):loc(it.body)});
+ });
+ body.innerHTML='<div class="sprint-cardbox"><h3>'+esc(L.revH)+'</h3><p>'+esc(L.revSub)+'</p>'
+  +'<p class="sprint-timer" id="spTimer" aria-live="off">'+fmtTime(S.revLeft)+'</p>'
+  +'<p class="sprint-timer-lbl">'+esc(L.revLeft)+'</p>'
+  +'<ul class="sprint-recap">'+rows.map(function(r){
+     return '<li'+(r.miss?' class="miss"':"")+'><b>'+esc(r.head)+'</b>'+esc(r.sub)+'</li>';
+    }).join("")+'</ul>'
+  +'<button type="button" class="sprint-big" id="spRevDone">'+esc(L.revDone)+'</button></div>';
+ body.querySelector("#spRevDone").addEventListener("click",finishSprint);
+}
+function finishSprint(){
+ stopRevTimer();
+ if(S.tick){clearInterval(S.tick);S.tick=null}
+ S.stage="result";
+ if(!S.bonusGiven){
+  S.bonusGiven=true;
+  if(typeof state!=="undefined")state.sprintDone=true;
+  if(typeof addCoins==="function"){try{addCoins(30,t().bonusWhy)}catch(e){}}
+ }
+ render();ov.scrollTop=0;renderCard();
+}
+function renderResult(){
+ var L=t(),g=S.goal,word=isWordGoal(g);
+ setHead("",100);
+ var totalSec=S.elapsed||0;
+ var weak=[];
+ S.qs.forEach(function(q,i){
+  if(S.answers[i]!==q.a&&q.topic&&weak.indexOf(loc(q.topic))<0)weak.push(loc(q.topic));
+ });
+ var tom=(S.score<3&&weak.length)?L.tomWeak(weak.join(", "))
+   :L.tom[(daySeed()+1)%L.tom.length](goalName(g));
+ var msg=L.msg(goalName(g),S.score)+" "+((typeof SHARE_URL!=="undefined")?SHARE_URL:"");
+ body.innerHTML='<div class="sprint-cardbox"><h3 style="text-align:center">'+esc(L.resH)+'</h3>'
+  +'<p style="text-align:center">'+esc(L.resSub(goalName(g)))+'</p>'
+  +'<p class="sprint-score">'+S.score+'<small> / '+S.qs.length+'</small></p>'
+  +'<p style="text-align:center;margin-top:0">'+esc(L.scoreLbl)+'</p>'
+  +'<div class="sprint-rows">'
+  +'<div><span>'+esc(word?L.wordsDone:L.notesDone)+'</span><b>'+S.items.length+'</b></div>'
+  +'<div><span>'+esc(L.revUsed)+'</span><b>'+fmtTime(S.revUsed)+'</b></div>'
+  +'<div><span>'+esc(L.totalTime)+'</span><b>'+fmtTime(totalSec)+'</b></div>'
+  +'<div><span>'+esc(L.coins)+'</span><b>+'+(30+S.score*10)+'</b></div></div>'
+  +'<div class="sprint-tom"><b>'+esc(L.tomorrow)+'</b>'+esc(tom)+'</div>'
+  +'<a class="sprint-wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(msg)+'">'+esc(L.share)+'</a>'
+  +'<button type="button" class="sprint-big" id="spHome">'+esc(L.home)+'</button>'
+  +'<button type="button" class="sprint-ghost" id="spAgain">'+esc(L.again)+'</button></div>';
+ body.querySelector("#spHome").addEventListener("click",closeSprint);
+ body.querySelector("#spAgain").addEventListener("click",function(){
+  S.round=(S.round||0)+1;S.stage="intro";render();ov.scrollTop=0;
+ });
+}
+
+/* ---- Bhasha / goal badle to card aur khula session bhi badle ---- */
+if(typeof setLang==="function"&&!setLang._sprintWrapped){
+ var _spSetLang=setLang;
+ setLang=function(l){_spSetLang(l);renderCard();if(ov&&!ov.hidden)render()};
+ setLang._sprintWrapped=true;
+}
+if(window.renderHomeDash&&!window.renderHomeDash._sprintWrapped){
+ var _spRhd=window.renderHomeDash;
+ window.renderHomeDash=function(){_spRhd();renderCard()};
+ window.renderHomeDash._sprintWrapped=true;
+}
+mountCard();
+renderCard();
+})();
+</script>
+
 </body>
 
 </html>
