@@ -19491,8 +19491,8 @@ renderCard();
 .np-count{color:var(--muted);font-size:12.5px;font-weight:700;margin-top:6px}
 .np-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .np-row .btn{flex:1;min-width:150px}
-.np-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-@media(max-width:520px){.np-counts{grid-template-columns:1fr}}
+.np-counts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:520px){.np-counts{grid-template-columns:1fr 1fr}}
 .np-err{display:none;background:#fdecec;border:1px solid #f5c2c2;color:#8c1d18;border-radius:12px;padding:12px 14px;font-weight:700;font-size:14px;line-height:1.55;margin-bottom:14px}
 .np-err.on{display:block}
 .np-gen{width:100%;font-size:16.5px;padding:15px}
@@ -19522,6 +19522,22 @@ renderCard();
 @media(max-width:520px){.np-actions{grid-template-columns:1fr}}
 .np-actions .btn{width:100%}
 .np-note{color:var(--muted);font-size:13px;line-height:1.65;font-weight:600}
+.np-upload{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:520px){.np-upload{grid-template-columns:1fr}}
+.np-upload label{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;cursor:pointer;min-height:50px;position:relative}
+.np-upload input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+.np-upload label:focus-within{outline:3px solid var(--sky);outline-offset:2px}
+.np-upload label.busy{opacity:.55;pointer-events:none}
+.np-file-status{display:none;border-radius:12px;padding:12px 14px;font-weight:700;font-size:14px;line-height:1.6;margin-top:12px}
+.np-file-status.on{display:block}
+.np-file-status.ok{background:#e7f7ef;border:1px solid #bfe8d2;color:#0a4d31}
+.np-file-status.err{background:#fdecec;border:1px solid #f5c2c2;color:#8c1d18}
+.np-file-status.info{background:var(--surface2);border:1px solid var(--line);color:var(--ink)}
+.np-photo-prev{display:none;max-width:100%;max-height:200px;border-radius:12px;border:1px solid var(--line);margin-top:12px}
+.np-photo-prev.on{display:block}
+.np-marks{display:inline-block;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:800;color:var(--muted);margin-left:8px;white-space:nowrap;vertical-align:middle}
+.np-ans ul{margin:6px 0 2px;padding-left:20px}
+.np-ans li{margin-bottom:4px}
 </style>
 <script>
 /* ===== Mere notes se paper banao =====
@@ -19534,8 +19550,10 @@ function $(id){return document.getElementById(id)}
 function hi(){return (typeof state!=="undefined"&&state.lang==="hi")}
 function L(en,hin){return hi()?hin:en}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+/* ank: MCQ/khaali jagah 1, chhota jawab 3, lamba jawab 5 */
+function marksWord(hiP,n){return hiP?(n+" अंक"):(n+(n===1?" mark":" marks"))}
 
-var S={title:"",text:"",mcq:10,fill:5,short:5,paper:null,showKey:false,seed:7,picked:{},open:false};
+var S={title:"",text:"",mcq:10,fill:5,short:5,long:2,paper:null,showKey:false,seed:7,picked:{},open:false,fileMsg:"",fileKind:"info",photoPrev:"",busy:false};
 var ov=null,card=null,chipBtn=null;
 
 /* ---------- chhota seeded random, taaki "naya paper" par sawal badlein ---------- */
@@ -19640,7 +19658,7 @@ function buildPaper(text,want,seed){
  /* vaakya kam hon to teeno type me baant do, ek hi type saare na kha jaye */
  var avail=items.length,totalWant=want.mcq+want.fill+want.short;
  if(totalWant>avail&&totalWant>0){
-  var alloc={mcq:0,fill:0,short:0},frac=[];
+  var alloc={mcq:0,fill:0,short:0,long:want.long||0},frac=[];
   ["mcq","fill","short"].forEach(function(k){
    var exact=want[k]*avail/totalWant;
    alloc[k]=Math.min(want[k],Math.floor(exact));
@@ -19739,8 +19757,85 @@ function buildPaper(text,want,seed){
   }
   if(question)shorts.push({q:question,ans:s3});
  }
- return {lang:lang,mcqs:mcqs,fills:fills,shorts:shorts,
-         total:mcqs.length+fills.length+shorts.length,
+ /* ---------- lambe jawab (5 ank): ek vishay par adhyaay ke mukhya bindu ---------- */
+ var longs=[],wantLong=want.long||0;
+ if(wantLong>0){
+  var candMap={};
+  function addCand(term,score){
+   term=String(term||"").trim();
+   if(term.length<4||term.length>42)return;
+   var k=term.toLowerCase();
+   if(STOP_EN[k]||STOP_HI[term]||/ly$/i.test(term))return;
+   if(/^(green|red|blue|yellow|white|black|healthy|proper|main|important|small|large|tiny|big|good|new|old|high|low|full|free|easy|hard|right|wrong|true|false|given|following|above|below|each|every|many|much|more|most|less|least|own|same|different|other|another|first|second|third|process|example|chapter|question|answer|point|points|type|types|kind|thing|things|way|ways)$/.test(k))return;
+   if(!candMap[k]||candMap[k].score<score)candMap[k]={term:term,score:score};
+  }
+  items.forEach(function(x){x.terms.forEach(function(t){
+   if(t.kind==="word"&&t.score>=78)addCand(t.term,t.score);
+  })});
+  Object.keys(freq).forEach(function(w){
+   if(freq[w]>=2)addCand(w,50+Math.min(freq[w],8)*5);
+  });
+  /* do shabdon wale vishay (carbon dioxide, प्रकाश संश्लेषण) sabse achhe */
+  var pairFreq={};
+  sentences.forEach(function(sn){
+   var ws=sn.match(/[A-Za-z][A-Za-z-]{2,}|[\u0900-\u0963\u0966-\u097F]{3,}/g)||[];
+   for(var wi=0;wi+1<ws.length;wi++){
+    var wa=ws[wi],wb=ws[wi+1];
+    if(STOP_EN[wa.toLowerCase()]||STOP_EN[wb.toLowerCase()]||STOP_HI[wa]||STOP_HI[wb])continue;
+    var pk=(wa+" "+wb).toLowerCase();
+    pairFreq[pk]=(pairFreq[pk]||0)+1;
+   }
+  });
+  Object.keys(pairFreq).forEach(function(pk){
+   if(pairFreq[pk]>=2)addCand(pk,88+Math.min(pairFreq[pk],5)*3);
+  });
+  var cands=shuffled(Object.keys(candMap).map(function(k){return candMap[k]}),rand);
+  cands.sort(function(a,b){
+   function eff(c){return c.score-(usedAns[c.term.toLowerCase()]?20:0)+Math.min(c.term.length,14)}
+   return eff(b)-eff(a);
+  });
+  var chosenTopics=[];
+  for(var ci=0;ci<cands.length&&longs.length<wantLong;ci++){
+   var topic=cands[ci].term,tl=topic.toLowerCase(),overlap=false;
+   chosenTopics.forEach(function(ct){
+    if(ct.indexOf(tl)>=0||tl.indexOf(ct)>=0)overlap=true;
+   });
+   if(overlap)continue;
+   var hits=[];
+   sentences.forEach(function(sn,idx){
+    if(sn.toLowerCase().indexOf(tl)>=0)hits.push(idx);
+   });
+   if(!hits.length)continue;
+   var pointIdx=hits.slice();
+   /* bindu kam hon to aas-paas ke vaakya bhi lo, taaki jawab lamba bane */
+   for(var pi=0;pointIdx.length<3&&pi<hits.length;pi++){
+    [hits[pi]-1,hits[pi]+1].forEach(function(ni){
+     if(ni>=0&&ni<sentences.length&&pointIdx.indexOf(ni)<0)pointIdx.push(ni);
+    });
+   }
+   pointIdx.sort(function(a,b){return a-b});
+   var points=pointIdx.slice(0,5).map(function(idx){return sentences[idx]});
+   if(points.length<2)continue;
+   var disp=lang==="en"?(topic.charAt(0).toUpperCase()+topic.slice(1)):topic;
+   var lq=lang==="en"
+    ?"Explain \u201C"+disp+"\u201D in detail. Write its meaning, the main points from this chapter, and an example if the chapter gives one."
+    :"\u201C"+disp+"\u201D को विस्तार से समझाओ। इसका अर्थ, इस अध्याय के मुख्य बिंदु और अध्याय में दिया उदाहरण हो तो वह भी लिखो।";
+   longs.push({q:lq,points:points,ans:points.join(" ")});
+   chosenTopics.push(tl);
+   usedAns[tl]=1;
+  }
+  /* vishay na mile to poore adhyaay par ek lamba sawal, bindu adhyaay se hi */
+  if(longs.length<wantLong&&sentences.length>=4){
+   var gPoints=sentences.slice(0,5);
+   longs.push({q:lang==="en"
+     ?"Write a detailed note on this chapter. Cover the main ideas in your own words, point by point."
+     :"इस अध्याय पर विस्तार से नोट लिखो। मुख्य बातें अपने शब्दों में, बिंदु दर बिंदु लिखो।",
+    points:gPoints,ans:gPoints.join(" ")});
+  }
+ }
+ return {lang:lang,mcqs:mcqs,fills:fills,shorts:shorts,longs:longs,
+         total:mcqs.length+fills.length+shorts.length+longs.length,
+         marks:mcqs.length+fills.length+shorts.length*3+longs.length*5,
          sentences:sentences.length};
 }
 
@@ -19779,22 +19874,29 @@ function paperText(withKey){
  lines.push("ExamPilot AI — "+L("made from my own notes","मेरे अपने नोट्स से बना"));
  lines.push("");
  var n=0;
+ lines.push((hiP?"कुल अंक: ":"Total marks: ")+p.marks);
+ lines.push("");
  if(p.mcqs.length){
-  lines.push(hiP?"भाग क — सही विकल्प चुनो":"Section A — Choose the correct option");
+  lines.push((hiP?"भाग क — सही विकल्प चुनो":"Section A — Choose the correct option")+" ("+marksWord(hiP,1)+" "+(hiP?"प्रत्येक":"each")+")");
   p.mcqs.forEach(function(q){n++;
-   lines.push(n+". "+q.q);
+   lines.push(n+". "+q.q+" ("+marksWord(hiP,1)+")");
    q.opts.forEach(function(o,i){lines.push("   "+"ABCD"[i]+") "+o)});
   });
   lines.push("");
  }
  if(p.fills.length){
-  lines.push(hiP?"भाग ख — खाली जगह भरो":"Section B — Fill in the blanks");
-  p.fills.forEach(function(q){n++;lines.push(n+". "+q.q)});
+  lines.push((hiP?"भाग ख — खाली जगह भरो":"Section B — Fill in the blanks")+" ("+marksWord(hiP,1)+" "+(hiP?"प्रत्येक":"each")+")");
+  p.fills.forEach(function(q){n++;lines.push(n+". "+q.q+" ("+marksWord(hiP,1)+")")});
   lines.push("");
  }
  if(p.shorts.length){
-  lines.push(hiP?"भाग ग — छोटे सवाल (अपने शब्दों में लिखो)":"Section C — Short questions (write in your own words)");
-  p.shorts.forEach(function(q){n++;lines.push(n+". "+q.q)});
+  lines.push((hiP?"भाग ग — लघु उत्तरीय सवाल (अपने शब्दों में लिखो)":"Section C — Short-answer questions (write in your own words)")+" ("+marksWord(hiP,3)+" "+(hiP?"प्रत्येक":"each")+")");
+  p.shorts.forEach(function(q){n++;lines.push(n+". "+q.q+" ("+marksWord(hiP,3)+")")});
+  lines.push("");
+ }
+ if(p.longs&&p.longs.length){
+  lines.push((hiP?"भाग घ — दीर्घ उत्तरीय सवाल (विस्तार से लिखो)":"Section D — Long-answer questions (write in detail)")+" ("+marksWord(hiP,5)+" "+(hiP?"प्रत्येक":"each")+")");
+  p.longs.forEach(function(q){n++;lines.push(n+". "+q.q+" ("+marksWord(hiP,5)+")")});
   lines.push("");
  }
  if(withKey){
@@ -19802,7 +19904,11 @@ function paperText(withKey){
   var k=0;
   p.mcqs.forEach(function(q){k++;lines.push(k+". "+"ABCD"[q.a]+") "+q.ans)});
   p.fills.forEach(function(q){k++;lines.push(k+". "+q.ans)});
-  p.shorts.forEach(function(q){k++;lines.push(k+". "+q.ans)});
+  p.shorts.forEach(function(q){k++;lines.push(k+". ("+marksWord(hiP,3)+") "+q.ans)});
+  (p.longs||[]).forEach(function(q){k++;
+   lines.push(k+". ("+marksWord(hiP,5)+") "+(hiP?"मुख्य बिंदु:":"Main points:"));
+   q.points.forEach(function(pt){lines.push("   • "+pt)});
+  });
  }
  return lines.join("\n");
 }
@@ -19813,28 +19919,41 @@ function downloadPrintFile(){
  var p=S.paper,hiP=p.lang==="hi",n=0,body="";
  function secHead(t,note){return "<h3>"+esc(t)+"</h3><p class='note'>"+esc(note)+"</p>"}
  if(p.mcqs.length){
-  body+=secHead(hiP?"भाग क — सही विकल्प चुनो":"Section A — Choose the correct option",
+  body+=secHead((hiP?"भाग क — सही विकल्प चुनो":"Section A — Choose the correct option")+" ("+marksWord(hiP,1)+" "+(hiP?"प्रत्येक":"each")+")",
    hiP?"हर सवाल का एक ही सही जवाब है।":"Each question has only one correct answer.");
   p.mcqs.forEach(function(q){n++;
-   body+="<div class='q'><p><b>"+n+".</b> "+esc(q.q)+"</p><div class='opts'>"+
+   body+="<div class='q'><p><b>"+n+".</b> "+esc(q.q)+" <b>("+marksWord(hiP,1)+")</b></p><div class='opts'>"+
     q.opts.map(function(o,i){return "<span><b>"+"ABCD"[i]+")</b> "+esc(o)+"</span>"}).join("")+"</div></div>";
   });
  }
  if(p.fills.length){
-  body+=secHead(hiP?"भाग ख — खाली जगह भरो":"Section B — Fill in the blanks",
+  body+=secHead((hiP?"भाग ख — खाली जगह भरो":"Section B — Fill in the blanks")+" ("+marksWord(hiP,1)+" "+(hiP?"प्रत्येक":"each")+")",
    hiP?"सही शब्द लिखकर वाक्य पूरा करो।":"Write the correct word to complete each sentence.");
-  p.fills.forEach(function(q){n++;body+="<div class='q'><p><b>"+n+".</b> "+esc(q.q)+"</p></div>"});
+  p.fills.forEach(function(q){n++;body+="<div class='q'><p><b>"+n+".</b> "+esc(q.q)+" <b>("+marksWord(hiP,1)+")</b></p></div>"});
  }
  if(p.shorts.length){
-  body+=secHead(hiP?"भाग ग — छोटे सवाल":"Section C — Short questions",
+  body+=secHead((hiP?"भाग ग — लघु उत्तरीय सवाल":"Section C — Short-answer questions")+" ("+marksWord(hiP,3)+" "+(hiP?"प्रत्येक":"each")+")",
    hiP?"अपने शब्दों में 2–4 पंक्तियों में जवाब लिखो।":"Answer in 2–4 lines in your own words.");
   p.shorts.forEach(function(q){n++;
-   body+="<div class='q'><p><b>"+n+".</b> "+esc(q.q)+"</p><div class='lines'></div><div class='lines'></div><div class='lines'></div></div>"});
+   body+="<div class='q'><p><b>"+n+".</b> "+esc(q.q)+" <b>("+marksWord(hiP,3)+")</b></p><div class='lines'></div><div class='lines'></div><div class='lines'></div><div class='lines'></div></div>"});
+ }
+ if(p.longs&&p.longs.length){
+  body+=secHead((hiP?"भाग घ — दीर्घ उत्तरीय सवाल":"Section D — Long-answer questions")+" ("+marksWord(hiP,5)+" "+(hiP?"प्रत्येक":"each")+")",
+   hiP?"विस्तार से, बिंदु दर बिंदु जवाब लिखो।":"Answer in detail, point by point.");
+  p.longs.forEach(function(q){n++;
+   body+="<div class='q'><p><b>"+n+".</b> "+esc(q.q)+" <b>("+marksWord(hiP,5)+")</b></p>"+
+    "<div class='lines'></div><div class='lines'></div><div class='lines'></div><div class='lines'></div>"+
+    "<div class='lines'></div><div class='lines'></div><div class='lines'></div><div class='lines'></div>"+
+    "<div class='lines'></div><div class='lines'></div></div>"});
  }
  var k=0,key="";
  p.mcqs.forEach(function(q){k++;key+="<p><b>"+k+".</b> "+"ABCD"[q.a]+") "+esc(q.ans)+"</p>"});
  p.fills.forEach(function(q){k++;key+="<p><b>"+k+".</b> "+esc(q.ans)+"</p>"});
- p.shorts.forEach(function(q){k++;key+="<p><b>"+k+".</b> "+esc(q.ans)+"</p>"});
+ p.shorts.forEach(function(q){k++;key+="<p><b>"+k+".</b> ("+marksWord(hiP,3)+") "+esc(q.ans)+"</p>"});
+ (p.longs||[]).forEach(function(q){k++;
+  key+="<p><b>"+k+".</b> ("+marksWord(hiP,5)+") "+esc(hiP?"मुख्य बिंदु:":"Main points:")+"</p><ul>"+
+   q.points.map(function(pt){return "<li>"+esc(pt)+"</li>"}).join("")+"</ul>";
+ });
  var doc="<!doctype html><html lang=\""+(hiP?"hi":"en")+"\"><head><meta charset=\"utf-8\">"+
   "<title>"+esc(paperTitle())+" — ExamPilot AI</title><style>"+
   "body{font-family:system-ui,'Noto Sans Devanagari',sans-serif;color:#14213d;margin:28px;line-height:1.6;font-size:14.5px}"+
@@ -19851,9 +19970,10 @@ function downloadPrintFile(){
   "</style></head><body>"+
   "<div class='head'><b>"+esc(paperTitle())+"</b><small>ExamPilot AI — "+
   esc(hiP?"मेरे अपने नोट्स से बना पेपर":"Paper made from my own notes")+" • "+
-  p.total+" "+esc(hiP?"सवाल":"questions")+"</small></div>"+
+  p.total+" "+esc(hiP?"सवाल":"questions")+" • "+esc(hiP?"कुल अंक":"Total marks")+": "+p.marks+"</small></div>"+
   "<div class='meta'><span>"+esc(hiP?"नाम: ____________________":"Name: ____________________")+
-  "</span><span>"+esc(hiP?"तारीख़: ____________________":"Date: ____________________")+"</span></div>"+
+  "</span><span>"+esc(hiP?"तारीख़: ____________________":"Date: ____________________")+
+  "</span><span>"+esc(hiP?"प्राप्त अंक":"Marks obtained")+": ______ / "+p.marks+"</span></div>"+
   body+
   "<div class='foot'>"+esc(hiP?"यह पेपर तुम्हारे चिपकाए गए नोट्स से ही बना है। महत्वपूर्ण तथ्य अपनी किताब से ज़रूर जाँच लो।":
    "This paper was made only from the notes you pasted. Please verify important facts from your book.")+"</div>"+
@@ -19872,8 +19992,8 @@ function downloadPrintFile(){
 }
 
 /* ---------- overlay ka chehra ---------- */
-function countOptions(sel){
- return [0,5,10,15].map(function(v){
+function countOptions(sel,vals){
+ return (vals||[0,5,10,15]).map(function(v){
   return '<option value="'+v+'"'+(v===sel?" selected":"")+">"+v+"</option>";
  }).join("");
 }
@@ -19882,16 +20002,20 @@ function paperHTML(){
  var hiP=p.lang==="hi",n=0,h="";
  h+='<div class="np-sheet" id="npSheet">';
  h+='<div class="np-paper-head"><b>'+esc(paperTitle())+"</b><small>ExamPilot AI • "+
-    p.total+" "+(hiP?"सवाल":"questions")+" • "+(hiP?"मुफ़्त":"Free")+"</small></div>";
+    p.total+" "+(hiP?"सवाल":"questions")+" • "+(hiP?"कुल अंक":"Total marks")+": "+p.marks+
+    " • "+(hiP?"मुफ़्त":"Free")+"</small></div>";
  h+='<div class="np-name-line"><span>'+(hiP?"नाम: ________________":"Name: ________________")+
-    "</span><span>"+(hiP?"तारीख़: ________________":"Date: ________________")+"</span></div>";
+    "</span><span>"+(hiP?"तारीख़: ________________":"Date: ________________")+
+    "</span><span>"+(hiP?"प्राप्त अंक":"Marks obtained")+": ______ / "+p.marks+"</span></div>";
  if(p.mcqs.length){
-  h+='<h3 class="np-sec">'+(hiP?"भाग क — सही विकल्प चुनो":"Section A — Choose the correct option")+"</h3>";
+  h+='<h3 class="np-sec">'+(hiP?"भाग क — सही विकल्प चुनो":"Section A — Choose the correct option")+
+     ' <span class="np-marks">'+marksWord(hiP,1)+" "+(hiP?"प्रत्येक":"each")+"</span></h3>";
   h+='<p class="np-sec-note">'+(hiP?"विकल्प पर टैप करके तुरंत जाँचो कि जवाब सही है या नहीं।":
      "Tap an option to check your answer right away.")+"</p>";
   p.mcqs.forEach(function(q,qi){n++;
    var picked=S.picked[qi];
-   h+='<div class="np-q"><p><b>'+n+".</b> "+esc(q.q)+"</p><div class=\"np-opts\">";
+   h+='<div class="np-q"><p><b>'+n+".</b> "+esc(q.q)+
+      ' <span class="np-marks">'+marksWord(hiP,1)+"</span></p><div class=\"np-opts\">";
    q.opts.forEach(function(o,oi){
     var cls="np-opt";
     if(picked!=null){if(oi===q.a)cls+=" right";else if(oi===picked)cls+=" wrong"}
@@ -19907,24 +20031,44 @@ function paperHTML(){
   });
  }
  if(p.fills.length){
-  h+='<h3 class="np-sec">'+(hiP?"भाग ख — खाली जगह भरो":"Section B — Fill in the blanks")+"</h3>";
+  h+='<h3 class="np-sec">'+(hiP?"भाग ख — खाली जगह भरो":"Section B — Fill in the blanks")+
+     ' <span class="np-marks">'+marksWord(hiP,1)+" "+(hiP?"प्रत्येक":"each")+"</span></h3>";
   h+='<p class="np-sec-note">'+(hiP?"पहले खुद सोचो, फिर जवाब देखो।":"Think first, then see the answer.")+"</p>";
   p.fills.forEach(function(q,qi){n++;
-   h+='<div class="np-q"><p><b>'+n+".</b> "+esc(q.q)+"</p>"+
+   h+='<div class="np-q"><p><b>'+n+".</b> "+esc(q.q)+
+      ' <span class="np-marks">'+marksWord(hiP,1)+"</span></p>"+
       '<button type="button" class="np-reveal" data-np-reveal="fill-'+qi+'">'+
       (hiP?"जवाब देखो":"See answer")+"</button>"+
       '<div class="np-ans" id="np-ans-fill-'+qi+'"><b>'+(hiP?"जवाब:":"Answer:")+"</b> "+esc(q.ans)+"</div></div>";
   });
  }
  if(p.shorts.length){
-  h+='<h3 class="np-sec">'+(hiP?"भाग ग — छोटे सवाल":"Section C — Short questions")+"</h3>";
+  h+='<h3 class="np-sec">'+(hiP?"भाग ग — लघु उत्तरीय सवाल":"Section C — Short-answer questions")+
+     ' <span class="np-marks">'+marksWord(hiP,3)+" "+(hiP?"प्रत्येक":"each")+"</span></h3>";
   h+='<p class="np-sec-note">'+(hiP?"अपने शब्दों में 2–4 पंक्तियों में लिखो, फिर नमूना जवाब से मिलाओ।":
      "Write 2–4 lines in your own words, then compare with the model answer.")+"</p>";
   p.shorts.forEach(function(q,qi){n++;
-   h+='<div class="np-q"><p><b>'+n+".</b> "+esc(q.q)+"</p>"+
+   h+='<div class="np-q"><p><b>'+n+".</b> "+esc(q.q)+
+      ' <span class="np-marks">'+marksWord(hiP,3)+"</span></p>"+
       '<button type="button" class="np-reveal" data-np-reveal="short-'+qi+'">'+
       (hiP?"नमूना जवाब देखो":"See model answer")+"</button>"+
       '<div class="np-ans" id="np-ans-short-'+qi+'"><b>'+(hiP?"नमूना जवाब:":"Model answer:")+"</b> "+esc(q.ans)+"</div></div>";
+  });
+ }
+ if(p.longs&&p.longs.length){
+  h+='<h3 class="np-sec">'+(hiP?"भाग घ — दीर्घ उत्तरीय सवाल":"Section D — Long-answer questions")+
+     ' <span class="np-marks">'+marksWord(hiP,5)+" "+(hiP?"प्रत्येक":"each")+"</span></h3>";
+  h+='<p class="np-sec-note">'+(hiP?"विस्तार से, बिंदु दर बिंदु लिखो। फिर मुख्य बिंदुओं से मिलाओ — हर सही बिंदु पर अंक मिलते हैं।":
+     "Write in detail, point by point. Then compare with the main points — marks are given for each correct point.")+"</p>";
+  p.longs.forEach(function(q,qi){n++;
+   h+='<div class="np-q"><p><b>'+n+".</b> "+esc(q.q)+
+      ' <span class="np-marks">'+marksWord(hiP,5)+"</span></p>"+
+      '<button type="button" class="np-reveal" data-np-reveal="long-'+qi+'">'+
+      (hiP?"मुख्य बिंदु देखो":"See main points")+"</button>"+
+      '<div class="np-ans" id="np-ans-long-'+qi+'"><b>'+
+      (hiP?"नमूना जवाब के मुख्य बिंदु:":"Main points of the model answer:")+"</b><ul>"+
+      q.points.map(function(pt){return "<li>"+esc(pt)+"</li>"}).join("")+
+      "</ul></div></div>";
   });
  }
  if(S.showKey){
@@ -19934,7 +20078,13 @@ function paperHTML(){
   p.fills.forEach(function(q){k++;h+="<b>"+k+".</b> "+esc(q.ans)+" &nbsp; "});
   h+="</p>";
   if(p.shorts.length){
-   h+="<p>"+p.shorts.map(function(q){k++;return "<b>"+k+".</b> "+esc(q.ans)}).join("<br>")+"</p>";
+   h+="<p>"+p.shorts.map(function(q){k++;return "<b>"+k+".</b> ("+marksWord(hiP,3)+") "+esc(q.ans)}).join("<br>")+"</p>";
+  }
+  if(p.longs&&p.longs.length){
+   h+=p.longs.map(function(q){k++;
+    return "<p><b>"+k+".</b> ("+marksWord(hiP,5)+") "+(hiP?"मुख्य बिंदु:":"Main points:")+"</p><ul>"+
+     q.points.map(function(pt){return "<li>"+esc(pt)+"</li>"}).join("")+"</ul>";
+   }).join("");
   }
   h+="</div>";
  }
@@ -19963,8 +20113,8 @@ function renderOverlay(){
  var body=$("npBody");
  body.innerHTML=
   '<p class="np-sub">'+L(
-   "Paste your chapter or notes below. The site will make a practice paper from your own text — multiple choice, fill in the blanks and short questions. Your text stays on your phone; nothing is sent anywhere.",
-   "नीचे अपना अध्याय या नोट्स चिपकाओ। साइट तुम्हारे अपने पाठ से अभ्यास पेपर बनाएगी — बहुविकल्पीय सवाल, खाली जगह और छोटे सवाल। तुम्हारा पाठ तुम्हारे फ़ोन पर ही रहता है; कहीं भेजा नहीं जाता।")+"</p>"+
+   "Paste your chapter or notes below, or add a .txt file or a photo. The site will make a practice paper from your own text — multiple choice, fill in the blanks, short-answer and long-answer questions, with marks. Your text and photo stay on your phone; nothing is sent anywhere.",
+   "नीचे अपना अध्याय या नोट्स चिपकाओ, या .txt फ़ाइल या फ़ोटो जोड़ो। साइट तुम्हारे अपने पाठ से अभ्यास पेपर बनाएगी — बहुविकल्पीय सवाल, खाली जगह, लघु उत्तरीय और दीर्घ उत्तरीय सवाल, अंकों के साथ। तुम्हारा पाठ और फ़ोटो तुम्हारे फ़ोन पर ही रहते हैं; कहीं भेजे नहीं जाते।")+"</p>"+
   '<div class="np-box"><h3>'+L("1. Your chapter","१. तुम्हारा अध्याय")+"</h3>"+
   '<label class="np-lbl" for="npTitle">'+L("Paper title (optional)","पेपर का शीर्षक (चाहो तो)")+"</label>"+
   '<input class="np-input" id="npTitle" maxlength="80" autocomplete="off" value="'+esc(S.title)+'" placeholder="'+
@@ -19975,6 +20125,22 @@ function renderOverlay(){
          "अध्याय का पाठ यहाँ चिपकाओ… पूरा अध्याय या ८–१० पंक्तियों के नोट्स सबसे अच्छे रहेंगे।"))+'">'+
    esc(S.text)+"</textarea>"+
   '<p class="np-count" id="npCharCount"></p>'+
+  '<div class="np-upload">'+
+   '<label class="btn btn-soft'+(S.busy?" busy":"")+'" id="npTxtLabel">📄 <span>'+
+    L("Add a .txt file",".txt फ़ाइल जोड़ो")+'</span>'+
+    '<input type="file" id="npTxtFile" accept=".txt,.md,text/plain" multiple></label>'+
+   '<label class="btn btn-soft'+(S.busy?" busy":"")+'" id="npPhotoLabel">📷 <span>'+
+    L("Add a photo","फ़ोटो जोड़ो")+'</span>'+
+    '<input type="file" id="npPhotoFile" accept="image/*" multiple></label>'+
+  "</div>"+
+  '<p class="np-note" style="margin-top:10px">'+L(
+   "Honest note: a .txt file is read straight away. For a photo, the site tries to read the text using your phone browser itself — this works only on some phones, and clear printed text works best. If the photo cannot be read, copy the text from the photo (for example with your gallery or Google Lens) and paste it in the box above. PDF and Word files cannot be read yet — copy their text and paste it here.",
+   "साफ़ बात: .txt फ़ाइल तुरंत पढ़ ली जाती है। फ़ोटो के लिए साइट तुम्हारे फ़ोन के ब्राउज़र से ही पाठ पढ़ने की कोशिश करती है — यह सिर्फ़ कुछ फ़ोनों पर काम करता है, और साफ़ छपा हुआ पाठ सबसे अच्छा पढ़ा जाता है। अगर फ़ोटो न पढ़ा जाए, तो फ़ोटो से पाठ कॉपी करके (जैसे गैलरी या गूगल लेंस से) ऊपर वाले बॉक्स में चिपका दो। पीडीएफ़ और वर्ड फ़ाइल अभी नहीं पढ़ी जा सकतीं — उनका पाठ कॉपी करके यहाँ चिपका दो।")+"</p>"+
+  '<div class="np-file-status'+(S.fileMsg?" on "+S.fileKind:"")+'" id="npFileStatus" role="status" aria-live="polite">'+
+   esc(S.fileMsg)+"</div>"+
+  '<img class="np-photo-prev'+(S.photoPrev?" on":"")+'" id="npPhotoPrev" alt="'+
+   esc(L("Your added photo","तुम्हारी जोड़ी गई फ़ोटो"))+'"'+
+   (S.photoPrev?' src="'+S.photoPrev+'"':"")+">"+
   '<div class="np-row">'+
    '<button type="button" class="btn btn-soft" id="npSampleBtn">'+
     L("Try with a sample chapter","नमूना अध्याय से आज़माओ")+"</button>"+
@@ -19983,20 +20149,22 @@ function renderOverlay(){
   "</div></div>"+
   '<div class="np-box"><h3>'+L("2. How many questions?","२. कितने सवाल?")+"</h3>"+
   '<div class="np-counts">'+
-   '<div><label class="np-lbl" for="npMcqCount">'+L("Multiple choice","बहुविकल्पीय")+"</label>"+
+   '<div><label class="np-lbl" for="npMcqCount">'+L("Multiple choice (1 mark each)","बहुविकल्पीय (1 अंक प्रत्येक)")+"</label>"+
    '<select class="np-sel" id="npMcqCount">'+countOptions(S.mcq)+"</select></div>"+
-   '<div><label class="np-lbl" for="npFillCount">'+L("Fill in the blanks","खाली जगह")+"</label>"+
+   '<div><label class="np-lbl" for="npFillCount">'+L("Fill in the blanks (1 mark each)","खाली जगह (1 अंक प्रत्येक)")+"</label>"+
    '<select class="np-sel" id="npFillCount">'+countOptions(S.fill)+"</select></div>"+
-   '<div><label class="np-lbl" for="npShortCount">'+L("Short questions","छोटे सवाल")+"</label>"+
-   '<select class="np-sel" id="npShortCount">'+countOptions(S.short)+"</select></div>"+
+   '<div><label class="np-lbl" for="npShortCount">'+L("Short-answer (3 marks each)","लघु उत्तरीय (3 अंक प्रत्येक)")+"</label>"+
+   '<select class="np-sel" id="npShortCount">'+countOptions(S.short,[0,3,5,10])+"</select></div>"+
+   '<div><label class="np-lbl" for="npLongCount">'+L("Long-answer (5 marks each)","दीर्घ उत्तरीय (5 अंक प्रत्येक)")+"</label>"+
+   '<select class="np-sel" id="npLongCount">'+countOptions(S.long,[0,2,3,5])+"</select></div>"+
   "</div></div>"+
   '<div class="np-err" id="npErr" role="alert"></div>'+
   '<button type="button" class="btn btn-primary np-gen" id="npGenBtn">'+
    L("Make my paper — free","मेरा पेपर बनाओ — मुफ़्त")+"</button>"+
   '<div id="npPaper" style="margin-top:16px">'+paperHTML()+"</div>"+
   '<p class="np-note" style="margin-top:14px">'+L(
-   "Questions are made only from the text you paste, so answers always come from your own chapter. Still, verify important facts from your book before the exam.",
-   "सवाल सिर्फ़ तुम्हारे चिपकाए गए पाठ से बनते हैं, इसलिए जवाब हमेशा तुम्हारे अपने अध्याय से ही आते हैं। फिर भी परीक्षा से पहले महत्वपूर्ण तथ्य अपनी किताब से ज़रूर जाँच लो।")+"</p>";
+   "Questions are made only from the text you give, so answers always come from your own chapter. Still, verify important facts from your book before the exam.",
+   "सवाल सिर्फ़ तुम्हारे दिए गए पाठ से बनते हैं, इसलिए जवाब हमेशा तुम्हारे अपने अध्याय से ही आते हैं। फिर भी परीक्षा से पहले महत्वपूर्ण तथ्य अपनी किताब से ज़रूर जाँच लो।")+"</p>";
  $("npHeadTitle").textContent=L("Make a paper from my notes","मेरे नोट्स से पेपर बनाओ");
  $("npClose").setAttribute("aria-label",L("Close","बंद करो"));
  bindOverlay();
@@ -20005,8 +20173,9 @@ function renderOverlay(){
 function updateCharCount(){
  var el=$("npCharCount");if(!el)return;
  var len=S.text.trim().length;
- el.textContent=len?L(len+" characters pasted.",len+" अक्षर चिपकाए गए।"):
-  L("Nothing pasted yet.","अभी कुछ चिपकाया नहीं गया।");
+ el.textContent=len?L(len+" characters in the box.",len+" अक्षर बॉक्स में हैं।"):
+  L("Nothing here yet — paste text, or add a .txt file or a photo.",
+    "अभी यहाँ कुछ नहीं है — पाठ चिपकाओ, या .txt फ़ाइल या फ़ोटो जोड़ो।");
 }
 function showErr(msg){
  var e=$("npErr");if(!e)return;
@@ -20015,31 +20184,209 @@ function showErr(msg){
 }
 function generate(){
  var text=S.text.trim();
- var want={mcq:S.mcq,fill:S.fill,short:S.short};
- if(want.mcq+want.fill+want.short===0){
+ var want={mcq:S.mcq,fill:S.fill,short:S.short,long:S.long};
+ if(want.mcq+want.fill+want.short+want.long===0){
   showErr(L("Choose at least one type of question above.","ऊपर कम से कम एक प्रकार के सवाल चुनो।"));return;
  }
  if(text.length<300){
-  showErr(L("Paste a little more text — at least 8–10 lines of your chapter, so good questions can be made. Or tap “Try with a sample chapter” to see how it works.",
-            "थोड़ा और पाठ चिपकाओ — अध्याय की कम से कम ८–१० पंक्तियाँ, ताकि अच्छे सवाल बन सकें। या “नमूना अध्याय से आज़माओ” दबाकर देखो कि यह कैसे काम करता है।"));return;
+  showErr(L("Give a little more text — at least 8–10 lines of your chapter, so good questions can be made. Paste it, add a .txt file, or tap “Try with a sample chapter” to see how it works.",
+            "थोड़ा और पाठ दो — अध्याय की कम से कम ८–१० पंक्तियाँ, ताकि अच्छे सवाल बन सकें। पाठ चिपकाओ, .txt फ़ाइल जोड़ो, या “नमूना अध्याय से आज़माओ” दबाकर देखो कि यह कैसे काम करता है।"));return;
  }
  var paper=buildPaper(text,want,S.seed);
  if(paper.total<3){
-  showErr(L("Questions could not be made from this text. Paste full sentences from the chapter (not only headings or a list), then try again.",
-            "इस पाठ से सवाल नहीं बन पाए। अध्याय के पूरे वाक्य चिपकाओ (सिर्फ़ शीर्षक या सूची नहीं), फिर दोबारा कोशिश करो।"));return;
+  showErr(L("Questions could not be made from this text. Give full sentences from the chapter (not only headings or a list), then try again.",
+            "इस पाठ से सवाल नहीं बन पाए। अध्याय के पूरे वाक्य दो (सिर्फ़ शीर्षक या सूची नहीं), फिर दोबारा कोशिश करो।"));return;
  }
  S.paper=paper;S.picked={};S.showKey=false;
  renderOverlay();
  var sheet=$("npSheet");
  if(sheet)setTimeout(function(){sheet.scrollIntoView({behavior:"smooth",block:"start"})},40);
  if(typeof toast==="function"){
-  var asked=want.mcq+want.fill+want.short;
+  var asked=want.mcq+want.fill+want.short+want.long;
   toast(paper.total<asked
-   ?L("Paper ready with "+paper.total+" questions. Paste a longer chapter for a bigger paper.",
-      paper.total+" सवालों का पेपर तैयार है। बड़े पेपर के लिए लंबा अध्याय चिपकाओ।")
-   :L("Your paper is ready — "+paper.total+" questions, all free.",
-      "तुम्हारा पेपर तैयार है — "+paper.total+" सवाल, सब मुफ़्त।"));
+   ?L("Paper ready — "+paper.total+" questions, "+paper.marks+" marks. Give a longer chapter for a bigger paper.",
+      "पेपर तैयार है — "+paper.total+" सवाल, "+paper.marks+" अंक। बड़े पेपर के लिए लंबा अध्याय दो।")
+   :L("Your paper is ready — "+paper.total+" questions, "+paper.marks+" marks, all free.",
+      "तुम्हारा पेपर तैयार है — "+paper.total+" सवाल, "+paper.marks+" अंक, सब मुफ़्त।"));
  }
+}
+
+/* ---------- .txt file aur photo jodna ---------- */
+function setFileStatus(msg,kind){
+ S.fileMsg=msg;S.fileKind=kind||"info";
+ var el=$("npFileStatus");
+ if(el){el.textContent=msg;el.className="np-file-status on "+S.fileKind}
+}
+function setBusy(on){
+ S.busy=on;
+ ["npTxtLabel","npPhotoLabel"].forEach(function(id){
+  var el=$(id);if(el)el.classList.toggle("busy",on);
+ });
+}
+function appendNotesText(add,sourceName){
+ add=String(add||"").replace(/\r/g,"").trim();
+ if(!add)return {added:0,truncated:false};
+ var cur=S.text.trim();
+ var room=20000-(cur?cur.length+2:0);
+ if(room<=0)return {added:0,truncated:true};
+ var truncated=add.length>room;
+ var piece=truncated?add.slice(0,room):add;
+ S.text=cur?(cur+"\n\n"+piece):piece;
+ var ta=$("npText");if(ta)ta.value=S.text;
+ if(sourceName&&!S.title.trim()){
+  S.title=sourceName.replace(/\.[^.]+$/,"").replace(/[-_]+/g," ").trim().slice(0,80);
+  var ti=$("npTitle");if(ti)ti.value=S.title;
+ }
+ updateCharCount();
+ return {added:piece.length,truncated:truncated};
+}
+function readFileAsText(file){
+ return new Promise(function(resolve,reject){
+  var r=new FileReader();
+  r.onload=function(){resolve(String(r.result||""))};
+  r.onerror=function(){reject(new Error("read"))};
+  r.readAsText(file,"UTF-8");
+ });
+}
+function handleTxtFiles(fileList){
+ if(S.busy||!fileList||!fileList.length)return;
+ var files=Array.prototype.slice.call(fileList);
+ var bad=[],big=[],okFiles=[];
+ files.forEach(function(f){
+  var name=(f.name||"").toLowerCase();
+  if(/\.(txt|md)$/.test(name)||f.type==="text/plain"){
+   if(f.size>3*1024*1024)big.push(f.name);else okFiles.push(f);
+  }else bad.push(f.name);
+ });
+ if(!okFiles.length){
+  setFileStatus(L(
+   "This file cannot be read here. Only .txt files work — for a PDF or Word file, copy its text and paste it in the box above.",
+   "यह फ़ाइल यहाँ नहीं पढ़ी जा सकती। सिर्फ़ .txt फ़ाइल चलती है — पीडीएफ़ या वर्ड फ़ाइल का पाठ कॉपी करके ऊपर वाले बॉक्स में चिपका दो।"),"err");
+  return;
+ }
+ setBusy(true);
+ setFileStatus(L("Reading your file…","तुम्हारी फ़ाइल पढ़ी जा रही है…"),"info");
+ var addedTotal=0,trunc=false,empty=0;
+ var chain=Promise.resolve();
+ okFiles.forEach(function(f){
+  chain=chain.then(function(){
+   return readFileAsText(f).then(function(txt){
+    if(!txt.trim()){empty++;return}
+    var r=appendNotesText(txt,f.name);
+    addedTotal+=r.added;if(r.truncated)trunc=true;
+   }).catch(function(){empty++});
+  });
+ });
+ chain.then(function(){
+  setBusy(false);
+  if(addedTotal>0){
+   var msg=L("File added — "+addedTotal+" characters are now in the box. Check the text once, then tap “Make my paper”.",
+             "फ़ाइल जुड़ गई — "+addedTotal+" अक्षर अब बॉक्स में हैं। पाठ एक बार देख लो, फिर “मेरा पेपर बनाओ” दबाओ।");
+   if(trunc)msg+=" "+L("The box holds 20,000 characters, so the extra part was left out.",
+                       "बॉक्स में २०,००० अक्षर आते हैं, इसलिए बाक़ी हिस्सा छोड़ दिया गया।");
+   if(bad.length)msg+=" "+L("Some files were skipped — only .txt files can be read; copy the text of other files and paste it.",
+                            "कुछ फ़ाइलें छोड़ दी गईं — सिर्फ़ .txt फ़ाइल पढ़ी जा सकती है; बाक़ी फ़ाइलों का पाठ कॉपी करके चिपका दो।");
+   setFileStatus(msg,"ok");
+  }else{
+   setFileStatus(L(
+    "No text could be taken from this file — it may be empty. Paste the chapter text in the box above instead.",
+    "इस फ़ाइल से कोई पाठ नहीं मिला — फ़ाइल खाली हो सकती है। अध्याय का पाठ ऊपर वाले बॉक्स में चिपका दो।"),"err");
+  }
+ });
+}
+function showPhotoPreview(file){
+ /* preview data-URL se banta hai, photo kahin bheji nahi jati */
+ try{
+  var url=URL.createObjectURL(file);
+  var img=new Image();
+  img.onload=function(){
+   try{
+    var scale=Math.min(1,900/Math.max(img.naturalWidth,img.naturalHeight));
+    var cv=document.createElement("canvas");
+    cv.width=Math.max(1,Math.round(img.naturalWidth*scale));
+    cv.height=Math.max(1,Math.round(img.naturalHeight*scale));
+    cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+    S.photoPrev=cv.toDataURL("image/jpeg",0.82);
+    var el=$("npPhotoPrev");
+    if(el){el.src=S.photoPrev;el.classList.add("on")}
+   }catch(e){}
+   URL.revokeObjectURL(url);
+  };
+  img.onerror=function(){URL.revokeObjectURL(url)};
+  img.src=url;
+ }catch(e){}
+}
+function cleanOcrText(txt){
+ return String(txt||"").split(/\n+/).map(function(line){return line.trim()})
+  .filter(function(line){
+   if(line.length<3)return false;
+   var letters=(line.match(/[A-Za-z\u0900-\u097F]/g)||[]).length;
+   return letters>=3&&letters>line.length*0.4;
+  }).join("\n");
+}
+function tryReadPhoto(file){
+ /* browser ki apni text-pehchan, agar is phone par hai to; warna saaf mana */
+ if(!("TextDetector" in window)||typeof createImageBitmap!=="function")
+  return Promise.resolve("");
+ var det;
+ try{det=new window.TextDetector()}catch(e){return Promise.resolve("")}
+ return createImageBitmap(file).then(function(bmp){
+  return det.detect(bmp).then(function(blocks){
+   var txt=(blocks||[]).map(function(b){return b.rawValue||""}).join("\n");
+   if(bmp.close)bmp.close();
+   return cleanOcrText(txt);
+  });
+ }).catch(function(){return ""});
+}
+function handlePhotoFiles(fileList){
+ if(S.busy||!fileList||!fileList.length)return;
+ var files=Array.prototype.slice.call(fileList).filter(function(f){
+  return /^image\//.test(f.type)||/\.(png|jpe?g|webp|gif|bmp)$/i.test(f.name||"");
+ });
+ if(!files.length){
+  setFileStatus(L("That was not a photo. Choose a photo of your notes page, or add a .txt file instead.",
+                  "यह फ़ोटो नहीं थी। अपने नोट्स के पेज की फ़ोटो चुनो, या .txt फ़ाइल जोड़ो।"),"err");
+  return;
+ }
+ var skipped=0;
+ if(files.length>5){skipped=files.length-5;files=files.slice(0,5)}
+ showPhotoPreview(files[files.length-1]);
+ setBusy(true);
+ setFileStatus(L("Trying to read the text from your photo on this phone…",
+                 "तुम्हारी फ़ोटो से पाठ इसी फ़ोन पर पढ़ने की कोशिश हो रही है…"),"info");
+ var addedTotal=0,readCount=0,trunc=false;
+ var chain=Promise.resolve();
+ files.forEach(function(f){
+  chain=chain.then(function(){
+   return tryReadPhoto(f).then(function(txt){
+    if(txt&&txt.trim().length>=40){
+     var r=appendNotesText(txt,"");
+     addedTotal+=r.added;if(r.truncated)trunc=true;
+     if(r.added>0)readCount++;
+    }
+   });
+  });
+ });
+ chain.then(function(){
+  setBusy(false);
+  if(addedTotal>0){
+   var msg=L("Text found in the photo — "+addedTotal+" characters are now in the box. Read it once and fix any mistakes, then tap “Make my paper”.",
+             "फ़ोटो से पाठ मिल गया — "+addedTotal+" अक्षर अब बॉक्स में हैं। एक बार पढ़कर ग़लतियाँ ठीक कर लो, फिर “मेरा पेपर बनाओ” दबाओ।");
+   if(readCount<files.length)msg+=" "+L("Some photos could not be read — copy their text and paste it in the box.",
+                                        "कुछ फ़ोटो नहीं पढ़ी जा सकीं — उनका पाठ कॉपी करके बॉक्स में चिपका दो।");
+   if(skipped)msg+=" "+L("Only the first 5 photos were taken.","सिर्फ़ पहली ५ फ़ोटो ली गईं।");
+   if(trunc)msg+=" "+L("The box holds 20,000 characters, so the extra part was left out.",
+                       "बॉक्स में २०,००० अक्षर आते हैं, इसलिए बाक़ी हिस्सा छोड़ दिया गया।");
+   setFileStatus(msg,"ok");
+  }else{
+   setFileStatus(L(
+    "Sorry — the text could not be read from this photo on this phone, so nothing was added. Do this instead: open the photo in your gallery or Google Lens, copy the text from it, and paste it in the box above. Clear printed text in good light works best; handwriting is hard to read.",
+    "माफ़ करना — इस फ़ोन पर इस फ़ोटो से पाठ नहीं पढ़ा जा सका, इसलिए कुछ जोड़ा नहीं गया। इसके बदले यह करो: फ़ोटो को गैलरी या गूगल लेंस में खोलो, वहाँ से पाठ कॉपी करो, और ऊपर वाले बॉक्स में चिपका दो। अच्छी रोशनी में साफ़ छपा पाठ सबसे अच्छा पढ़ा जाता है; हाथ की लिखाई पढ़ना कठिन होता है।"),"err");
+  }
+ });
+}
+function clearFileState(){
+ S.fileMsg="";S.fileKind="info";S.photoPrev="";
 }
 function bindOverlay(){
  var title=$("npTitle"),text=$("npText");
@@ -20048,15 +20395,18 @@ function bindOverlay(){
  $("npMcqCount").addEventListener("change",function(){S.mcq=+this.value});
  $("npFillCount").addEventListener("change",function(){S.fill=+this.value});
  $("npShortCount").addEventListener("change",function(){S.short=+this.value});
+ $("npLongCount").addEventListener("change",function(){S.long=+this.value});
+ $("npTxtFile").addEventListener("change",function(){handleTxtFiles(this.files);this.value=""});
+ $("npPhotoFile").addEventListener("change",function(){handlePhotoFiles(this.files);this.value=""});
  $("npSampleBtn").addEventListener("click",function(){
   var smp=hi()?SAMPLE_HI:SAMPLE_EN;
-  S.title=smp.title;S.text=smp.text;S.paper=null;S.picked={};
+  S.title=smp.title;S.text=smp.text;S.paper=null;S.picked={};clearFileState();
   renderOverlay();
   if(typeof toast==="function")toast(L("Sample chapter filled. Now tap “Make my paper”.",
    "नमूना अध्याय भर दिया गया। अब “मेरा पेपर बनाओ” दबाओ।"));
  });
  $("npClearBtn").addEventListener("click",function(){
-  S.title="";S.text="";S.paper=null;S.picked={};S.showKey=false;renderOverlay();
+  S.title="";S.text="";S.paper=null;S.picked={};S.showKey=false;clearFileState();renderOverlay();
  });
  $("npGenBtn").addEventListener("click",generate);
  var paperBox=$("npPaper");
@@ -20073,7 +20423,7 @@ function bindOverlay(){
     btn.textContent=a.classList.contains("on")
      ?L("Hide answer","जवाब छिपाओ")
      :(btn.getAttribute("data-np-reveal").indexOf("short")===0
-        ?L("See model answer","नमूना जवाब देखो"):L("See answer","जवाब देखो"));}
+        ?L("See model answer","नमूना जवाब देखो"):(btn.getAttribute("data-np-reveal").indexOf("long")===0?L("See main points","मुख्य बिंदु देखो"):L("See answer","जवाब देखो")));}
   });
  });
  if($("npPrintBtn"))$("npPrintBtn").addEventListener("click",downloadPrintFile);
@@ -20089,9 +20439,9 @@ function bindOverlay(){
  });
  if($("npWaBtn"))$("npWaBtn").addEventListener("click",function(){
   var msg=L("I made a practice paper from my own notes on ExamPilot AI — "+
-     (S.paper?S.paper.total:0)+" questions, completely free. You can also paste your chapter and make your paper: ",
+     (S.paper?S.paper.total:0)+" questions, "+(S.paper?S.paper.marks:0)+" marks, completely free. You can also paste your chapter or add a file/photo and make your paper: ",
      "मैंने ExamPilot AI पर अपने नोट्स से अभ्यास पेपर बनाया — "+
-     (S.paper?S.paper.total:0)+" सवाल, बिल्कुल मुफ़्त। तुम भी अपना अध्याय चिपकाकर पेपर बना सकते हो: ")+
+     (S.paper?S.paper.total:0)+" सवाल, "+(S.paper?S.paper.marks:0)+" अंक, बिल्कुल मुफ़्त। तुम भी अपना अध्याय चिपकाकर या फ़ाइल/फ़ोटो जोड़कर पेपर बना सकते हो: ")+
      "https://shanyamkumar9430.github.io/exampilot-ai-web/#notespaper";
   window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
  });
@@ -20136,8 +20486,8 @@ function renderCard(){
  if(card){
   card.innerHTML='<span class="np-ic" aria-hidden="true">📝</span>'+
    '<span class="np-txt"><b>'+esc(L("Make a paper from my notes","मेरे नोट्स से पेपर बनाओ"))+"</b>"+
-   "<small>"+esc(L("Paste a chapter — get MCQ, fill-in-the-blanks and short questions, with an answer key.",
-                   "अध्याय चिपकाओ — बहुविकल्पीय, खाली जगह और छोटे सवाल पाओ, उत्तर कुंजी के साथ।"))+"</small></span>"+
+   "<small>"+esc(L("Paste a chapter or add a file/photo — get MCQ, fill-in-the-blanks, short and long questions with marks and an answer key.",
+                   "अध्याय चिपकाओ या फ़ाइल/फ़ोटो जोड़ो — बहुविकल्पीय, खाली जगह, लघु और दीर्घ उत्तरीय सवाल पाओ, अंकों और उत्तर कुंजी के साथ।"))+"</small></span>"+
    '<span class="np-free">'+esc(L("FREE","मुफ़्त"))+"</span>";
   card.setAttribute("aria-label",L("Make a paper from my notes — free",
    "मेरे नोट्स से पेपर बनाओ — मुफ़्त"));
