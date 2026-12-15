@@ -20113,8 +20113,8 @@ function renderOverlay(){
  var body=$("npBody");
  body.innerHTML=
   '<p class="np-sub">'+L(
-   "Paste your chapter or notes below, or add a .txt file or a photo. The site will make a practice paper from your own text — multiple choice, fill in the blanks, short-answer and long-answer questions, with marks. Your text and photo stay on your phone; nothing is sent anywhere.",
-   "नीचे अपना अध्याय या नोट्स चिपकाओ, या .txt फ़ाइल या फ़ोटो जोड़ो। साइट तुम्हारे अपने पाठ से अभ्यास पेपर बनाएगी — बहुविकल्पीय सवाल, खाली जगह, लघु उत्तरीय और दीर्घ उत्तरीय सवाल, अंकों के साथ। तुम्हारा पाठ और फ़ोटो तुम्हारे फ़ोन पर ही रहते हैं; कहीं भेजे नहीं जाते।")+"</p>"+
+   "Paste your chapter or notes below, or add a PDF file or a photo. The site will make a practice paper from your own text — multiple choice, fill in the blanks, short-answer and long-answer questions, with marks. Your PDF, text and photo stay on your phone; nothing is sent anywhere.",
+   "नीचे अपना अध्याय या नोट्स चिपकाओ, या पीडीएफ़ फ़ाइल या फ़ोटो जोड़ो। साइट तुम्हारे अपने पाठ से अभ्यास पेपर बनाएगी — बहुविकल्पीय सवाल, खाली जगह, लघु उत्तरीय और दीर्घ उत्तरीय सवाल, अंकों के साथ। तुम्हारी पीडीएफ़, पाठ और फ़ोटो तुम्हारे फ़ोन पर ही रहते हैं; कहीं भेजे नहीं जाते।")+"</p>"+
   '<div class="np-box"><h3>'+L("1. Your chapter","१. तुम्हारा अध्याय")+"</h3>"+
   '<label class="np-lbl" for="npTitle">'+L("Paper title (optional)","पेपर का शीर्षक (चाहो तो)")+"</label>"+
   '<input class="np-input" id="npTitle" maxlength="80" autocomplete="off" value="'+esc(S.title)+'" placeholder="'+
@@ -20126,16 +20126,16 @@ function renderOverlay(){
    esc(S.text)+"</textarea>"+
   '<p class="np-count" id="npCharCount"></p>'+
   '<div class="np-upload">'+
-   '<label class="btn btn-soft'+(S.busy?" busy":"")+'" id="npTxtLabel">📄 <span>'+
-    L("Add a .txt file",".txt फ़ाइल जोड़ो")+'</span>'+
-    '<input type="file" id="npTxtFile" accept=".txt,.md,text/plain" multiple></label>'+
+   '<label class="btn btn-blue'+(S.busy?" busy":"")+'" id="npPdfLabel">📄 <span>'+
+    L("Add a PDF file","पीडीएफ़ फ़ाइल जोड़ो")+'</span>'+
+    '<input type="file" id="npPdfFile" accept="application/pdf,.pdf" multiple></label>'+
    '<label class="btn btn-soft'+(S.busy?" busy":"")+'" id="npPhotoLabel">📷 <span>'+
     L("Add a photo","फ़ोटो जोड़ो")+'</span>'+
     '<input type="file" id="npPhotoFile" accept="image/*" multiple></label>'+
   "</div>"+
   '<p class="np-note" style="margin-top:10px">'+L(
-   "Honest note: a .txt file is read straight away. For a photo, the site tries to read the text using your phone browser itself — this works only on some phones, and clear printed text works best. If the photo cannot be read, copy the text from the photo (for example with your gallery or Google Lens) and paste it in the box above. PDF and Word files cannot be read yet — copy their text and paste it here.",
-   "साफ़ बात: .txt फ़ाइल तुरंत पढ़ ली जाती है। फ़ोटो के लिए साइट तुम्हारे फ़ोन के ब्राउज़र से ही पाठ पढ़ने की कोशिश करती है — यह सिर्फ़ कुछ फ़ोनों पर काम करता है, और साफ़ छपा हुआ पाठ सबसे अच्छा पढ़ा जाता है। अगर फ़ोटो न पढ़ा जाए, तो फ़ोटो से पाठ कॉपी करके (जैसे गैलरी या गूगल लेंस से) ऊपर वाले बॉक्स में चिपका दो। पीडीएफ़ और वर्ड फ़ाइल अभी नहीं पढ़ी जा सकतीं — उनका पाठ कॉपी करके यहाँ चिपका दो।")+"</p>"+
+   "How it works: a PDF is read right here on your phone — it is not uploaded anywhere. Typed/text PDFs (like NCERT or notes PDFs) work best. A scanned or photo PDF has no text inside, so it cannot be read — for that, copy the text from the PDF (or with Google Lens) and paste it above. Photo reading also depends on your phone; clear printed text works best.",
+   "यह कैसे काम करता है: पीडीएफ़ यहीं तुम्हारे फ़ोन पर पढ़ी जाती है — कहीं अपलोड नहीं होती। टाइप किया हुआ / पाठ वाला पीडीएफ़ (जैसे एनसीईआरटी या नोट्स का पीडीएफ़) सबसे अच्छा चलता है। स्कैन किया हुआ या फ़ोटो वाला पीडीएफ़ के अंदर पाठ होता ही नहीं, इसलिए वह नहीं पढ़ा जा सकता — उसके लिए पीडीएफ़ से पाठ कॉपी करके (या गूगल लेंस से) ऊपर चिपका दो। फ़ोटो पढ़ना भी फ़ोन पर निर्भर करता है; साफ़ छपा पाठ सबसे अच्छा पढ़ा जाता है।")+"</p>"+
   '<div class="np-file-status'+(S.fileMsg?" on "+S.fileKind:"")+'" id="npFileStatus" role="status" aria-live="polite">'+
    esc(S.fileMsg)+"</div>"+
   '<img class="np-photo-prev'+(S.photoPrev?" on":"")+'" id="npPhotoPrev" alt="'+
@@ -20174,8 +20174,8 @@ function updateCharCount(){
  var el=$("npCharCount");if(!el)return;
  var len=S.text.trim().length;
  el.textContent=len?L(len+" characters in the box.",len+" अक्षर बॉक्स में हैं।"):
-  L("Nothing here yet — paste text, or add a .txt file or a photo.",
-    "अभी यहाँ कुछ नहीं है — पाठ चिपकाओ, या .txt फ़ाइल या फ़ोटो जोड़ो।");
+  L("Nothing here yet — paste text, or add a PDF file or a photo.",
+    "अभी यहाँ कुछ नहीं है — पाठ चिपकाओ, या पीडीएफ़ फ़ाइल या फ़ोटो जोड़ो।");
 }
 function showErr(msg){
  var e=$("npErr");if(!e)return;
@@ -20189,8 +20189,8 @@ function generate(){
   showErr(L("Choose at least one type of question above.","ऊपर कम से कम एक प्रकार के सवाल चुनो।"));return;
  }
  if(text.length<300){
-  showErr(L("Give a little more text — at least 8–10 lines of your chapter, so good questions can be made. Paste it, add a .txt file, or tap “Try with a sample chapter” to see how it works.",
-            "थोड़ा और पाठ दो — अध्याय की कम से कम ८–१० पंक्तियाँ, ताकि अच्छे सवाल बन सकें। पाठ चिपकाओ, .txt फ़ाइल जोड़ो, या “नमूना अध्याय से आज़माओ” दबाकर देखो कि यह कैसे काम करता है।"));return;
+  showErr(L("Give a little more text — at least 8–10 lines of your chapter, so good questions can be made. Paste it, add a PDF file, or tap “Try with a sample chapter” to see how it works.",
+            "थोड़ा और पाठ दो — अध्याय की कम से कम ८–१० पंक्तियाँ, ताकि अच्छे सवाल बन सकें। पाठ चिपकाओ, पीडीएफ़ फ़ाइल जोड़ो, या “नमूना अध्याय से आज़माओ” दबाकर देखो कि यह कैसे काम करता है।"));return;
  }
  var paper=buildPaper(text,want,S.seed);
  if(paper.total<3){
@@ -20211,7 +20211,7 @@ function generate(){
  }
 }
 
-/* ---------- .txt file aur photo jodna ---------- */
+/* ---------- PDF file aur photo jodna ---------- */
 function setFileStatus(msg,kind){
  S.fileMsg=msg;S.fileKind=kind||"info";
  var el=$("npFileStatus");
@@ -20219,7 +20219,7 @@ function setFileStatus(msg,kind){
 }
 function setBusy(on){
  S.busy=on;
- ["npTxtLabel","npPhotoLabel"].forEach(function(id){
+ ["npPdfLabel","npPhotoLabel"].forEach(function(id){
   var el=$(id);if(el)el.classList.toggle("busy",on);
  });
 }
@@ -20240,57 +20240,676 @@ function appendNotesText(add,sourceName){
  updateCharCount();
  return {added:piece.length,truncated:truncated};
 }
-function readFileAsText(file){
- return new Promise(function(resolve,reject){
-  var r=new FileReader();
-  r.onload=function(){resolve(String(r.result||""))};
-  r.onerror=function(){reject(new Error("read"))};
-  r.readAsText(file,"UTF-8");
+/* ---------- PDF se text nikaalna (browser me hi, koi bahari script nahi) ----------
+   Text-wale PDF (NCERT, typed notes, Word/Chrome se bane PDF) ka text yahin,
+   phone par hi nikalta hai — file kahin upload nahi hoti. Scan/photo-wale PDF
+   me text hota hi nahi, wahan saaf guide dikhta hai. */
+function pdfBytesToLatin1(bytes){
+ var s="";
+ for(var i=0;i<bytes.length;i+=8192)
+  s+=String.fromCharCode.apply(null,bytes.subarray(i,Math.min(i+8192,bytes.length)));
+ return s;
+}
+function pdfLatin1ToBytes(s){
+ var b=new Uint8Array(s.length);
+ for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i)&255;
+ return b;
+}
+function pdfInflate(bytes){
+ if(typeof DecompressionStream==="undefined")
+  return Promise.reject(new Error("no-inflate"));
+ function tryFmt(fmt){
+  return new Promise(function(resolve,reject){
+   var done=false;
+   function fail(e){if(!done){done=true;reject(e)}}
+   try{
+    var ds=new DecompressionStream(fmt);
+    var writer=ds.writable.getWriter(),reader=ds.readable.getReader();
+    var chunks=[],total=0;
+    writer.write(bytes).then(function(){return writer.close()}).catch(fail);
+    (function pump(){
+     reader.read().then(function(r){
+      if(done)return;
+      if(r.done){
+       done=true;
+       var out=new Uint8Array(total),off=0;
+       chunks.forEach(function(c){out.set(c,off);off+=c.length});
+       resolve(out);return;
+      }
+      chunks.push(r.value);total+=r.value.length;
+      if(total>48*1024*1024){fail(new Error("too-big"));return}
+      pump();
+     }).catch(fail);
+    })();
+   }catch(e){fail(e)}
+  });
+ }
+ return tryFmt("deflate").catch(function(e){
+  if(e&&e.message==="too-big")throw e;
+  return tryFmt("deflate-raw");
  });
 }
-function handleTxtFiles(fileList){
+function pdfAscii85(bytes){
+ var out=[],group=[],i,c;
+ for(i=0;i<bytes.length;i++){
+  c=bytes[i];
+  if(c===126)break; /* ~> end marker */
+  if(c===122&&group.length===0){out.push(0,0,0,0);continue} /* z */
+  if(c<33||c>117)continue;
+  group.push(c-33);
+  if(group.length===5){
+   var v=group[0]*52200625+group[1]*614125+group[2]*7225+group[3]*85+group[4];
+   out.push((v>>>24)&255,(v>>>16)&255,(v>>>8)&255,v&255);group=[];
+  }
+ }
+ if(group.length>1){
+  var origLen=group.length;
+  while(group.length<5)group.push(84);
+  var v2=group[0]*52200625+group[1]*614125+group[2]*7225+group[3]*85+group[4];
+  var tmp=[(v2>>>24)&255,(v2>>>16)&255,(v2>>>8)&255,v2&255];
+  for(i=0;i<origLen-1;i++)out.push(tmp[i]);
+ }
+ return new Uint8Array(out);
+}
+function pdfAsciiHex(bytes){
+ var hex="",i;
+ for(i=0;i<bytes.length;i++){
+  var c=String.fromCharCode(bytes[i]);
+  if(c===">")break;
+  if(/[0-9A-Fa-f]/.test(c))hex+=c;
+ }
+ if(hex.length%2)hex+="0";
+ var out=new Uint8Array(hex.length/2);
+ for(i=0;i<out.length;i++)out[i]=parseInt(hex.substr(i*2,2),16);
+ return out;
+}
+function pdfRunLength(bytes){
+ var out=[],i=0;
+ while(i<bytes.length){
+  var len=bytes[i++];
+  if(len===128)break;
+  if(len<128){for(var j=0;j<=len&&i<bytes.length;j++)out.push(bytes[i++])}
+  else{
+   var b=bytes[i++];
+   for(var k=0;k<257-len;k++)out.push(b);
+  }
+ }
+ return new Uint8Array(out);
+}
+function pdfUndoPredictor(dict,bytes){
+ var pm=dict.match(/\/Predictor\s+(\d+)/);
+ if(!pm)return bytes;
+ var pred=+pm[1];
+ if(pred<10)return bytes;
+ var cols=+(dict.match(/\/Columns\s+(\d+)/)||[0,1])[1];
+ var colors=+(dict.match(/\/Colors\s+(\d+)/)||[0,1])[1];
+ var bpc=+(dict.match(/\/BitsPerComponent\s+(\d+)/)||[0,8])[1];
+ var rowSize=Math.ceil(colors*cols*bpc/8);
+ var bpp=Math.max(1,Math.ceil(colors*bpc/8));
+ var rows=Math.floor(bytes.length/(rowSize+1));
+ var out=new Uint8Array(rows*rowSize);
+ var prev=new Uint8Array(rowSize);
+ for(var r=0;r<rows;r++){
+  var ft=bytes[r*(rowSize+1)];
+  var row=bytes.subarray(r*(rowSize+1)+1,r*(rowSize+1)+1+rowSize);
+  var cur=new Uint8Array(rowSize);
+  for(var i=0;i<rowSize;i++){
+   var a=i>=bpp?cur[i-bpp]:0,b=prev[i],cc=i>=bpp?prev[i-bpp]:0,v=row[i];
+   if(ft===0)cur[i]=v;
+   else if(ft===1)cur[i]=(v+a)&255;
+   else if(ft===2)cur[i]=(v+b)&255;
+   else if(ft===3)cur[i]=(v+Math.floor((a+b)/2))&255;
+   else if(ft===4){
+    var p=a+b-cc,pa=Math.abs(p-a),pb=Math.abs(p-b),pc=Math.abs(p-cc);
+    cur[i]=(v+(pa<=pb&&pa<=pc?a:(pb<=pc?b:cc)))&255;
+   }else cur[i]=v;
+  }
+  out.set(cur,r*rowSize);prev=cur;
+ }
+ return out;
+}
+function pdfDecodeStream(dict,bytes){
+ var fm=dict.match(/\/Filter\s*(\[[^\]]*\]|\/[A-Za-z0-9]+)/);
+ if(!fm)return Promise.resolve(bytes);
+ var filters=fm[1].match(/\/([A-Za-z0-9]+)/g)||[];
+ filters=filters.map(function(f){return f.slice(1)});
+ var chain=Promise.resolve(bytes);
+ filters.forEach(function(f){
+  chain=chain.then(function(data){
+   if(f==="FlateDecode"||f==="Fl")
+    return pdfInflate(data).then(function(d){return pdfUndoPredictor(dict,d)});
+   if(f==="ASCII85Decode"||f==="A85")return pdfAscii85(data);
+   if(f==="ASCIIHexDecode"||f==="AHx")return pdfAsciiHex(data);
+   if(f==="RunLengthDecode"||f==="RL")return pdfRunLength(data);
+   throw new Error("filter-"+f);
+  });
+ });
+ return chain;
+}
+function pdfFindStreams(raw){
+ var streams=[],re=/(^|[^A-Za-z])stream(\r\n|\n|\r)/g,m;
+ while((m=re.exec(raw))){
+  var start=re.lastIndex;
+  var end=raw.indexOf("endstream",start);
+  if(end<0)break;
+  var head=raw.slice(Math.max(0,m.index-3000),m.index);
+  var objNum=0,dict=head,ore=/(\d+)\s+\d+\s+obj\b/g,om,last=null;
+  while((om=ore.exec(head)))last=om;
+  if(last){objNum=+last[1];dict=head.slice(last.index)}
+  else dict=head.slice(-1200);
+  var dataEnd=end;
+  var lm=dict.match(/\/Length\s+(\d+)(?!\s+\d+\s+R)/);
+  if(lm&&start+(+lm[1])<=raw.length&&
+     /^\r?\n?endstream/.test(raw.slice(start+(+lm[1]),start+(+lm[1])+12)))
+   dataEnd=start+(+lm[1]);
+  else{
+   if(raw.slice(dataEnd-2,dataEnd)==="\r\n")dataEnd-=2;
+   else if(raw[dataEnd-1]==="\n"||raw[dataEnd-1]==="\r")dataEnd-=1;
+  }
+  streams.push({obj:objNum,dict:dict,start:start,end:end,
+                data:pdfLatin1ToBytes(raw.slice(start,dataEnd))});
+  re.lastIndex=end+9;
+ }
+ return streams;
+}
+function pdfPlainObjects(raw,streams){
+ var objs={},re=/(\d+)\s+\d+\s+obj\b/g,m;
+ while((m=re.exec(raw))){
+  var inside=false;
+  for(var i=0;i<streams.length;i++){
+   if(m.index>=streams[i].start&&m.index<streams[i].end){inside=true;break}
+  }
+  if(inside)continue;
+  var bodyStart=re.lastIndex;
+  var endObj=raw.indexOf("endobj",bodyStart);
+  var streamAt=raw.indexOf("stream",bodyStart);
+  var bodyEnd=endObj<0?raw.length:endObj;
+  if(streamAt>=0&&streamAt<bodyEnd)bodyEnd=streamAt;
+  if(bodyEnd-bodyStart>12000)bodyEnd=bodyStart+12000;
+  objs[+m[1]]=raw.slice(bodyStart,bodyEnd);
+ }
+ return objs;
+}
+function pdfObjStmObjects(dict,text,objs){
+ var n=+(dict.match(/\/N\s+(\d+)/)||[0,0])[1];
+ var first=+(dict.match(/\/First\s+(\d+)/)||[0,0])[1];
+ if(!n||!first||first>=text.length)return;
+ var head=text.slice(0,first).trim().split(/\s+/);
+ for(var i=0;i<n&&i*2+1<head.length;i++){
+  var num=+head[i*2],off=+head[i*2+1];
+  var next=(i+1<n&&head[(i+1)*2+1]!==undefined)?+head[(i+1)*2+1]:text.length-first;
+  if(isNaN(num)||isNaN(off))continue;
+  objs[num]=text.slice(first+off,first+next);
+ }
+}
+function pdfHexToUnicode(hex){
+ if(hex.length<=2)return String.fromCharCode(parseInt(hex,16)||0);
+ var s="";
+ for(var i=0;i+4<=hex.length;i+=4)
+  s+=String.fromCharCode(parseInt(hex.substr(i,4),16));
+ return s;
+}
+function pdfParseCMap(text){
+ var map={},lens={},m,sec;
+ function put(srcHex,dstStr){
+  var len=srcHex.length/2;
+  map[len+":"+parseInt(srcHex,16)]=dstStr;lens[len]=1;
+ }
+ var reChar=/beginbfchar([\s\S]*?)endbfchar/g;
+ while((sec=reChar.exec(text))){
+  var rePair=/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/g;
+  while((m=rePair.exec(sec[1])))put(m[1],pdfHexToUnicode(m[2]));
+ }
+ var reRange=/beginbfrange([\s\S]*?)endbfrange/g;
+ while((sec=reRange.exec(text))){
+  var reLine=/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*(\[[^\]]*\]|<[0-9A-Fa-f]+>)/g;
+  while((m=reLine.exec(sec[1]))){
+   var lo=parseInt(m[1],16),hi=parseInt(m[2],16);
+   if(hi<lo||hi-lo>20000)continue;
+   var len=m[1].length/2;
+   if(m[3].charAt(0)==="["){
+    var dsts=m[3].match(/<([0-9A-Fa-f]+)>/g)||[];
+    for(var i=0;i<dsts.length&&lo+i<=hi;i++)
+     put(("00000000"+(lo+i).toString(16)).slice(-m[1].length),
+         pdfHexToUnicode(dsts[i].slice(1,-1)));
+   }else{
+    var dstHex=m[3].slice(1,-1);
+    var units=[];
+    if(dstHex.length<=2)units=[parseInt(dstHex,16)];
+    else for(var j=0;j+4<=dstHex.length;j+=4)
+     units.push(parseInt(dstHex.substr(j,4),16));
+    for(var k=0;k<=hi-lo;k++){
+     var u=units.slice();u[u.length-1]+=k;
+     map[len+":"+(lo+k)]=String.fromCharCode.apply(null,u);lens[len]=1;
+    }
+   }
+  }
+ }
+ return {map:map,lens:lens};
+}
+var PDF_WINANSI={128:8364,130:8218,131:402,132:8222,133:8230,134:8224,
+ 135:8225,136:710,137:8240,138:352,139:8249,140:338,142:381,145:8216,
+ 146:8217,147:8220,148:8221,149:8226,150:8211,151:8212,152:732,
+ 153:8482,154:353,155:8250,156:339,158:382,159:376};
+function pdfWinAnsi(bytes){
+ var s="";
+ for(var i=0;i<bytes.length;i++){
+  var b=bytes[i];
+  if(b===9||b===10||b===13)s+=" ";
+  else if(b<32||b===127)continue;
+  else if(PDF_WINANSI[b])s+=String.fromCharCode(PDF_WINANSI[b]);
+  else s+=String.fromCharCode(b);
+ }
+ return s;
+}
+function pdfDecodeWithCmap(bytes,cmap){
+ var len=0;
+ if(cmap.lens[2]&&bytes.length%2===0)len=2;
+ else if(cmap.lens[1])len=1;
+ else if(bytes.length%2===0)len=2;
+ else len=1;
+ var s="",hits=0,miss=0;
+ for(var i=0;i+len<=bytes.length;i+=len){
+  var code=len===2?(bytes[i]<<8|bytes[i+1]):bytes[i];
+  var v=cmap.map[len+":"+code];
+  if(v!==undefined){s+=v;if(code!==0&&v.trim())hits++}
+  else{
+   miss++;
+   if(len===1&&code>=32&&code<127)s+=String.fromCharCode(code);
+  }
+ }
+ if(i<bytes.length)miss++;
+ return {text:s,ratio:(hits+miss)?hits/(hits+miss):0};
+}
+function pdfDecodeBytes(bytes,ctx,fontName){
+ if(bytes.length>=2&&bytes[0]===254&&bytes[1]===255){
+  var s="";
+  for(var i=2;i+1<bytes.length;i+=2)
+   s+=String.fromCharCode(bytes[i]<<8|bytes[i+1]);
+  return s;
+ }
+ var cmap=fontName?ctx.fontCmaps[fontName]:null;
+ if(cmap){
+  var r=pdfDecodeWithCmap(bytes,cmap);
+  if(r.ratio>=0.45)return r.text;
+ }
+ if(ctx.globalCmap&&bytes.length>=2){
+  var zeros=0,high=0;
+  for(var j=0;j<bytes.length;j++){
+   if(bytes[j]===0)zeros++;
+   if(bytes[j]>127)high++;
+  }
+  var g=pdfDecodeWithCmap(bytes,ctx.globalCmap);
+  if(g.ratio>=0.6&&(zeros/bytes.length>0.12||high/bytes.length>0.25||g.ratio>=0.92))
+   return g.text;
+ }
+ return pdfWinAnsi(bytes);
+}
+function pdfLiteralBytes(text,start){
+ /* start '(' par hai; {bytes, next} lautaata hai */
+ var out=[],i=start+1,depth=1;
+ while(i<text.length&&depth>0){
+  var c=text[i];
+  if(c==="\\"){
+   var n=text[i+1];
+   if(n==="n"){out.push(10);i+=2}
+   else if(n==="r"){out.push(13);i+=2}
+   else if(n==="t"){out.push(9);i+=2}
+   else if(n==="b"){out.push(8);i+=2}
+   else if(n==="f"){out.push(12);i+=2}
+   else if(n==="("||n===")"||n==="\\"){out.push(n.charCodeAt(0));i+=2}
+   else if(n>="0"&&n<="7"){
+    var oct=n;i+=2;
+    for(var k=0;k<2&&text[i]>="0"&&text[i]<="7";k++){oct+=text[i];i++}
+    out.push(parseInt(oct,8)&255);
+   }
+   else if(n==="\r"||n==="\n"){
+    i+=2;if(n==="\r"&&text[i]==="\n")i++;
+   }
+   else if(n===undefined){i++}
+   else{out.push(n.charCodeAt(0)&255);i+=2}
+  }
+  else if(c==="("){depth++;out.push(40);i++}
+  else if(c===")"){
+   depth--;i++;
+   if(depth>0)out.push(41);
+  }
+  else{out.push(c.charCodeAt(0)&255);i++}
+ }
+ return {bytes:new Uint8Array(out),next:i};
+}
+function pdfContentText(text,ctx){
+ var out="",stack=[],fontName=null,lastX=null,lastY=null;
+ function pushSpace(){if(out&&!/[\s]$/.test(out))out+=" "}
+ function pushNL(){
+  out=out.replace(/[ ]+$/,"");
+  if(out&&out.charAt(out.length-1)!=="\n")out+="\n";
+ }
+ function addBytes(b){out+=pdfDecodeBytes(b,ctx,fontName)}
+ function lastString(){
+  for(var i=stack.length-1;i>=0;i--)
+   if(stack[i].t==="s")return stack[i].v;
+  return null;
+ }
+ var i=0,n=text.length;
+ while(i<n){
+  var c=text[i];
+  if(c===" "||c==="\t"||c==="\r"||c==="\n"||c==="\f"||c==="\0"){i++;continue}
+  if(c==="%"){while(i<n&&text[i]!=="\n")i++;continue}
+  if(c==="("){
+   var lit=pdfLiteralBytes(text,i);
+   stack.push({t:"s",v:lit.bytes});i=lit.next;continue;
+  }
+  if(c==="<"&&text[i+1]==="<"){
+   var depth=1;i+=2;
+   while(i<n&&depth>0){
+    if(text[i]==="("){i=pdfLiteralBytes(text,i).next;continue}
+    if(text[i]==="<"&&text[i+1]==="<"){depth++;i+=2;continue}
+    if(text[i]===">"&&text[i+1]===">"){depth--;i+=2;continue}
+    i++;
+   }
+   stack.push({t:"d"});continue;
+  }
+  if(c==="<"){
+   var hex="",j=i+1;
+   while(j<n&&text[j]!==">"){
+    if(/[0-9A-Fa-f]/.test(text[j]))hex+=text[j];
+    j++;
+   }
+   if(hex.length%2)hex+="0";
+   var hb=new Uint8Array(hex.length/2);
+   for(var h=0;h<hb.length;h++)hb[h]=parseInt(hex.substr(h*2,2),16);
+   stack.push({t:"s",v:hb});i=j+1;continue;
+  }
+  if(c==="["||c==="]"){stack.push({t:c});i++;continue}
+  if(c==="/"){
+   var nm="",k=i+1;
+   while(k<n&&!/[\s\/\[\]<>()%]/.test(text[k])){nm+=text[k];k++}
+   nm=nm.replace(/#([0-9A-Fa-f]{2})/g,function(_,x){
+    return String.fromCharCode(parseInt(x,16));
+   });
+   stack.push({t:"name",v:nm});i=k;continue;
+  }
+  var word="",w=i;
+  while(w<n&&!/[\s\/\[\]<>()%]/.test(text[w])){word+=text[w];w++}
+  if(!word){i++;continue}
+  i=w;
+  if(/^[+-]?(\d+\.?\d*|\.\d+)$/.test(word)){
+   stack.push({t:"n",v:parseFloat(word)});continue;
+  }
+  /* operator */
+  var op=word;
+  if(op==="Tj"){
+   var b1=lastString();if(b1)addBytes(b1);
+  }else if(op==="TJ"){
+   var arr=null;
+   for(var a=stack.length-1;a>=0;a--)
+    if(stack[a].t==="["){arr=stack.slice(a+1);break}
+   if(arr)arr.forEach(function(tok){
+    if(tok.t==="s")addBytes(tok.v);
+    else if(tok.t==="n"&&tok.v<=-140)pushSpace();
+   });
+  }else if(op==="'"||op==='"'){
+   pushNL();
+   var b2=lastString();if(b2)addBytes(b2);
+  }else if(op==="Tf"){
+   for(var f=0;f<stack.length;f++)
+    if(stack[f].t==="name")fontName=stack[f].v;
+  }else if(op==="Td"||op==="TD"){
+   var nums=stack.filter(function(t){return t.t==="n"});
+   if(nums.length>=2){
+    var tx=nums[nums.length-2].v,ty=nums[nums.length-1].v;
+    if(Math.abs(ty)>1.5)pushNL();
+    else if(Math.abs(tx)>9)pushSpace();
+    if(lastX!==null)lastX+=tx;
+    if(lastY!==null)lastY+=ty;
+   }
+  }else if(op==="Tm"){
+   var mn=stack.filter(function(t){return t.t==="n"});
+   if(mn.length>=6){
+    var nx=mn[4].v,ny=mn[5].v;
+    if(lastY!==null&&Math.abs(ny-lastY)>1.5)pushNL();
+    else if(lastX!==null&&nx-lastX>9)pushSpace();
+    lastX=nx;lastY=ny;
+   }
+  }else if(op==="T*"||op==="ET"){
+   pushNL();
+  }else if(op==="BT"){
+   lastX=null;lastY=null;
+  }
+  stack=[];
+ }
+ return out;
+}
+function pdfCleanText(text){
+ text=text.replace(/\ufb00/g,"ff").replace(/\ufb01/g,"fi").replace(/\ufb02/g,"fl")
+  .replace(/\ufb03/g,"ffi").replace(/\ufb04/g,"ffl")
+  .replace(/\u00ad/g,"")
+  .replace(/[\ue000-\uf8ff]/g,"")
+  .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,"");
+ var lines=text.split(/\n+/).map(function(line){
+  return line.replace(/[ \t]+/g," ").trim();
+ }).filter(function(line){
+  if(!line)return false;
+  if(/^\d{1,4}$/.test(line))return false; /* page number */
+  var letters=(line.match(/[A-Za-z\u0900-\u097F]/g)||[]).length;
+  return letters>=2||line.length>=12;
+ });
+ /* har page par dohraaya header/footer hatao */
+ var counts={};
+ lines.forEach(function(line){
+  if(line.length<=70)counts[line]=(counts[line]||0)+1;
+ });
+ lines=lines.filter(function(line){
+  return !(line.length<=70&&counts[line]>=3);
+ });
+ var out="";
+ lines.forEach(function(line){
+  if(!out){out=line;return}
+  var prev=out.charAt(out.length-1);
+  if(prev==="-"&&/^[a-z\u0900-\u097F]/.test(line))
+   out=out.slice(0,-1)+line;
+  else if(/[.!?।:;]$/.test(out)||out.split("\n").pop().length<45)
+   out+="\n"+line;
+  else out+=" "+line;
+ });
+ return out.trim();
+}
+function pdfTextQuality(text){
+ var letters=(text.match(/[A-Za-z\u0900-\u097F]/g)||[]).length;
+ if(text.length<80||letters<60)return false;
+ if(letters/text.length<0.42)return false;
+ var latin=(text.match(/[A-Za-z]/g)||[]).length;
+ var dev=(text.match(/[\u0900-\u097F]/g)||[]).length;
+ if(latin>dev*2){
+  var vowels=(text.match(/[aeiouAEIOU]/g)||[]).length;
+  if(latin>100&&vowels/latin<0.12)return false;
+ }
+ return true;
+}
+function extractPdfText(arrayBuffer){
+ return Promise.resolve().then(function(){
+  var bytes=new Uint8Array(arrayBuffer);
+  var head=pdfBytesToLatin1(bytes.subarray(0,Math.min(1024,bytes.length)));
+  if(head.indexOf("%PDF-")<0){
+   var e1=new Error("not-pdf");e1.code="not-pdf";throw e1;
+  }
+  var raw=pdfBytesToLatin1(bytes);
+  if(/\/Encrypt\s+\d+\s+\d+\s+R/.test(raw)){
+   var e2=new Error("encrypted");e2.code="encrypted";throw e2;
+  }
+  var streams=pdfFindStreams(raw);
+  var objs=pdfPlainObjects(raw,streams);
+  var decoded=[];
+  var chain=Promise.resolve();
+  streams.slice(0,600).forEach(function(st){
+   chain=chain.then(function(){
+    if(/\/Subtype\s*\/(Image|XML|Type1C|CIDFontType0C|OpenType)\b/.test(st.dict)||
+       /\/Type\s*\/(XRef|EmbeddedFile|Metadata)\b/.test(st.dict))
+     return;
+    return pdfDecodeStream(st.dict,st.data).then(function(data){
+     var text=pdfBytesToLatin1(data);
+     if(/\/Type\s*\/ObjStm\b/.test(st.dict)){
+      pdfObjStmObjects(st.dict,text,objs);return;
+     }
+     decoded.push({obj:st.obj,dict:st.dict,text:text});
+    }).catch(function(err){
+     if(err&&err.message==="no-inflate")throw err;
+     /* ek stream na khule to baaki se kaam chalao */
+    });
+   });
+  });
+  return chain.then(function(){
+   /* font file streams text nahi hote */
+   var fontFiles={};
+   Object.keys(objs).forEach(function(num){
+    var m=objs[num].match(/\/FontFile[23]?\s+(\d+)\s+\d+\s+R/g)||[];
+    m.forEach(function(x){
+     fontFiles[+(x.match(/(\d+)\s+\d+\s+R/)[1])]=1;
+    });
+   });
+   var cmapByObj={},globalMap={},globalLens={};
+   decoded.forEach(function(d){
+    if(d.text.indexOf("beginbf")>=0){
+     var cm=pdfParseCMap(d.text);
+     cmapByObj[d.obj]=cm;
+     Object.keys(cm.map).forEach(function(k){
+      if(!(k in globalMap))globalMap[k]=cm.map[k];
+     });
+     Object.keys(cm.lens).forEach(function(k){globalLens[k]=1});
+    }
+   });
+   var fontObjCmap={};
+   Object.keys(objs).forEach(function(num){
+    var tm=objs[num].match(/\/ToUnicode\s+(\d+)\s+\d+\s+R/);
+    if(tm&&cmapByObj[+tm[1]])fontObjCmap[num]=cmapByObj[+tm[1]];
+   });
+   var fontCmaps={};
+   Object.keys(objs).forEach(function(num){
+    var re=/\/([A-Za-z0-9_+\-.]+)\s+(\d+)\s+\d+\s+R/g,m;
+    while((m=re.exec(objs[num]))){
+     if(fontObjCmap[m[2]]&&!fontCmaps[m[1]])
+      fontCmaps[m[1]]=fontObjCmap[m[2]];
+    }
+   });
+   var ctx={
+    fontCmaps:fontCmaps,
+    globalCmap:Object.keys(globalMap).length?
+     {map:globalMap,lens:globalLens}:null
+   };
+   var pieces=[],total=0,truncated=false;
+   decoded.forEach(function(d){
+    if(total>70000){truncated=true;return}
+    if(fontFiles[d.obj])return;
+    if(d.text.indexOf("beginbf")>=0)return;
+    if(d.text.indexOf("BT")<0)return;
+    if(d.text.indexOf("Tj")<0&&d.text.indexOf("TJ")<0)return;
+    var piece=pdfContentText(d.text,ctx);
+    var letters=(piece.match(/[A-Za-z\u0900-\u097F]/g)||[]).length;
+    if(piece.trim().length>=20&&letters/piece.trim().length<0.3)return;
+    if(piece.trim()){pieces.push(piece);total+=piece.length}
+   });
+   var text=pdfCleanText(pieces.join("\n"));
+   var pages=0;
+   Object.keys(objs).forEach(function(num){
+    if(/\/Type\s*\/Page(?![a-zA-Z])/.test(objs[num]))pages++;
+   });
+   if(!pdfTextQuality(text)){
+    var e3=new Error("no-text");e3.code="no-text";throw e3;
+   }
+   return {text:text,pages:pages,truncated:truncated};
+  });
+ }).catch(function(err){
+  if(err&&err.message==="no-inflate"&&!err.code)err.code="old-browser";
+  throw err;
+ });
+}
+function readFileAsArrayBuffer(file){
+ return new Promise(function(resolve,reject){
+  var r=new FileReader();
+  r.onload=function(){resolve(r.result)};
+  r.onerror=function(){reject(new Error("read"))};
+  r.readAsArrayBuffer(file);
+ });
+}
+function handlePdfFiles(fileList){
  if(S.busy||!fileList||!fileList.length)return;
  var files=Array.prototype.slice.call(fileList);
  var bad=[],big=[],okFiles=[];
  files.forEach(function(f){
   var name=(f.name||"").toLowerCase();
-  if(/\.(txt|md)$/.test(name)||f.type==="text/plain"){
-   if(f.size>3*1024*1024)big.push(f.name);else okFiles.push(f);
+  if(/\.pdf$/.test(name)||f.type==="application/pdf"){
+   if(f.size>20*1024*1024)big.push(f.name);else okFiles.push(f);
   }else bad.push(f.name);
  });
  if(!okFiles.length){
-  setFileStatus(L(
-   "This file cannot be read here. Only .txt files work — for a PDF or Word file, copy its text and paste it in the box above.",
-   "यह फ़ाइल यहाँ नहीं पढ़ी जा सकती। सिर्फ़ .txt फ़ाइल चलती है — पीडीएफ़ या वर्ड फ़ाइल का पाठ कॉपी करके ऊपर वाले बॉक्स में चिपका दो।"),"err");
+  if(big.length&&!bad.length)
+   setFileStatus(L(
+    "This PDF is too big (over 20 MB), so it was not read. Add a smaller PDF — for example only one chapter's PDF instead of the whole book.",
+    "यह पीडीएफ़ बहुत बड़ी है (२० एमबी से ज़्यादा), इसलिए नहीं पढ़ी गई। छोटी पीडीएफ़ जोड़ो — जैसे पूरी किताब की जगह सिर्फ़ एक अध्याय की पीडीएफ़।"),"err");
+  else
+   setFileStatus(L(
+    "That was not a PDF. Choose a PDF file of your chapter or notes, or add a photo instead.",
+    "यह पीडीएफ़ नहीं थी। अपने अध्याय या नोट्स की पीडीएफ़ फ़ाइल चुनो, या फ़ोटो जोड़ो।"),"err");
   return;
  }
+ var skipped=0;
+ if(okFiles.length>3){skipped=okFiles.length-3;okFiles=okFiles.slice(0,3)}
  setBusy(true);
- setFileStatus(L("Reading your file…","तुम्हारी फ़ाइल पढ़ी जा रही है…"),"info");
- var addedTotal=0,trunc=false,empty=0;
+ setFileStatus(L("Reading your PDF on this phone… a big PDF can take a few seconds.",
+                 "तुम्हारी पीडीएफ़ इसी फ़ोन पर पढ़ी जा रही है… बड़ी पीडीएफ़ में कुछ सेकंड लग सकते हैं।"),"info");
+ var addedTotal=0,pagesTotal=0,trunc=false,failures=[];
  var chain=Promise.resolve();
  okFiles.forEach(function(f){
   chain=chain.then(function(){
-   return readFileAsText(f).then(function(txt){
-    if(!txt.trim()){empty++;return}
-    var r=appendNotesText(txt,f.name);
+   return readFileAsArrayBuffer(f).then(function(buf){
+    return extractPdfText(buf);
+   }).then(function(res){
+    pagesTotal+=res.pages||0;
+    if(res.truncated)trunc=true;
+    var r=appendNotesText(res.text,f.name);
     addedTotal+=r.added;if(r.truncated)trunc=true;
-   }).catch(function(){empty++});
+    if(!r.added&&res.text.trim())trunc=true;
+   }).catch(function(err){
+    failures.push((err&&err.code)||"no-text");
+   });
   });
  });
  chain.then(function(){
   setBusy(false);
   if(addedTotal>0){
-   var msg=L("File added — "+addedTotal+" characters are now in the box. Check the text once, then tap “Make my paper”.",
-             "फ़ाइल जुड़ गई — "+addedTotal+" अक्षर अब बॉक्स में हैं। पाठ एक बार देख लो, फिर “मेरा पेपर बनाओ” दबाओ।");
-   if(trunc)msg+=" "+L("The box holds 20,000 characters, so the extra part was left out.",
-                       "बॉक्स में २०,००० अक्षर आते हैं, इसलिए बाक़ी हिस्सा छोड़ दिया गया।");
-   if(bad.length)msg+=" "+L("Some files were skipped — only .txt files can be read; copy the text of other files and paste it.",
-                            "कुछ फ़ाइलें छोड़ दी गईं — सिर्फ़ .txt फ़ाइल पढ़ी जा सकती है; बाक़ी फ़ाइलों का पाठ कॉपी करके चिपका दो।");
+   var msg=L("PDF added — "+addedTotal+" characters are now in the box"+
+             (pagesTotal?" (from "+pagesTotal+(pagesTotal===1?" page":" pages")+")":"")+
+             ". Check the text once and fix any mistakes, then tap “Make my paper”.",
+             "पीडीएफ़ जुड़ गई — "+addedTotal+" अक्षर अब बॉक्स में हैं"+
+             (pagesTotal?" ("+pagesTotal+" पेज से)":"")+
+             "। पाठ एक बार देखकर ग़लतियाँ ठीक कर लो, फिर “मेरा पेपर बनाओ” दबाओ।");
+   if(trunc)msg+=" "+L("The PDF was long, so only the first part was taken — the box holds 20,000 characters. For the next part, clear the box and add that chapter's PDF.",
+                       "पीडीएफ़ लंबी थी, इसलिए सिर्फ़ पहला हिस्सा लिया गया — बॉक्स में २०,००० अक्षर आते हैं। अगले हिस्से के लिए बॉक्स साफ़ करके उस अध्याय की पीडीएफ़ जोड़ो।");
+   if(failures.length)msg+=" "+L("One PDF could not be read — it may be a scanned/photo PDF. Copy its text and paste it in the box.",
+                                 "एक पीडीएफ़ नहीं पढ़ी जा सकी — वह स्कैन की हुई / फ़ोटो वाली पीडीएफ़ हो सकती है। उसका पाठ कॉपी करके बॉक्स में चिपका दो।");
+   if(bad.length)msg+=" "+L("Some files were skipped — only PDF files can be added here.",
+                            "कुछ फ़ाइलें छोड़ दी गईं — यहाँ सिर्फ़ पीडीएफ़ फ़ाइल जुड़ सकती है।");
+   if(big.length)msg+=" "+L("One PDF was too big (over 20 MB) and was skipped.",
+                            "एक पीडीएफ़ बहुत बड़ी थी (२० एमबी से ज़्यादा), वह छोड़ दी गई।");
+   if(skipped)msg+=" "+L("Only the first 3 PDFs were taken.","सिर्फ़ पहली ३ पीडीएफ़ ली गईं।");
    setFileStatus(msg,"ok");
+  }else if(failures.indexOf("encrypted")>=0){
+   setFileStatus(L(
+    "This PDF is password-protected, so its text cannot be taken. Remove the password first, or open the PDF, copy the chapter text and paste it in the box above.",
+    "यह पीडीएफ़ पासवर्ड से बंद है, इसलिए उसका पाठ नहीं लिया जा सकता। पहले पासवर्ड हटाओ, या पीडीएफ़ खोलकर अध्याय का पाठ कॉपी करके ऊपर वाले बॉक्स में चिपका दो।"),"err");
+  }else if(failures.indexOf("old-browser")>=0){
+   setFileStatus(L(
+    "This phone's browser is too old to read a PDF here. Update Chrome and try again, or open the PDF, copy the chapter text and paste it in the box above.",
+    "इस फ़ोन का ब्राउज़र यहाँ पीडीएफ़ पढ़ने के लिए बहुत पुराना है। क्रोम अपडेट करके फिर कोशिश करो, या पीडीएफ़ खोलकर अध्याय का पाठ कॉपी करके ऊपर वाले बॉक्स में चिपका दो।"),"err");
+  }else if(failures.indexOf("not-pdf")>=0){
+   setFileStatus(L(
+    "That file is not a real PDF, so nothing was added. Choose a proper PDF file of your chapter or notes.",
+    "यह फ़ाइल असली पीडीएफ़ नहीं है, इसलिए कुछ जोड़ा नहीं गया। अपने अध्याय या नोट्स की सही पीडीएफ़ फ़ाइल चुनो।"),"err");
   }else{
    setFileStatus(L(
-    "No text could be taken from this file — it may be empty. Paste the chapter text in the box above instead.",
-    "इस फ़ाइल से कोई पाठ नहीं मिला — फ़ाइल खाली हो सकती है। अध्याय का पाठ ऊपर वाले बॉक्स में चिपका दो।"),"err");
+    "Sorry — no text could be taken from this PDF. It looks like a scanned or photo PDF, which has no text inside. Do this instead: 1) Open the PDF and try to select and copy the text, then paste it in the box above. 2) Or take a screenshot of the page, copy the text with Google Lens, and paste it here. Typed/text PDFs (like NCERT or notes PDFs) work best.",
+    "माफ़ करना — इस पीडीएफ़ से कोई पाठ नहीं लिया जा सका। यह स्कैन की हुई या फ़ोटो वाली पीडीएफ़ लगती है, जिसके अंदर पाठ होता ही नहीं। इसके बदले यह करो: १) पीडीएफ़ खोलकर पाठ चुनकर कॉपी करने की कोशिश करो, फिर ऊपर वाले बॉक्स में चिपका दो। २) या पेज का स्क्रीनशॉट लेकर गूगल लेंस से पाठ कॉपी करो और यहाँ चिपका दो। टाइप किया हुआ / पाठ वाला पीडीएफ़ (जैसे एनसीईआरटी या नोट्स का पीडीएफ़) सबसे अच्छा चलता है।"),"err");
   }
  });
 }
@@ -20344,8 +20963,8 @@ function handlePhotoFiles(fileList){
   return /^image\//.test(f.type)||/\.(png|jpe?g|webp|gif|bmp)$/i.test(f.name||"");
  });
  if(!files.length){
-  setFileStatus(L("That was not a photo. Choose a photo of your notes page, or add a .txt file instead.",
-                  "यह फ़ोटो नहीं थी। अपने नोट्स के पेज की फ़ोटो चुनो, या .txt फ़ाइल जोड़ो।"),"err");
+  setFileStatus(L("That was not a photo. Choose a photo of your notes page, or add a PDF file instead.",
+                  "यह फ़ोटो नहीं थी। अपने नोट्स के पेज की फ़ोटो चुनो, या पीडीएफ़ फ़ाइल जोड़ो।"),"err");
   return;
  }
  var skipped=0;
@@ -20396,7 +21015,7 @@ function bindOverlay(){
  $("npFillCount").addEventListener("change",function(){S.fill=+this.value});
  $("npShortCount").addEventListener("change",function(){S.short=+this.value});
  $("npLongCount").addEventListener("change",function(){S.long=+this.value});
- $("npTxtFile").addEventListener("change",function(){handleTxtFiles(this.files);this.value=""});
+ $("npPdfFile").addEventListener("change",function(){handlePdfFiles(this.files);this.value=""});
  $("npPhotoFile").addEventListener("change",function(){handlePhotoFiles(this.files);this.value=""});
  $("npSampleBtn").addEventListener("click",function(){
   var smp=hi()?SAMPLE_HI:SAMPLE_EN;
@@ -20439,9 +21058,9 @@ function bindOverlay(){
  });
  if($("npWaBtn"))$("npWaBtn").addEventListener("click",function(){
   var msg=L("I made a practice paper from my own notes on ExamPilot AI — "+
-     (S.paper?S.paper.total:0)+" questions, "+(S.paper?S.paper.marks:0)+" marks, completely free. You can also paste your chapter or add a file/photo and make your paper: ",
+     (S.paper?S.paper.total:0)+" questions, "+(S.paper?S.paper.marks:0)+" marks, completely free. You can also paste your chapter or add a PDF/photo and make your paper: ",
      "मैंने ExamPilot AI पर अपने नोट्स से अभ्यास पेपर बनाया — "+
-     (S.paper?S.paper.total:0)+" सवाल, "+(S.paper?S.paper.marks:0)+" अंक, बिल्कुल मुफ़्त। तुम भी अपना अध्याय चिपकाकर या फ़ाइल/फ़ोटो जोड़कर पेपर बना सकते हो: ")+
+     (S.paper?S.paper.total:0)+" सवाल, "+(S.paper?S.paper.marks:0)+" अंक, बिल्कुल मुफ़्त। तुम भी अपना अध्याय चिपकाकर या पीडीएफ़/फ़ोटो जोड़कर पेपर बना सकते हो: ")+
      "https://shanyamkumar9430.github.io/exampilot-ai-web/#notespaper";
   window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
  });
@@ -20486,8 +21105,8 @@ function renderCard(){
  if(card){
   card.innerHTML='<span class="np-ic" aria-hidden="true">📝</span>'+
    '<span class="np-txt"><b>'+esc(L("Make a paper from my notes","मेरे नोट्स से पेपर बनाओ"))+"</b>"+
-   "<small>"+esc(L("Paste a chapter or add a file/photo — get MCQ, fill-in-the-blanks, short and long questions with marks and an answer key.",
-                   "अध्याय चिपकाओ या फ़ाइल/फ़ोटो जोड़ो — बहुविकल्पीय, खाली जगह, लघु और दीर्घ उत्तरीय सवाल पाओ, अंकों और उत्तर कुंजी के साथ।"))+"</small></span>"+
+   "<small>"+esc(L("Paste a chapter or add a PDF/photo — get MCQ, fill-in-the-blanks, short and long questions with marks and an answer key.",
+                   "अध्याय चिपकाओ या पीडीएफ़/फ़ोटो जोड़ो — बहुविकल्पीय, खाली जगह, लघु और दीर्घ उत्तरीय सवाल पाओ, अंकों और उत्तर कुंजी के साथ।"))+"</small></span>"+
    '<span class="np-free">'+esc(L("FREE","मुफ़्त"))+"</span>";
   card.setAttribute("aria-label",L("Make a paper from my notes — free",
    "मेरे नोट्स से पेपर बनाओ — मुफ़्त"));
