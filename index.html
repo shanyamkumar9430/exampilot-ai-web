@@ -2279,6 +2279,96 @@ html[data-theme="dark"] .tagchip.style{background:#2c230d;color:#f3cf7a}
 .bar-fill{height:100%;background:var(--blue);border-radius:99px}
 @media(max-width:560px){.land-links button{padding:9px 8px;font-size:14.5px}.examgrid{grid-template-columns:1fr 1fr}.bar-row{grid-template-columns:96px 1fr 46px}}
 </style>
+<style>
+/* ===== Mobile comfort: bade tap target, saaf form, aaramdayak mock ===== */
+*{ -webkit-tap-highlight-color:transparent }
+button,[role="tab"],summary,a{touch-action:manipulation}
+section{scroll-margin-top:76px}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+/* har button ungli ke liye kaafi bada */
+.btn{min-height:50px;padding:13px 20px}
+.catlinks button,.sharebar .btn,.tabchips button,.tool-tabs button,.chatbot-chip,.chatbot-act{min-height:48px}
+.linklike{min-height:48px;padding:10px 6px}
+details.faq summary,.faq summary,.palwrap summary,.notelib summary{min-height:48px;display:flex;align-items:center;gap:8px;padding:6px 2px;cursor:pointer}
+footer a{display:flex;align-items:center;min-height:48px;padding:8px 2px}
+footer a[href^="mailto"]{display:inline-flex;min-height:48px}
+/* form: 16px font = phone zoom nahi karega, bada box = galti kam */
+input,select,textarea{font-size:16px}
+select,input[type=text],input[type=search],input[type=email],input[type=password],input[type=date],input[type=number],input[type=file]{min-height:52px;padding:13px 14px;border-radius:12px}
+textarea{min-height:120px;padding:13px 14px;line-height:1.6;border-radius:12px}
+label.lbl{font-size:14.5px;margin:16px 0 7px}
+.formgrid{grid-template-columns:1fr}
+@media(min-width:640px){.formgrid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}}
+/* sawal ke option: poori chaudi patti, bada akshar */
+.opt{min-height:58px;padding:15px 16px;margin:10px 0;font-size:16px;line-height:1.55;border-radius:15px;align-items:center}
+.opt .ltr{width:36px;height:36px;font-size:14px}
+.omrbub{width:48px;height:48px;min-height:48px}
+/* mock test: palette, timer aur action button */
+.palette{gap:9px}
+.palette button{width:48px;height:48px;min-height:48px;font-size:15px;border-radius:13px}
+.cbt-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cbt-actions .btn{flex:1 1 150px;margin-left:0!important}
+.cbt-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cbt-top .timer{margin-left:auto;padding:10px 16px;font-size:19px}
+.cbt-lang button,.sectabs button{min-height:48px;padding:10px 16px}
+.confirmbar .btn{flex:1 1 150px}
+/* card aur grid phone par saans lein */
+@media(max-width:640px){
+ .wrap{padding:0 14px 120px}
+ .card{padding:17px 15px;border-radius:16px}
+ section{margin-top:26px}
+ .sec-head h2{font-size:22px;line-height:1.3}
+ .sec-head p{font-size:14.5px;line-height:1.6}
+ .grid,.tips,.price-grid{gap:11px}
+ .track,.quick,.examcard,.featcard,.whyitem,.stepcard,.statcard{padding:16px 15px;border-radius:15px}
+ .track p{min-height:0}
+ .examgrid{grid-template-columns:1fr 1fr;gap:10px}
+ .examcard{min-height:108px}
+ .featgrid,.whygrid,.steps,.statgrid{grid-template-columns:1fr}
+ .quickgrid{grid-template-columns:1fr 1fr}
+ .quick{min-height:96px}
+ .badges{grid-template-columns:1fr 1fr}
+ .land-hero{padding:26px 4px 8px}
+ .land-hero h1{font-size:34px}
+ .land-hero p{font-size:16px}
+ .land-cta .btn{flex:1 1 100%;padding:16px;font-size:17px}
+ .land-links{margin-left:0;width:100%}
+ .land-links button{flex:1 1 auto;min-height:48px;padding:11px 8px}
+ .land-foot .linklike{flex:1 1 28%;text-align:center}
+ .sharebar .btn,.catlinks button{flex:1 1 150px}
+ .tabhead{padding:18px 15px;border-radius:18px}
+ .tabchips button{flex:1 1 44%}
+ table{font-size:13.5px}
+ th,td{padding:10px 6px;overflow-wrap:anywhere}
+ .abar .nm{width:96px}
+ .diffrow{font-size:15px;line-height:1.65;padding:14px 0}
+ .legal p,.legal li{font-size:15px;line-height:1.75}
+ .chatbot-btn{min-height:56px;padding:13px 20px}
+}
+/* upar wali patti aur neeche wala navigation */
+.appbar .langbtn,.appbar .authbtn,.brand{min-height:46px}
+nav.bottom .row{gap:2px}
+nav.bottom button,nav.bottom a{min-height:58px;font-size:12px;padding:7px 2px;border-radius:13px}
+nav.bottom .e{font-size:21px;line-height:1.15}
+.gate-lang button,.gate-dark,.gate-login-btn,.gate-join-btn{min-height:46px}
+/* bharosa wale hisse: label chip aur raasta */
+.trustnav{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 14px}
+.trustnav button{flex:1 1 30%;min-height:50px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:13px;font-weight:800;font-size:14.5px;padding:11px 10px;cursor:pointer}
+.trustnav button:hover{border-color:var(--blue)}
+.labelrow{display:grid;grid-template-columns:1fr;gap:11px;margin:14px 0}
+@media(min-width:700px){.labelrow{grid-template-columns:repeat(3,1fr)}}
+.labelcard{border:1.5px solid var(--line);border-radius:15px;padding:16px;background:var(--surface2)}
+.labelcard p{margin:9px 0 0;font-size:14.5px;line-height:1.65;color:var(--muted)}
+.srcchip{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:6px 13px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.srcchip.orig{border-color:#8fd6b4;background:#e7f8ef;color:#076b43}
+.srcchip.pyq{border-color:#f3d48a;background:#fdf6e0;color:#7a5200}
+.srcchip.aigen{border-color:#b9ccf5;background:#eaf0ff;color:#14409e}
+html[data-theme="dark"] .srcchip.orig{background:#0d2b1e;color:#7fe3b2}
+html[data-theme="dark"] .srcchip.pyq{background:#2c230d;color:#f3cf7a}
+html[data-theme="dark"] .srcchip.aigen{background:#16294f;color:#a9c4ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .srcchip.orig{background:#0d2b1e;color:#7fe3b2}:root:not([data-theme="light"]) .srcchip.pyq{background:#2c230d;color:#f3cf7a}:root:not([data-theme="light"]) .srcchip.aigen{background:#16294f;color:#a9c4ff}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
 <script>document.documentElement.classList.add("js-tabs","auth-gate")</script>
@@ -2381,21 +2471,21 @@ html[data-theme="dark"] .tagchip.style{background:#2c230d;color:#f3cf7a}
 
 
 
-<section id="categories" aria-label="Yahan kya-kya hai">
-<div class="sec-head"><div><h2>Yahan kya-kya hai — 5 hisso me baanta hai</h2><p>Jo chahiye wahi kholo. <strong>Abhi sab kuch FREE hai — launch offer.</strong> Koi lock nahi hai, paisa bhi nahi lagega. Premium jald aa raha hai, par abhi sab khula hai.</p></div></div>
-<details class="fold"><summary>Poori list dekho</summary><div class="catjump"><a href="#cat-practice">Practice</a><a href="#cat-mock">Mock Tests</a><a href="#cat-study">Padhai ki cheezein</a><a href="#cat-daily">Roz ki aadat</a><a href="#cat-advanced">Kuch aur</a></div>
+<section id="categories" aria-label="What is here">
+<div class="sec-head"><div><h2 data-en="What is here — in five parts" data-hi="यहाँ क्या-क्या है — पाँच हिस्सों में">What is here — in five parts</h2><p data-en="Open only what you need. Everything is free right now — launch offer. No lock, no payment. Premium is coming soon, but everything is open for now." data-hi="जो चाहिए वही खोलो। अभी सब कुछ मुफ़्त है — लॉन्च ऑफ़र। कोई ताला नहीं, भुगतान नहीं। प्रीमियम जल्द आ रहा है, पर अभी सब खुला है।">Open only what you need. Everything is free right now — launch offer. No lock, no payment. Premium is coming soon, but everything is open for now.</p></div></div>
+<details class="fold"><summary data-en="See the full list" data-hi="पूरी सूची देखो">See the full list</summary><div class="catjump"><a href="#cat-practice" data-en="Practice" data-hi="प्रैक्टिस">Practice</a><a href="#cat-mock" data-en="Mock Tests" data-hi="मॉक टेस्ट">Mock Tests</a><a href="#cat-study" data-en="Study tools" data-hi="पढ़ाई के उपकरण">Study tools</a><a href="#cat-daily" data-en="Daily habit" data-hi="रोज़ की आदत">Daily habit</a><a href="#cat-advanced" data-en="More" data-hi="कुछ और">More</a></div>
 <div class="catgrid">
-<div class="catcard" id="cat-practice"><h3>Practice</h3><p>Roz ke sawal, apne level ke hisaab se.</p><div class="catlinks"><button onclick="go('tracks')">9 exam</button><button onclick="go('practice')">Topic ke hisaab se sawal</button><button onclick="go('board')">Board Exam 8–12 (CBSE/State/ICSE)</button><button onclick="bdSetMode('qbank');go('board')">Board Question Bank (chapter-wise)</button><button onclick="go('cuet')">CUET UG Practice</button><button onclick="go('chapterhub')">NEET / JEE / CUET chapter-wise</button><button onclick="go('qbank')">Question Bank</button><button onclick="go('adaptive')">Level ke hisaab se practice</button><button onclick="go('pyq')">Purane pattern jaise sawal</button><button onclick="go('statepacks')">Apne state ki taiyaari</button><button onclick="go('speed')">60 second challenge</button><button onclick="go('writing')">Likhne ki practice</button><button onclick="go('interview')">Mock Interview</button><button onclick="go('tools')">GD, JAM aur Resume</button></div></div>
-<div class="catcard" id="cat-mock"><h3>Mock Tests</h3><p>Timer aur negative marking ke saath, exam jaisa mahaul.</p><div class="catlinks"><button onclick="go('mock')">Mock Test</button><button onclick="bdSetMode('subjectmock');go('board')">Board Subject Mock Paper</button><button onclick="go('pyqmock')">Purane pattern wala mock</button><button onclick="go('pyqpaper')">Purane pattern ke paper</button><button onclick="go('realtime')">Naya Paper Banao</button><button onclick="go('examhall')">Exam Hall jaisa Mock</button><button onclick="go('vocab','mock')">Vocab ka 150 sawal wala mock</button><button onclick="go('predictor')">Rank ka andaaza</button><button onclick="go('cutoff')">Cutoff aur safe score</button></div></div>
-<div class="catcard" id="cat-study"><h3>Padhai ki cheezein</h3><p>Notes, doubt aur revision — padhai ka saaman yahin hai.</p><div class="catlinks"><button onclick="go('studyhub')">Padhai wala hissa</button><button onclick="go('learn')">Learn — chhote lessons</button><button onclick="go('maths')">Maths chapter-wise (24 chapter)</button><button onclick="go('chapterhub')">NEET / JEE / CUET notes + practice</button><button onclick="go('noteslib')">Notes</button><button onclick="go('doubt')">Doubt Solver</button><button onclick="go('tutor')">Tutor se poochho</button><button onclick="go('mistakes')">Galtiyon wali copy</button><button onclick="go('voice')">Voice Revision</button><button onclick="go('current')">Current Affairs</button><button onclick="go('sheet')">Ek page ki revision sheet</button><button onclick="go('extras')">Exam wale din ki list</button><button onclick="go('alerts')">Exam ki dates</button></div></div>
-<div class="catcard" id="cat-daily"><h3>Roz ki aadat</h3><p>Roz thoda-thoda padho, aadat khud ban jayegi.</p><div class="catlinks"><button onclick="go('daily')">Daily Free Quiz</button><button onclick="go('vocab')">Daily 100 Vocab</button><button onclick="go('dailycard')">Roz ka revision card</button><button onclick="go('challenge21')">21-Day Challenge</button><button onclick="go('start')">Mera plan</button><button onclick="go('planner')">Padhai ka timetable</button><button onclick="go('countdown')">Exam me kitne din bache</button><button onclick="go('tips')">Toppers ke Tips</button><button onclick="go('calm')">Thoda shaant ho jao</button></div></div>
-<div class="catcard" id="cat-advanced"><h3>Kuch aur</h3><p>Rank, coins aur ghar walo ke liye report wagera.</p><div class="catlinks"><button onclick="go('analytics')">Meri progress</button><button onclick="go('leaderboard')">Rank wali list</button><button onclick="go('rewards')">Coins aur badges</button><button onclick="go('parentreport')">Ghar walo ko progress dikhao</button><button onclick="go('lite')">Lite Mode & Offline pack</button><button onclick="go('community')">Dosto ke saath padhai</button><button onclick="go('referral')">Dosto ko bulao, saath padho</button><button onclick="go('premium')">Premium</button><button onclick="go('install')">App install karo</button></div></div>
+<div class="catcard" id="cat-practice"><h3 data-en="Practice" data-hi="प्रैक्टिस">Practice</h3><p data-en="Daily questions, at your level." data-hi="रोज़ के सवाल, तुम्हारे स्तर के अनुसार।">Daily questions, at your level.</p><div class="catlinks"><button onclick="go('tracks')" data-en="Exam tracks" data-hi="परीक्षा ट्रैक">Exam tracks</button><button onclick="go('practice')" data-en="Topic-wise questions" data-hi="विषय अनुसार सवाल">Topic-wise questions</button><button onclick="go('board')" data-en="Board Exam 8–12 (CBSE/State/ICSE)" data-hi="बोर्ड परीक्षा 8–12 (CBSE/राज्य/ICSE)">Board Exam 8–12 (CBSE/State/ICSE)</button><button onclick="bdSetMode('qbank');go('board')" data-en="Board Question Bank (chapter-wise)" data-hi="बोर्ड प्रश्न बैंक (अध्याय अनुसार)">Board Question Bank (chapter-wise)</button><button onclick="go('cuet')" data-en="CUET UG Practice" data-hi="CUET UG प्रैक्टिस">CUET UG Practice</button><button onclick="go('chapterhub')" data-en="NEET / JEE / CUET chapter-wise" data-hi="NEET / JEE / CUET अध्याय अनुसार">NEET / JEE / CUET chapter-wise</button><button onclick="go('qbank')" data-en="Question Bank" data-hi="प्रश्न बैंक">Question Bank</button><button onclick="go('adaptive')" data-en="Level-wise practice" data-hi="स्तर अनुसार प्रैक्टिस">Level-wise practice</button><button onclick="go('pyq')" data-en="PYQ-style questions" data-hi="पुराने पैटर्न जैसे सवाल">PYQ-style questions</button><button onclick="go('statepacks')" data-en="Your state preparation" data-hi="अपने राज्य की तैयारी">Your state preparation</button><button onclick="go('speed')" data-en="60-second challenge" data-hi="60 सेकंड चुनौती">60-second challenge</button><button onclick="go('writing')" data-en="Writing practice" data-hi="लिखने की प्रैक्टिस">Writing practice</button><button onclick="go('interview')" data-en="Mock Interview" data-hi="मॉक साक्षात्कार">Mock Interview</button><button onclick="go('tools')" data-en="GD, JAM and Resume" data-hi="GD, JAM और रिज़्यूमे">GD, JAM and Resume</button></div></div>
+<div class="catcard" id="cat-mock"><h3 data-en="Mock Tests" data-hi="मॉक टेस्ट">Mock Tests</h3><p data-en="With timer and negative marking, like the real exam." data-hi="टाइमर और ऋणात्मक अंकन के साथ, असली परीक्षा जैसा माहौल।">With timer and negative marking, like the real exam.</p><div class="catlinks"><button onclick="go('mock')" data-en="Mock Test" data-hi="मॉक टेस्ट">Mock Test</button><button onclick="bdSetMode('subjectmock');go('board')" data-en="Board Subject Mock Paper" data-hi="बोर्ड विषय मॉक पेपर">Board Subject Mock Paper</button><button onclick="go('pyqmock')" data-en="PYQ-pattern mock" data-hi="पुराने पैटर्न वाला मॉक">PYQ-pattern mock</button><button onclick="go('pyqpaper')" data-en="PYQ-pattern papers" data-hi="पुराने पैटर्न के पेपर">PYQ-pattern papers</button><button onclick="go('realtime')" data-en="Make a new paper" data-hi="नया पेपर बनाओ">Make a new paper</button><button onclick="go('examhall')" data-en="Exam Hall Mock" data-hi="परीक्षा हॉल जैसा मॉक">Exam Hall Mock</button><button onclick="go('vocab','mock')" data-en="Vocabulary 150-question mock" data-hi="शब्दों का 150 सवाल वाला मॉक">Vocabulary 150-question mock</button><button onclick="go('predictor')" data-en="Rank estimate" data-hi="रैंक का अंदाज़ा">Rank estimate</button><button onclick="go('cutoff')" data-en="Cutoff and safe score" data-hi="कटऑफ़ और सुरक्षित अंक">Cutoff and safe score</button></div></div>
+<div class="catcard" id="cat-study"><h3 data-en="Study tools" data-hi="पढ़ाई के उपकरण">Study tools</h3><p data-en="Notes, doubts and revision — your study material is here." data-hi="नोट्स, संदेह और रिवीज़न — पढ़ाई का सामान यहीं है।">Notes, doubts and revision — your study material is here.</p><div class="catlinks"><button onclick="go('studyhub')" data-en="Study section" data-hi="पढ़ाई वाला हिस्सा">Study section</button><button onclick="go('learn')" data-en="Learn — short lessons" data-hi="सीखो — छोटे पाठ">Learn — short lessons</button><button onclick="go('maths')" data-en="Maths chapter-wise (24 chapters)" data-hi="गणित अध्याय अनुसार (24 अध्याय)">Maths chapter-wise (24 chapters)</button><button onclick="go('chapterhub')" data-en="NEET / JEE / CUET notes + practice" data-hi="NEET / JEE / CUET नोट्स + प्रैक्टिस">NEET / JEE / CUET notes + practice</button><button onclick="go('noteslib')" data-en="Notes" data-hi="नोट्स">Notes</button><button onclick="go('doubt')" data-en="Doubt Solver" data-hi="संदेह हल">Doubt Solver</button><button onclick="go('tutor')" data-en="Ask the Tutor" data-hi="शिक्षक से पूछो">Ask the Tutor</button><button onclick="go('mistakes')" data-en="Mistake notebook" data-hi="गलतियों वाली कॉपी">Mistake notebook</button><button onclick="go('voice')" data-en="Voice Revision" data-hi="आवाज़ से रिवीज़न">Voice Revision</button><button onclick="go('current')" data-en="Current Affairs" data-hi="करेंट अफेयर्स">Current Affairs</button><button onclick="go('sheet')" data-en="One-page revision sheet" data-hi="एक पेज की रिवीज़न शीट">One-page revision sheet</button><button onclick="go('extras')" data-en="Exam-day checklist" data-hi="परीक्षा वाले दिन की सूची">Exam-day checklist</button><button onclick="go('alerts')" data-en="Exam dates" data-hi="परीक्षा की तारीख़ें">Exam dates</button></div></div>
+<div class="catcard" id="cat-daily"><h3 data-en="Daily habit" data-hi="रोज़ की आदत">Daily habit</h3><p data-en="Study a little every day, the habit will form itself." data-hi="रोज़ थोड़ा-थोड़ा पढ़ो, आदत खुद बन जाएगी।">Study a little every day, the habit will form itself.</p><div class="catlinks"><button onclick="go('daily')" data-en="Daily Free Quiz" data-hi="रोज़ का मुफ़्त क्विज़">Daily Free Quiz</button><button onclick="go('vocab')" data-en="Daily 100 Vocabulary" data-hi="रोज़ के 100 शब्द">Daily 100 Vocabulary</button><button onclick="go('dailycard')" data-en="Daily revision card" data-hi="रोज़ का रिवीज़न कार्ड">Daily revision card</button><button onclick="go('challenge21')" data-en="21-Day Challenge" data-hi="21 दिन की चुनौती">21-Day Challenge</button><button onclick="go('start')" data-en="My plan" data-hi="मेरी योजना">My plan</button><button onclick="go('planner')" data-en="Study timetable" data-hi="पढ़ाई का समय-सारणी">Study timetable</button><button onclick="go('countdown')" data-en="Days left for the exam" data-hi="परीक्षा में कितने दिन बचे">Days left for the exam</button><button onclick="go('tips')" data-en="Topper tips" data-hi="टॉपर के सुझाव">Topper tips</button><button onclick="go('calm')" data-en="Calm down a little" data-hi="थोड़ा शांत हो जाओ">Calm down a little</button></div></div>
+<div class="catcard" id="cat-advanced"><h3 data-en="More" data-hi="कुछ और">More</h3><p data-en="Rank, coins and a report for your family." data-hi="रैंक, सिक्के और घर वालों के लिए रिपोर्ट।">Rank, coins and a report for your family.</p><div class="catlinks"><button onclick="go('analytics')" data-en="My progress" data-hi="मेरी प्रगति">My progress</button><button onclick="go('leaderboard')" data-en="Leaderboard" data-hi="रैंक सूची">Leaderboard</button><button onclick="go('rewards')" data-en="Coins and badges" data-hi="सिक्के और बैज">Coins and badges</button><button onclick="go('parentreport')" data-en="Show progress to family" data-hi="घर वालों को प्रगति दिखाओ">Show progress to family</button><button onclick="go('lite')" data-en="Lite Mode and offline pack" data-hi="लाइट मोड और ऑफ़लाइन पैक">Lite Mode and offline pack</button><button onclick="go('community')" data-en="Study with friends" data-hi="दोस्तों के साथ पढ़ाई">Study with friends</button><button onclick="go('referral')" data-en="Invite friends, study together" data-hi="दोस्तों को बुलाओ, साथ पढ़ो">Invite friends, study together</button><button onclick="go('premium')" data-en="Premium — free now" data-hi="प्रीमियम — अभी मुफ़्त">Premium — free now</button><button onclick="go('install')" data-en="Install the app" data-hi="ऐप लगाओ">Install the app</button></div></div>
 </div></details>
 </section>
 
 
 <section id="why">
-<div class="sec-head"><div><h2 data-en="What is special about ExamPilot?" data-hi="ExamPilot में ऐसा क्या है?">ExamPilot me aisa kya hai?</h2><p>Mujhe dusri apps me sabse badi dikkat yahi lagi — sawal to mil jate the, par aaj kya padhun ye koi nahi batata tha. Isliye yahan roz ka chhota plan bhi hai, aur revision bhi.</p></div></div>
+<div class="sec-head"><div><h2 data-en="What is special about ExamPilot?" data-hi="ExamPilot में ऐसा क्या है?">ExamPilot me aisa kya hai?</h2><p data-en="My biggest problem with other apps was this — questions were there, but nobody told me what to study today. That is why there is a small daily plan here, and revision too." data-hi="मुझे दूसरे ऐप में सबसे बड़ी दिक्कत यही लगी — सवाल तो मिल जाते थे, पर आज क्या पढ़ूँ यह कोई नहीं बताता था। इसलिए यहाँ रोज़ की छोटी योजना भी है, और रिवीज़न भी।">My biggest problem with other apps was this — questions were there, but nobody told me what to study today. That is why there is a small daily plan here, and revision too.</p></div></div>
 <div class="whygrid">
 <div class="card">
 <h3 style="font-size:18px;margin-bottom:6px">Jo mujhe dusri apps me nahi mila</h3>
@@ -3443,33 +3533,37 @@ html[data-theme="dark"] .tagchip.style{background:#2c230d;color:#f3cf7a}
 </section>
 
 
-<section id="trust">
-<div class="sec-head"><div><h2 data-en="Some questions, straight answers" data-hi="भरोसा और साफ़ बात">Kuch sawaal, seedhe jawab</h2><p>Jo hai, wahi likha hai. Koi bada daava nahi, koi chhupa hua charge nahi.</p></div></div>
+<section id="trust" aria-label="Trust and content labels">
+<div class="sec-head"><div><h2 data-en="Trust, in plain words" data-hi="भरोसा, साफ़ शब्दों में">Trust, in plain words</h2><p data-en="What is true is written here. No big promise, no hidden charge." data-hi="जो सच है, वही यहाँ लिखा है। कोई बड़ा वादा नहीं, कोई छिपा शुल्क नहीं।">What is true is written here. No big promise, no hidden charge.</p></div></div>
+<nav class="trustnav" aria-label="Trust pages">
+<button type="button" onclick="go('about')" data-en="About" data-hi="हमारे बारे में">About</button>
+<button type="button" onclick="go('help')" data-en="Help Centre" data-hi="मदद केंद्र">Help Centre</button>
+<button type="button" onclick="go('contact')" data-en="Contact" data-hi="संपर्क">Contact</button>
+<button type="button" onclick="go('privacy')" data-en="Privacy" data-hi="गोपनीयता">Privacy</button>
+<button type="button" onclick="go('terms')" data-en="Terms" data-hi="शर्तें">Terms</button>
+<button type="button" onclick="go('security')" data-en="Security" data-hi="सुरक्षा">Security</button>
+</nav>
 <div class="card">
-<div class="diffrow"><span class="old">Official sambandh?</span><span class="new">Nahi. ExamPilot AI ka SSC, Railways (RRB), NEET, JEE, kisi State PSC ya sarkari sanstha se koi official affiliation nahi hai.</span></div>
-<div class="diffrow"><span class="old">Questions asli paper se?</span><span class="new">Nahi. Saare questions original practice questions hain. “PYQ Style” matlab previous-year pattern par based — asli paper copy nahi hota.</span></div>
-<div class="diffrow"><span class="old">Selection ki guarantee?</span><span class="new">Koi guarantee nahi. ExamPilot sahi system aur roz ki practice deta hai — mehnat tumhari, result tumhara.</span></div>
-<div class="diffrow"><span class="old">Leaderboard asli hai?</span><span class="new">Demo hai — dusre naam example hain, tumhari row tumhare asli session score se banti hai. Saaf likha hai, chhupaya nahi.</span></div>
-<div class="diffrow"><span class="old">Rank prediction pakki hai?</span><span class="new">Nahi. Rank ka andaaza sirf practice performance par based estimate hai — official prediction nahi, selection ki koi guarantee nahi.</span></div>
-<div class="diffrow"><span class="old">Voice Revision me recording hoti hai?</span><span class="new">Nahi. Awaaz tumhare phone/browser ki apni text-to-speech hai — koi recording nahi, koi data bahar nahi jata.</span></div>
-<div class="diffrow"><span class="old">Paise lagenge?</span><span class="new">Abhi sab kuch FREE hai — launch offer. Koi payment nahi liya jata. Premium jald aa raha hai, aayega to pehle saaf bataya jayega.</span></div>
+<h3 style="font-size:18px" data-en="How to read the labels on questions" data-hi="सवालों पर लगे लेबल कैसे समझें">How to read the labels on questions</h3>
+<div class="labelrow">
+<div class="labelcard"><span class="srcchip orig" data-en="Original practice" data-hi="मूल अभ्यास">Original practice</span><p data-en="Questions and notes written by me in my own words for practice. Most of this site is this. It is not copied from any paper, book, coaching or app." data-hi="मेरे अपने शब्दों में लिखे अभ्यास सवाल और नोट्स। इस साइट का ज़्यादातर हिस्सा यही है। यह किसी पेपर, किताब, कोचिंग या ऐप से कॉपी नहीं है।">Questions and notes written by me in my own words for practice. Most of this site is this. It is not copied from any paper, book, coaching or app.</p></div>
+<div class="labelcard"><span class="srcchip pyq" data-en="Verified PYQ" data-hi="सत्यापित PYQ">Verified PYQ</span><p data-en="Only a real previous-year question taken from a reliable source will ever carry this label, with its source shown. There is no verified PYQ on this site yet. PYQ-style means an original question in the previous-year pattern — not a real paper." data-hi="सिर्फ़ भरोसेमंद स्रोत से लिया असली पिछले साल का सवाल ही यह लेबल पाएगा, स्रोत के साथ। इस साइट पर अभी कोई सत्यापित PYQ नहीं है। पुराने पैटर्न जैसा मतलब पिछले साल के पैटर्न में मूल सवाल — असली पेपर नहीं।">Only a real previous-year question taken from a reliable source will ever carry this label, with its source shown. There is no verified PYQ on this site yet. PYQ-style means an original question in the previous-year pattern — not a real paper.</p></div>
+<div class="labelcard"><span class="srcchip aigen" data-en="AI-generated" data-hi="AI से बना">AI-generated</span><p data-en="Notes, flashcards, PDF answers and doubt help made in your browser from your own chapter or question. Nothing is uploaded in this version. It can be incomplete or wrong, so check important topics in your book." data-hi="तुम्हारे अपने अध्याय या सवाल से तुम्हारे ब्राउज़र में बने नोट्स, फ़्लैशकार्ड, पीडीएफ़ जवाब और संदेह मदद। इस संस्करण में कुछ अपलोड नहीं होता। यह अधूरा या गलत हो सकता है, इसलिए ज़रूरी विषय किताब से जाँचो।">Notes, flashcards, PDF answers and doubt help made in your browser from your own chapter or question. Nothing is uploaded in this version. It can be incomplete or wrong, so check important topics in your book.</p></div>
 </div>
-<details class="faq"><summary>ExamPilot dusre apps se alag kaise hai?</summary><p>Ek jagah poora system: personal plan, Daily Quiz, 100 Vocab + 150Q mock, PYQ pattern mock, syllabus tracker, formula notes, spaced revision, focus timer, Tutor se poochho, rank aur badges. Sirf questions nahi — roz padhne ki aadat.</p></details>
-<details class="faq"><summary>Kya ye app phone me install ho sakta hai?</summary><p>Haan — upar “Install App” button se home screen par add kar lo. Android Chrome me Install, iPhone Safari me Share → Add to Home Screen. Bina Play Store, bina bada download.</p></details>
-<details class="faq"><summary>Hindi medium student ke liye hai?</summary><p>Bilkul. Upar Hindi (Hinglish) switch hai — explanations Hindi pehle dikhti hain, aur poori app ki bhasha asaan Hinglish me hai taaki Bihar, UP, MP ke students ko bhi turant samajh aaye.</p></details>
-<details class="faq"><summary>Roz kitna time dena chahiye?</summary><p>Shuruaat 30–60 minute se karo: 10 minute Daily Quiz + revision, baaki weak subject aur mock. Roz thoda, roz pakka — ek din ke 10 ghante se behtar hai.</p></details>
-<details class="faq"><summary>Meri progress save hoti hai?</summary><p>Is web edition me progress isi session me rehti hai — page band karne par coins, streak aur syllabus marks save nahi hote. Isiliye roz ka target usi din poora karo. Account wala version aane par progress save hogi.</p></details>
-<details class="faq"><summary>Mock Interview kaise kaam karta hai?</summary><p>Practice tab me apna track chuno — SSC, Railway, Bank, Teaching, Police, State PSC, IT Job ya Campus Placement. Panel ek-ek karke sawal puchega, sawal sun bhi sakte ho, jawab bol kar ya type karke de sakte ho. Tumhare jawab par follow-up sawal bhi aata hai. Ant me overall score ke saath confidence, clarity, structure aur answer length ki report milti hai. Ye practice score hai — selection ki koi guarantee nahi, aur ExamPilot kisi sarkari sanstha se affiliated nahi hai.</p></details>
-<details class="faq"><summary>Mock Interview ke jawab kahin save ya bheje jate hain?</summary><p>Nahi. Is web version me tumhare typed jawab sirf tumhare browser me rehte hain — kahin bheje ya save nahi hote, page band karte hi gayab ho jate hain. Mic dabane par awaaz tumhare browser ki apni speech service se text banti hai; mic use karna bilkul tumhari marzi hai, type karna hamesha chalega.</p></details>
-<details class="faq"><summary>Mock Interview free hai ya paise lagenge?</summary><p>Abhi sab kuch FREE hai — launch offer. Short Mock (3 sawal), Full Mock (8 sawal), har jawab par detailed report aur GD/JAM/Resume tools — sab khula hai, koi paisa nahi lagega.</p></details>
-<details class="faq"><summary>Kya Mock Interview se selection pakka ho jayega?</summary><p>Nahi, koi guarantee nahi hai. Mock Interview tumhe panel ke mahaul, jawab ki lambai aur structure ki practice deta hai taaki asli interview me ghabrahat kam ho. Selection tumhari mehnat aur asli pradarshan par nirbhar hai.</p></details>
+<div class="diffrow"><span class="old" data-en="Official connection?" data-hi="आधिकारिक संबंध?">Official connection?</span><span class="new" data-en="No. ExamPilot AI is not connected with SSC, Railways, NEET, JEE, any State PSC, board or government body." data-hi="नहीं। ExamPilot AI का SSC, रेलवे, NEET, JEE, किसी राज्य PSC, बोर्ड या सरकारी संस्था से कोई संबंध नहीं है।">No. ExamPilot AI is not connected with SSC, Railways, NEET, JEE, any State PSC, board or government body.</span></div>
+<div class="diffrow"><span class="old" data-en="Selection guarantee?" data-hi="चयन की गारंटी?">Selection guarantee?</span><span class="new" data-en="No guarantee. ExamPilot gives a system and daily practice — your effort, your result. Rank and cutoff figures are only estimates from practice." data-hi="कोई गारंटी नहीं। ExamPilot एक व्यवस्था और रोज़ की प्रैक्टिस देता है — मेहनत तुम्हारी, परिणाम तुम्हारा। रैंक और कटऑफ़ के आँकड़े सिर्फ़ प्रैक्टिस से बने अनुमान हैं।">No guarantee. ExamPilot gives a system and daily practice — your effort, your result. Rank and cutoff figures are only estimates from practice.</span></div>
+<div class="diffrow"><span class="old" data-en="Will it cost money?" data-hi="पैसे लगेंगे?">Will it cost money?</span><span class="new" data-en="Everything is free right now — launch offer. No payment is taken. If Premium comes later, it will be told clearly first, including what stays free." data-hi="अभी सब कुछ मुफ़्त है — लॉन्च ऑफ़र। कोई भुगतान नहीं लिया जाता। अगर बाद में प्रीमियम आए, तो पहले साफ़ बताया जाएगा, यह भी कि क्या मुफ़्त रहेगा।">Everything is free right now — launch offer. No payment is taken. If Premium comes later, it will be told clearly first, including what stays free.</span></div>
+<div class="diffrow"><span class="old" data-en="Fake students or ranks?" data-hi="नकली छात्र या रैंक?">Fake students or ranks?</span><span class="new" data-en="No fake reviews and no fake ranking. Your dashboard shows only your own real progress from this browser." data-hi="नकली समीक्षा नहीं और नकली रैंकिंग नहीं। तुम्हारा डैशबोर्ड सिर्फ़ इसी ब्राउज़र से तुम्हारी अपनी असली प्रगति दिखाता है।">No fake reviews and no fake ranking. Your dashboard shows only your own real progress from this browser.</span></div>
+</div>
+<details class="faq"><summary data-en="How is ExamPilot different from other apps?" data-hi="ExamPilot दूसरे ऐप से अलग कैसे है?">How is ExamPilot different from other apps?</summary><p data-en="One place for the whole system: daily quiz, daily vocabulary, topic-wise practice, mock tests, revision cards, formula notes, focus timer, study planner, doubt solver and interview preparation — in Hindi and English. Not only questions, a daily study habit." data-hi="पूरी व्यवस्था एक जगह: रोज़ का क्विज़, रोज़ के शब्द, विषय अनुसार प्रैक्टिस, मॉक टेस्ट, रिवीज़न कार्ड, सूत्र नोट्स, ध्यान टाइमर, पढ़ाई योजना, संदेह हल और साक्षात्कार तैयारी — हिंदी और अंग्रेज़ी में। सिर्फ़ सवाल नहीं, रोज़ पढ़ने की आदत।">One place for the whole system: daily quiz, daily vocabulary, topic-wise practice, mock tests, revision cards, formula notes, focus timer, study planner, doubt solver and interview preparation — in Hindi and English. Not only questions, a daily study habit.</p></details>
+<details class="faq"><summary data-en="Is my progress saved?" data-hi="क्या मेरी प्रगति सहेजी रहती है?">Is my progress saved?</summary><p data-en="Your account and progress are saved in this browser on this phone. They do not yet open on another phone, and clearing browser data can remove them. Nothing is sent to a server in this version." data-hi="तुम्हारा खाता और प्रगति इसी फ़ोन के इसी ब्राउज़र में सहेजे रहते हैं। वे अभी दूसरे फ़ोन पर नहीं खुलते, और ब्राउज़र डेटा साफ़ करने से हट सकते हैं। इस संस्करण में सर्वर पर कुछ नहीं भेजा जाता।">Your account and progress are saved in this browser on this phone. They do not yet open on another phone, and clearing browser data can remove them. Nothing is sent to a server in this version.</p></details>
+<details class="faq"><summary data-en="Can I install it on my phone?" data-hi="क्या मैं इसे फ़ोन में लगा सकता हूँ?">Can I install it on my phone?</summary><p data-en="Yes — add it to your home screen and it opens like an app. No Play Store and no big download. On iPhone Safari use Share, then Add to Home Screen." data-hi="हाँ — इसे होम स्क्रीन पर जोड़ लो, यह ऐप की तरह खुलेगा। Play Store नहीं और बड़ा डाउनलोड नहीं। iPhone Safari में Share दबाओ, फिर Add to Home Screen।">Yes — add it to your home screen and it opens like an app. No Play Store and no big download. On iPhone Safari use Share, then Add to Home Screen.</p></details>
 <div class="card refcard" style="margin-top:14px">
-<h3 style="font-size:20px">Ek dost ki taiyaari bhi badal sakti hai</h3>
-<p style="line-height:1.65;opacity:.95;margin:8px 0 0">Jo student akele padh raha hai, use ye link bhej do. Saath padhne se streak bhi banti hai aur rank ki race bhi.</p>
+<h3 style="font-size:20px" data-en="One friend’s preparation can change too" data-hi="एक दोस्त की तैयारी भी बदल सकती है">One friend’s preparation can change too</h3>
+<p style="line-height:1.65;opacity:.95;margin:8px 0 0" data-en="Send this link to a student studying alone. Studying together keeps the streak going." data-hi="अकेले पढ़ रहे छात्र को यह लिंक भेज दो। साथ पढ़ने से स्ट्रीक बनी रहती है।">Send this link to a student studying alone. Studying together keeps the streak going.</p>
 <div class="sharebar">
-<button class="btn wa" onclick="shareApp('whatsapp')">WhatsApp par Forward Karo</button>
-
-<button class="btn btn-ghost" onclick="installApp()">App install karo</button>
+<button class="btn wa" onclick="shareApp('whatsapp')" data-en="Forward on WhatsApp" data-hi="WhatsApp पर आगे भेजो">Forward on WhatsApp</button>
+<button class="btn btn-ghost" onclick="installApp()" data-en="Install the app" data-hi="ऐप लगाओ">Install the app</button>
 </div>
 </div>
 </section>
@@ -3863,12 +3957,62 @@ html[data-theme="dark"] .tagchip.style{background:#2c230d;color:#f3cf7a}
 
 <section id="about" class="legal" aria-label="About ExamPilot AI"><div class="sec-head"><div><h2  data-en="About Us" data-hi="हमारे बारे में">About Us</h2><p  data-en="In my own words, simple and straight." data-hi="मेरे अपने शब्दों में, आसान और सीधा।">In my own words, simple and straight.</p></div></div><div class="card"><p  data-en="Namaste, I am Shanyam Kumar. I am a B.Tech CSE student at Amity University Rajasthan, and I made ExamPilot AI myself for students like me." data-hi="नमस्ते, मैं शान्यम कुमार हूँ। मैं अमिटी यूनिवर्सिटी राजस्थान में B.Tech CSE का छात्र हूँ, और मैंने ExamPilot AI अपने जैसे छात्रों के लिए खुद बनाया है।">Namaste, I am Shanyam Kumar. I am a B.Tech CSE student at Amity University Rajasthan, and I made ExamPilot AI myself for students like me.</p><h3  data-en="Introduction" data-hi="परिचय">Introduction</h3><p  data-en="ExamPilot AI is a free study partner for Indian students — Board Class 8 to 12, SSC, Railway, Banking, State and Bihar Government exams, NEET, JEE, CUET, GATE, Defence, UPSC and University exams. Practice, chapter notes, mock tests, vocabulary, revision and doubt help live in one simple place, in Hindi and English." data-hi="ExamPilot AI भारतीय छात्रों के लिए एक मुफ़्त पढ़ाई साथी है — बोर्ड कक्षा 8 से 12, SSC, रेलवे, बैंकिंग, राज्य और बिहार सरकार की परीक्षाएँ, NEET, JEE, CUET, GATE, रक्षा, UPSC और विश्वविद्यालय परीक्षाएँ। प्रैक्टिस, अध्याय नोट्स, मॉक टेस्ट, शब्द, रिवीज़न और संदेह में मदद — सब एक आसान जगह पर, हिंदी और अंग्रेज़ी में।">ExamPilot AI is a free study partner for Indian students — Board Class 8 to 12, SSC, Railway, Banking, State and Bihar Government exams, NEET, JEE, CUET, GATE, Defence, UPSC and University exams. Practice, chapter notes, mock tests, vocabulary, revision and doubt help live in one simple place, in Hindi and English.</p><h3  data-en="Our mission" data-hi="हमारा मिशन">Our mission</h3><p  data-en="My mission is simple: a student with a small phone, weak network and no money for coaching should still get good daily practice in his own language." data-hi="मेरा मिशन आसान है: छोटे फ़ोन, कमज़ोर नेटवर्क और कोचिंग के पैसे न रखने वाले छात्र को भी अपनी भाषा में अच्छी रोज़ की प्रैक्टिस मिलनी चाहिए।">My mission is simple: a student with a small phone, weak network and no money for coaching should still get good daily practice in his own language.</p><h3  data-en="Our vision" data-hi="हमारा दृष्टिकोण">Our vision</h3><p  data-en="I want ExamPilot AI to become the first place a preparing student opens every morning — choose your exam, practice a little, revise your mistakes, and keep the streak going." data-hi="मैं चाहता हूँ कि ExamPilot AI वह पहली जगह बने जो तैयारी करने वाला छात्र हर सुबह खोले — अपनी परीक्षा चुनो, थोड़ी प्रैक्टिस करो, गलतियाँ दोहराओ, और स्ट्रीक बनाए रखो।">I want ExamPilot AI to become the first place a preparing student opens every morning — choose your exam, practice a little, revise your mistakes, and keep the streak going.</p><h3  data-en="Why I created ExamPilot AI" data-hi="मैंने ExamPilot AI क्यों बनाया">Why I created ExamPilot AI</h3><p  data-en="In my own preparation I kept getting stuck: what should I study today, where do I write my mistakes, when do I revise? Good material was scattered, mostly in English, and often locked behind payment. So I started building the thing I needed — a daily plan, daily quiz, words, mocks and a mistake notebook together, with Hindi given full respect." data-hi="अपनी तैयारी में मैं बार-बार अटकता था: आज क्या पढ़ूँ, गलतियाँ कहाँ लिखूँ, रिवीज़न कब करूँ? अच्छा सामान बिखरा हुआ था, ज़्यादातर अंग्रेज़ी में था, और अक्सर भुगतान के पीछे बंद था। इसलिए मैंने वही बनाना शुरू किया जिसकी मुझे ज़रूरत थी — रोज़ की योजना, रोज़ का क्विज़, शब्द, मॉक और गलती वाली कॉपी एक साथ, हिंदी को पूरा सम्मान देते हुए।">In my own preparation I kept getting stuck: what should I study today, where do I write my mistakes, when do I revise? Good material was scattered, mostly in English, and often locked behind payment. So I started building the thing I needed — a daily plan, daily quiz, words, mocks and a mistake notebook together, with Hindi given full respect.</p><h3  data-en="Problems students face" data-hi="छात्रों की समस्याएँ">Problems students face</h3><ul><li  data-en="Hindi-medium students are left out when everything is only in English." data-hi="जब सब कुछ सिर्फ़ अंग्रेज़ी में होता है तो हिंदी माध्यम वाले छात्र पीछे छूट जाते हैं।">Hindi-medium students are left out when everything is only in English.</li><li  data-en="Coaching and paid apps cost money many families do not have." data-hi="कोचिंग और पैसे वाले ऐप का खर्च कई परिवारों के पास नहीं होता।">Coaching and paid apps cost money many families do not have.</li><li  data-en="Notes, questions and mocks are scattered in ten places, so revision never happens." data-hi="नोट्स, सवाल और मॉक दस जगह बिखरे होते हैं, इसलिए रिवीज़न कभी होता ही नहीं।">Notes, questions and mocks are scattered in ten places, so revision never happens.</li><li  data-en="Slow phones and weak network make heavy apps useless." data-hi="धीमे फ़ोन और कमज़ोर नेटवर्क भारी ऐप को बेकार कर देते हैं।">Slow phones and weak network make heavy apps useless.</li><li  data-en="Fake promises and fake ranks waste a student’s trust and time." data-hi="झूठे वादे और नकली रैंक छात्र का भरोसा और समय बर्बाद करते हैं।">Fake promises and fake ranks waste a student’s trust and time.</li></ul><h3  data-en="How AI helps here" data-hi="यहाँ AI कैसे मदद करता है">How AI helps here</h3><p  data-en="The help here is honest and runs in your browser: ExamPilot Dost explains a topic step by step like a tutor, notes and flashcards are made from your own chapter or PDF, and questions can be made from your notes. I do not claim a big server AI is watching you — your text stays on your phone, and where the browser cannot do something, the site says so clearly." data-hi="यहाँ की मदद ईमानदार है और तुम्हारे ब्राउज़र में चलती है: ExamPilot दोस्त किसी विषय को शिक्षक की तरह कदम-दर-कदम समझाता है, नोट्स और फ़्लैशकार्ड तुम्हारे अपने अध्याय या पीडीएफ़ से बनते हैं, और तुम्हारे नोट्स से सवाल बन सकते हैं। मैं यह दावा नहीं करता कि कोई बड़ा सर्वर AI तुम्हें देख रहा है — तुम्हारा पाठ तुम्हारे फ़ोन पर रहता है, और जहाँ ब्राउज़र कुछ नहीं कर सकता, साइट वह साफ़ कह देती है।">The help here is honest and runs in your browser: ExamPilot Dost explains a topic step by step like a tutor, notes and flashcards are made from your own chapter or PDF, and questions can be made from your notes. I do not claim a big server AI is watching you — your text stays on your phone, and where the browser cannot do something, the site says so clearly.</p><h3  data-en="Future goals" data-hi="आगे के लक्ष्य">Future goals</h3><ul><li  data-en="Deeper chapter content for every exam, with zero wrong answers as the first rule." data-hi="हर परीक्षा के लिए और गहरा अध्याय सामान, पहला नियम — कोई गलत जवाब नहीं।">Deeper chapter content for every exam, with zero wrong answers as the first rule.</li><li  data-en="A proper app with saved progress across phones, when the backend phase comes." data-hi="बैकएंड वाला चरण आने पर सही ऐप, जिसमें प्रगति हर फ़ोन पर सहेजी रहे।">A proper app with saved progress across phones, when the backend phase comes.</li><li  data-en="Real verified previous-year material only from reliable sources, clearly labelled — never copied papers." data-hi="असली सत्यापित पिछले साल का सामान सिर्फ़ भरोसेमंद स्रोतों से, साफ़ लिखा हुआ — कॉपी किए पेपर कभी नहीं।">Real verified previous-year material only from reliable sources, clearly labelled — never copied papers.</li><li  data-en="Premium later, only after students are actually getting value — and what stays free will be told first." data-hi="प्रीमियम बाद में, सिर्फ़ तब जब छात्रों को सच में फ़ायदा मिल रहा हो — और क्या मुफ़्त रहेगा, यह पहले बताया जाएगा।">Premium later, only after students are actually getting value — and what stays free will be told first.</li></ul><h3  data-en="Contact" data-hi="संपर्क">Contact</h3><p  data-en="Something wrong, or something you want added? Email me. I read it myself." data-hi="कुछ गलत है, या कुछ जोड़ना चाहते हो? मुझे ईमेल करो। मैं खुद पढ़ता हूँ।">Something wrong, or something you want added? Email me. I read it myself.</p><p style="margin-top:12px"><strong data-en="Email:" data-hi="ईमेल:">Email:</strong> <a href="mailto:ssatyamkumar957@gmail.com">ssatyamkumar957@gmail.com</a></p><p style="margin-top:14px"><strong>— Shanyam Kumar</strong><br><span style="color:var(--muted)" data-en="B.Tech CSE student, Amity University Rajasthan" data-hi="B.Tech CSE छात्र, अमिटी यूनिवर्सिटी राजस्थान">B.Tech CSE student, Amity University Rajasthan</span></p><div class="catlinks" style="margin-top:14px"><button type="button" class="btn btn-primary" onclick="showTab('home')" data-en="Start Learning" data-hi="पढ़ाई शुरू करो">Start Learning</button><button type="button" class="btn btn-soft" onclick="go('landing')" data-en="See the introduction" data-hi="परिचय देखो">See the introduction</button><button type="button" class="btn btn-soft" onclick="go('contact')" data-en="Contact" data-hi="संपर्क">Contact</button></div></div></section>
 
-<section id="contact" class="legal" aria-label="Contact">
-<div class="sec-head"><div><h2>Contact</h2><p>Kuch galat lage ya kuch aur chahiye ho — seedha email kar do, main khud padhta hoon.</p></div></div>
+<section id="help" class="legal" aria-label="Help Centre">
+<div class="sec-head"><div><h2 data-en="Help Centre" data-hi="मदद केंद्र">Help Centre</h2><p data-en="Stuck somewhere? Read the short answer, or email me." data-hi="कहीं अटके हो? छोटा जवाब पढ़ो, या मुझे ईमेल करो।">Stuck somewhere? Read the short answer, or email me.</p></div></div>
+<nav class="trustnav" aria-label="Trust pages">
+<button type="button" onclick="go('about')" data-en="About" data-hi="हमारे बारे में">About</button>
+<button type="button" onclick="go('contact')" data-en="Contact" data-hi="संपर्क">Contact</button>
+<button type="button" onclick="go('privacy')" data-en="Privacy" data-hi="गोपनीयता">Privacy</button>
+<button type="button" onclick="go('terms')" data-en="Terms" data-hi="शर्तें">Terms</button>
+</nav>
 <div class="card">
-<p><strong>Email:</strong> <a href="mailto:ssatyamkumar957@gmail.com">ssatyamkumar957@gmail.com</a></p>
-<p>Email me ye likhna madad karega: tum kaunsi exam ki taiyaari kar rahe ho, kya problem aayi (screenshot ho to aur achha), aur tumhara phone/browser kaunsa hai. Feedback aur naye feature ke sujhav bhi isi email par bhejo — Daily Vocab wala 100 + 150 wala tareeka bhi ek student ke suggestion se hi aaya tha.</p>
-<div class="catlinks" style="margin-top:14px"><button onclick="location.href='mailto:ssatyamkumar957@gmail.com?subject=ExamPilot%20AI%20Feedback'">Email Bhejo</button><button onclick="copyText('ssatyamkumar957@gmail.com','Email copy ho gaya')">Email Copy Karo</button><button onclick="shareApp('whatsapp')">Dosto ko Forward Karo</button></div>
+<details class="faq"><summary data-en="Where do I start?" data-hi="शुरुआत कहाँ से करूँ?">Where do I start?</summary><p data-en="Tap your exam on Home. After that, Home shows only your exam. Start with the daily quiz, then topic-wise practice, and one mock when you feel ready." data-hi="होम पर अपनी परीक्षा दबाओ। उसके बाद होम पर सिर्फ़ तुम्हारी परीक्षा दिखेगी। रोज़ के क्विज़ से शुरू करो, फिर विषय अनुसार प्रैक्टिस, और तैयार लगने पर एक मॉक।">Tap your exam on Home. After that, Home shows only your exam. Start with the daily quiz, then topic-wise practice, and one mock when you feel ready.</p></details>
+<details class="faq"><summary data-en="How do I change language?" data-hi="भाषा कैसे बदलूँ?">How do I change language?</summary><p data-en="Tap EN for English or हिंदी for Hindi at the top. English mode is fully English and Hindi mode is fully Hindi." data-hi="ऊपर EN दबाओ अंग्रेज़ी के लिए या हिंदी दबाओ हिंदी के लिए। अंग्रेज़ी मोड पूरी तरह अंग्रेज़ी है और हिंदी मोड पूरी तरह हिंदी।">Tap EN for English or हिंदी for Hindi at the top. English mode is fully English and Hindi mode is fully Hindi.</p></details>
+<details class="faq"><summary data-en="Do I need an account? I forgot my password." data-hi="क्या खाता ज़रूरी है? पासवर्ड भूल गया।">Do I need an account? I forgot my password.</summary><p data-en="No account is needed — continue as guest and everything is free. If you made an account, it lives only in this browser, so there is no email password reset yet. Keep your password noted safely, and never use your bank or email password here." data-hi="खाता ज़रूरी नहीं है — अतिथि बनकर आगे बढ़ो, सब मुफ़्त है। अगर खाता बनाया है, तो वह सिर्फ़ इसी ब्राउज़र में रहता है, इसलिए ईमेल से पासवर्ड बदलने की सुविधा अभी नहीं है। पासवर्ड सुरक्षित जगह लिखकर रखो, और बैंक या ईमेल वाला पासवर्ड यहाँ कभी मत रखो।">No account is needed — continue as guest and everything is free. If you made an account, it lives only in this browser, so there is no email password reset yet. Keep your password noted safely, and never use your bank or email password here.</p></details>
+<details class="faq"><summary data-en="How does a mock test work on mobile?" data-hi="मोबाइल पर मॉक टेस्ट कैसे चलता है?">How does a mock test work on mobile?</summary><p data-en="Tap an option to answer. Use Save and Next to move on, Mark for Review for a doubtful question, and the number palette to jump to any question. The timer is at the top, and the test submits itself when time ends." data-hi="जवाब के लिए विकल्प दबाओ। आगे बढ़ने के लिए सहेजो और आगे दबाओ, संदेह वाले सवाल के लिए समीक्षा के लिए चिह्नित करो, और किसी भी सवाल पर जाने के लिए संख्या पट्टी इस्तेमाल करो। टाइमर ऊपर है, और समय खत्म होने पर टेस्ट खुद जमा हो जाता है।">Tap an option to answer. Use Save and Next to move on, Mark for Review for a doubtful question, and the number palette to jump to any question. The timer is at the top, and the test submits itself when time ends.</p></details>
+<details class="faq"><summary data-en="My PDF did not work. Why?" data-hi="मेरी पीडीएफ़ नहीं चली। क्यों?">My PDF did not work. Why?</summary><p data-en="Only text PDFs work right now. A scanned or photo PDF has no text inside, so the browser cannot read it. Paste the text instead, or read the photo with Google Lens and paste that text." data-hi="अभी सिर्फ़ पाठ वाली पीडीएफ़ चलती है। स्कैन या फ़ोटो वाली पीडीएफ़ में अंदर पाठ नहीं होता, इसलिए ब्राउज़र उसे पढ़ नहीं पाता। उसकी जगह पाठ चिपकाओ, या फ़ोटो को Google Lens से पढ़कर वह पाठ चिपकाओ।">Only text PDFs work right now. A scanned or photo PDF has no text inside, so the browser cannot read it. Paste the text instead, or read the photo with Google Lens and paste that text.</p></details>
+<details class="faq"><summary data-en="I found a wrong answer. What should I do?" data-hi="मुझे गलत जवाब मिला। क्या करूँ?">I found a wrong answer. What should I do?</summary><p data-en="Please email me the exam, topic and question. Zero wrong answers is the first rule here, and your report helps every student after you." data-hi="कृपया परीक्षा, विषय और सवाल मुझे ईमेल करो। कोई गलत जवाब न हो, यह यहाँ का पहला नियम है, और तुम्हारी सूचना तुम्हारे बाद के हर छात्र की मदद करेगी।">Please email me the exam, topic and question. Zero wrong answers is the first rule here, and your report helps every student after you.</p></details>
+<details class="faq"><summary data-en="Is everything really free?" data-hi="क्या सच में सब मुफ़्त है?">Is everything really free?</summary><p data-en="Yes, everything is free right now — launch offer. Never enter card, UPI or bank details here. Anyone asking for money or OTP in our name is fake." data-hi="हाँ, अभी सब कुछ मुफ़्त है — लॉन्च ऑफ़र। यहाँ कार्ड, UPI या बैंक जानकारी कभी मत डालो। हमारे नाम पर पैसे या OTP माँगने वाला नकली है।">Yes, everything is free right now — launch offer. Never enter card, UPI or bank details here. Anyone asking for money or OTP in our name is fake.</p></details>
+<div class="catlinks" style="margin-top:14px">
+<button type="button" class="btn btn-primary" onclick="showTab('home')" data-en="Start Learning" data-hi="पढ़ाई शुरू करो">Start Learning</button>
+<button type="button" class="btn btn-soft" onclick="go('contact')" data-en="Email me" data-hi="मुझे ईमेल करो">Email me</button>
+</div>
+</div>
+</section>
+
+<section id="contact" class="legal" aria-label="Contact">
+<div class="sec-head"><div><h2 data-en="Contact" data-hi="संपर्क">Contact</h2><p data-en="Something wrong, or something you want added? Write to me — I read it myself." data-hi="कुछ गलत है, या कुछ जोड़ना चाहते हो? मुझे लिखो — मैं खुद पढ़ता हूँ।">Something wrong, or something you want added? Write to me — I read it myself.</p></div></div>
+<nav class="trustnav" aria-label="Trust pages">
+<button type="button" onclick="go('about')" data-en="About" data-hi="हमारे बारे में">About</button>
+<button type="button" onclick="go('help')" data-en="Help Centre" data-hi="मदद केंद्र">Help Centre</button>
+<button type="button" onclick="go('privacy')" data-en="Privacy" data-hi="गोपनीयता">Privacy</button>
+<button type="button" onclick="go('terms')" data-en="Terms" data-hi="शर्तें">Terms</button>
+</nav>
+<div class="card">
+<p><strong data-en="Email:" data-hi="ईमेल:">Email:</strong> <a href="mailto:ssatyamkumar957@gmail.com">ssatyamkumar957@gmail.com</a></p>
+<p data-en="It helps to write which exam you are preparing for, what problem came, and which phone or browser you use. A screenshot helps even more. Feedback and new feature ideas are welcome on the same email." data-hi="यह लिखना मदद करेगा कि तुम किस परीक्षा की तैयारी कर रहे हो, क्या समस्या आई, और कौन-सा फ़ोन या ब्राउज़र इस्तेमाल करते हो। स्क्रीनशॉट हो तो और अच्छा। राय और नए सुझाव भी इसी ईमेल पर भेजो।">It helps to write which exam you are preparing for, what problem came, and which phone or browser you use. A screenshot helps even more. Feedback and new feature ideas are welcome on the same email.</p>
+<form id="contactForm" onsubmit="return contactMail(event)">
+<div class="formgrid">
+<div><label class="lbl" for="ctName" data-en="Your name" data-hi="तुम्हारा नाम">Your name</label><input type="text" id="ctName" maxlength="60" autocomplete="name" data-en-ph="Your name" data-hi-ph="तुम्हारा नाम" placeholder="Your name"></div>
+<div><label class="lbl" for="ctExam" data-en="Your exam" data-hi="तुम्हारी परीक्षा">Your exam</label><input type="text" id="ctExam" maxlength="60" data-en-ph="e.g. SSC, Board Class 10, NEET" data-hi-ph="जैसे SSC, बोर्ड कक्षा 10, NEET" placeholder="e.g. SSC, Board Class 10, NEET"></div>
+</div>
+<label class="lbl" for="ctTopic" data-en="What is this about?" data-hi="यह किस बारे में है?">What is this about?</label>
+<select id="ctTopic">
+<option value="Wrong answer" data-en="Wrong answer" data-hi="गलत जवाब">Wrong answer</option>
+<option value="Something not working" data-en="Something not working" data-hi="कुछ काम नहीं कर रहा">Something not working</option>
+<option value="New feature idea" data-en="New feature idea" data-hi="नया सुझाव">New feature idea</option>
+<option value="Feedback" data-en="Feedback" data-hi="राय">Feedback</option>
+<option value="Other" data-en="Other" data-hi="अन्य">Other</option>
+</select>
+<label class="lbl" for="ctMsg" data-en="Your message" data-hi="तुम्हारा संदेश">Your message</label>
+<textarea id="ctMsg" maxlength="2000" required data-en-ph="Write your problem or idea here…" data-hi-ph="अपनी समस्या या विचार यहाँ लिखो…" placeholder="Write your problem or idea here…"></textarea>
+<div class="catlinks" style="margin-top:14px">
+<button type="submit" class="btn btn-primary" data-en="Open email app and send" data-hi="ईमेल ऐप खोलकर भेजो">Open email app and send</button>
+<button type="button" class="btn btn-soft" onclick="copyText('ssatyamkumar957@gmail.com',(typeof state!=='undefined'&&state.lang==='hi')?'ईमेल कॉपी हो गया':'Email copied')" data-en="Copy email" data-hi="ईमेल कॉपी करो">Copy email</button>
+<button type="button" class="btn btn-soft" onclick="shareApp('whatsapp')" data-en="Forward to friends" data-hi="दोस्तों को आगे भेजो">Forward to friends</button>
+</div>
+<p class="notice" style="margin-top:10px" data-en="The button opens your own email app with the message ready. Nothing is sent from this page itself." data-hi="यह बटन तुम्हारा अपना ईमेल ऐप खोलता है, संदेश तैयार मिलेगा। इस पेज से खुद कुछ नहीं भेजा जाता।">The button opens your own email app with the message ready. Nothing is sent from this page itself.</p>
+</form>
 </div>
 </section>
 
@@ -3973,6 +4117,8 @@ html[data-theme="dark"] .tagchip.style{background:#2c230d;color:#f3cf7a}
 <div class="land-foot">
 <strong data-en="Made by Shanyam Kumar" data-hi="शान्यम कुमार ने बनाया">Made by Shanyam Kumar</strong>
 <span class="sp"></span>
+<button type="button" class="linklike" onclick="go('about')" data-en="About" data-hi="हमारे बारे में">About</button>
+<button type="button" class="linklike" onclick="go('help')" data-en="Help Centre" data-hi="मदद केंद्र">Help Centre</button>
 <button type="button" class="linklike" onclick="go('privacy')" data-en="Privacy" data-hi="गोपनीयता">Privacy</button>
 <button type="button" class="linklike" onclick="go('terms')" data-en="Terms" data-hi="शर्तें">Terms</button>
 <button type="button" class="linklike" onclick="go('contact')" data-en="Contact" data-hi="संपर्क">Contact</button>
@@ -3990,36 +4136,37 @@ html[data-theme="dark"] .tagchip.style{background:#2c230d;color:#f3cf7a}
 <div class="footgrid">
 <div>
 <h3>ExamPilot AI</h3>
-<p><strong>Made by Shanyam Kumar, B.Tech CSE student, Amity University Rajasthan.</strong></p>
-<p style="margin-top:8px">Maine ye apne jaise students ke liye banaya hai. Board, SSC, Railway, State Govt, NEET, JEE — Hindi aur English me practice, mock aur revision.</p>
+<p><strong data-en="Made by Shanyam Kumar, B.Tech CSE student, Amity University Rajasthan." data-hi="शान्यम कुमार ने बनाया, B.Tech CSE छात्र, अमिटी यूनिवर्सिटी राजस्थान।">Made by Shanyam Kumar, B.Tech CSE student, Amity University Rajasthan.</strong></p>
+<p style="margin-top:8px" data-en="I made this for students like me. Board, SSC, Railway, State Government, NEET, JEE — practice, mocks and revision in Hindi and English. Everything is free right now." data-hi="मैंने यह अपने जैसे छात्रों के लिए बनाया है। बोर्ड, SSC, रेलवे, राज्य सरकार, NEET, JEE — हिंदी और अंग्रेज़ी में प्रैक्टिस, मॉक और रिवीज़न। अभी सब कुछ मुफ़्त है।">I made this for students like me. Board, SSC, Railway, State Government, NEET, JEE — practice, mocks and revision in Hindi and English. Everything is free right now.</p>
 <p style="margin-top:10px">Email: <a href="mailto:ssatyamkumar957@gmail.com" style="display:inline;padding:0">ssatyamkumar957@gmail.com</a></p>
 </div>
 <div>
-<h3>Yahan kya-kya hai</h3>
-<a href="#cat-practice">Practice</a>
-<a href="#cat-mock">Mock Tests</a>
-<a href="#cat-study">Padhai ki cheezein</a>
-<a href="#cat-daily">Roz ki aadat</a>
-<a href="#cat-advanced">Kuch aur</a>
-<a href="#premium">Premium</a>
+<h3 data-en="What is here" data-hi="यहाँ क्या-क्या है">What is here</h3>
+<a href="#cat-practice" data-en="Practice" data-hi="प्रैक्टिस">Practice</a>
+<a href="#cat-mock" data-en="Mock Tests" data-hi="मॉक टेस्ट">Mock Tests</a>
+<a href="#cat-study" data-en="Study tools" data-hi="पढ़ाई के उपकरण">Study tools</a>
+<a href="#cat-daily" data-en="Daily habit" data-hi="रोज़ की आदत">Daily habit</a>
+<a href="#cat-advanced" data-en="More" data-hi="कुछ और">More</a>
+<a href="#premium" data-en="Premium — coming soon, free now" data-hi="प्रीमियम — जल्द आ रहा है, अभी मुफ़्त">Premium — coming soon, free now</a>
 </div>
 <div>
-<h3>Jaankari</h3>
-<a href="#landing">Introduction</a>
-<a href="#dashboard">Dashboard</a>
-<a href="#profile">Profile</a>
-<a href="#about">Maine ye kyun banaya</a>
-<a href="#contact">Contact</a>
-<a href="#privacy">Privacy Policy</a>
-<a href="#security">Security aur Privacy</a>
-<a href="#terms">Terms of Use</a>
-<a href="#refund">Refund wali baat</a>
-<a href="#top">Upar jao</a>
+<h3 data-en="Information" data-hi="जानकारी">Information</h3>
+<a href="#landing" data-en="Introduction" data-hi="परिचय">Introduction</a>
+<a href="#dashboard" data-en="Dashboard" data-hi="डैशबोर्ड">Dashboard</a>
+<a href="#profile" data-en="Profile" data-hi="प्रोफ़ाइल">Profile</a>
+<a href="#about" data-en="About — why I made this" data-hi="हमारे बारे में — मैंने यह क्यों बनाया">About — why I made this</a>
+<a href="#help" data-en="Help Centre" data-hi="मदद केंद्र">Help Centre</a>
+<a href="#contact" data-en="Contact" data-hi="संपर्क">Contact</a>
+<a href="#privacy" data-en="Privacy Policy" data-hi="गोपनीयता नीति">Privacy Policy</a>
+<a href="#security" data-en="Security and Privacy" data-hi="सुरक्षा और गोपनीयता">Security and Privacy</a>
+<a href="#terms" data-en="Terms of Use" data-hi="उपयोग की शर्तें">Terms of Use</a>
+<a href="#refund" data-en="Refund note" data-hi="धनवापसी की बात">Refund note</a>
+<a href="#top" data-en="Back to top" data-hi="ऊपर जाओ">Back to top</a>
 </div>
 </div>
-<div class="sharebar" style="margin-bottom:14px"><button class="btn btn-wa" onclick="shareApp('whatsapp')">Dosto ko bhejo</button><button class="btn btn-soft" onclick="installApp()">App install karo</button><button class="btn btn-soft" onclick="go('practice')">Practice shuru karo</button></div>
-<p><strong>Sach baat ye hai</strong> ki ExamPilot AI kisi sarkari sanstha ya exam board (SSC, Railway/RRB, NEET, JEE, CBSE, ICSE, koi State Board) se juda nahi hai, aur main selection ki guarantee nahi deta. Sawal mere khud ke banaye hue practice sawal hain; "PYQ Style" wale bhi purane pattern jaise hain, asli purane paper nahi. Rank aur cutoff sirf andaaza hai. Exam ki date aur syllabus hamesha official notification se check karna.</p>
-<p style="margin-top:12px"><strong>© 2026 Shanyam Kumar</strong> — maine banaya hai, apne jaise students ke liye.</p>
+<div class="sharebar" style="margin-bottom:14px"><button class="btn btn-wa" onclick="shareApp('whatsapp')" data-en="Send to friends" data-hi="दोस्तों को भेजो">Send to friends</button><button class="btn btn-soft" onclick="installApp()" data-en="Install the app" data-hi="ऐप लगाओ">Install the app</button><button class="btn btn-soft" onclick="go('practice')" data-en="Start practice" data-hi="प्रैक्टिस शुरू करो">Start practice</button></div>
+<p data-en="The straight truth: ExamPilot AI is not connected with any government body or exam board (SSC, Railway, NEET, JEE, CBSE, ICSE or any State Board), and I do not guarantee selection. Questions are my own original practice questions; PYQ-style ones follow the previous-year pattern and are not real old papers. Rank and cutoff are only estimates. Always check exam dates and syllabus from the official notification." data-hi="साफ़ सच यह है: ExamPilot AI किसी सरकारी संस्था या परीक्षा बोर्ड (SSC, रेलवे, NEET, JEE, CBSE, ICSE या किसी राज्य बोर्ड) से जुड़ा नहीं है, और मैं चयन की गारंटी नहीं देता। सवाल मेरे अपने मूल अभ्यास सवाल हैं; पुराने पैटर्न जैसे सवाल पिछले साल के पैटर्न पर हैं, असली पुराने पेपर नहीं। रैंक और कटऑफ़ सिर्फ़ अनुमान हैं। परीक्षा की तारीख़ और पाठ्यक्रम हमेशा आधिकारिक सूचना से जाँचो।">The straight truth: ExamPilot AI is not connected with any government body or exam board (SSC, Railway, NEET, JEE, CBSE, ICSE or any State Board), and I do not guarantee selection. Questions are my own original practice questions; PYQ-style ones follow the previous-year pattern and are not real old papers. Rank and cutoff are only estimates. Always check exam dates and syllabus from the official notification.</p>
+<p style="margin-top:12px"><strong>© 2026 Shanyam Kumar</strong> <span data-en="— made by me, for students like me." data-hi="— मैंने बनाया है, अपने जैसे छात्रों के लिए।">— made by me, for students like me.</span></p>
 </footer>
 </div>
 
@@ -9758,7 +9905,7 @@ var TABS={
  daily:["daily","vocab","vocabbuilder","dailycard","current","challenge21","countdown","leaderboard","rewards"],
  study:["studyhub","aitools","learn","maths","start","planner","noteslib","doubt","tutor","voice","mistakes","sheet","analytics","alerts","extras","community","parentreport","lite","calm","tips"],
  premium:["why","premium","referral","install"],
- legal:["top","trust","about","contact","privacy","security","terms"],
+ legal:["top","trust","about","help","contact","privacy","security","terms"],
  landing:["landing"],
  account:["dashboard","profile","admin"]
 };
@@ -9773,8 +9920,8 @@ var HEADS={
   [["Study Section","studyhub"],["AI Notes & Flashcards","aitools"],["Learn Lessons","learn"],["Maths Chapter-wise","maths"],["My Plan","start"],["Notes","noteslib"],["Doubt Solver","doubt"],["Ask the Tutor","tutor"],["Voice Revision","voice"],["Mistake Notebook","mistakes"],["One-Page Sheet","sheet"],["Analytics","analytics"],["Exam Dates","alerts"]]],
  premium:["Premium Is Coming Soon","Everything is FREE right now — launch offer.",
   [["Premium Coming Soon","premium"],["Invite Friends","referral"]]],
- legal:["ℹ️ Information","About, Contact, Privacy Policy, Security & Privacy and Terms of Use.",
-  [["Introduction","landing"],["ℹ️ About","about"],["Dashboard","dashboard"],["Profile","profile"],["Contact","contact"],["Privacy Policy","privacy"],["Security & Privacy","security"],["Terms of Use","terms"],["Refund Note","refund"]]]
+ legal:["ℹ️ Information","About, Help Centre, Contact, Privacy Policy, Security & Privacy and Terms of Use.",
+  [["Introduction","landing"],["ℹ️ About","about"],["Help Centre","help"],["Dashboard","dashboard"],["Profile","profile"],["Contact","contact"],["Privacy Policy","privacy"],["Security & Privacy","security"],["Terms of Use","terms"],["Refund Note","refund"]]]
 };
 var TAB_OF={},wrap=document.querySelector(".wrap"),footer=wrap.querySelector("footer"),current="home";
 Object.keys(TABS).forEach(function(t){TABS[t].forEach(function(id){TAB_OF[id]=t})});
@@ -9836,7 +9983,7 @@ document.addEventListener("click",function(e){
  var id=a.getAttribute("href").slice(1);if(!id)return;
  e.preventDefault();
  var ov=document.getElementById("authOverlay");
- if(ov&&ov.classList.contains("gate")&&["privacy","security","terms","about","contact","refund","landing","dashboard","profile","aitools","pyqbank","vocabbuilder"].indexOf(id)>-1&&typeof enterApp==="function")enterApp(true);
+ if(ov&&ov.classList.contains("gate")&&["privacy","security","terms","about","help","contact","refund","landing","dashboard","profile","aitools","pyqbank","vocabbuilder"].indexOf(id)>-1&&typeof enterApp==="function")enterApp(true);
  if(CAT_TAB[id]){showTab(CAT_TAB[id]);return}
  go(id);
 });
@@ -22486,7 +22633,7 @@ function renderTools(){
  el.setAttribute("data-no-lang","");
  el.innerHTML=
  '<div class="sec-head"><div><h2>'+esc(L("AI Study Tools","AI पढ़ाई उपकरण"))+'</h2><p>'
- +esc(L("Notes, flashcards and PDF answers made in your browser from your own chapter. Nothing is uploaded.","तुम्हारे अपने अध्याय से तुम्हारे ब्राउज़र में बने नोट्स, फ़्लैशकार्ड और पीडीएफ़ जवाब। कुछ भी अपलोड नहीं होता।"))+'</p></div></div>'
+ +esc(L("Notes, flashcards and PDF answers made in your browser from your own chapter. Nothing is uploaded.","तुम्हारे अपने अध्याय से तुम्हारे ब्राउज़र में बने नोट्स, फ़्लैशकार्ड और पीडीएफ़ जवाब। कुछ भी अपलोड नहीं होता।"))+'</p><p style="margin-top:8px"><span class="srcchip aigen">'+esc(L("AI-generated — check important topics in your book","AI से बना — ज़रूरी विषय किताब से जाँचो"))+'</span></p></div></div>'
  +'<div class="tool-tabs" role="tablist">'
  +'<button type="button" class="'+(toolTab==="notes"?"on":"")+'" onclick="epToolTab(\'notes\')">'+esc(L("AI Notes","AI नोट्स"))+'</button>'
  +'<button type="button" class="'+(toolTab==="cards"?"on":"")+'" onclick="epToolTab(\'cards\')">'+esc(L("Flashcard Generator","फ़्लैशकार्ड बनाने वाला"))+'</button>'
@@ -22958,6 +23105,20 @@ renderAll();
 })();
 </script>
 
+<script>
+/* Contact form: message taiyaar karke student ke apne email app me kholta hai */
+function contactMail(e){
+ if(e)e.preventDefault();
+ var name=(document.getElementById("ctName").value||"").trim();
+ var exam=(document.getElementById("ctExam").value||"").trim();
+ var topic=document.getElementById("ctTopic").value;
+ var msg=(document.getElementById("ctMsg").value||"").trim();
+ if(!msg){document.getElementById("ctMsg").focus();return false}
+ var body=msg+"\n\n---\nName: "+(name||"-")+"\nExam: "+(exam||"-");
+ var a=document.createElement("a");a.href="mailto:ssatyamkumar957@gmail.com?subject="+encodeURIComponent("ExamPilot AI — "+topic)+"&body="+encodeURIComponent(body);document.body.appendChild(a);a.click();a.remove();
+ return false;
+}
+</script>
 </body>
 
 </html>
