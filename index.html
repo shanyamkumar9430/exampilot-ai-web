@@ -2380,6 +2380,7 @@ html[data-theme="dark"] .srcchip.aigen{background:#16294f;color:#a9c4ff}
 .home-tracks .home-track b{overflow-wrap:anywhere}
 .tabchips{display:flex;flex-wrap:wrap;gap:8px}
 .tabchips button{min-height:46px;padding:10px 14px;border-radius:999px;font-size:14.5px}
+.tabchips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .np-src{display:block;margin-top:6px;color:var(--muted);font-size:13.5px;line-height:1.6}
 .np-score{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;background:var(--mint-t,#e7f7ef);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0}
 .np-score b{font-size:18px}
@@ -2477,7 +2478,9 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <div class="home-more-in">
 <button class="iv-banner" onclick="go('interview')" aria-label="Mock Interview — start the short mock"><span class="mic" aria-hidden="true">🎤</span><span class="grow"><b data-en="Mock Interview" data-hi="मॉक इंटरव्यू">Mock Interview</b><small data-en="Practice and get your score too — a short 3-question mock and a full 8-question mock." data-hi="प्रैक्टिस करो, स्कोर भी मिलेगा — 3 सवाल का छोटा मॉक और 8 सवाल वाला पूरा मॉक।">Practice and get your score too — a short 3-question mock and a full 8-question mock.</small></span><span class="go" data-en="Start →" data-hi="शुरू करो →">Start →</span></button>
 <div class="home-more-links">
-<button onclick="go('doubt')" data-en="Doubt Solver" data-hi="डाउट सॉल्वर">Doubt Solver</button>
+<button onclick="go('tutor')" data-en="Ask the Tutor" data-hi="शिक्षक से पूछो">Ask the Tutor</button>
+<button onclick="go('doubt')" data-en="Doubt Solver" data-hi="संदेह हल">Doubt Solver</button>
+<button onclick="go('analytics')" data-en="My progress — weak topics" data-hi="मेरी प्रगति — कमज़ोर विषय">My progress — weak topics</button>
 <button onclick="go('noteslib')" data-en="Notes" data-hi="नोट्स">Notes</button>
 <button onclick="go('tools')" data-en="GD / JAM / Resume" data-hi="GD / JAM / रिज़्यूमे">GD / JAM / Resume</button>
 <button onclick="go('categories')" data-en="Everything" data-hi="सारी सुविधाएँ">Everything</button>
@@ -2540,35 +2543,23 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 </div>
 
 <div class="coinsbar" aria-label="Coins and streak rewards">
-<div><strong style="font-size:16px"><span id="coinCount">0</span> Study Coins</strong><div style="font-size:13px;font-weight:600;margin-top:3px" id="coinHint">Har sahi jawab = +10 coins • Daily Quiz complete = +50 coins • PYQ-Based Mock complete = +50 coins • Vocab Mock (150Q) complete = +100 coins</div></div>
+<div><strong style="font-size:16px"><span id="coinCount">0</span> Study Coins</strong><div style="font-size:13px;font-weight:600;margin-top:3px" id="coinHint" data-en="Every correct answer = +10 coins • Daily Quiz complete = +50 coins • PYQ-Based Mock complete = +50 coins • Vocab Mock (150Q) complete = +100 coins" data-hi="हर सही जवाब = +10 सिक्के • रोज़ का क्विज़ पूरा = +50 सिक्के • पुराने पैटर्न वाला मॉक पूरा = +50 सिक्के • शब्द मॉक (150 सवाल) पूरा = +100 सिक्के">Every correct answer = +10 coins • Daily Quiz complete = +50 coins • PYQ-Based Mock complete = +50 coins • Vocab Mock (150Q) complete = +100 coins</div></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="coinpill">Streak: <span id="coinStreak">1 day</span></span><span class="coinpill"><span id="levelPill">Level 1 — Shuruaat</span></span><span class="coinpill">Badges: <span id="coinBadges">0 / 22</span></span><button class="btn btn-soft" style="padding:8px 12px;min-height:40px" onclick="go('rewards')">My Rewards</button></div>
 </div>
 
-<div class="quickgrid" aria-label="Quick start">
-<button class="quick" onclick="go('daily')"><b>Daily Quiz</b><small data-en="10 questions daily — build your streak, earn coins" data-hi="रोज़ 10 सवाल — स्ट्रीक बनाओ, कॉइन्स कमाओ">10 questions daily — build your streak, earn coins</small></button>
-<button class="quick" onclick="go('vocab')"><b>Daily Vocab — 100 Words</b><small data-en="Learn first, then take the 150-question mock" data-hi="पहले याद करो, फिर 150-सवाल का मॉक दो">Learn first, then take the 150-question mock</small></button>
-<button class="quick" onclick="go('pyqmock')"><b>PYQ-Based Mock Test</b><small data-en="Old pattern + new questions, with negative marking" data-hi="पुराना पैटर्न + नए सवाल, negative marking के साथ">Old pattern + new questions, with negative marking</small></button>
-<button class="quick" onclick="go('start')"><b data-en="My plan" data-hi="मेरा प्लान">Mera plan</b><small data-en="Today’s plan from your exam, date, time and weak subjects" data-hi="परीक्षा, तारीख़, समय और कमज़ोर विषयों से आज का प्लान">Today’s plan from your exam, date, time and weak subjects</small></button>
-<button class="quick" onclick="go('studyhub')"><b>Padhai wala hissa</b><small>Syllabus, formula notes, revision, focus timer</small></button>
-<button class="quick" onclick="go('mistakes')"><b>Galtiyon wali copy</b><small data-en="Every mistake adds itself — practise only your mistakes" data-hi="हर गलती ख़ुद जुड़ती है — सिर्फ़ गलतियों की प्रैक्टिस करो">Every mistake adds itself — practise only your mistakes</small></button>
-<button class="quick" onclick="go('doubt')"><b>Doubt Solver</b><small data-en="Write your doubt, get a step-by-step answer + practice question" data-hi="डाउट लिखो, चरण-दर-चरण जवाब + अभ्यास सवाल">Write your doubt, get a step-by-step answer + practice question</small></button>
-<button class="quick" onclick="go('categories')"><b data-en="Everything" data-hi="सारी सुविधाएँ">Sab kuch</b><small>Practice, Mock, Padhai ki cheezein, Roz ki aadat, Kuch aur</small></button>
-</div>
-
-
 <section id="start">
-<div class="sec-head"><div><h2 data-en="Make your plan for today" data-hi="अपना आज का प्लान बनाओ">Apna aaj ka plan banao</h2><p>Apni exam, target date, roz ka time aur weak subjects batao. ExamPilot aaj ka plan, daily target aur “ab kya padhun” — sab bana dega.</p></div><span class="pill"><span id="levelText">Level 1</span></span></div>
+<div class="sec-head"><div><h2 data-en="Make your plan for today" data-hi="अपना आज का प्लान बनाओ">Apna aaj ka plan banao</h2><p data-en="Tell us your exam, target date, daily time and weak subjects. ExamPilot will make today’s plan, your daily target and what to study next." data-hi="अपनी परीक्षा, लक्ष्य तारीख़, रोज़ का समय और कमज़ोर विषय बताओ। ExamPilot आज की योजना, रोज़ का लक्ष्य और आगे क्या पढ़ना है — सब बना देगा।">Tell us your exam, target date, daily time and weak subjects. ExamPilot will make today’s plan, your daily target and what to study next.</p></div><span class="pill"><span id="levelText">Level 1</span></span></div>
 <div class="card">
 <div class="planform">
-<div><label class="lbl" for="pfExam" style="margin-top:0">1. Kaunsi exam?</label><select id="pfExam"></select></div>
-<div><label class="lbl" for="pfDate" style="margin-top:0">2. Target exam date</label><input type="date" id="pfDate"></div>
-<div><label class="lbl" for="pfMins" style="margin-top:0">3. Roz kitna time doge?</label><select id="pfMins"><option value="30">30 minute — busy din</option><option value="60" selected>1 ghanta — regular</option><option value="120">2 ghante — serious</option><option value="240">4 ghante — full taiyaari</option></select></div>
+<div><label class="lbl" for="pfExam" style="margin-top:0" data-en="1. Which exam?" data-hi="1. कौन-सी परीक्षा?">1. Which exam?</label><select id="pfExam"></select></div>
+<div><label class="lbl" for="pfDate" style="margin-top:0" data-en="2. Target exam date" data-hi="2. लक्ष्य परीक्षा तारीख़">2. Target exam date</label><input type="date" id="pfDate"></div>
+<div><label class="lbl" for="pfMins" style="margin-top:0" data-en="3. How much time daily?" data-hi="3. रोज़ कितना समय दोगे?">3. How much time daily?</label><select id="pfMins"><option value="30">30 minute — busy din</option><option value="60" selected>1 ghanta — regular</option><option value="120">2 ghante — serious</option><option value="240">4 ghante — full taiyaari</option></select></div>
 </div>
-<label class="lbl">4. Weak subjects chuno (jitne chaaho)</label>
+<label class="lbl" data-en="4. Choose weak subjects (as many as you like)" data-hi="4. कमज़ोर विषय चुनो (जितने चाहो)">4. Choose weak subjects (as many as you like)</label>
 <div class="weakchips" id="weakChips" role="group" aria-label="Weak subjects"></div>
 <div class="sharebar">
-<button class="btn btn-primary" onclick="makePersonalPlan(true)">Mera Aaj ka Plan Banao</button>
-<button class="btn btn-soft" onclick="go('studyhub')">Padhai wala hissa kholo</button>
+<button class="btn btn-primary" onclick="makePersonalPlan(true)" data-en="Make my plan for today" data-hi="मेरी आज की योजना बनाओ">Make my plan for today</button>
+<button class="btn btn-soft" onclick="go('studyhub')" data-en="Open study tools" data-hi="पढ़ाई के उपकरण खोलो">Open study tools</button>
 </div>
 <p class="notice" style="margin-top:10px" data-en="Your progress is saved in this browser on this phone. It will not open on another phone yet — a real account and database will come later with the backend. Always confirm your exam date from the official notification." data-hi="तुम्हारी प्रगति इसी फ़ोन के इसी ब्राउज़र में सहेजी रहती है। दूसरे फ़ोन पर अभी नहीं खुलेगी — असली खाता और डेटाबेस बाद में बैकएंड के साथ आएगा। परीक्षा की तारीख़ हमेशा आधिकारिक सूचना से जाँचो।">Your progress is saved in this browser on this phone. It will not open on another phone yet — a real account and database will come later with the backend. Always confirm your exam date from the official notification.</p>
 <div id="personalOut"></div>
@@ -3485,8 +3476,8 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 </section>
 
 <section id="analytics">
-<div class="sec-head"><div><h2>Meri progress</h2><p>Tumhari is session ki practice ke basis pe — kaun sa track strong hai, kahan sudhaar chahiye.</p></div></div>
-<div class="card" id="anaCard"><p class="notice" id="anaEmpty">Abhi tak koi question attempt nahi hua. Practice ya mock test khatm karte hi yahan track-wise accuracy, weak topics aur suggestion dikhega.</p><div id="anaBody"></div><div class="sharebar"><button class="btn btn-soft" onclick="go('mistakes')">Galtiyon wali copy</button><button class="btn btn-soft" onclick="go('predictor')">Rank Estimate</button><button class="btn btn-soft" onclick="go('sheet')">Revision Sheet</button></div></div>
+<div class="sec-head"><div><h2 data-en="My progress — weak topics" data-hi="मेरी प्रगति — कमज़ोर विषय">My progress — weak topics</h2><p data-en="From your practice in this browser — which track is strong, and where you need work." data-hi="इस ब्राउज़र में तुम्हारी प्रैक्टिस से — कौन-सा ट्रैक मज़बूत है, और कहाँ सुधार चाहिए।">From your practice in this browser — which track is strong, and where you need work.</p></div></div>
+<div class="card" id="anaCard"><p class="notice" id="anaEmpty" data-en="No question attempted yet. Finish a practice set or mock test and your track-wise accuracy, weak topics and suggestions will appear here." data-hi="अभी तक कोई सवाल नहीं लगाया। प्रैक्टिस या मॉक टेस्ट ख़त्म करते ही यहाँ ट्रैक अनुसार सटीकता, कमज़ोर विषय और सुझाव दिखेंगे।">No question attempted yet. Finish a practice set or mock test and your track-wise accuracy, weak topics and suggestions will appear here.</p><div id="anaBody"></div><div class="sharebar"><button class="btn btn-soft" onclick="go('mistakes')" data-en="Mistake notebook" data-hi="गलतियों वाली कॉपी">Mistake notebook</button><button class="btn btn-soft" onclick="go('predictor')" data-en="Rank estimate" data-hi="रैंक का अंदाज़ा">Rank estimate</button><button class="btn btn-soft" onclick="go('sheet')" data-en="Revision sheet" data-hi="रिवीज़न शीट">Revision sheet</button></div></div>
 </section>
 
 
@@ -3591,14 +3582,14 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 
 
 <section id="doubt">
-<div class="sec-head"><div><h2>Doubt Solver — doubt likho, step by step samjho</h2><p>Maths, Reasoning, English, GK, Science ya Computer — apna doubt simple bhasha me likho. Jawab Hindi + English me, example aur ek practice question ke saath milega.</p></div><span class="pill">Hindi + English</span></div>
+<div class="sec-head"><div><h2 data-en="Doubt Solver — write your doubt, understand step by step" data-hi="संदेह हल — अपना संदेह लिखो, चरण दर चरण समझो">Doubt Solver — write your doubt, understand step by step</h2><p data-en="Maths, Reasoning, English, GK, Science or Computer — write your doubt in simple words. You get an answer with an example and one practice question." data-hi="गणित, तर्क, अंग्रेज़ी, सामान्य ज्ञान, विज्ञान या कंप्यूटर — अपना संदेह आसान शब्दों में लिखो। उदाहरण और एक अभ्यास सवाल के साथ जवाब मिलेगा।">Maths, Reasoning, English, GK, Science or Computer — write your doubt in simple words. You get an answer with an example and one practice question.</p></div><span class="pill" data-en="Fixed notes, not live AI" data-hi="तैयार नोट, लाइव AI नहीं">Fixed notes, not live AI</span></div>
 <div class="card">
 <div class="chiprow" id="doubtChips"></div>
-<label class="lbl" for="doubtInput" style="margin-top:4px">Apna doubt likho</label>
-<textarea id="doubtInput" rows="3" maxlength="500" placeholder="e.g. Percentage kaise nikalein? / Simple interest samjhao / Coding-decoding trick batao / Photosynthesis kya hai?"></textarea>
-<div class="sharebar"><button class="btn btn-primary" onclick="solveDoubt()">Doubt Solve Karo</button><button class="btn btn-soft" onclick="doubtExample()">Ek example doubt try karo</button></div>
-<div class="warnbox"><strong>Notes se bana jawab:</strong> Ye jawab ExamPilot ke mere banaye hue notes se banta hai. Important formula aur facts ko hamesha apni <strong>book aur official syllabus</strong> se verify karo. Agar topic ready notes me nahi mila, to solver tumhe sahi method aur padhne ka raasta batayega — galat jawab nahi banayega.</div>
-<div id="doubtOut" aria-live="polite"><div class="infobox">Upar koi ready doubt chuno ya apna doubt likh kar <strong>“Doubt Solve Karo”</strong> dabao. Jawab step-by-step yahan aayega.</div></div>
+<label class="lbl" for="doubtInput" style="margin-top:4px" data-en="Write your doubt" data-hi="अपना संदेह लिखो">Write your doubt</label>
+<textarea id="doubtInput" rows="3" maxlength="500" placeholder="e.g. How do I find percentage? / Explain simple interest / Coding-decoding trick / What is photosynthesis?" data-en-ph="e.g. How do I find percentage? / Explain simple interest / Coding-decoding trick / What is photosynthesis?" data-hi-ph="जैसे प्रतिशत कैसे निकालें? / साधारण ब्याज समझाओ / कोडिंग-डिकोडिंग तरकीब / प्रकाश संश्लेषण क्या है?"></textarea>
+<div class="sharebar"><button class="btn btn-primary" onclick="solveDoubt()" data-en="Solve my doubt" data-hi="मेरा संदेह हल करो">Solve my doubt</button><button class="btn btn-soft" onclick="doubtExample()" data-en="Try an example doubt" data-hi="एक उदाहरण संदेह आज़माओ">Try an example doubt</button></div>
+<div class="warnbox" data-en-html="<strong>Answer from fixed notes:</strong> This answer comes from notes written for ExamPilot — it is not live AI. Always verify important formulas and facts from your <strong>book and official syllabus</strong>. If your topic is not in the ready notes, the solver will show you the right method and what to read — it will not invent a wrong answer." data-hi-html="<strong>तैयार नोटों से जवाब:</strong> यह जवाब ExamPilot के लिए लिखे नोटों से आता है — यह लाइव AI नहीं है। ज़रूरी सूत्र और तथ्य हमेशा अपनी <strong>किताब और आधिकारिक पाठ्यक्रम</strong> से जाँचो। अगर तुम्हारा विषय तैयार नोटों में नहीं मिला, तो सही तरीका और पढ़ने का रास्ता मिलेगा — गलत जवाब नहीं बनाया जाएगा।"><strong>Answer from fixed notes:</strong> This answer comes from notes written for ExamPilot — it is not live AI. Always verify important formulas and facts from your <strong>book and official syllabus</strong>. If your topic is not in the ready notes, the solver will show you the right method and what to read — it will not invent a wrong answer.</div>
+<div id="doubtOut" aria-live="polite"><div class="infobox" data-en-html="Pick a ready doubt above, or write your own and press <strong>Solve my doubt</strong>. The step-by-step answer will appear here." data-hi-html="ऊपर कोई तैयार संदेह चुनो, या अपना संदेह लिखकर <strong>मेरा संदेह हल करो</strong> दबाओ। चरण-दर-चरण जवाब यहाँ आएगा।">Pick a ready doubt above, or write your own and press <strong>Solve my doubt</strong>. The step-by-step answer will appear here.</div></div>
 </div>
 </section>
 
@@ -3909,13 +3900,13 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 </section>
 
 <section id="premium">
-<div class="sec-head"><div><h2>Premium jald aa raha hai</h2><p><strong>Abhi sab kuch FREE hai — launch offer.</strong> Daily Quiz, mock, notes, Mera plan, Voice Revision, Galtiyon wali copy, Exam Hall, Leaderboard — sab khula hai, koi lock nahi hai aur paisa bhi nahi lagega. Premium baad me aayega, tab pehle saaf bata dunga.</p></div><span class="prem-badge">Abhi sab FREE</span></div>
-<div class="prem-status on" id="premStatus"><strong>Abhi sab kuch FREE hai — launch offer.</strong> Jo chahiye kholo, koi lock nahi hai.</div>
-<h3 style="font-size:19px;margin:20px 0 4px">Premium aane par plan aise honge</h3>
-<p class="notice">Ye prices sirf aage ke liye dikha raha hoon. School board wale ke liye Board plan, sarkari naukri wale ke liye Govt plan, aur dono chahiye to All-in-One hoga.</p>
+<div class="sec-head"><div><h2 data-en="Premium is coming soon" data-hi="प्रीमियम जल्द आ रहा है">Premium is coming soon</h2><p data-en-html="<strong>Everything is free right now — launch offer.</strong> Daily Quiz, mocks, notes, My Plan, Voice Revision, Mistake Notebook, Exam Hall and Leaderboard are all open. There is no lock and no payment. Premium will come later, and I will tell you clearly before that." data-hi-html="<strong>अभी सब कुछ मुफ़्त है — लॉन्च ऑफ़र।</strong> रोज़ का क्विज़, मॉक, नोट्स, मेरी योजना, आवाज़ रिवीज़न, गलतियों वाली कॉपी, परीक्षा हॉल और रैंक सूची — सब खुला है। कोई ताला नहीं, कोई पैसा नहीं। प्रीमियम बाद में आएगा, उससे पहले साफ़ बता दूँगा।"><strong>Everything is free right now — launch offer.</strong> Daily Quiz, mocks, notes, My Plan, Voice Revision, Mistake Notebook, Exam Hall and Leaderboard are all open. There is no lock and no payment. Premium will come later, and I will tell you clearly before that.</p></div><span class="prem-badge" data-en="Everything free now" data-hi="अभी सब मुफ़्त">Everything free now</span></div>
+<div class="prem-status on" id="premStatus" data-en-html="<strong>Everything is free right now — launch offer.</strong> Open whatever you need, there is no lock." data-hi-html="<strong>अभी सब कुछ मुफ़्त है — लॉन्च ऑफ़र।</strong> जो चाहिए खोलो, कोई ताला नहीं है।"><strong>Everything is free right now — launch offer.</strong> Open whatever you need, there is no lock.</div>
+<h3 style="font-size:19px;margin:20px 0 4px" data-en="When Premium comes, plans will look like this" data-hi="प्रीमियम आने पर योजनाएँ ऐसी होंगी">When Premium comes, plans will look like this</h3>
+<p class="notice" data-en="These prices are only shown for later — nothing is charged today. Board plan for school students, Govt plan for government-job aspirants, and All-in-One if you need both." data-hi="ये कीमतें सिर्फ़ आगे के लिए दिखाई जा रही हैं — आज कुछ नहीं लिया जा रहा। स्कूल छात्रों के लिए बोर्ड योजना, सरकारी नौकरी वालों के लिए सरकारी योजना, और दोनों चाहिए तो ऑल-इन-वन।">These prices are only shown for later — nothing is charged today. Board plan for school students, Govt plan for government-job aspirants, and All-in-One if you need both.</p>
 <div class="plan3toggle" role="group" aria-label="Monthly ya yearly chuno">
-<button id="planPerM" class="on" onclick="bdPlanPeriod('monthly')">Monthly</button>
-<button id="planPerY" onclick="bdPlanPeriod('yearly')">Yearly — bachat zyada</button>
+<button id="planPerM" class="on" onclick="bdPlanPeriod('monthly')" data-en="Monthly" data-hi="मासिक">Monthly</button>
+<button id="planPerY" onclick="bdPlanPeriod('yearly')" data-en="Yearly — save more" data-hi="वार्षिक — ज़्यादा बचत">Yearly — save more</button>
 </div>
 <div class="plan3">
 <div class="plan3card">
@@ -4405,7 +4396,7 @@ var TRACKS=[
 {id:"ssc",name:"SSC",full:"SSC CGL / CHSL / GD",icon:"🏛️",color:"#1450d6",desc:"Quant, Reasoning, GK and English — for CGL, CHSL, MTS and GD.",mark:"+2 correct • −0.5 wrong (SSC pattern)",qs:[
 {q:"If x + 1/x = 5, then x² + 1/x² equals:",o:["23","25","27","20"],a:0,t:"Algebra",e:"Square both sides: (x + 1/x)² = x² + 1/x² + 2 = 25, so x² + 1/x² = 23.",h:"Dono taraf square karo, beech wala 2 minus kar do — jawab 23."},
 {q:"A train 240 m long crosses a pole in 12 seconds. Its speed is:",o:["60 km/h","72 km/h","80 km/h","54 km/h"],a:1,t:"Speed & Distance",e:"Speed = 240/12 = 20 m/s = 20 × 18/5 = 72 km/h.",h:"Speed = doori ÷ samay. m/s ko km/h me badalne ke liye 18/5 se guna karo."},
-{q:"The Constitution of India was adopted on:",o:["15 Aug 1947","26 Jan 1950","26 Nov 1949","2 Oct 1950"],a:2,t:"Polity",e:"The Constituent Assembly adopted the Constitution on 26 November 1949; it came into force on 26 January 1950.",h:"Samvidhan 26 Nov 1949 ko apnaya gaya, 26 Jan 1950 ko lagu hua."},
+{q:"The Constitution of India was adopted on:",o:["15 Aug 1947","26 Jan 1950","26 Nov 1949","2 Oct 1950"],a:2,t:"Polity",e:"The Constituent Assembly adopted the Constitution on 26 November 1949; it came into force on 26 January 1950.",h:"संविधान 26 नवंबर 1949 को अपनाया गया, 26 जनवरी 1950 को लागू हुआ।"},
 {q:"Choose the correctly spelt word:",o:["Occassion","Ocassion","Occation","Occasion"],a:3,t:"English",e:"The correct spelling is 'Occasion' — double c, single s.",h:"Sahi spelling 'Occasion' hai."},
 {q:"If 3 : 4 = x : 20, then x is:",o:["12","15","16","18"],a:1,t:"Ratio",e:"x = 3 × 20 / 4 = 15.",h:"Cross-multiply karo: 4x = 60, x = 15."},
 {q:"Who was the first Governor-General of independent India?",o:["Lord Mountbatten","C. Rajagopalachari","Dr. Rajendra Prasad","Jawaharlal Nehru"],a:0,t:"History GK",e:"Lord Mountbatten was the first Governor-General of independent India (1947–48). C. Rajagopalachari was the first Indian to hold the post.",h:"Pehle Governor-General Mountbatten the; pehle Bharatiya Rajagopalachari the."},
@@ -4514,7 +4505,7 @@ var TRACKS=[
 {q:"First woman President of India was:",o:["Indira Gandhi","Pratibha Patil","Sarojini Naidu","Meira Kumar"],a:1,t:"History",e:"Pratibha Patil became India's first woman President in 2007.",h:"प्रतिभा पाटिल भारत की पहली महिला राष्ट्रपति थीं।"},
 {q:"Which strait separates India and Sri Lanka?",o:["Malacca Strait","Bering Strait","Palk Strait","Gibraltar Strait"],a:2,t:"Geography",e:"The Palk Strait lies between Tamil Nadu and Sri Lanka.",h:"भारत और श्रीलंका के बीच पाक जलडमरूमध्य है।"},
 {q:"Monetary policy in India is decided by:",o:["Finance Ministry","SEBI","NITI Aayog","RBI"],a:3,t:"Economy",e:"The Reserve Bank of India decides monetary policy.",h:"मौद्रिक नीति RBI तय करता है।"},
-{q:"Which Article abolishes untouchability?",o:["Article 17","Article 15","Article 19","Article 21"],a:0,t:"Polity",e:"Article 17 abolishes untouchability.",h:"अनुच्छेद 17 अस्पृश्यता समाप्त करता है।"},{q:"Which Article of the Constitution abolished untouchability?",o:["Article 15","Article 17","Article 19","Article 21"],a:1,t:"Polity",e:"Article 17 abolishes untouchability and forbids its practice in any form.",h:"अनुच्छेद 17 अस्पृश्यता को समाप्त करता है।"},{q:"The Tropic of Cancer passes through how many Indian states?",o:["6","7","8","9"],a:2,t:"Geography",e:"It passes through 8 states, from Gujarat in the west to Mizoram in the east.",h:"कर्क रेखा भारत के 8 राज्यों से गुज़रती है।"},{q:"Who was the first Governor-General of independent India?",o:["C. Rajagopalachari","Dr. Rajendra Prasad","Lord Mountbatten","Sardar Patel"],a:2,t:"History",e:"Lord Mountbatten was the first Governor-General of independent India; C. Rajagopalachari was the first Indian to hold the post.",h:"स्वतंत्र भारत के पहले गवर्नर-जनरल लॉर्ड माउंटबेटन थे।"},{q:"Which river is called the Dakshin Ganga (Ganga of the South)?",o:["Krishna","Kaveri","Mahanadi","Godavari"],a:3,t:"Geography",e:"The Godavari is the longest peninsular river, so it is called Dakshin Ganga.",h:"गोदावरी सबसे लंबी प्रायद्वीपीय नदी है, इसलिए उसे दक्षिण गंगा कहते हैं।"}]},
+{q:"Which Article abolishes untouchability?",o:["Article 17","Article 15","Article 19","Article 21"],a:0,t:"Polity",e:"Article 17 abolishes untouchability.",h:"अनुच्छेद 17 अस्पृश्यता समाप्त करता है।"},{q:"Which Article of the Constitution abolished untouchability?",o:["Article 15","Article 17","Article 19","Article 21"],a:1,t:"Polity",e:"Article 17 abolishes untouchability and forbids its practice in any form.",h:"अनुच्छेद 17 अस्पृश्यता को समाप्त करता है।"},{q:"The Tropic of Cancer passes through how many Indian states?",o:["6","7","8","9"],a:2,t:"Geography",e:"It passes through 8 states, from Gujarat in the west to Mizoram in the east.",h:"कर्क रेखा भारत के 8 राज्यों से गुज़रती है।"},{q:"Panchayati Raj was first started in which state?",o:["Bihar","Uttar Pradesh","Rajasthan","Madhya Pradesh"],a:2,t:"Polity",e:"Panchayati Raj was first started at Nagaur in Rajasthan on 2 October 1959.",h:"पंचायती राज सबसे पहले 2 अक्टूबर 1959 को राजस्थान के नागौर में शुरू हुआ था।"},{q:"Which river is called the Dakshin Ganga (Ganga of the South)?",o:["Krishna","Kaveri","Mahanadi","Godavari"],a:3,t:"Geography",e:"The Godavari is the longest peninsular river, so it is called Dakshin Ganga.",h:"गोदावरी सबसे लंबी प्रायद्वीपीय नदी है, इसलिए उसे दक्षिण गंगा कहते हैं।"}]},
 {id:"gate",name:"GATE",full:"M.Tech / PSU / Research",icon:"⚙️",color:"#0f766e",desc:"Aptitude, Maths and core subject basics for GATE.",mark:"MCQ + NAT pattern",qs:[
 {q:"Value of log₁₀ 1000 is:",o:["2","3","10","100"],a:1,t:"Maths",e:"10³ = 1000, so log₁₀ 1000 = 3.",h:"10 की घात 3 बराबर 1000, इसलिए मान 3 है।"},
 {q:"Average time complexity of merge sort is:",o:["O(n log n)","O(n)","O(n²)","O(log n)"],a:0,t:"Algorithms",e:"Merge sort divides and merges — O(n log n) in all cases.",h:"मर्ज सॉर्ट का समय O(n log n) होता है।"},
@@ -4676,7 +4667,7 @@ var PYQM_EXAMS=[
 ["Polity","Local Governance","Panchayati Raj institutions got constitutional status through which amendment?",["73rd Amendment","52nd Amendment","86th Amendment","42nd Amendment"],0,"The 73rd Constitutional Amendment (1992) gave Panchayati Raj constitutional status.","73ve sanshodhan (1992) se Panchayati Raj ko samvaidhanik darja mila.","Municipalities (urban local bodies) are covered by which amendment?",["73rd Amendment","74th Amendment","61st Amendment","91st Amendment"],1,"The 74th Amendment (1992) deals with municipalities — nagar palika, nagar parishad, nagar nigam.","74va sanshodhan nagar nikayon (municipalities) ke baare me hai."],
 ["Polity","State Government","The Governor of a State is appointed by the:",["Chief Minister","Prime Minister","President of India","Chief Justice of India"],2,"The President appoints the Governor of each State (Article 155).","Rajyapal ki niyukti Rashtrapati karte hain (Anuchhed 155).","The Chief Minister of a State is appointed by the:",["President","Speaker","High Court","Governor"],3,"The Governor appoints the Chief Minister (Article 164), usually the majority party leader.","Mukhyamantri ki niyukti Rajyapal karte hain (Anuchhed 164)."],
 ["Polity","Constitution","Fundamental Rights are given in which Part of the Indian Constitution?",["Part III","Part II","Part IV","Part V"],0,"Part III (Articles 12–35) contains Fundamental Rights.","Mool adhikar Bhag III (Anuchhed 12–35) me hain.","Directive Principles of State Policy are given in:",["Part III","Part IV","Part IVA","Part IX"],1,"Part IV (Articles 36–51) contains Directive Principles — guidelines for the State.","Neeti nirdeshak tatva Bhag IV me hain — ye rajya ke liye margdarshak hain."],
-["History","Freedom Movement","The Quit India Movement was launched in:",["1920","1930","1942","1947"],2,"Quit India (Bharat Chhodo) Movement began in August 1942 with Gandhi's 'Do or Die' call.","Bharat Chhodo Andolan 1942 me shuru hua — 'Karo ya Maro' ka naara diya gaya.","The Non-Cooperation Movement was launched in:",["1919","1920","1930","1942"],1,"Gandhi launched Non-Cooperation in 1920 after Jallianwala Bagh and Khilafat issues.","Asahyog Andolan 1920 me shuru hua tha."],
+["History","Freedom Movement","The Quit India Movement was launched in:",["1920","1930","1942","1947"],2,"Quit India (Bharat Chhodo) Movement began in August 1942 with Gandhi's 'Do or Die' call.","Bharat Chhodo Andolan 1942 me shuru hua — 'Karo ya Maro' ka naara diya gaya.","The Non-Cooperation Movement was launched in:",["1919","1920","1930","1942"],1,"Gandhi launched Non-Cooperation in 1920 after Jallianwala Bagh and Khilafat issues.","असहयोग आंदोलन 1920 में शुरू हुआ था।"],
 ["History","Ancient India","Emperor Ashoka fought the Kalinga War and then adopted the policy of:",["Digvijaya","Bhakti","Dhamma","Sulh-e-Kul"],2,"After Kalinga's bloodshed, Ashoka adopted Dhamma — peace, tolerance and welfare.","Kalinga yuddh ke baad Ashok ne Dhamma — shanti aur kalyan — ka raasta apnaya.","The Gupta period is often called the 'Golden Age' mainly because of progress in:",["Only warfare","Foreign trade only","Railways","Art, literature, science and mathematics"],3,"Gupta era saw great progress in art, Sanskrit literature, astronomy and maths (Aryabhata, Kalidasa).","Gupta kaal me kala, sahitya, vigyaan aur ganit me bahut unnati hui."],
 ["Geography","India — Rivers & Peaks","Which is the longest river of India?",["Ganga","Yamuna","Godavari","Brahmaputra"],0,"The Ganga (about 2,525 km) is India's longest river.","Ganga Bharat ki sabse lambi nadi hai (lagbhag 2,525 km).","Which is the highest mountain peak located entirely within India?",["Mount Everest","Kanchenjunga","Nanda Devi","K2"],1,"Kanchenjunga (8,586 m, Sikkim) is the highest peak within India; Everest and K2 lie outside.","Bharat ke andar sabse unchi choti Kanchenjunga (Sikkim) hai."],
 ["Geography","Monsoon & Climate","Most of India's rainfall comes from which monsoon?",["North-East monsoon","Western disturbances","South-West monsoon","Cyclones only"],2,"The South-West monsoon (June–September) brings most of India's annual rainfall.","Bharat ki zyadaatar baarish dakshin-paschim maansoon (June–September) se hoti hai.","Tamil Nadu receives most of its rainfall from:",["South-West monsoon","Western disturbances","Summer loo","North-East monsoon"],3,"Tamil Nadu gets major rain from the retreating North-East monsoon (Oct–Dec).","Tamil Nadu ko zyada baarish uttar-purvi maansoon (Oct–Dec) se milti hai."],
@@ -6841,7 +6832,7 @@ var CA_SETS=[
 ["Antariksh aur Vigyaan","ISRO aur vigyaan ki uplabdhiyan GA ka pakka hissa hain.","ISRO ka mukhyalaya Bengaluru me hai. Chandrayaan Bharat ka chandra mission hai. Pehla Bharatiya upagrah Aryabhata tha."],
 ["Khel Jagat","Olympics, World Cup aur puraskar se seedhe sawal bante hain.","Olympics har 4 saal me hote hain. Bharat ka rashtriya khel aadhikarik roop se ghoshit nahi hai — ye aam galatfehmi hai."]],
 quiz:[
-{q:"Bharatiya Samvidhan kab lagu hua tha?",o:["15 Aug 1947","26 Jan 1950","26 Nov 1949","2 Oct 1950"],a:1,e:"Samvidhan 26 Nov 1949 ko apnaya gaya, 26 Jan 1950 ko lagu hua."},
+{q:"Bharatiya Samvidhan kab lagu hua tha?",o:["15 Aug 1947","26 Jan 1950","26 Nov 1949","2 Oct 1950"],a:1,e:"संविधान 26 नवंबर 1949 को अपनाया गया, 26 जनवरी 1950 को लागू हुआ।"},
 {q:"Kshetrafal ke hisaab se Bharat ka sabse bada rajya kaun sa hai?",o:["Uttar Pradesh","Madhya Pradesh","Rajasthan","Maharashtra"],a:2,e:"Rajasthan kshetrafal me sabse bada rajya hai."},
 {q:"RBI ka poora naam kya hai?",o:["Regional Bank of India","Rural Bank of India","Reserve Banking Institute","Reserve Bank of India"],a:3,e:"RBI = Reserve Bank of India, Bharat ka kendriya bank."},
 {q:"ISRO ka mukhyalaya kahan hai?",o:["Bengaluru","Delhi","Chennai","Hyderabad"],a:0,e:"ISRO ka mukhyalaya Bengaluru, Karnataka me hai."},
@@ -9980,27 +9971,52 @@ var TABS={
  account:["dashboard","profile","admin"]
 };
 var HEADS={
- practice:["Practice","Choose your exam, start solving questions.",
-  [["Exam Tracks","tracks"],["Topic-wise MCQ","practice"],["Board Exams 8–12","board"],["Question Bank","qbank"],["PYQ Practice","pyqbank"],["Everything","categories"]]],
- mock:["Mock Tests","Timer, question palette and negative marking — like the real exam.",
-  [["Mock Test","mock"],["PYQ-Based Mock","pyqmock"],["New Paper","realtime"],["Exam Hall Mock","examhall"],["Rank & Cutoff","predictor"]]],
- daily:["Daily","Your daily quiz, vocab and streak.",
-  [["Daily Quiz","daily"],["Vocab 100","vocab"],["Current Affairs","current"],["21-Day Challenge","challenge21"],["Coins & Badges","rewards"]]],
- study:["Study","Notes, doubts and revision — all here.",
-  [["AI Notes & PDF","aitools"],["Learn Lessons","learn"],["Doubt Solver","doubt"],["My Plan","start"],["Mistake Notebook","mistakes"],["My Progress","analytics"]]],
- premium:["Premium Is Coming Soon","Everything is FREE right now — launch offer.",
-  [["Premium Coming Soon","premium"],["Invite Friends","referral"]]],
- legal:["Information","About, Help Centre, Contact, Privacy and Terms.",
-  [["About","about"],["Help Centre","help"],["Contact","contact"],["Privacy Policy","privacy"],["Terms of Use","terms"]]]
+ practice:["Practice","प्रैक्टिस","Choose your exam, start solving questions.","अपनी परीक्षा चुनो, सवाल लगाना शुरू करो।",
+  [["Exam Tracks","परीक्षा ट्रैक","tracks"],["Topic-wise MCQ","विषय अनुसार सवाल","practice"],["Board Exams 8–12","बोर्ड परीक्षा 8–12","board"],["Question Bank","प्रश्न बैंक","qbank"],["PYQ Practice","पुराने पैटर्न की प्रैक्टिस","pyqbank"],["Everything","सारी सुविधाएँ","categories"]]],
+ mock:["Mock Tests","मॉक टेस्ट","Timer, question palette and negative marking — like the real exam.","टाइमर, सवाल पैलेट और ऋणात्मक अंकन — असली परीक्षा जैसा।",
+  [["Mock Test","मॉक टेस्ट","mock"],["PYQ-Based Mock","पुराने पैटर्न वाला मॉक","pyqmock"],["New Paper","नया पेपर","realtime"],["Exam Hall Mock","परीक्षा हॉल जैसा मॉक","examhall"],["Rank & Cutoff","रैंक और कटऑफ़","predictor"]]],
+ daily:["Daily","रोज़ का काम","Your daily quiz, vocab and streak.","रोज़ का क्विज़, शब्द और स्ट्रीक।",
+  [["Daily Quiz","रोज़ का क्विज़","daily"],["Vocab 100","रोज़ के 100 शब्द","vocab"],["Current Affairs","करेंट अफेयर्स","current"],["21-Day Challenge","21 दिन की चुनौती","challenge21"],["Coins & Badges","सिक्के और बैज","rewards"]]],
+ study:["Study","पढ़ाई","Notes, doubts and revision — open one thing at a time.","नोट्स, संदेह और रिवीज़न — एक बार में एक ही चीज़ खोलो।",
+  [["Study Tools","पढ़ाई के उपकरण","studyhub"],["AI Notes & PDF Quiz","AI नोट्स और पीडीएफ़ क्विज़","aitools"],["Ask the Tutor","शिक्षक से पूछो","tutor"],["Doubt Solver","संदेह हल","doubt"],["Learn Lessons","पाठ सीखो","learn"],["My Plan","मेरी योजना","start"],["Mistake Notebook","गलतियों वाली कॉपी","mistakes"],["My Progress","मेरी प्रगति","analytics"]]],
+ premium:["Premium Is Coming Soon","प्रीमियम जल्द आ रहा है","Everything is free right now. No payment is asked today.","अभी सब कुछ मुफ़्त है। आज कोई पैसा नहीं माँगा जा रहा।",
+  [["Premium Coming Soon","प्रीमियम जल्द आ रहा है","premium"],["Invite Friends","दोस्तों को बुलाओ","referral"],["Install the App","ऐप लगाओ","install"]]],
+ legal:["Information","जानकारी","About, Help Centre, Contact, Privacy and Terms.","परिचय, सहायता केंद्र, संपर्क, गोपनीयता और शर्तें।",
+  [["About","परिचय","about"],["Help Centre","सहायता केंद्र","help"],["Contact","संपर्क","contact"],["Privacy Policy","गोपनीयता नीति","privacy"],["Terms of Use","उपयोग की शर्तें","terms"]]],
+ account:["My Account","मेरा खाता","Your dashboard, profile and progress — saved in this browser.","तुम्हारा डैशबोर्ड, प्रोफ़ाइल और प्रगति — इसी ब्राउज़र में सहेजी।",
+  [["Dashboard","डैशबोर्ड","dashboard"],["Profile","प्रोफ़ाइल","profile"],["Admin Overview","एडमिन जानकारी","admin"]]]
 };
+/* Submenu: ek tab me ek baar me sirf ek section khula dikhta hai,
+   taaki student ko ek saath 15-20 feature na dikhein. "Sab dekho"
+   dabane par poora tab khul jata hai. */
+var DEFAULT_SEL={practice:"tracks",mock:"mock",daily:"daily",study:"studyhub",premium:"premium",legal:"about",account:"dashboard"};
+var SEL={};
+function epLang(){return (typeof state!=="undefined"&&state.lang==="hi")?"hi":"en"}
+function renderHeads(){
+ var hi=epLang()==="hi";
+ Object.keys(HEADS).forEach(function(t){
+  var head=document.querySelector(".tabhead.th-"+t);if(!head)return;
+  var h2=head.querySelector("h2"),sub=head.querySelector("p");
+  if(h2)h2.textContent=HEADS[t][hi?1:0];
+  if(sub)sub.textContent=HEADS[t][hi?3:2];
+  head.querySelectorAll(".tabchips button[data-chip]").forEach(function(b){
+   var id=b.getAttribute("data-chip");
+   if(id==="all"){b.textContent=hi?"सब देखो":"See all";return}
+   var c=HEADS[t][4].filter(function(x){return x[2]===id})[0];
+   if(c)b.textContent=c[hi?1:0];
+  });
+ });
+}
+window.showAllSections=function(tab){SEL[tab]="all";showTab(tab,{keepSel:true,keepScroll:true})};
 var TAB_OF={},wrap=document.querySelector(".wrap"),footer=wrap.querySelector("footer"),current="home";
 Object.keys(TABS).forEach(function(t){TABS[t].forEach(function(id){TAB_OF[id]=t})});
 /* har section ko uske tab ka tag do + systematic order me lagao */
 Object.keys(TABS).forEach(function(t){
  if(HEADS[t]){
   var h=document.createElement("div");h.className="tabhead th-"+t;h.setAttribute("data-tab",t);
-  var chips=HEADS[t][2].map(function(c){return '<button onclick="go(\''+c[1]+'\')">'+c[0]+"</button>"}).join("");
-  h.innerHTML="<h2>"+HEADS[t][0]+"</h2><p>"+HEADS[t][1]+'</p><div class="tabchips">'+chips+"</div>";
+  var chips=HEADS[t][4].map(function(c){return '<button type="button" data-chip="'+c[2]+'" onclick="go(\''+c[2]+'\')">'+c[0]+"</button>"}).join("")
+   +'<button type="button" data-chip="all" onclick="showAllSections(\''+t+'\')">See all</button>';
+  h.innerHTML="<h2>"+HEADS[t][0]+"</h2><p>"+HEADS[t][2]+'</p><div class="tabchips" role="group" aria-label="Submenu">'+chips+"</div>";
   wrap.insertBefore(h,footer);
  }
  TABS[t].forEach(function(id){
@@ -10010,22 +10026,29 @@ Object.keys(TABS).forEach(function(t){
 });
 /* purane dashboard blocks apne tabs me: stats+coins Daily (rewards ke paas), quick shortcuts Practice me */
 (function(){
- var stats=wrap.querySelector(":scope > .stats"),coins=wrap.querySelector(":scope > .coinsbar"),quick=wrap.querySelector(":scope > .quickgrid");
- var rewards=document.getElementById("rewards"),tracks=document.getElementById("tracks");
- if(stats){stats.setAttribute("data-tab","daily");rewards.parentNode.insertBefore(stats,rewards.nextSibling)}
- if(coins){coins.setAttribute("data-tab","daily");stats.parentNode.insertBefore(coins,stats.nextSibling)}
- if(quick){quick.setAttribute("data-tab","practice");tracks.parentNode.insertBefore(quick,tracks.nextSibling)}
+ var stats=wrap.querySelector(":scope > .stats"),coins=wrap.querySelector(":scope > .coinsbar");
+ var rewards=document.getElementById("rewards");
+ if(stats){stats.setAttribute("data-tab","daily");stats.setAttribute("data-sub","rewards");rewards.parentNode.insertBefore(stats,rewards.nextSibling)}
+ if(coins){coins.setAttribute("data-tab","daily");coins.setAttribute("data-sub","rewards");stats.parentNode.insertBefore(coins,stats.nextSibling)}
 })();
 function setHash(v){try{history.replaceState(null,"","#"+v)}catch(e){}}
 window.showTab=function(tab,opts){
  if(!TABS[tab])tab="home";
  current=tab;opts=opts||{};
+ if(!opts.keepSel&&DEFAULT_SEL[tab])SEL[tab]=DEFAULT_SEL[tab];
+ var sel=SEL[tab]||null;
  var shown=[];
  wrap.querySelectorAll("[data-tab]").forEach(function(el){
-  var on=el.getAttribute("data-tab").split(" ").indexOf(tab)>-1;
+  var inTab=el.getAttribute("data-tab").split(" ").indexOf(tab)>-1;
+  var on=inTab&&(!sel||sel==="all"||el.classList.contains("tabhead")||el.id===sel||el.getAttribute("data-sub")===sel);
   el.classList.toggle("tab-off",!on);
   el.classList.remove("tab-anim");el.style.animationDelay="";
   if(on)shown.push(el);
+ });
+ var head=wrap.querySelector(".tabhead.th-"+tab);
+ if(head)head.querySelectorAll(".tabchips button[data-chip]").forEach(function(b){
+  var on=b.getAttribute("data-chip")===sel;
+  b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");
  });
  shown.forEach(function(el,i){el.style.animationDelay=Math.min(i,6)*45+"ms";void el.offsetWidth;el.classList.add("tab-anim")});
  document.querySelectorAll("[data-tabbtn]").forEach(function(b){
@@ -10041,7 +10064,8 @@ window.go=function(id,tabOverride){
  var holder=el.closest?el.closest("[data-tab]"):null;
  var tabs=holder?holder.getAttribute("data-tab").split(" "):[];
  var tab=(tabOverride&&tabs.indexOf(tabOverride)>-1)?tabOverride:(tabs.indexOf(current)>-1?current:(TAB_OF[id]||tabs[0]||current));
- showTab(tab,{keepScroll:true,noHash:true});
+ if(DEFAULT_SEL[tab])SEL[tab]=id;
+ showTab(tab,{keepScroll:true,noHash:true,keepSel:true});
  setHash(id);
  setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"start"})},30);
 };
@@ -10057,6 +10081,12 @@ document.addEventListener("click",function(e){
  if(CAT_TAB[id]){showTab(CAT_TAB[id]);return}
  go(id);
 });
+if(typeof setLang==="function"&&!setLang._epHeadWrapped){
+ var _epSetLang=setLang;
+ setLang=function(l){_epSetLang(l);renderHeads()};
+ setLang._epHeadWrapped=true;
+}
+renderHeads();
 /* page khulte hi: hash me tab ya section ho to wahi kholo, warna Home */
 var startHash=(location.hash||"").slice(1);
 document.documentElement.classList.remove("js-tabs");
@@ -11350,34 +11380,34 @@ var BD_DATA={
 8:{
 maths:[
 ["Rational Numbers","Rational number = p/q form, q ≠ 0. Number line par har rational ki ek fix jagah hoti hai; do rational ke beech anant rational hote hain.","Do rational numbers ke beech teen rational numbers kaise nikaalte hain?","Dono ka average lo — beech wala milta hai. Phir naye numbers ke saath average dohrao. Ya dono ko ek hi denominator par laakar beech ke numerator chuno.",[
-"Which of these is a rational number?|3/7|√2|π|√3|0|A number in p/q form (q ≠ 0) is rational. 3/7 fits; √2, π, √3 are irrational.|Jo sankhya p/q ke roop me likhi jaye wo rational hai — 3/7. Baaki irrational hain.",
-"The additive inverse of −7/9 is:|−7/9|7/9|9/7|0|1|Additive inverse changes the sign: −(−7/9) = 7/9, and their sum is 0.|Additive inverse me sirf sign badalta hai — −7/9 ka ulta 7/9, jod 0."]],
+"Which of these is a rational number?|3/7|√2|π|√3|0|A number in p/q form (q ≠ 0) is rational. 3/7 fits; √2, π, √3 are irrational.|जो संख्या p/q के रूप में लिखी जाए वह परिमेय है — 3/7। बाकी अपरिमेय हैं।",
+"The additive inverse of −7/9 is:|−7/9|7/9|9/7|0|1|Additive inverse changes the sign: −(−7/9) = 7/9, and their sum is 0.|योज्य प्रतिलोम में सिर्फ़ चिह्न बदलता है — −7/9 का उलटा 7/9, योग 0।"]],
 ["Linear Equations in One Variable","Equation solve karne ka rule: jo ek taraf karo, dusri taraf bhi karo. Variable ko ek taraf akela karo, sign badal-badal kar le jao.","2x + 5 = 15 ko step-by-step solve karke dikhao.","5 ko dusri taraf le jao: 2x = 15 − 5 = 10. Phir 2 se bhaag do: x = 5. Jawab equation me rakh kar check bhi karo.",[
-"If 2x + 5 = 15, then x equals:|4|5|10|20|1|2x = 15 − 5 = 10, so x = 10/2 = 5.|5 ko dusri taraf bhejo: 2x = 10, phir x = 5.",
-"If x/3 − 2 = 4, then x equals:|6|12|18|2|2|x/3 = 4 + 2 = 6, so x = 6 × 3 = 18.|Pehle −2 ko dusri taraf: x/3 = 6, phir x = 18."]],
+"If 2x + 5 = 15, then x equals:|4|5|10|20|1|2x = 15 − 5 = 10, so x = 10/2 = 5.|5 को दूसरी तरफ़ भेजो: 2x = 10, फिर x = 5।",
+"If x/3 − 2 = 4, then x equals:|6|12|18|2|2|x/3 = 4 + 2 = 6, so x = 6 × 3 = 18.|पहले −2 को दूसरी तरफ़: x/3 = 6, फिर x = 18।"]],
 ["Mensuration — Area & Volume","Trapezium area = ½ × (parallel sides ka yog) × height. Cube volume = side³. Units hamesha likho — area me sq unit, volume me cubic unit.","Ek trapezium ki parallel sides 8 cm aur 12 cm, height 5 cm hai. Area nikaalo.","Area = ½ × (8 + 12) × 5 = ½ × 20 × 5 = 50 cm².",[
-"Area of a trapezium with parallel sides 8 cm and 12 cm and height 5 cm is:|40 cm²|60 cm²|100 cm²|50 cm²|3|Area = ½ × (8 + 12) × 5 = 50 cm².|Formula: aadha × parallel sides ka yog × height = ½ × 20 × 5 = 50 cm².",
-"Volume of a cube of edge 4 cm is:|64 cm³|16 cm³|48 cm³|12 cm³|0|Volume = side³ = 4 × 4 × 4 = 64 cm³.|Cube ka volume = bhuja³ = 4³ = 64 cm³."]]],
+"Area of a trapezium with parallel sides 8 cm and 12 cm and height 5 cm is:|40 cm²|60 cm²|100 cm²|50 cm²|3|Area = ½ × (8 + 12) × 5 = 50 cm².|सूत्र: आधा × समांतर भुजाओं का योग × ऊँचाई = ½ × 20 × 5 = 50 cm²।",
+"Volume of a cube of edge 4 cm is:|64 cm³|16 cm³|48 cm³|12 cm³|0|Volume = side³ = 4 × 4 × 4 = 64 cm³.|घन का आयतन = भुजा³ = 4³ = 64 cm³।"]]],
 science:[
 ["Cell — Structure & Functions","Cell jeevan ki sabse chhoti ikai hai. Mitochondria = powerhouse, nucleus = control room, plant cell me cell wall extra hoti hai.","Plant cell aur animal cell me do antar likho.","1) Plant cell me cell wall hoti hai, animal cell me nahi. 2) Plant cell me chloroplast hota hai jo photosynthesis karta hai, animal cell me nahi hota.",[
-"Which part of the cell is called its powerhouse?|Nucleus|Mitochondria|Ribosome|Vacuole|1|Mitochondria release energy from food, so they are called the powerhouse of the cell.|Mitochondria khane se urja nikaalta hai, isiliye use cell ka powerhouse kehte hain.",
-"Which structure is present in plant cells but not in animal cells?|Cell membrane|Cytoplasm|Cell wall|Nucleus|2|Plant cells have a rigid cell wall outside the cell membrane; animal cells do not.|Plant cell me cell wall hoti hai, animal cell me nahi — yahi sabse bada antar hai."]],
+"Which part of the cell is called its powerhouse?|Nucleus|Mitochondria|Ribosome|Vacuole|1|Mitochondria release energy from food, so they are called the powerhouse of the cell.|माइटोकॉन्ड्रिया भोजन से ऊर्जा निकालता है, इसलिए उसे कोशिका का पावरहाउस कहते हैं।",
+"Which structure is present in plant cells but not in animal cells?|Cell membrane|Cytoplasm|Cell wall|Nucleus|2|Plant cells have a rigid cell wall outside the cell membrane; animal cells do not.|पादप कोशिका में कोशिका भित्ति होती है, जंतु कोशिका में नहीं — यही सबसे बड़ा अंतर है।"]],
 ["Force & Pressure","Pressure = Force ÷ Area. Area chhota, pressure zyada — isiliye keel ki nok tez hoti hai. Pressure ki SI unit Pascal (Pa) hai.","Keel ki nok tez kyun banayi jati hai?","Nok ka area bahut chhota hota hai. Pressure = Force/Area, isliye utni hi taakat se zyada pressure padta hai aur keel aasani se ghus jati hai.",[
-"Pressure is defined as:|Force × Area|Area ÷ Force|Force + Area|Force ÷ Area|3|Pressure = Force/Area. Smaller area means more pressure for the same force.|Pressure = bal ÷ kshetrafal. Area jitna chhota, pressure utna zyada.",
-"The SI unit of pressure is:|Pascal|Newton|Joule|Watt|0|Pressure is measured in Pascal (Pa), which is newton per square metre.|Pressure ki SI unit Pascal hai — matlab newton per square metre."]],
+"Pressure is defined as:|Force × Area|Area ÷ Force|Force + Area|Force ÷ Area|3|Pressure = Force/Area. Smaller area means more pressure for the same force.|दाब = बल ÷ क्षेत्रफल। क्षेत्रफल जितना छोटा, दाब उतना ज़्यादा।",
+"The SI unit of pressure is:|Pascal|Newton|Joule|Watt|0|Pressure is measured in Pascal (Pa), which is newton per square metre.|दाब की SI इकाई पास्कल है — मतलब न्यूटन प्रति वर्ग मीटर।"]],
 ["Light","Reflection ka niyam: angle of incidence = angle of reflection. Plane mirror ki image virtual, seedhi aur utni hi badi hoti hai.","Plane mirror me bani image ki teen khaasiyat likho.","1) Virtual hoti hai (parde par nahi banti). 2) Seedhi (erect) hoti hai. 3) Vastu ke barabar size ki aur utni hi doori par peeche banti hai.",[
-"A ray hits a plane mirror at an angle of incidence of 30°. The angle of reflection is:|15°|30°|60°|90°|1|By the law of reflection, angle of reflection equals angle of incidence: 30°.|Reflection ka niyam: aane wala angle = jaane wala angle, dono 30°.",
-"The image formed by a plane mirror is:|Real and inverted|Real and erect|Virtual and erect|Virtual and inverted|2|A plane mirror forms a virtual, erect image of the same size as the object.|Plane mirror ki image virtual aur seedhi banti hai, size vastu ke barabar."]]],
+"A ray hits a plane mirror at an angle of incidence of 30°. The angle of reflection is:|15°|30°|60°|90°|1|By the law of reflection, angle of reflection equals angle of incidence: 30°.|परावर्तन का नियम: आपतन कोण = परावर्तन कोण, दोनों 30°।",
+"The image formed by a plane mirror is:|Real and inverted|Real and erect|Virtual and erect|Virtual and inverted|2|A plane mirror forms a virtual, erect image of the same size as the object.|समतल दर्पण का प्रतिबिंब आभासी और सीधा बनता है, आकार वस्तु के बराबर।"]]],
 english:[
 ["Tenses — Present & Past","Roz ki aadat = simple present (goes, plays). Beeta hua samay (yesterday, last night) = simple past (went, played). He/she/it ke saath verb me s/es lagta hai.","Fill in: She ___ (go) to school daily. We ___ (play) cricket yesterday.","goes (daily = aadat, simple present, she ke saath s). played (yesterday = beeta samay, simple past).",[
-"She ___ to school every day.|go|going|gone|goes|3|With he/she/it in simple present, add s/es: she goes.|He/she/it ke saath simple present me verb me s/es lagta hai — goes.",
-"Yesterday we ___ cricket in the park.|played|play|plays|playing|0|Yesterday shows past time, so use simple past: played.|Yesterday matlab beeta samay — simple past played aayega."]],
+"She ___ to school every day.|go|going|gone|goes|3|With he/she/it in simple present, add s/es: she goes.|He/she/it के साथ simple present में verb में s/es लगता है — goes।",
+"Yesterday we ___ cricket in the park.|played|play|plays|playing|0|Yesterday shows past time, so use simple past: played.|Yesterday मतलब बीता समय — simple past played आएगा।"]],
 ["Synonyms & Antonyms","Synonym = same matlab, antonym = ulta matlab. Shabd ko sentence me rakh kar matlab guess karo, ratta mat maro.","Happy ka synonym aur ancient ka antonym likho.","Happy = joyful (synonym). Ancient ka antonym = modern.",[
-"Choose the synonym of 'happy':|sad|joyful|angry|tired|1|Joyful means very happy — same meaning, so it is the synonym.|Joyful matlab bahut khush — happy ka synonym hai.",
-"Choose the antonym of 'ancient':|old|antique|modern|past|2|Ancient means very old; its opposite is modern.|Ancient matlab pracheen, uska ulta modern hai."]],
+"Choose the synonym of 'happy':|sad|joyful|angry|tired|1|Joyful means very happy — same meaning, so it is the synonym.|Joyful मतलब बहुत खुश — happy का पर्यायवाची है।",
+"Choose the antonym of 'ancient':|old|antique|modern|past|2|Ancient means very old; its opposite is modern.|Ancient मतलब प्राचीन, उसका उलटा modern है।"]],
 ["Articles & Prepositions","Vowel sound se pehle 'an' ('an honest man' — h silent hai), consonant sound se pehle 'a'. Upar rakhi cheez ke liye 'on', andar ke liye 'in'.","Fill in: He is ___ honest man. The book is ___ the table.","an honest man (honest me h silent, vowel sound se shuru). on the table (table ke upar).",[
-"He is ___ honest man.|a|the|no article|an|3|Honest begins with a vowel sound (h is silent), so use an.|Honest me h bola nahi jata, vowel sound hai — isliye 'an' lagega.",
-"The book is ___ the table.|on|in|at|by|0|On is used when something rests on a surface.|Table ki satah ke upar rakhi cheez ke liye 'on' aata hai."]]],
+"He is ___ honest man.|a|the|no article|an|3|Honest begins with a vowel sound (h is silent), so use an.|Honest में h बोला नहीं जाता, स्वर ध्वनि है — इसलिए 'an' लगेगा।",
+"The book is ___ the table.|on|in|at|by|0|On is used when something rests on a surface.|मेज़ की सतह के ऊपर रखी चीज़ के लिए 'on' आता है।"]]],
 hindi:[
 ["संज्ञा","संज्ञा = किसी व्यक्ति, वस्तु, स्थान या भाव का नाम। जातिवाचक = पूरी जाति (विद्यालय, नदी), व्यक्तिवाचक = खास नाम (गंगा, राम), भाववाचक = भाव (ईमानदारी, मिठास)।","'ईमानदारी' और 'गंगा' में संज्ञा के प्रकार बताइए।","ईमानदारी — भाववाचक संज्ञा (भाव का नाम)। गंगा — व्यक्तिवाचक संज्ञा (एक खास नदी का नाम)।",[
 "'विद्यालय' शब्द में संज्ञा का कौन-सा प्रकार है?|व्यक्तिवाचक|जातिवाचक|भाववाचक|समूहवाचक|1|विद्यालय किसी भी विद्यालय के लिए प्रयुक्त होता है — पूरी जाति का बोध, इसलिए जातिवाचक संज्ञा है।|विद्यालय हर विद्यालय को कहते हैं, किसी खास एक को नहीं — इसलिए जातिवाचक।",
@@ -11390,45 +11420,45 @@ hindi:[
 "'नौ दो ग्यारह होना' का अर्थ है:|गिनती सीखना|सो जाना|भाग जाना|जीत जाना|2|नौ दो ग्यारह होना मतलब चुपके से भाग जाना।|नौ दो ग्यारह होना = भाग जाना, यह प्रसिद्ध मुहावरा है।"]]],
 sst:[
 ["History — Revolt of 1857","1857 ka vidroh 10 May 1857 ko Meerut se shuru hua. Mangal Pandey, Rani Lakshmibai (Jhansi), Tatya Tope iske pramukh neta the.","1857 ke vidroh ke do kaaran likho.","1) Angrezon ki shoshan bhari neetiyan — zyada lagaan, desi rajyon ka hadapna. 2) Sipahiyon me asantosh — nayi bandook ke kartus par charbi ki afwah ne aag laga di.",[
-"The Revolt of 1857 began at:|Delhi|Jhansi|Lucknow|Meerut|3|The revolt began on 10 May 1857 at Meerut and then spread to Delhi and other places.|Vidroh 10 May 1857 ko Meerut se shuru hua, phir Delhi tak faila.",
-"Rani Lakshmibai fought the British from:|Jhansi|Kanpur|Agra|Patna|0|Rani Lakshmibai was the queen of Jhansi and a leading figure of the 1857 revolt.|Rani Lakshmibai Jhansi ki rani thi aur 1857 ke vidroh ki pramukh neta thi."]],
+"The Revolt of 1857 began at:|Delhi|Jhansi|Lucknow|Meerut|3|The revolt began on 10 May 1857 at Meerut and then spread to Delhi and other places.|विद्रोह 10 मई 1857 को मेरठ से शुरू हुआ, फिर दिल्ली तक फैला।",
+"Rani Lakshmibai fought the British from:|Jhansi|Kanpur|Agra|Patna|0|Rani Lakshmibai was the queen of Jhansi and a leading figure of the 1857 revolt.|रानी लक्ष्मीबाई झाँसी की रानी थीं और 1857 के विद्रोह की प्रमुख नेता थीं।"]],
 ["Geography — Resources","Resource = jo cheez humari zaroorat poori kare. Renewable (solar, wind) baar-baar milte hain; non-renewable (coal, petrol) khatm ho sakte hain.","Renewable aur non-renewable resources me antar udaharan sahit likho.","Renewable prakriti me jaldi bante rehte hain — suraj ki roshni, hawa. Non-renewable seemit hain — koyla, petroleum; khatm hue to dobara nahi bante.",[
-"Which of these is a non-renewable resource?|Solar energy|Coal|Wind|Water|1|Coal takes millions of years to form and will finish one day — it is non-renewable.|Koyla bante-bante lakhon saal lagte hain, ek din khatm hoga — non-renewable hai.",
-"Which resource can be used again and again without finishing?|Petrol|Natural gas|Sunlight|Coal|2|Sunlight is a renewable resource — it does not get exhausted by use.|Suraj ki roshni renewable hai, istemal se khatm nahi hoti."]],
-["Civics — Indian Constitution","Samvidhan 26 Nov 1949 ko apnaya gaya, 26 Jan 1950 ko lagu hua. Fundamental Rights humein barabari aur azadi dete hain.","Fundamental Rights kyun zaroori hain? Do bindu likho.","1) Ye har nagrik ko barabari aur azadi ki guarantee dete hain. 2) Sarkar bhi inka ullanghan nahi kar sakti — court me ja sakte hain.",[
-"The Constitution of India was adopted on:|15 August 1947|26 January 1950|2 October 1949|26 November 1949|3|Adopted on 26 November 1949; it came into force on 26 January 1950.|Samvidhan 26 Nov 1949 ko apnaya gaya, 26 Jan 1950 ko lagu hua.",
-"Right to Equality is given in which Article?|Article 14|Article 19|Article 21|Article 32|0|Article 14 gives equality before law to every person in India.|Anuchhed 14 sabko kanoon ke saamne barabar maanta hai."]]]},
+"Which of these is a non-renewable resource?|Solar energy|Coal|Wind|Water|1|Coal takes millions of years to form and will finish one day — it is non-renewable.|कोयला बनते-बनते लाखों साल लगते हैं, एक दिन ख़त्म होगा — अनवीकरणीय है।",
+"Which resource can be used again and again without finishing?|Petrol|Natural gas|Sunlight|Coal|2|Sunlight is a renewable resource — it does not get exhausted by use.|सूरज की रोशनी नवीकरणीय है, इस्तेमाल से ख़त्म नहीं होती।"]],
+["Civics — Indian Constitution","संविधान 26 नवंबर 1949 को अपनाया गया, 26 जनवरी 1950 को लागू हुआ। Fundamental Rights humein barabari aur azadi dete hain.","Fundamental Rights kyun zaroori hain? Do bindu likho.","1) Ye har nagrik ko barabari aur azadi ki guarantee dete hain. 2) Sarkar bhi inka ullanghan nahi kar sakti — court me ja sakte hain.",[
+"The Constitution of India was adopted on:|15 August 1947|26 January 1950|2 October 1949|26 November 1949|3|Adopted on 26 November 1949; it came into force on 26 January 1950.|संविधान 26 नवंबर 1949 को अपनाया गया, 26 जनवरी 1950 को लागू हुआ।",
+"Right to Equality is given in which Article?|Article 14|Article 19|Article 21|Article 32|0|Article 14 gives equality before law to every person in India.|अनुच्छेद 14 सबको कानून के सामने बराबर मानता है।"]]]},
 9:{
 maths:[
 ["Number Systems","Irrational numbers decimal me na khatm hote hain na dohrate hain (√2, π). Rationalising matlab denominator se root hatana.","√5 irrational kyun hai? Ek line me samjhao.","√5 ka decimal vistaar na khatm hota hai, na dohrata hai, aur ye p/q ke roop me nahi likha ja sakta — isliye irrational hai.",[
-"Which of these is an irrational number?|0.5|√5|3/4|−2|1|√5 cannot be written as p/q and its decimal never ends or repeats.|√5 p/q me nahi likha ja sakta — irrational hai.",
-"Rationalising factor of √3 is:|3|1/√3|√3|√2|2|Multiply numerator and denominator by √3 to remove the root from the denominator.|Denominator ka root hatane ke liye √3 se hi guna karte hain."]],
+"Which of these is an irrational number?|0.5|√5|3/4|−2|1|√5 cannot be written as p/q and its decimal never ends or repeats.|√5 p/q में नहीं लिखा जा सकता — अपरिमेय है।",
+"Rationalising factor of √3 is:|3|1/√3|√3|√2|2|Multiply numerator and denominator by √3 to remove the root from the denominator.|हर का वर्गमूल हटाने के लिए √3 से ही गुणा करते हैं।"]],
 ["Polynomials","p(x) me x ki jagah number rakhna = value nikaalna. Sabse badi power = degree. Remainder theorem: x−a se bhaag par shesh = p(a).","p(x) = x² − 5x + 6 ke liye p(2) nikaalo.","p(2) = 4 − 10 + 6 = 0. Matlab (x − 2) is polynomial ka ek factor hai.",[
-"If p(x) = x² − 5x + 6, then p(2) equals:|2|6|−2|0|3|p(2) = 4 − 10 + 6 = 0.|x ki jagah 2 rakho: 4 − 10 + 6 = 0.",
-"Degree of the polynomial 4x³ − 2x + 7 is:|1|2|3|7|2|Degree is the highest power of x, which is 3.|Sabse badi power hi degree hai — yahan 3."]],
+"If p(x) = x² − 5x + 6, then p(2) equals:|2|6|−2|0|3|p(2) = 4 − 10 + 6 = 0.|x की जगह 2 रखो: 4 − 10 + 6 = 0।",
+"Degree of the polynomial 4x³ − 2x + 7 is:|1|2|3|7|2|Degree is the highest power of x, which is 3.|सबसे बड़ी घात ही डिग्री है — यहाँ 3।"]],
 ["Triangles","Triangle ke teeno kono ka yog 180°. Do triangle congruent matlab poori tarah barabar — SSS, SAS, ASA, RHS niyam yaad rakho.","Ek triangle ke do kon 50° aur 60° hain. Teesra kon nikaalo.","Teesra kon = 180° − (50° + 60°) = 70°.",[
-"Two angles of a triangle are 50° and 60°. The third angle is:|70°|60°|80°|90°|0|Angles of a triangle add up to 180°: 180 − 110 = 70°.|Teeno kono ka yog 180° hota hai — 180 − 110 = 70°.",
-"Which rule proves two triangles congruent when all three sides match?|SAS|SSS|ASA|AAA|1|SSS means Side-Side-Side: all three sides equal.|Teeno bhuja barabar hon to SSS niyam lagta hai."]]],
+"Two angles of a triangle are 50° and 60°. The third angle is:|70°|60°|80°|90°|0|Angles of a triangle add up to 180°: 180 − 110 = 70°.|तीनों कोणों का योग 180° होता है — 180 − 110 = 70°।",
+"Which rule proves two triangles congruent when all three sides match?|SAS|SSS|ASA|AAA|1|SSS means Side-Side-Side: all three sides equal.|तीनों भुजाएँ बराबर हों तो SSS नियम लगता है।"]]],
 science:[
 ["Motion","Speed = distance/time, unit m/s. Acceleration = velocity me badlav/time. Uniform motion me speed fix rehti hai.","Ek car 100 m doori 5 second me tay karti hai. Uski speed nikaalo.","Speed = 100/5 = 20 m/s.",[
-"The SI unit of speed is:|km/h|m/s²|m/s|metre|2|Speed = distance/time, so its SI unit is metre per second (m/s).|Speed = doori/samay, SI unit m/s hai.",
-"Acceleration means:|Only speed|Distance covered|Rest position|Change in velocity per unit time|3|Acceleration is the rate of change of velocity with time.|Velocity me badlav ki dar ko acceleration kehte hain."]],
+"The SI unit of speed is:|km/h|m/s²|m/s|metre|2|Speed = distance/time, so its SI unit is metre per second (m/s).|चाल = दूरी/समय, SI इकाई m/s है।",
+"Acceleration means:|Only speed|Distance covered|Rest position|Change in velocity per unit time|3|Acceleration is the rate of change of velocity with time.|वेग में बदलाव की दर को त्वरण कहते हैं।"]],
 ["Atoms & Molecules","1 mole = 6.022 × 10²³ particles. Molar mass gram me wahi number jo atomic/molecular mass hai. H₂O = 18 g/mol.","Paani (H₂O) ka molar mass nikaalo.","H = 1 × 2 = 2, O = 16. Kul = 18 g/mol.",[
-"Molar mass of water (H₂O) is:|18 g/mol|16 g/mol|20 g/mol|2 g/mol|0|H₂ = 2 and O = 16, total 18 g/mol.|2 Hydrogen (2) + 1 Oxygen (16) = 18 g/mol.",
-"One mole of any substance contains how many particles?|1000|6.022 × 10²³|6.022 × 10²|12|1|Avogadro number: 1 mole = 6.022 × 10²³ particles.|1 mole me 6.022 × 10²³ kan hote hain — Avogadro number."]],
+"Molar mass of water (H₂O) is:|18 g/mol|16 g/mol|20 g/mol|2 g/mol|0|H₂ = 2 and O = 16, total 18 g/mol.|2 हाइड्रोजन (2) + 1 ऑक्सीजन (16) = 18 g/mol।",
+"One mole of any substance contains how many particles?|1000|6.022 × 10²³|6.022 × 10²|12|1|Avogadro number: 1 mole = 6.022 × 10²³ particles.|1 मोल में 6.022 × 10²³ कण होते हैं — आवोगाद्रो संख्या।"]],
 ["Cell — Fundamental Unit of Life","Nucleus cell ka control room hai, mitochondria urja deta hai, ribosome protein banata hai. Cell membrane chun-chun kar cheezein andar-bahar jaane deti hai.","Cell ko jeevan ki ikai kyun kehte hain?","Kyunki jeevan ki saari kriyayein — urja banana, badhna, vibhajan — cell ke andar hoti hain. Ek cell wala jeev bhi jee sakta hai.",[
-"Which organelle controls all activities of the cell?|Mitochondria|Ribosome|Nucleus|Golgi body|2|The nucleus contains DNA and controls the cell like a control room.|Nucleus me DNA hota hai, wahi cell ko control karta hai.",
-"Proteins are made in the:|Nucleus|Vacuole|Cell wall|Ribosome|3|Ribosomes are the protein factories of the cell.|Protein ribosome me banta hai — cell ki protein factory."]]],
+"Which organelle controls all activities of the cell?|Mitochondria|Ribosome|Nucleus|Golgi body|2|The nucleus contains DNA and controls the cell like a control room.|केंद्रक में DNA होता है, वही कोशिका को नियंत्रित करता है।",
+"Proteins are made in the:|Nucleus|Vacuole|Cell wall|Ribosome|3|Ribosomes are the protein factories of the cell.|प्रोटीन राइबोसोम में बनता है — कोशिका की प्रोटीन फ़ैक्टरी।"]]],
 english:[
 ["Subject–Verb Concord","Subject singular to verb singular (he plays), plural to plural (they play). 'Each, everyone' singular maane jate hain.","Fill in: Each of the students ___ (has/have) a book.","has — 'each' singular maana jata hai, isliye 'has' aayega.",[
-"Each of the students ___ a notebook.|has|have|are|were|0|Each is treated as singular, so the verb is has.|Each singular maana jata hai, isliye 'has' aayega.",
-"The players ___ practising since morning.|is|are|has|was|1|Players is plural, so use are with the continuous tense.|Players plural hai, isliye 'are' aayega."]],
+"Each of the students ___ a notebook.|has|have|are|were|0|Each is treated as singular, so the verb is has.|Each एकवचन माना जाता है, इसलिए 'has' आएगा।",
+"The players ___ practising since morning.|is|are|has|was|1|Players is plural, so use are with the continuous tense.|Players बहुवचन है, इसलिए 'are' आएगा।"]],
 ["Modals — Can, Must, Should","'Can' = sakna/permission, 'must' = zaroor karna hai (majboori), 'should' = chahiye (salah). Modal ke baad verb ki pehli form aati hai.","Fill in: You ___ wear a helmet while riding. (must/can)","must — helmet pehenna majboori/niyam hai, sirf salah nahi.",[
-"You ___ stop when the signal is red.|can|may|must|might|2|Must shows compulsion or rule — stopping at red is compulsory.|Laal batti par rukna niyam hai, isliye 'must' aayega.",
-"___ I come in, Sir?|Must|Should|Will to|May|3|May is used to ask for permission politely.|Permission maangne ke liye 'May' ka istemal hota hai."]],
+"You ___ stop when the signal is red.|can|may|must|might|2|Must shows compulsion or rule — stopping at red is compulsory.|लाल बत्ती पर रुकना नियम है, इसलिए 'must' आएगा।",
+"___ I come in, Sir?|Must|Should|Will to|May|3|May is used to ask for permission politely.|अनुमति माँगने के लिए 'May' का इस्तेमाल होता है।"]],
 ["Vocabulary in Context","Shabd ka matlab sentence ke mahaul se pakdo. Opposite matlab wale shabd aksar options me trap hote hain.","'The task was tough but he finished it.' — tough ka matlab likho.","Tough = mushkil/kathin. Sentence me 'but he finished' se pata chalta hai kaam mushkil tha.",[
-"Choose the word closest in meaning to 'brave':|courageous|coward|weak|shy|0|Courageous means brave — full of courage.|Courageous matlab bahadur, brave ka synonym hai.",
-"Choose the opposite of 'victory':|win|defeat|success|prize|1|Victory means winning; its opposite is defeat.|Victory matlab jeet, uska ulta defeat (haar) hai."]]],
+"Choose the word closest in meaning to 'brave':|courageous|coward|weak|shy|0|Courageous means brave — full of courage.|Courageous मतलब बहादुर, brave का पर्यायवाची है।",
+"Choose the opposite of 'victory':|win|defeat|success|prize|1|Victory means winning; its opposite is defeat.|Victory मतलब जीत, उसका उलटा defeat (हार) है।"]]],
 hindi:[
 ["उपसर्ग और प्रत्यय","उपसर्ग शब्द के आगे जुड़ता है (अ + न्याय = अन्याय), प्रत्यय पीछे जुड़ता है (पढ़ + आई = पढ़ाई)। अर्थ बदल जाता है।","'अन्याय' और 'पढ़ाई' में उपसर्ग/प्रत्यय अलग कीजिए।","अन्याय = अ (उपसर्ग) + न्याय। पढ़ाई = पढ़ + आई (प्रत्यय)।",[
 "'अन्याय' शब्द में उपसर्ग है:|न्याय|अन्|अ|याय|2|अन्याय = अ + न्याय, आगे जुड़ा 'अ' उपसर्ग है।|शब्द के आगे जुड़ने वाला अंश उपसर्ग है — अ।",
@@ -11441,45 +11471,45 @@ hindi:[
 "अनुप्रास अलंकार में क्या दोहराया जाता है?|अर्थ|शब्द का उल्टा अर्थ|भाव|वर्ण|3|अनुप्रास में एक ही वर्ण (अक्षर ध्वनि) की आवृत्ति होती है।|अनुप्रास = वर्ण की आवृत्ति।"]]],
 sst:[
 ["History — French Revolution","1789 me France ki kranti ne raja Louis XVI ki satta khatm ki. Swatantrata, Samanta, Bandhutva (Liberty, Equality, Fraternity) iske naare the.","French Revolution ke do kaaran likho.","1) Samaj me asamanata — ameer varg ko suvidha, aam janta par kar ka bojh. 2) Raja ki kamzori aur khaali khazaana.",[
-"The French Revolution began in the year:|1689|1789|1889|1917|1|The French Revolution began in 1789 with the storming of the Bastille.|French kranti 1789 me shuru hui thi.",
-"Who was the king of France at the time of the Revolution?|Louis XVI|Louis XIV|Napoleon|Charles X|0|Louis XVI was the king whose rule the revolution ended.|Kranti ke samay France ka raja Louis XVI tha."]],
+"The French Revolution began in the year:|1689|1789|1889|1917|1|The French Revolution began in 1789 with the storming of the Bastille.|फ़्रांसीसी क्रांति 1789 में शुरू हुई थी।",
+"Who was the king of France at the time of the Revolution?|Louis XVI|Louis XIV|Napoleon|Charles X|0|Louis XVI was the king whose rule the revolution ended.|क्रांति के समय फ़्रांस का राजा लुई सोलहवाँ था।"]],
 ["Geography — India: Size & Location","Bharat ka kshetrafal lagbhag 3.28 million sq km. Kark Rekha (23°30′N) beech se guzarti hai. Sabse dakshini bindu Indira Point hai.","Bharat ke padosi deshon ke naam likho.","Pakistan, China, Nepal, Bhutan, Bangladesh, Myanmar (sthal seema) aur Sri Lanka, Maldives (samudra padosi).",[
-"The Tropic of Cancer passes through India at:|8°4′N|23°30′N|37°6′N|68°7′E|1|The Tropic of Cancer (23°30′N) divides India into almost two halves.|Kark Rekha 23°30′ uttar akshansh par Bharat ke beech se guzarti hai.",
-"The southernmost point of India is:|Kanyakumari|Lakshadweep|Indira Point|Rameswaram|2|Indira Point in the Andaman and Nicobar Islands is the southernmost point.|Sabse dakshini bindu Indira Point hai, Andaman-Nicobar me."]],
+"The Tropic of Cancer passes through India at:|8°4′N|23°30′N|37°6′N|68°7′E|1|The Tropic of Cancer (23°30′N) divides India into almost two halves.|कर्क रेखा 23°30′ उत्तर अक्षांश पर भारत के बीच से गुज़रती है।",
+"The southernmost point of India is:|Kanyakumari|Lakshadweep|Indira Point|Rameswaram|2|Indira Point in the Andaman and Nicobar Islands is the southernmost point.|सबसे दक्षिणी बिंदु इंदिरा पॉइंट है, अंडमान-निकोबार में।"]],
 ["Civics — What is Democracy","Loktantra = janta dwara chuni sarkar. Har 18+ nagrik ko vote ka adhikar (universal adult franchise) iski neev hai.","Loktantra ko sabse achhi shasan vyavastha kyun maana jata hai?","Kyunki isme janta apne neta khud chunti hai, galat sarkar ko vote se hata sakti hai, aur sabko bolne ki azadi milti hai.",[
-"Democracy means rule by:|The king|The army|The rich|The people|3|Democracy is government of the people, by the people, for the people.|Loktantra matlab janta ka shasan — janta hi neta chunti hai.",
-"In India, the minimum age to vote is:|18 years|16 years|21 years|25 years|0|Every citizen of 18 years or above can vote in India.|Bharat me 18 saal ki umar se vote de sakte hain."]]]},
+"Democracy means rule by:|The king|The army|The rich|The people|3|Democracy is government of the people, by the people, for the people.|लोकतंत्र मतलब जनता का शासन — जनता ही नेता चुनती है।",
+"In India, the minimum age to vote is:|18 years|16 years|21 years|25 years|0|Every citizen of 18 years or above can vote in India.|भारत में 18 साल की उम्र से वोट दे सकते हैं।"]]]},
 10:{
 maths:[
 ["Real Numbers","HCF × LCM = do sankhyaon ka gunanfal. √2, √3 irrational hote hain. Euclid division lemma: a = bq + r.","12 aur 18 ka HCF aur LCM nikaalo.","12 = 2²×3, 18 = 2×3². HCF = 2×3 = 6, LCM = 2²×3² = 36. Check: 6×36 = 216 = 12×18",[
-"HCF of 12 and 18 is:|3|6|9|36|1|12 = 2²×3 and 18 = 2×3², common factors give HCF = 6.|Dono ke common factor ka gunanfal = 6, yahi HCF hai.",
-"Which of these is irrational?|√9|√3|0.25|7/2|1|√3 cannot be written as p/q, so it is irrational. √9 = 3 is rational.|√3 p/q me nahi aata — irrational. √9 = 3 rational hai, trap hai."]],
+"HCF of 12 and 18 is:|3|6|9|36|1|12 = 2²×3 and 18 = 2×3², common factors give HCF = 6.|दोनों के उभयनिष्ठ गुणनखंडों का गुणनफल = 6, यही HCF है।",
+"Which of these is irrational?|√9|√3|0.25|7/2|1|√3 cannot be written as p/q, so it is irrational. √9 = 3 is rational.|√3 p/q में नहीं आता — अपरिमेय। √9 = 3 परिमेय है, यही जाल है।"]],
 ["Quadratic Equations","ax² + bx + c = 0. Discriminant D = b² − 4ac. D > 0 do alag root, D = 0 barabar root, D < 0 koi real root nahi.","x² − 5x + 6 = 0 ke root nikaalo.","x² − 2x − 3x + 6 = (x−2)(x−3) = 0, isliye x = 2 ya x = 3.",[
-"Roots of x² − 5x + 6 = 0 are:|−2 and −3|1 and 6|2 and 3|5 and 6|2|(x−2)(x−3) = 0 gives x = 2 or x = 3.|Factor karo: (x−2)(x−3) = 0, root 2 aur 3.",
-"Discriminant of 2x² − 4x + 3 = 0 is:|8|16|−16|−8|3|D = b² − 4ac = 16 − 24 = −8, so no real roots.|D = (−4)² − 4×2×3 = 16 − 24 = −8."]],
+"Roots of x² − 5x + 6 = 0 are:|−2 and −3|1 and 6|2 and 3|5 and 6|2|(x−2)(x−3) = 0 gives x = 2 or x = 3.|गुणनखंड करो: (x−2)(x−3) = 0, मूल 2 और 3।",
+"Discriminant of 2x² − 4x + 3 = 0 is:|8|16|−16|−8|3|D = b² − 4ac = 16 − 24 = −8, so no real roots.|D = (−4)² − 4×2×3 = 16 − 24 = −8।"]],
 ["Introduction to Trigonometry","sin²θ + cos²θ = 1. Yaad rakho: sin30 = ½, cos60 = ½, tan45 = 1. Height-distance sawalon me tan kaam aata hai.","Agar sin θ = 3/5 hai to cos θ nikaalo.","sin²θ + cos²θ = 1 → cos²θ = 1 − 9/25 = 16/25 → cos θ = 4/5.",[
-"Value of sin 30° is:|1/2|1|√3/2|0|0|sin 30° = 1/2 — a standard value to remember.|sin 30° = ½, ye standard value rat lo.",
-"If tan θ = 1, then θ equals:|30°|45°|60°|90°|1|tan 45° = 1, so θ = 45°.|tan 45° = 1 hota hai, isliye θ = 45°."]]],
+"Value of sin 30° is:|1/2|1|√3/2|0|0|sin 30° = 1/2 — a standard value to remember.|sin 30° = ½, यह मानक मान याद कर लो।",
+"If tan θ = 1, then θ equals:|30°|45°|60°|90°|1|tan 45° = 1, so θ = 45°.|tan 45° = 1 होता है, इसलिए θ = 45°।"]]],
 science:[
 ["Light — Reflection & Refraction","Concave mirror vastu ko bada dikha sakta hai (shaving mirror). Lens ki power ki unit dioptre (D) hai. Mirror formula: 1/f = 1/v + 1/u.","Concave mirror ka ek upyog kaaran sahit likho.","Shaving/dentist mirror me concave mirror use hota hai kyunki ye paas rakhi vastu ki badi aur seedhi image banata hai.",[
-"Which mirror is used as a shaving mirror?|Plane|Convex|Concave|None|2|A concave mirror forms a magnified erect image when the object is close.|Concave mirror paas ki vastu ko bada dikhata hai — shaving mirror wahi hai.",
-"The SI unit of power of a lens is:|Metre|Watt|Centimetre|Dioptre|3|Lens power is measured in dioptre (D) = 1/focal length in metres.|Lens ki power dioptre me naapte hain."]],
+"Which mirror is used as a shaving mirror?|Plane|Convex|Concave|None|2|A concave mirror forms a magnified erect image when the object is close.|अवतल दर्पण पास की वस्तु को बड़ा दिखाता है — शेविंग दर्पण वही है।",
+"The SI unit of power of a lens is:|Metre|Watt|Centimetre|Dioptre|3|Lens power is measured in dioptre (D) = 1/focal length in metres.|लेंस की क्षमता डायोप्टर में नापते हैं।"]],
 ["Electricity","Ohm ka niyam: V = IR. Series me resistance judta hai, parallel me kam hota hai. Bijli ka bill kWh (unit) me aata hai.","Ek bulb 220 V par 2 A current leta hai. Uska resistance nikaalo.","R = V/I = 220/2 = 110 ohm (Ω).",[
-"By Ohm's law, V equals:|IR|I/R|R/I|I + R|0|Ohm's law: V = I × R (voltage = current × resistance).|Ohm ka niyam V = IR hai — voltage = current × resistance.",
-"Two resistors of 2 Ω and 3 Ω in series give total resistance:|1 Ω|5 Ω|6 Ω|1.2 Ω|1|In series resistances simply add: 2 + 3 = 5 Ω.|Series me resistance seedha jud jata hai: 2 + 3 = 5 Ω."]],
+"By Ohm's law, V equals:|IR|I/R|R/I|I + R|0|Ohm's law: V = I × R (voltage = current × resistance).|ओम का नियम V = IR है — वोल्टेज = धारा × प्रतिरोध।",
+"Two resistors of 2 Ω and 3 Ω in series give total resistance:|1 Ω|5 Ω|6 Ω|1.2 Ω|1|In series resistances simply add: 2 + 3 = 5 Ω.|श्रेणी क्रम में प्रतिरोध सीधा जुड़ जाता है: 2 + 3 = 5 Ω।"]],
 ["Life Processes","Photosynthesis: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (suraj ki roshni, chlorophyll). Manav hriday me 4 kaksh (chambers) hote hain.","Photosynthesis ka samikaran likho aur batayo oxygen kahan se aati hai.","6CO₂ + 6H₂O →(roshni, chlorophyll) C₆H₁₂O₆ + 6O₂. Nikli hui oxygen paani (H₂O) ke tootne se aati hai.",[
-"Which gas is released during photosynthesis?|CO₂|Nitrogen|Oxygen|Hydrogen|2|Plants release oxygen during photosynthesis, coming from water.|Photosynthesis me oxygen nikalti hai, jo paani se aati hai.",
-"How many chambers does the human heart have?|2|3|4|5|2|The human heart has four chambers: two atria and two ventricles.|Manav hriday me 4 kaksh hote hain — 2 atria, 2 ventricles."]]],
+"Which gas is released during photosynthesis?|CO₂|Nitrogen|Oxygen|Hydrogen|2|Plants release oxygen during photosynthesis, coming from water.|प्रकाश संश्लेषण में ऑक्सीजन निकलती है, जो पानी से आती है।",
+"How many chambers does the human heart have?|2|3|4|5|2|The human heart has four chambers: two atria and two ventricles.|मानव हृदय में 4 कक्ष होते हैं — 2 अलिंद, 2 निलय।"]]],
 english:[
 ["Reported Speech","Direct se indirect: tense ek step peeche (is → was), today → that day, tomorrow → the next day. Question me if/whether ya wh-word lagta hai.","Change into indirect: He said, 'I am busy today.'","He said that he was busy that day. (am → was, today → that day)",[
-"Indirect speech of: She said, 'I am happy.' is:|She said that she is happy.|She told happy.|She said I was happy.|She said that she was happy.|3|Present tense shifts to past in indirect speech: am → was.|Indirect me tense ek step peeche jata hai — am ka was.",
-"In indirect speech, 'tomorrow' changes to:|the next day|today|yesterday|now|0|Tomorrow becomes the next day in reported speech.|Tomorrow indirect me the next day ban jata hai."]],
+"Indirect speech of: She said, 'I am happy.' is:|She said that she is happy.|She told happy.|She said I was happy.|She said that she was happy.|3|Present tense shifts to past in indirect speech: am → was.|Indirect में tense एक चरण पीछे जाता है — am का was।",
+"In indirect speech, 'tomorrow' changes to:|the next day|today|yesterday|now|0|Tomorrow becomes the next day in reported speech.|Tomorrow indirect में the next day बन जाता है।"]],
 ["Active & Passive Voice","Passive me object aage aata hai: object + be + V3 + by + subject. Tense wahi rehta hai, sirf roop badalta hai.","Change into passive: The teacher praised the student.","The student was praised by the teacher. (object aage, was + V3 praised)",[
-"Passive voice of 'She writes a letter' is:|A letter was written by her.|A letter is written by her.|A letter writes her.|She is written a letter.|1|Object (a letter) + is + V3 (written) + by her.|Object aage, is + written — passive ban gaya.",
-"In passive voice, the main verb is always in:|V1 form|V2 form|V3 form|ing form|2|Passive voice always uses the past participle (V3) with be.|Passive me hamesha V3 form aati hai."]],
+"Passive voice of 'She writes a letter' is:|A letter was written by her.|A letter is written by her.|A letter writes her.|She is written a letter.|1|Object (a letter) + is + V3 (written) + by her.|Object आगे, is + written — passive बन गया।",
+"In passive voice, the main verb is always in:|V1 form|V2 form|V3 form|ing form|2|Passive voice always uses the past participle (V3) with be.|Passive में हमेशा V3 रूप आता है।"]],
 ["Modals & Subject–Verb","'Must' = majboori, 'should' = salah, 'may' = permission/sambhavna. 'Neither...nor' me verb paas wale subject se milta hai.","Fill in: Neither the teacher nor the students ___ present. (was/were)","were — verb paas wale subject 'students' (plural) ke hisaab se aayega.",[
-"Neither Ram nor his friends ___ coming.|is|was|has|are|3|With neither–nor, the verb agrees with the nearer subject: friends → are.|Neither-nor me verb paas wale subject se milta hai — friends, isliye are.",
-"Students ___ revise daily to score well. (advice)|should|must to|may to|can to|0|Should gives advice: students should revise daily.|Salah dene ke liye 'should' aata hai."]]],
+"Neither Ram nor his friends ___ coming.|is|was|has|are|3|With neither–nor, the verb agrees with the nearer subject: friends → are.|Neither-nor में verb पास वाले subject से मिलता है — friends, इसलिए are।",
+"Students ___ revise daily to score well. (advice)|should|must to|may to|can to|0|Should gives advice: students should revise daily.|सलाह देने के लिए 'should' आता है।"]]],
 hindi:[
 ["वाक्य भेद — रचना के आधार पर","सरल वाक्य = एक क्रिया। संयुक्त = दो स्वतंत्र वाक्य योजक से जुड़े (और, लेकिन)। मिश्र = एक प्रधान + एक आश्रित उपवाक्य (जो, क्योंकि, जब)।","'मैं घर गया और सो गया।' — वाक्य भेद बताइए।","संयुक्त वाक्य — दो स्वतंत्र वाक्य 'और' योजक से जुड़े हैं।",[
 "'मैं घर गया और सो गया।' यह वाक्य है:|सरल|संयुक्त|मिश्र|प्रश्नवाचक|1|दो स्वतंत्र वाक्य 'और' से जुड़े हैं — संयुक्त वाक्य।|और/लेकिन से जुड़े दो पूरे वाक्य = संयुक्त वाक्य।",
@@ -11492,14 +11522,14 @@ hindi:[
 "'चरण-कमल' में अलंकार है:|उपमा|अनुप्रास|रूपक|उत्प्रेक्षा|2|चरणों को ही कमल मान लिया गया है — रूपक अलंकार।|जहाँ एक को ही दूसरा मान लें, वहाँ रूपक होता है।"]]],
 sst:[
 ["History — Nationalism in India","1920 Asahyog Andolan, 1930 Dandi March (namak kanoon toda), 1942 Bharat Chhodo. Gandhi ji ke andolan jan-jan tak pahunche.","Dandi March kyun kiya gaya tha?","Angrezon ke namak par kar aur ekadhikar ke khilaf Gandhi ji ne 1930 me Dandi jaakar namak banaya aur kanoon toda — ye Savinay Avagya Andolan ki shuruaat thi.",[
-"The Dandi March was undertaken in:|1920|1942|1919|1930|3|Gandhiji marched to Dandi in 1930 to break the salt law.|Dandi March 1930 me namak kanoon todne ke liye hua tha.",
-"Non-Cooperation Movement was launched in:|1919|1920|1930|1942|1|The Non-Cooperation Movement began in 1920 under Gandhiji's leadership.|Asahyog Andolan 1920 me shuru hua tha."]],
+"The Dandi March was undertaken in:|1920|1942|1919|1930|3|Gandhiji marched to Dandi in 1930 to break the salt law.|दांडी मार्च 1930 में नमक कानून तोड़ने के लिए हुआ था।",
+"Non-Cooperation Movement was launched in:|1919|1920|1930|1942|1|The Non-Cooperation Movement began in 1920 under Gandhiji's leadership.|असहयोग आंदोलन 1920 में शुरू हुआ था।"]],
 ["Geography — Resources & Development","Jalod mitti (alluvial) sabse upjau, nadiyon ke maidan me milti hai. Kaali mitti kapas ke liye best hai. Mitti sanrakshan = ped lagana, seedhi-daar kheti.","Kaali mitti kapas ke liye upyukt kyun hai?","Kaali mitti nami ko der tak roke rakhti hai aur isme kapas ke liye zaroori poshak tatva hote hain, isliye Dakkan me kapas achhi hoti hai.",[
-"Which soil is best for cotton cultivation?|Black soil|Alluvial|Red soil|Laterite|0|Black soil retains moisture and suits cotton — hence called black cotton soil.|Kaali mitti nami rokti hai, kapas ke liye sabse achhi hai.",
-"Which is the most fertile soil of India?|Black|Alluvial|Red|Arid|1|Alluvial soil of river plains is the most fertile and widespread.|Nadiyon ke maidan ki jalod mitti sabse upjau hoti hai."]],
+"Which soil is best for cotton cultivation?|Black soil|Alluvial|Red soil|Laterite|0|Black soil retains moisture and suits cotton — hence called black cotton soil.|काली मिट्टी नमी रोकती है, कपास के लिए सबसे अच्छी है।",
+"Which is the most fertile soil of India?|Black|Alluvial|Red|Arid|1|Alluvial soil of river plains is the most fertile and widespread.|नदियों के मैदान की जलोढ़ मिट्टी सबसे उपजाऊ होती है।"]],
 ["Civics — Federalism","Sangh suchi (raksha, rail), Rajya suchi (police, krishi), Samvarti suchi (shiksha) — teen suchiyon me shaktiyan banti hain.","Sanghiya vyavastha me shaktiyon ka bantwara kaise hota hai?","Teen suchiyon se: Sangh suchi kendra ke paas, Rajya suchi rajyon ke paas, Samvarti suchi dono ke paas — isse takraav kam hota hai.",[
-"Defence is a subject of which list?|State list|Concurrent list|Union list|Residuary|2|Defence is in the Union list — only the central government makes laws on it.|Raksha Sangh suchi me hai, kanoon kendra sarkar banati hai.",
-"Police is a subject of the:|Union list|Concurrent list|None|State list|3|Police and public order are in the State list.|Police Rajya suchi ka vishay hai."]]]}
+"Defence is a subject of which list?|State list|Concurrent list|Union list|Residuary|2|Defence is in the Union list — only the central government makes laws on it.|रक्षा संघ सूची में है, कानून केंद्र सरकार बनाती है।",
+"Police is a subject of the:|Union list|Concurrent list|None|State list|3|Police and public order are in the State list.|पुलिस राज्य सूची का विषय है।"]]]}
 };
 BD_DATA[11]={
 maths:[
@@ -12182,8 +12212,8 @@ var CUET_GT=[
 ["Bharat ka Rashtriya Geet 'Vande Mataram' kisne likha?","Rabindranath Tagore","Bankim Chandra Chattopadhyay","Sarojini Naidu","Subramania Bharati",1,"Bankim Chandra Chattopadhyay wrote Vande Mataram in Anandamath.","Vande Mataram Bankim Chandra ne likha.","General Test — GK"],
 ["Bharat me sabse lambi tat-rekha (coastline) kis rajya ki hai?","Andhra Pradesh","Tamil Nadu","Gujarat","Maharashtra",2,"Gujarat has the longest coastline among Indian states.","Sabse lambi tat-rekha Gujarat ki hai.","General Test — GK"],
 ["Paani ka rasayanik sootra kya hai?","CO2","H2O","O2","NaCl",1,"Water is H2O — two hydrogen, one oxygen.","Paani H2O hai.","General Test — Science"],
-["Choose the correctly spelt word:","Occassion","Ocassion","Occasion","Occasssion",2,"Correct spelling is 'occasion' with double c and single s.","Sahi spelling: occasion.","General Test — English"],
-["Synonym of 'brave' is:","Coward","Fearless","Weak","Shy",1,"Brave means fearless.","Brave matlab nidar — fearless.","General Test — English"],
+["What is the plural of 'child'?","Childs","Childes","Children","Childrens",2,"The plural of child is children — an irregular plural.","Child का बहुवचन children होता है — यह अनियमित बहुवचन है।","General Test — English"],
+["What is the past tense of 'teach'?","Teached","Taught","Teaching","Teaches",1,"Teach is irregular: teach, taught, taught.","Teach अनियमित क्रिया है: teach, taught, taught।","General Test — English"],
 ["Ravi, Sita ka bhai hai. Sita, Mohan ki maa hai. Ravi, Mohan ka kya hua?","Chacha","Mama","Pita","Dada",1,"Mother's brother is maternal uncle — mama.","Maa ka bhai mama hota hai.","General Test — Reasoning"],
 ["Odd one out chuno: 121, 144, 169, 200","121","144","169","200",3,"121, 144, 169 are perfect squares (11², 12², 13²); 200 is not.","Baaki teen varg sankhyayein hain, 200 nahi.","General Test — Reasoning"],
 ["Bharat ke Samvidhan me maulik kartavya (Fundamental Duties) kis anuchhed me hain?","Article 19","Article 32","Article 51A","Article 370",2,"Fundamental Duties are in Article 51A (Part IVA).","Maulik kartavya Anuchhed 51A me hain.","General Test — GK"],
@@ -16975,12 +17005,12 @@ hiqQueue();
    JS se bane hisse (Home path, greeting) apne render se badalte hain. */
 (function(){
  var TAB_SUBS={
-  practice:["Choose your exam, start solving questions.","अपनी exam चुनो, सवाल लगाना शुरू करो।"],
-  mock:["Timer, question palette and negative marking — like the real exam.","Timer, सवाल palette और negative marking — असली परीक्षा जैसा।"],
-  daily:["Your daily quiz, vocab and streak.","रोज़ का quiz, vocab और streak।"],
-  study:["Notes, doubts and revision — all here.","नोट्स, doubt और रिवीज़न — सब यहीं।"],
-  premium:["Abhi sab kuch FREE hai — launch offer.","अभी सब कुछ FREE है — launch offer।"],
-  legal:["About, Contact, Privacy Policy, Security & Privacy and Terms of Use.","परिचय, संपर्क, Privacy Policy, Security & Privacy और Terms of Use।"]
+  practice:["Choose your exam, start solving questions.","अपनी परीक्षा चुनो, सवाल लगाना शुरू करो।"],
+  mock:["Timer, question palette and negative marking — like the real exam.","टाइमर, सवाल पैलेट और ऋणात्मक अंकन — असली परीक्षा जैसा।"],
+  daily:["Your daily quiz, vocab and streak.","रोज़ का क्विज़, शब्द और स्ट्रीक।"],
+  study:["Notes, doubts and revision — open one thing at a time.","नोट्स, संदेह और रिवीज़न — एक बार में एक ही चीज़ खोलो।"],
+  premium:["Everything is free right now. Premium will come later — no payment is asked today.","अभी सब कुछ मुफ़्त है। प्रीमियम बाद में आएगा — आज कोई पैसा नहीं माँगा जा रहा।"],
+  legal:["About, Help Centre, Contact, Privacy and Terms.","परिचय, सहायता केंद्र, संपर्क, गोपनीयता और शर्तें।"]
  };
  function cur(){return (typeof state!=="undefined"&&state.lang==="hi")?"hi":"en"}
  function applyChrome(){
@@ -22586,6 +22616,63 @@ function storageBytes(){
  try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);n+=(k.length+(localStorage.getItem(k)||"").length)*2}}catch(e){}
  return n;
 }
+/* Sawal jaanch: har bank ke har sawal par asli check — jawab ka number
+   sahi jagah par hai ya nahi, options dohra to nahi, samjhaya hua hai
+   ya nahi, aur ek hi sawal do jagah to nahi. Kuch bhi nakli nahi:
+   jo bank me hai, wahi gina jata hai. */
+function epContentCheck(){
+ var total=0,problems=[],seen={};
+ function check(where,q,o,a,e){
+  total++;
+  if(!q||String(q).trim().length<3)problems.push(where+": khaali sawal");
+  if(!Array.isArray(o)||o.length<2)problems.push(where+": options kam hain — "+q);
+  else{
+   if(typeof a!=="number"||a<0||a>=o.length)problems.push(where+": jawab ka number galat — "+q);
+   var norm=o.map(function(x){return String(x).trim().toLowerCase()});
+   if(norm.filter(function(x,i){return norm.indexOf(x)!==i}).length)problems.push(where+": dohra option — "+q);
+   if(norm.some(function(x){return !x}))problems.push(where+": khaali option — "+q);
+  }
+  if(!e||String(e).trim().length<5)problems.push(where+": samjhaya hua nahi hai — "+q);
+  var k=String(q||"").trim().toLowerCase();
+  if(k&&seen[k])problems.push("Dohra sawal ("+seen[k]+" + "+where+"): "+q);
+  else if(k)seen[k]=where;
+ }
+ function walk(where,v,d){
+  if(!v||d>8)return;
+  if(Array.isArray(v)){v.forEach(function(x){
+   if(typeof x==="string"&&x.split("|").length===8&&/^\d$/.test(x.split("|")[5])){
+    var pp=x.split("|");check(where,pp[0],pp.slice(1,5),+pp[5],pp[6]);
+   }else walk(where,x,d+1);
+  });return}
+  if(typeof v==="object"){
+   if(typeof v.q==="string"&&Array.isArray(v.o)&&"a" in v){check(where,v.q,v.o,v.a,v.e);return}
+   Object.keys(v).forEach(function(k){walk(where,v[k],d+1)});
+  }
+ }
+ if(typeof TRACKS!=="undefined")walk("Practice",TRACKS,0);
+ if(typeof PYQ_SETS!=="undefined")walk("PYQ-style",PYQ_SETS,0);
+ if(typeof CHAPTERS!=="undefined")walk("Chapters",CHAPTERS,0);
+ if(typeof BD_DATA!=="undefined")walk("Board",BD_DATA,0);
+ if(typeof BQ_MCQ!=="undefined")walk("Question Bank",BQ_MCQ,0);
+ if(typeof BQ_CASE!=="undefined")walk("Case Study",BQ_CASE,0);
+ if(typeof LESSONS!=="undefined")walk("Lessons",LESSONS,0);
+ if(typeof ADAPT_BANK!=="undefined")ADAPT_BANK.forEach(function(r){check("Adaptive",r[3],r[4],r[5],r[6])});
+ if(typeof CUET_GT!=="undefined")CUET_GT.forEach(function(r){check("CUET",r[0],r.slice(1,5),r[5],r[6])});
+ if(typeof CA_SETS!=="undefined")walk("Current Affairs",CA_SETS,0);
+ return {total:total,problems:problems};
+}
+window.epExportQuestions=function(){
+ var rows=[["source","question","option A","option B","option C","option D","correct","explanation"]];
+ function add(src,q,o,a,e){rows.push([src,q,(o||[])[0]||"",(o||[])[1]||"",(o||[])[2]||"",(o||[])[3]||"","ABCD"[a]||"",e||""])}
+ if(typeof TRACKS!=="undefined")TRACKS.forEach(function(t){(t.qs||[]).forEach(function(x){add("Practice / "+(t.name||t.id),x.q,x.o,x.a,x.e)})});
+ if(typeof PYQ_SETS!=="undefined")PYQ_SETS.forEach(function(t){(t.qs||[]).forEach(function(x){add("PYQ-style / "+t.name,x.q,x.o,x.a,x.e)})});
+ var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
+ var blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="exampilot-questions.csv";document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400);
+ if(typeof toast==="function")toast(L("Question list downloaded — check it in Excel or Sheets.","सवालों की सूची डाउनलोड हो गई — Excel या Sheets में जाँचो।"));
+};
 function renderAdmin(){
  var el=document.getElementById("admin");if(!el)return;
  el.setAttribute("data-no-lang","");
@@ -22619,6 +22706,12 @@ function renderAdmin(){
  +'<div class="statcard"><small>'+esc(L("Current affairs","करंट अफेयर्स"))+'</small><b>'+esc(L("On site","साइट पर"))+'</b><span>'+esc(L("managed in code until backend","बैकएंड तक कोड में प्रबंधित"))+'</span></div>'
  +'<div class="statcard"><small>'+esc(L("Reported content","रिपोर्ट की गई सामग्री"))+'</small><b>0</b><span>'+esc(L("no report system yet — email reports only","अभी रिपोर्ट प्रणाली नहीं — सिर्फ़ ईमेल रिपोर्ट"))+'</span></div>'
  +'</div><p class="notice" style="margin-top:10px">'+esc(L("Adding or editing exams, subjects, questions, PYQ and current affairs from an admin panel needs the backend. For now content is updated with the site itself.","एडमिन पैनल से परीक्षाएँ, विषय, सवाल, PYQ और करंट अफेयर्स जोड़ना या बदलना बैकएंड माँगता है। अभी सामग्री साइट के साथ ही अपडेट होती है।"))+'</p></div>'
+ +(function(){var chk=epContentCheck();return '<div class="card" style="margin-top:14px"><h3 style="font-size:18px">'+esc(L("Question check — every bank","सवाल जाँच — हर बैंक"))+'</h3>'
+ +'<p class="notice" style="margin-top:6px">'+esc(L("Checked just now in this browser: ","अभी इस ब्राउज़र में जाँचे गए: "))+chk.total+' '+esc(L("questions — correct-answer position, duplicate options, missing explanations and duplicate questions.","सवाल — सही जवाब की जगह, दोहरे विकल्प, गायब व्याख्या और दोहरे सवाल।"))+'</p>'
+ +(chk.problems.length?chk.problems.slice(0,20).map(function(x){return '<div class="actrow"><span>'+esc(x)+'</span></div>'}).join("")
+   :'<p class="notice" style="margin-top:8px;font-weight:800">'+esc(L("All checks passed. No broken answer, duplicate option or missing explanation was found.","सभी जाँच पास। कोई टूटा जवाब, दोहरा विकल्प या गायब व्याख्या नहीं मिली।"))+'</p>')
+ +'<div class="sharebar"><button class="btn btn-blue" onclick="epExportQuestions()">'+esc(L("Download question list (CSV)","सवालों की सूची डाउनलोड करो (CSV)"))+'</button></div>'
+ +'<p class="notice">'+esc(L("Editing questions from here needs the backend. Until then, use this list to review content, and fixes go out with the site update.","यहाँ से सवाल बदलने के लिए बैकएंड चाहिए। तब तक इस सूची से सामग्री जाँचो, और सुधार साइट अपडेट के साथ जाएँगे।"))+'</p></div>'})()
  +'<div class="card" style="margin-top:14px"><h3 style="font-size:18px">'+esc(L("AI system and backend status","AI प्रणाली और बैकएंड स्थिति"))+'</h3>'
  +'<div class="actrow"><span>'+esc(L("Backend status","बैकएंड स्थिति"))+'</span><small>'+esc(L("Not connected — static site, browser-only","जुड़ा नहीं — स्थिर साइट, सिर्फ़ ब्राउज़र"))+'</small></div>'
  +'<div class="actrow"><span>'+esc(L("AI API usage","AI API उपयोग"))+'</span><small>'+esc(L("None — tools run in the browser, no outside AI call","कोई नहीं — उपकरण ब्राउज़र में चलते हैं, बाहर AI कॉल नहीं"))+'</small></div>'
