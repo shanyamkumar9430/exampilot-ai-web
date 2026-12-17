@@ -20501,6 +20501,7 @@ renderCard();
 .np-photo-prev{display:none;max-width:100%;max-height:200px;border-radius:12px;border:1px solid var(--line);margin-top:12px}
 .np-photo-prev.on{display:block}
 .np-marks{display:inline-block;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:800;color:var(--muted);margin-left:8px;white-space:nowrap;vertical-align:middle}
+.np-short-note{background:#fff4d6;border:1px solid #ecd28a;color:#6b4a00;border-radius:12px;padding:12px 14px;font-weight:700;font-size:14px;line-height:1.6;margin:12px 0 4px}
 .np-ans ul{margin:6px 0 2px;padding-left:20px}
 .np-ans li{margin-bottom:4px}
 </style>
@@ -20517,6 +20518,8 @@ function L(en,hin){return hi()?hin:en}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
 /* ank: MCQ/khaali jagah 1, chhota jawab 3, lamba jawab 5 */
 function marksWord(hiP,n){return hiP?(n+" अंक"):(n+(n===1?" mark":" marks"))}
+/* Hindi vaakya me ank Devanagari me (१००), EN me aam ank (100) */
+function devNum(n){return String(n).replace(/\d/g,function(d){return "०१२३४५६७८९"[+d]})}
 
 var S={title:"",text:"",mcq:10,fill:5,short:5,long:2,paper:null,showKey:false,seed:7,picked:{},open:false,fileMsg:"",fileKind:"info",photoPrev:"",busy:false};
 var ov=null,card=null,chipBtn=null;
@@ -20622,8 +20625,19 @@ function buildPaper(text,want,seed){
        .concat(order.slice(Math.max(want.mcq+want.fill+want.short,6)*2));
  /* vaakya kam hon to teeno type me baant do, ek hi type saare na kha jaye */
  var avail=items.length,totalWant=want.mcq+want.fill+want.short;
+ var asked={mcq:want.mcq,fill:want.fill,short:want.short,long:want.long||0};
  if(totalWant>avail&&totalWant>0){
   var alloc={mcq:0,fill:0,short:0,long:want.long||0},frac=[];
+  if(Math.max(want.mcq,want.fill,want.short)>=30){
+   /* bada set maanga hai (jaise 100 MCQ ya 50 khaali jagah) to sabse badi
+      maang ko pehle vaakya do — yahi student ki asal maang hai; bache
+      vaakya baaki type ko, badi maang ke kram me */
+   var remS=avail;
+   ["mcq","fill","short"].sort(function(a,b){return want[b]-want[a]}).forEach(function(k){
+    alloc[k]=Math.min(want[k],remS);remS-=alloc[k];
+   });
+   want=alloc;
+  }else{
   ["mcq","fill","short"].forEach(function(k){
    var exact=want[k]*avail/totalWant;
    alloc[k]=Math.min(want[k],Math.floor(exact));
@@ -20636,11 +20650,12 @@ function buildPaper(text,want,seed){
    if(alloc[fk]<want[fk]){alloc[fk]++;left--}
   }
   want=alloc;
+  }
  }
  var used={},usedAns={},mcqs=[],fills=[],shorts=[];
- function nextItem(){
+ function nextItem(tried){
   for(var i=0;i<order.length;i++){
-   if(!used[order[i].s]){used[order[i].s]=1;return order[i]}
+   if(!used[order[i].s]&&!(tried&&tried[order[i].s])){used[order[i].s]=1;return order[i]}
   }
   return null;
  }
@@ -20667,9 +20682,9 @@ function buildPaper(text,want,seed){
   }
   return out;
  }
- var guard=0;
- while(mcqs.length<want.mcq&&guard++<200){
-  var it=nextItem();if(!it)break;
+ var guard=0,triedMcq={};
+ while(mcqs.length<want.mcq&&guard++<order.length+5){
+  var it=nextItem(triedMcq);if(!it)break;
   var done=false;
   for(var ti=0;ti<it.terms.length&&!done;ti++){
    var t=it.terms[ti];
@@ -20683,10 +20698,10 @@ function buildPaper(text,want,seed){
    usedAns[t.term.toLowerCase()]=1;
    done=true;
   }
-  if(!done)delete used[it.s];
+  if(!done){delete used[it.s];triedMcq[it.s]=1}
  }
  guard=0;
- while(fills.length<want.fill&&guard++<200){
+ while(fills.length<want.fill&&guard++<order.length+5){
   var it2=nextItem();if(!it2)break;
   var t2=null,q2=null;
   for(var tj=0;tj<it2.terms.length;tj++){
@@ -20703,7 +20718,8 @@ function buildPaper(text,want,seed){
   return isDef(a)-isDef(b);
  });
  guard=0;
- while(shorts.length<want.short&&guard++<200){
+ var seenShortQ={};
+ while(shorts.length<want.short&&guard++<order.length+5){
   var it3=nextItem();if(!it3)break;
   var s3=it3.s,term3="";
   for(var tk=0;tk<it3.terms.length;tk++){
@@ -20720,10 +20736,16 @@ function buildPaper(text,want,seed){
    if(mh&&mh[1].trim().split(/\s+/).length<=4)question=mh[1].trim()+" किसे कहते हैं? अपने शब्दों में लिखो।";
    else if(term3)question="\u201C"+term3+"\u201D के बारे में अपने शब्दों में लिखो।";
   }
-  if(question)shorts.push({q:question,ans:s3});
+  if(question&&!seenShortQ[question]){
+   seenShortQ[question]=1;
+   if(term3)usedAns[term3.toLowerCase()]=1;
+   shorts.push({q:question,ans:s3});
+  }
  }
  /* ---------- lambe jawab (5 ank): ek vishay par adhyaay ke mukhya bindu ---------- */
- var longs=[],wantLong=want.long||0;
+ /* lambe sawal bhi notes ke size se bandhe hain: chhote notes se 30 lambe
+    sawal banana imaandaari nahi — har lambe sawal ko apne bindu chahiye */
+ var longs=[],wantLong=Math.min(want.long||0,Math.max(1,Math.floor(sentences.length/3)));
  if(wantLong>0){
   var candMap={};
   function addCand(term,score){
@@ -20798,7 +20820,7 @@ function buildPaper(text,want,seed){
     points:gPoints,ans:gPoints.join(" ")});
   }
  }
- return {lang:lang,mcqs:mcqs,fills:fills,shorts:shorts,longs:longs,
+ return {lang:lang,asked:asked,mcqs:mcqs,fills:fills,shorts:shorts,longs:longs,
          total:mcqs.length+fills.length+shorts.length+longs.length,
          marks:mcqs.length+fills.length+shorts.length*3+longs.length*5,
          sentences:sentences.length};
@@ -20815,7 +20837,17 @@ var SAMPLE_EN={title:"Photosynthesis — sample chapter",
  "Oxygen is released as a by-product of photosynthesis, and almost all the oxygen in our atmosphere came from this process. "+
  "A healthy leaf can convert about 1 to 2 percent of the sunlight falling on it into chemical energy. "+
  "Factors such as light intensity, temperature and the amount of carbon dioxide decide how fast photosynthesis takes place. "+
- "Farmers keep proper spacing between crops so that every plant receives enough sunlight for making food."};
+ "Farmers keep proper spacing between crops so that every plant receives enough sunlight for making food. "+
+ " Leaves are usually broad and flat so that they can catch as much sunlight as possible during the day."+
+ " The raw materials for photosynthesis are carbon dioxide from the air and water absorbed by the roots."+
+ " Glucose is the simple sugar formed in the leaf, and extra glucose is changed into starch for storage."+
+ " Plants that grow in shade often have larger leaves because they receive very little direct sunlight."+
+ " In desert plants, leaves are often reduced to spines to save water in the hot and dry climate."+
+ " The rate of photosynthesis increases with light up to a point, after which extra light makes no difference."+
+ " Very high temperature slows down photosynthesis because the enzymes in the leaf stop working properly."+
+ " Aquatic plants use carbon dioxide dissolved in water to prepare their food under the surface."+
+ " Variegated leaves have white parts without chlorophyll, so those parts cannot make food by photosynthesis."+
+ " All food chains on Earth depend directly or indirectly on the food prepared by green plants."};
 var SAMPLE_HI={title:"प्रकाश संश्लेषण — नमूना अध्याय",
  text:"प्रकाश संश्लेषण वह प्रक्रिया है जिससे हरे पौधे सूर्य के प्रकाश, जल और कार्बन डाइऑक्साइड का उपयोग करके अपना भोजन स्वयं बनाते हैं। "+
  "पत्तियों की कोशिकाओं में क्लोरोप्लास्ट नाम की छोटी संरचनाएँ होती हैं, जिनमें क्लोरोफ़िल नाम का हरा वर्णक पाया जाता है। "+
@@ -20826,7 +20858,17 @@ var SAMPLE_HI={title:"प्रकाश संश्लेषण — नमू�
  "प्रकाश संश्लेषण में ऑक्सीजन उप-उत्पाद के रूप में निकलती है और वायुमंडल की लगभग सारी ऑक्सीजन इसी प्रक्रिया से आई है। "+
  "एक स्वस्थ पत्ती उस पर पड़ने वाले सूर्य प्रकाश का लगभग 1 से 2 प्रतिशत भाग रासायनिक ऊर्जा में बदल सकती है। "+
  "प्रकाश की तीव्रता, तापमान और कार्बन डाइऑक्साइड की मात्रा तय करती है कि प्रकाश संश्लेषण कितनी तेज़ी से होगा। "+
- "किसान फ़सलों के बीच उचित दूरी रखते हैं ताकि हर पौधे को भोजन बनाने के लिए पर्याप्त सूर्य प्रकाश मिल सके।"};
+ "किसान फ़सलों के बीच उचित दूरी रखते हैं ताकि हर पौधे को भोजन बनाने के लिए पर्याप्त सूर्य प्रकाश मिल सके। "+
+ " पत्तियाँ आमतौर पर चौड़ी और चपटी होती हैं ताकि वे दिन में ज़्यादा से ज़्यादा सूर्य प्रकाश पकड़ सकें।"+
+ " प्रकाश संश्लेषण के कच्चे पदार्थ वायु से कार्बन डाइऑक्साइड और जड़ों द्वारा सोखा गया जल हैं।"+
+ " ग्लूकोज़ पत्ती में बनने वाली सरल शर्करा है और अतिरिक्त ग्लूकोज़ भंडारण के लिए स्टार्च में बदल जाता है।"+
+ " छाया में उगने वाले पौधों की पत्तियाँ अक्सर बड़ी होती हैं क्योंकि उन्हें सीधा सूर्य प्रकाश बहुत कम मिलता है।"+
+ " रेगिस्तानी पौधों में पत्तियाँ अक्सर काँटों में बदल जाती हैं ताकि गर्म और शुष्क जलवायु में जल बच सके।"+
+ " प्रकाश बढ़ने पर प्रकाश संश्लेषण की दर एक सीमा तक बढ़ती है, उसके बाद अतिरिक्त प्रकाश से कोई अंतर नहीं पड़ता।"+
+ " बहुत अधिक तापमान प्रकाश संश्लेषण को धीमा कर देता है क्योंकि पत्ती के एंज़ाइम ठीक से काम नहीं करते।"+
+ " जलीय पौधे जल में घुली कार्बन डाइऑक्साइड का उपयोग करके सतह के नीचे अपना भोजन बनाते हैं।"+
+ " चितकबरी पत्तियों के सफ़ेद भागों में क्लोरोफ़िल नहीं होता, इसलिए वे भाग प्रकाश संश्लेषण से भोजन नहीं बना सकते।"+
+ " पृथ्वी की सभी खाद्य शृंखलाएँ प्रत्यक्ष या अप्रत्यक्ष रूप से हरे पौधों द्वारा बनाए गए भोजन पर निर्भर हैं।"};
 
 /* ---------- paper ka saaf text (copy / share ke liye) ---------- */
 function paperTitle(){
@@ -20972,6 +21014,31 @@ function paperHTML(){
  h+='<div class="np-name-line"><span>'+(hiP?"नाम: ________________":"Name: ________________")+
     "</span><span>"+(hiP?"तारीख़: ________________":"Date: ________________")+
     "</span><span>"+(hiP?"प्राप्त अंक":"Marks obtained")+": ______ / "+p.marks+"</span></div>";
+ /* imaandaari: jitne maange the utne na bane hon to saaf bolo kitne bane */
+ if(p.asked&&(p.mcqs.length<p.asked.mcq||p.fills.length<p.asked.fill||
+              p.shorts.length<p.asked.short||(p.longs||[]).length<p.asked.long)){
+  var shortMsg="";
+  if(p.mcqs.length<p.asked.mcq)shortMsg+=hiP
+   ?("सच्ची बात: तुमने "+devNum(p.asked.mcq)+" बहुविकल्पीय सवाल माँगे थे, लेकिन इन नोट्स से सिर्फ़ "+
+     devNum(p.mcqs.length)+" ही बन पाए। सवाल दोहराए या मन से बनाए नहीं जाते — ज़्यादा सवालों के लिए लंबा अध्याय या नोट्स के और पेज जोड़कर फिर पेपर बनाओ।")
+   :("Honest note: you asked for "+p.asked.mcq+" multiple choice questions, but only "+
+     p.mcqs.length+" could be made from these notes. Questions are never repeated or made up — "+
+     "for more questions, add a longer chapter or more pages of notes and make the paper again.");
+  var otherShort=[];
+  if(p.fills.length<p.asked.fill)otherShort.push(hiP
+   ?("खाली जगह: माँगे "+devNum(p.asked.fill)+", बने "+devNum(p.fills.length))
+   :("Fill in the blanks: asked "+p.asked.fill+", made "+p.fills.length));
+  if(p.shorts.length<p.asked.short)otherShort.push(hiP
+   ?("लघु उत्तरीय: माँगे "+devNum(p.asked.short)+", बने "+devNum(p.shorts.length))
+   :("Short-answer: asked "+p.asked.short+", made "+p.shorts.length));
+  if((p.longs||[]).length<p.asked.long)otherShort.push(hiP
+   ?("दीर्घ उत्तरीय: माँगे "+devNum(p.asked.long)+", बने "+devNum((p.longs||[]).length))
+   :("Long-answer: asked "+p.asked.long+", made "+(p.longs||[]).length));
+  if(otherShort.length)shortMsg+=(shortMsg?" ":"")+
+   (hiP?"इन नोट्स से इतने ही बने — ":"From these notes, only this many could be made — ")+
+   otherShort.join(hiP?"। ":"; ")+(hiP?"।":".");
+  h+='<div class="np-short-note" role="status">'+esc(shortMsg)+"</div>";
+ }
  if(p.mcqs.length){
   h+='<h3 class="np-sec">'+(hiP?"भाग क — सही विकल्प चुनो":"Section A — Choose the correct option")+
      ' <span class="np-marks">'+marksWord(hiP,1)+" "+(hiP?"प्रत्येक":"each")+"</span></h3>";
@@ -21111,7 +21178,7 @@ function renderOverlay(){
   '<input class="np-input" id="npTitle" maxlength="80" autocomplete="off" value="'+esc(S.title)+'" placeholder="'+
    esc(L("Example: Class 10 Science — Light","उदाहरण: कक्षा १० विज्ञान — प्रकाश"))+'">'+
   '<label class="np-lbl" for="npText">'+L("Chapter / notes text","अध्याय / नोट्स का पाठ")+"</label>"+
-  '<textarea class="np-area" id="npText" maxlength="20000" placeholder="'+
+  '<textarea class="np-area" id="npText" maxlength="60000" placeholder="'+
    esc(L("Paste the chapter text here… A full chapter or 8–10 lines of notes works best.",
          "अध्याय का पाठ यहाँ चिपकाओ… पूरा अध्याय या ८–१० पंक्तियों के नोट्स सबसे अच्छे रहेंगे।"))+'">'+
    esc(S.text)+"</textarea>"+
@@ -21141,14 +21208,17 @@ function renderOverlay(){
   '<div class="np-box"><h3>'+L("2. How many questions?","२. कितने सवाल?")+"</h3>"+
   '<div class="np-counts">'+
    '<div><label class="np-lbl" for="npMcqCount">'+L("Multiple choice (1 mark each)","बहुविकल्पीय (1 अंक प्रत्येक)")+"</label>"+
-   '<select class="np-sel" id="npMcqCount">'+countOptions(S.mcq)+"</select></div>"+
+   '<select class="np-sel" id="npMcqCount">'+countOptions(S.mcq,[0,10,20,50,100])+"</select></div>"+
    '<div><label class="np-lbl" for="npFillCount">'+L("Fill in the blanks (1 mark each)","खाली जगह (1 अंक प्रत्येक)")+"</label>"+
-   '<select class="np-sel" id="npFillCount">'+countOptions(S.fill)+"</select></div>"+
+   '<select class="np-sel" id="npFillCount">'+countOptions(S.fill,[0,5,10,20,30,50])+"</select></div>"+
    '<div><label class="np-lbl" for="npShortCount">'+L("Short-answer (3 marks each)","लघु उत्तरीय (3 अंक प्रत्येक)")+"</label>"+
-   '<select class="np-sel" id="npShortCount">'+countOptions(S.short,[0,3,5,10])+"</select></div>"+
+   '<select class="np-sel" id="npShortCount">'+countOptions(S.short,[0,5,10,20,30])+"</select></div>"+
    '<div><label class="np-lbl" for="npLongCount">'+L("Long-answer (5 marks each)","दीर्घ उत्तरीय (5 अंक प्रत्येक)")+"</label>"+
-   '<select class="np-sel" id="npLongCount">'+countOptions(S.long,[0,2,3,5])+"</select></div>"+
-  "</div></div>"+
+   '<select class="np-sel" id="npLongCount">'+countOptions(S.long,[0,2,5,10,20,30])+"</select></div>"+
+  "</div>"+
+  '<p class="np-note" style="margin-top:10px">'+L(
+   "You can choose up to 100 multiple choice, 50 fill in the blanks, 30 short-answer and 30 long-answer questions. For big numbers, give a full chapter or long notes — if the notes are short, fewer questions will be made and the paper will honestly tell you how many.",
+   "तुम १०० तक बहुविकल्पीय, ५० तक खाली जगह, ३० तक लघु उत्तरीय और ३० तक दीर्घ उत्तरीय सवाल चुन सकते हो। बड़ी संख्या के लिए पूरा अध्याय या लंबे नोट्स दो — नोट्स छोटे हुए तो सवाल कम बनेंगे और पेपर सच्चाई से बताएगा कि कितने बने।")+"</p></div>"+
   '<div class="np-err" id="npErr" role="alert"></div>'+
   '<button type="button" class="btn btn-primary np-gen" id="npGenBtn">'+
    L("Make my paper — free","मेरा पेपर बनाओ — मुफ़्त")+"</button>"+
@@ -21194,9 +21264,24 @@ function generate(){
  if(sheet)setTimeout(function(){sheet.scrollIntoView({behavior:"smooth",block:"start"})},40);
  if(typeof toast==="function"){
   var asked=want.mcq+want.fill+want.short+want.long;
-  toast(paper.total<asked
-   ?L("Paper ready — "+paper.total+" questions, "+paper.marks+" marks. Give a longer chapter for a bigger paper.",
-      "पेपर तैयार है — "+paper.total+" सवाल, "+paper.marks+" अंक। बड़े पेपर के लिए लंबा अध्याय दो।")
+  var shortParts=[];
+  if(paper.mcqs.length<want.mcq)shortParts.push(L(
+   "multiple choice "+paper.mcqs.length+" of "+want.mcq,
+   "बहुविकल्पीय "+devNum(paper.mcqs.length)+" / "+devNum(want.mcq)));
+  if(paper.fills.length<want.fill)shortParts.push(L(
+   "fill in the blanks "+paper.fills.length+" of "+want.fill,
+   "खाली जगह "+devNum(paper.fills.length)+" / "+devNum(want.fill)));
+  if(paper.shorts.length<want.short)shortParts.push(L(
+   "short-answer "+paper.shorts.length+" of "+want.short,
+   "लघु उत्तरीय "+devNum(paper.shorts.length)+" / "+devNum(want.short)));
+  if((paper.longs||[]).length<want.long)shortParts.push(L(
+   "long-answer "+(paper.longs||[]).length+" of "+want.long,
+   "दीर्घ उत्तरीय "+devNum((paper.longs||[]).length)+" / "+devNum(want.long)));
+  toast(shortParts.length
+   ?L("Paper ready — from these notes only this many could be made: "+shortParts.join("; ")+
+      ". Add a longer chapter for more.",
+      "पेपर तैयार है — इन नोट्स से इतने ही बन पाए: "+shortParts.join("; ")+
+      "। ज़्यादा के लिए लंबा अध्याय जोड़ो।")
    :L("Your paper is ready — "+paper.total+" questions, "+paper.marks+" marks, all free.",
       "तुम्हारा पेपर तैयार है — "+paper.total+" सवाल, "+paper.marks+" अंक, सब मुफ़्त।"));
  }
@@ -21218,7 +21303,7 @@ function appendNotesText(add,sourceName){
  add=String(add||"").replace(/\r/g,"").trim();
  if(!add)return {added:0,truncated:false};
  var cur=S.text.trim();
- var room=20000-(cur?cur.length+2:0);
+ var room=60000-(cur?cur.length+2:0);
  if(room<=0)return {added:0,truncated:true};
  var truncated=add.length>room;
  var piece=truncated?add.slice(0,room):add;
@@ -21876,8 +21961,8 @@ function handlePdfFiles(fileList){
              "पीडीएफ़ जुड़ गई — "+addedTotal+" अक्षर अब बॉक्स में हैं"+
              (pagesTotal?" ("+pagesTotal+" पेज से)":"")+
              "। पाठ एक बार देखकर ग़लतियाँ ठीक कर लो, फिर “मेरा पेपर बनाओ” दबाओ।");
-   if(trunc)msg+=" "+L("The PDF was long, so only the first part was taken — the box holds 20,000 characters. For the next part, clear the box and add that chapter's PDF.",
-                       "पीडीएफ़ लंबी थी, इसलिए सिर्फ़ पहला हिस्सा लिया गया — बॉक्स में २०,००० अक्षर आते हैं। अगले हिस्से के लिए बॉक्स साफ़ करके उस अध्याय की पीडीएफ़ जोड़ो।");
+   if(trunc)msg+=" "+L("The PDF was long, so only the first part was taken — the box holds 60,000 characters. For the next part, clear the box and add that chapter's PDF.",
+                       "पीडीएफ़ लंबी थी, इसलिए सिर्फ़ पहला हिस्सा लिया गया — बॉक्स में ६०,००० अक्षर आते हैं। अगले हिस्से के लिए बॉक्स साफ़ करके उस अध्याय की पीडीएफ़ जोड़ो।");
    if(failures.length)msg+=" "+L("One PDF could not be read — it may be a scanned/photo PDF. Copy its text and paste it in the box.",
                                  "एक पीडीएफ़ नहीं पढ़ी जा सकी — वह स्कैन की हुई / फ़ोटो वाली पीडीएफ़ हो सकती है। उसका पाठ कॉपी करके बॉक्स में चिपका दो।");
    if(bad.length)msg+=" "+L("Some files were skipped — only PDF files can be added here.",
@@ -21986,8 +22071,8 @@ function handlePhotoFiles(fileList){
    if(readCount<files.length)msg+=" "+L("Some photos could not be read — copy their text and paste it in the box.",
                                         "कुछ फ़ोटो नहीं पढ़ी जा सकीं — उनका पाठ कॉपी करके बॉक्स में चिपका दो।");
    if(skipped)msg+=" "+L("Only the first 5 photos were taken.","सिर्फ़ पहली ५ फ़ोटो ली गईं।");
-   if(trunc)msg+=" "+L("The box holds 20,000 characters, so the extra part was left out.",
-                       "बॉक्स में २०,००० अक्षर आते हैं, इसलिए बाक़ी हिस्सा छोड़ दिया गया।");
+   if(trunc)msg+=" "+L("The box holds 60,000 characters, so the extra part was left out.",
+                       "बॉक्स में ६०,००० अक्षर आते हैं, इसलिए बाक़ी हिस्सा छोड़ दिया गया।");
    setFileStatus(msg,"ok");
   }else{
    setFileStatus(L(
@@ -22111,8 +22196,8 @@ function renderCard(){
  if(card){
   card.innerHTML='<span class="np-ic" aria-hidden="true">📝</span>'+
    '<span class="np-txt"><b>'+esc(L("Make a paper from my notes","मेरे नोट्स से पेपर बनाओ"))+"</b>"+
-   "<small>"+esc(L("Paste a chapter or add a PDF/photo — get MCQ, fill-in-the-blanks, short and long questions with marks and an answer key.",
-                   "अध्याय चिपकाओ या पीडीएफ़/फ़ोटो जोड़ो — बहुविकल्पीय, खाली जगह, लघु और दीर्घ उत्तरीय सवाल पाओ, अंकों और उत्तर कुंजी के साथ।"))+"</small></span>"+
+   "<small>"+esc(L("Paste a chapter or add a PDF/photo — get up to 100 multiple choice questions, plus fill-in-the-blanks, short and long questions with marks and an answer key.",
+                   "अध्याय चिपकाओ या पीडीएफ़/फ़ोटो जोड़ो — १०० तक बहुविकल्पीय सवाल पाओ, साथ में खाली जगह, लघु और दीर्घ उत्तरीय सवाल, अंकों और उत्तर कुंजी के साथ।"))+"</small></span>"+
    '<span class="np-free">'+esc(L("FREE","मुफ़्त"))+"</span>";
   card.setAttribute("aria-label",L("Make a paper from my notes — free",
    "मेरे नोट्स से पेपर बनाओ — मुफ़्त"));
