@@ -2465,6 +2465,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <button type="button" class="path-step locked" onclick="go('noteslib')" aria-label="Step 5: Revision Notes. A later step, you can still open it"><span class="path-node"><span class="path-ic" aria-hidden="true">5</span></span><span class="path-card"><span class="path-txt"><b>Revision Notes</b><small>Revise with short notes — 5 minutes</small></span><span class="path-chip">Later</span></span></button>
 <button type="button" class="path-step locked" onclick="go('learn')" aria-label="Step 6: Learn a Lesson. A later step, you can still open it"><span class="path-node"><span class="path-ic" aria-hidden="true">6</span></span><span class="path-card"><span class="path-txt"><b>Learn a Lesson</b><small>1 short lesson • 3-question check</small></span><span class="path-chip">Later</span></span></button>
 </div>
+<button type="button" class="home-fold-btn" id="homePathMore" aria-expanded="false" onclick="homePathToggle(this)" data-en="See all of today's work" data-hi="आज का सारा काम देखो">See all of today's work</button>
 <div class="path-done hidden" id="homePathDone"></div>
 <button type="button" class="home-weak hidden" id="homeWeak" aria-label="Start one-tap practice of your weak-topic mistakes"></button>
 </div>
@@ -4258,6 +4259,8 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <button type="button" class="gate-goal" data-goal="defence" onclick="gatePickGoal('defence',this)"><b data-en="Defence" data-hi="रक्षा">Defence</b><small data-en="NDA / CDS / AFCAT" data-hi="NDA / CDS / AFCAT">NDA / CDS / AFCAT</small></button>
 <button type="button" class="gate-goal" data-goal="university" onclick="gatePickGoal('university',this)"><b data-en="University" data-hi="विश्वविद्यालय">University</b><small data-en="CUET / UG Entrance" data-hi="CUET / UG प्रवेश">CUET / UG Entrance</small></button>
 </div>
+<button type="button" class="home-fold-btn gate-fold-btn" id="gateExamMore" aria-expanded="false" onclick="gateExamToggle(this)" data-en="See all exams" data-hi="सारी परीक्षाएँ देखो">See all exams</button>
+<p class="gate-login-line"><button type="button" class="linklike" onclick="gateGo('login')" data-en="Already have an account? Log in" data-hi="खाता पहले से है? लॉगिन करो">Already have an account? Log in</button></p>
 <div id="gateBoardPick" class="bp-wrap" data-no-lang hidden></div>
 <div id="gateDetailPick" class="bp-wrap" data-no-lang hidden></div>
 </div>
@@ -8371,10 +8374,10 @@ function enterApp(keepView){
 function showGate(){
   document.documentElement.classList.add("auth-gate");
   authTab("login");authClearMsg();
-  var ov=$("authOverlay");ov.classList.add("open","gate");document.body.style.overflow="hidden";
+  var ov=$("authOverlay");ov.classList.remove("auth-open");ov.classList.add("open","gate");document.body.style.overflow="hidden";
 }
 function gateSyncGoal(v){document.querySelectorAll(".gate-goal").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-goal")===v)})}
-function gateGo(tab){authTab(tab);var t=$("authTitle");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});var f=$(tab==="register"?"rgName":"liEmail");if(f)setTimeout(function(){f.focus({preventScroll:true})},450)}
+function gateGo(tab){$("authOverlay").classList.add("auth-open");authTab(tab);var t=$("authTitle");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});var f=$(tab==="register"?"rgName":"liEmail");if(f)setTimeout(function(){f.focus({preventScroll:true})},450)}
 function gatePickGoal(v,btn){var sel=$("rgExam");if(sel)sel.value=v;try{sessionStorage.setItem("exampilot_goal_v1",v);sessionStorage.setItem(AUTH_GUEST_KEY,"1")}catch(e){}gateSyncGoal(v);enterApp();toast(authL("Start here — this Home is only for your exam. Everything is free.","यहाँ से शुरू करो — ये होम सिर्फ़ तुम्हारी परीक्षा का है। सब कुछ मुफ़्त है।"))}
 function guestEnter(){
   try{sessionStorage.setItem(AUTH_GUEST_KEY,"1")}catch(e){}
@@ -25000,6 +25003,123 @@ renderCard();
  #homedash .home-purpose{font-size:29px}
 }
 </style>
+
+<style>
+/* ===== Home aur chhota: pehla screen hi kaafi, neeche kam =====
+   Hero tight, sajawat wali tasveer gayi, exam card pehle 8 (baaki button ke
+   peeche), login form tap par khulta hai, aaj ke kaam ke pehle 3 step.
+   Kuch hataya nahi — sab ek tap peeche hai. */
+/* pehla screen (gate) */
+#authOverlay.gate .gate-art{display:none}
+#authOverlay.gate .gate-hero{margin:14px 22px 0;padding:20px 24px 18px;border-radius:20px}
+#authOverlay.gate .gate-hero h1{font-size:clamp(27px,5vw,38px);line-height:1.14}
+#authOverlay.gate .gate-sub{font-size:14.5px;line-height:1.5;margin-top:8px}
+#authOverlay.gate .gate-free{margin-top:12px;padding:7px 14px;font-size:14px}
+#authOverlay.gate .gate-trust{margin-top:9px;font-size:12.5px;line-height:1.5}
+.gate-firstq{margin-top:14px;padding:14px 20px;font-size:16.5px;border-radius:14px}
+#authOverlay.gate .gate-goals{padding:16px 22px 4px}
+#authOverlay.gate .gate-goals h2{font-size:clamp(20px,4vw,24px)}
+#authOverlay.gate .gate-goals p{margin:4px 0 8px;font-size:13.5px}
+#authOverlay.gate .gate-goal-grid{gap:8px}
+#authOverlay.gate .gate-goal{min-height:56px;padding:10px 12px;border-radius:14px}
+#authOverlay.gate .gate-goal b{font-size:15px}
+#authOverlay.gate .gate-goal small{font-size:11.5px;margin-top:1px}
+#gateGoalGrid:not(.show-all) .gate-goal:nth-child(n+9){display:none}
+.home-fold-btn{margin-top:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:42px;font-weight:800;font-size:13.5px;cursor:pointer}
+.home-fold-btn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.gate-login-line{margin:10px 0 2px;font-size:14px}
+/* login / join form tabhi dikhe jab student khud dabaye */
+#authOverlay.gate:not(.auth-open) .prem-mhead,
+#authOverlay.gate:not(.auth-open) .prem-mbody{display:none}
+#authOverlay.gate .prem-mhead{padding:20px 22px 0}
+#authOverlay.gate .prem-mbody{padding:12px 22px 10px}
+/* Home (andar wala) */
+#homedash{margin-top:10px}
+#homedash .home-top{padding:18px 20px 16px;border-radius:18px}
+#homedash .home-greet h2{font-size:16px}
+#homedash .home-greet p{font-size:12.5px}
+#homedash .home-avatar{width:36px;height:36px;font-size:16px}
+#homedash .home-purpose{font-size:clamp(24px,4.6vw,32px);margin-top:10px;line-height:1.16}
+#homedash .home-purpose-sub{font-size:14px;line-height:1.5;margin-top:6px}
+#homedash .goal-box{margin-top:12px;padding:11px}
+#homedash .goal-grid{grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
+@media(min-width:640px){#homedash .goal-grid{grid-template-columns:repeat(4,1fr)}}
+#homedash .goal-chip{min-height:46px;padding:9px 10px;border-radius:12px}
+#homedash .goal-chip b{font-size:13.5px}
+#homedash .goal-chip small{display:none}
+#homedash .home-countdown{margin-top:10px}
+#homedash .home-start{margin-top:14px;padding:13px 22px;font-size:16px;border-radius:13px}
+#homedash .home-free-line{margin-top:8px;font-size:12.5px}
+#homedash .sprint-card{margin-top:12px;padding:10px 12px;gap:10px;border-radius:12px}
+#homedash .sprint-card .sp-clock{width:40px;height:40px;font-size:13px}
+#homedash .sprint-card .sp-txt b{font-size:15px}
+#homedash .sprint-card .sp-txt small{font-size:12px;line-height:1.4}
+#homedash .home-stats{margin-top:10px}
+#homedash .home-stat{padding:8px 10px}
+#homedash .win-card{margin-top:10px;padding:10px 12px;gap:10px}
+#homedash .win-ic{width:36px;height:36px;font-size:19px}
+#homedash .win-txt b{font-size:14.5px}
+#homedash .win-txt small{font-size:12.5px}
+#homedash .home-continue2{margin-top:10px;padding:10px 12px}
+#homedash .path-wrap{margin-top:18px}
+#homedash .path-head h3{font-size:17px}
+#homedash .path-head p{font-size:12.5px}
+#homedash .path-bar{margin-top:8px}
+#homedash #homePath{gap:6px;margin-top:9px}
+@media(min-width:700px){#homedash #homePath{grid-template-columns:1fr 1fr}}
+#homePath:not(.show-all) .path-step.locked:nth-child(n+4){display:none}
+#homedash .path-node{width:34px}
+#homedash .path-ic{width:34px;height:34px;font-size:15px}
+#homedash .path-card{padding:9px 12px;border-radius:12px}
+#homedash .path-txt b{font-size:14.5px}
+#homedash .path-txt small{font-size:12px;line-height:1.35}
+#homedash .np-card{margin-top:10px;padding:10px 12px;gap:10px;border-radius:12px}
+#homedash .np-card .np-ic{width:38px;height:38px;font-size:18px}
+#homedash .np-card .np-txt b{font-size:15px}
+#homedash .np-card .np-txt small{font-size:12px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+#homedash .home-block{margin-top:18px}
+#homedash .home-block-head h3{font-size:17px}
+#homedash .home-block-head p{margin:2px 0 9px;font-size:12.5px}
+#homedash .home-tracks{gap:8px}
+#homedash .home-track{min-height:54px;padding:10px 12px;border-radius:13px}
+#homedash .home-track b{font-size:14.5px}
+#homedash .home-track small{font-size:11.5px}
+#homedash .home-more{margin-top:12px}
+#homedash .home-more>summary{padding:12px 14px;min-height:48px}
+footer{margin-top:22px;padding-top:14px;line-height:1.55}
+@media(max-width:640px){
+ #authOverlay.gate .gate-hero{margin:12px 14px 0;padding:18px 18px 16px}
+ #authOverlay.gate .gate-hero h1{font-size:28px}
+ #authOverlay.gate .gate-goals{padding:14px 14px 4px}
+ #authOverlay.gate .gate-goal{min-height:54px;padding:9px 11px}
+ #authOverlay.gate .prem-mhead{padding:18px 18px 0}
+ #authOverlay.gate .prem-mbody{padding:10px 18px 8px}
+ #homedash .home-top{padding:16px 16px 14px}
+ #homedash .home-purpose{font-size:25px}
+ #homedash .home-start{width:100%;padding:13px 14px}
+}
+</style>
+<script>
+/* Fold wale button: exam card aur aaj ke step kholo/band karo.
+   Bhasha dono me saaf — EN English, Hindi Devanagari. */
+function foldToggle(btn,box,openEn,openHi,closeEn,closeHi){
+ if(!box)return;
+ var open=box.classList.toggle("show-all");
+ btn.setAttribute("aria-expanded",open?"true":"false");
+ btn.setAttribute("data-en",open?closeEn:openEn);
+ btn.setAttribute("data-hi",open?closeHi:openHi);
+ btn.textContent=(typeof state!=="undefined"&&state.lang==="hi")
+  ?(open?closeHi:openHi):(open?closeEn:openEn);
+}
+function gateExamToggle(btn){
+ foldToggle(btn,document.getElementById("gateGoalGrid"),
+  "See all exams","सारी परीक्षाएँ देखो","Show fewer exams","कम परीक्षाएँ दिखाओ");
+}
+function homePathToggle(btn){
+ foldToggle(btn,document.getElementById("homePath"),
+  "See all of today's work","आज का सारा काम देखो","Show less","कम दिखाओ");
+}
+</script>
 </body>
 
 </html>
