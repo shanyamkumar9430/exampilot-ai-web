@@ -4213,9 +4213,10 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 </div>
 <div class="gate-hero">
 <h1 data-en="Practice for your exam, every day." data-hi="तुम्हारी परीक्षा की प्रैक्टिस, हर दिन।">Practice for your exam, every day.</h1>
-<p class="gate-sub" data-en="This is ExamPilot AI, made by a student like you. Choose your exam below and start answering questions — notes, mock tests and daily practice, only for your exam." data-hi="ये ExamPilot AI है, तुम्हारे जैसे एक छात्र ने बनाया है। नीचे अपनी परीक्षा चुनो और सवाल लगाना शुरू करो — नोट्स, मॉक टेस्ट और रोज़ की प्रैक्टिस, सिर्फ़ तुम्हारी परीक्षा की।">This is ExamPilot AI, made by a student like you. Choose your exam below and start answering questions — notes, mock tests and daily practice, only for your exam.</p>
+<p class="gate-sub" data-en="Pick your exam and answer your first question in one tap — notes, mock tests and daily practice, only for your exam." data-hi="अपनी परीक्षा चुनो और एक टैप में पहला सवाल लगाओ — नोट्स, मॉक टेस्ट और रोज़ की प्रैक्टिस, सिर्फ़ तुम्हारी परीक्षा की।">Pick your exam and answer your first question in one tap — notes, mock tests and daily practice, only for your exam.</p>
 <p class="gate-free" data-en-html="<strong>Everything is free.</strong> No money, no lock." data-hi-html="<strong>सब कुछ मुफ़्त है।</strong> पैसा नहीं, ताला नहीं।"><strong>Everything is free.</strong> No money, no lock.</p>
 <p class="gate-trust" data-en="Hindi + English • No account needed to start • Made by Shanyam Kumar, a student" data-hi="हिंदी + अंग्रेज़ी • शुरू करने के लिए खाता ज़रूरी नहीं • शान्यम कुमार, एक छात्र ने बनाया">Hindi + English • No account needed to start • Made by Shanyam Kumar, a student</p>
+<button type="button" class="gate-firstq" onclick="guestEnter();go('daily');startDaily()" data-en="▶ Answer your first question" data-hi="▶ पहला सवाल लगाओ">▶ Answer your first question</button>
 <svg class="gate-art" viewBox="0 0 360 170" aria-hidden="true" focusable="false">
 <circle cx="86" cy="86" r="64" fill="#dbeafe"/>
 <circle cx="196" cy="70" r="52" fill="#fef3c7"/>
@@ -6705,7 +6706,7 @@ function downloadSheet(){
     ".sheetcols{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}"+
     ".sheetfoot{margin-top:16px;border-top:1.5px solid #dbe4f5;padding-top:9px;color:#5a6b8c;font-size:11.5px}"+
     "@media print{@page{size:A4;margin:9mm}body{margin:0}}</style></head><body>"+
-    $("sheetPrint").innerHTML+"\n</body></body></html>";
+    $("sheetPrint").innerHTML+"\n</body></html>";
   var blob=new Blob([doc],{type:"text/html"});
   var a=document.createElement("a");
   a.href=URL.createObjectURL(blob);a.download="exampilot-revision-sheet.html";
@@ -24936,6 +24937,69 @@ renderCard();
 @media (prefers-reduced-motion:reduce){#homedash *{animation:none!important;transition:none!important}}
 </style>
 
+<style>
+/* ===== Pehli nazar me pasand: saaf rang, badi heading, ek tap me sawal =====
+   Gate (pehli screen) aur Home — neela hero, peela FREE, har exam ka apna halka rang.
+   Kuch hataya nahi, sirf pehla impression rangin aur aasan. */
+#authOverlay.gate .gate-join-btn{background:#ff7a1a;border-color:#ff7a1a;color:#231300}
+#authOverlay.gate .gate-hero{margin:20px 30px 0;padding:34px 36px 26px;background:#1450d6;border-radius:24px;color:#fff;position:relative;overflow:hidden}
+#authOverlay.gate .gate-hero::before{content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;border-radius:50%;background:rgba(255,209,102,.28)}
+#authOverlay.gate .gate-hero::after{content:"";position:absolute;right:96px;bottom:-72px;width:140px;height:140px;border-radius:50%;background:rgba(0,180,216,.35)}
+#authOverlay.gate .gate-hero>*{position:relative;z-index:1}
+#authOverlay.gate .gate-hero h1{font-size:clamp(36px,6vw,54px);line-height:1.12;color:#fff;max-width:600px}
+#authOverlay.gate .gate-sub{color:rgba(255,255,255,.93);font-size:16.5px;font-weight:600;margin-top:12px;max-width:560px}
+#authOverlay.gate .gate-free{background:#ffd166;border:0;color:#231300;font-weight:800;padding:9px 18px;margin-top:16px}
+#authOverlay.gate .gate-free strong{color:#231300}
+#authOverlay.gate .gate-trust{color:rgba(255,255,255,.88);margin-top:12px}
+.gate-firstq{display:block;width:min(420px,100%);margin-top:18px;border:0;border-radius:16px;padding:17px 20px;background:#ff7a1a;color:#231300;font-size:17.5px;font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.25);cursor:pointer}
+.gate-firstq:active{transform:scale(.98)}
+#authOverlay.gate .gate-art{width:min(320px,80%);margin:14px auto 0}
+#authOverlay.gate .gate-goals{padding:24px 30px 2px}
+#authOverlay.gate .gate-goals h2{font-size:clamp(23px,4vw,29px)}
+#authOverlay.gate .gate-goal-grid{gap:10px}
+#authOverlay.gate .gate-goal{min-height:78px;padding:15px 14px;border-radius:18px;border:0;color:#12233f}
+#authOverlay.gate .gate-goal b{font-size:16.5px}
+#authOverlay.gate .gate-goal small{color:#4b5a73;font-size:12.5px}
+.gate-goal:nth-child(7n+1),#homedash .home-track:nth-child(7n+1),#homedash .goal-chip:nth-child(7n+1){background:#dbeafe}
+.gate-goal:nth-child(7n+2),#homedash .home-track:nth-child(7n+2),#homedash .goal-chip:nth-child(7n+2){background:#fef3c7}
+.gate-goal:nth-child(7n+3),#homedash .home-track:nth-child(7n+3),#homedash .goal-chip:nth-child(7n+3){background:#d1fae5}
+.gate-goal:nth-child(7n+4),#homedash .home-track:nth-child(7n+4),#homedash .goal-chip:nth-child(7n+4){background:#ffe4e6}
+.gate-goal:nth-child(7n+5),#homedash .home-track:nth-child(7n+5),#homedash .goal-chip:nth-child(7n+5){background:#ede9fe}
+.gate-goal:nth-child(7n+6),#homedash .home-track:nth-child(7n+6),#homedash .goal-chip:nth-child(7n+6){background:#cffafe}
+.gate-goal:nth-child(7n+7),#homedash .home-track:nth-child(7n+7),#homedash .goal-chip:nth-child(7n+7){background:#ffedd5}
+#authOverlay.gate .gate-goal.on{outline:3px solid #1450d6;outline-offset:-3px}
+/* Home: wahi neela hero, badi heading, rangin exam card */
+#homedash .home-top{background:#1450d6;border:0;border-radius:22px;padding:24px 24px 22px;color:#fff}
+#homedash .home-greet h2{color:#fff}
+#homedash .home-greet h2 span{color:#ffd166}
+#homedash .home-greet p{color:rgba(255,255,255,.88)}
+#homedash .home-avatar{background:#ffd166;color:#231300}
+#homedash .home-purpose{color:#fff;font-size:clamp(30px,5.4vw,42px);line-height:1.15}
+#homedash .home-purpose-sub{color:rgba(255,255,255,.92);font-size:15px}
+#homedash .home-free-line{color:#ffe3a3;font-weight:800}
+#homedash .home-start{font-size:17px;padding:16px 26px;border-radius:16px}
+#homedash .home-stat{border:0;color:#12233f}
+#homedash .home-stat small{color:#4b5a73}
+#homedash .home-stat:nth-child(1){background:#dbeafe}
+#homedash .home-stat:nth-child(2){background:#ffedd5}
+#homedash .home-stat:nth-child(3){background:#fef3c7}
+#homedash .win-card{background:#fff7e6;border:1.5px solid #f3d48a;color:#3d2c00}
+#homedash .win-card small{color:#6b5518}
+#homedash .home-track,#homedash .goal-chip{border:0;color:#12233f;min-height:68px;border-radius:16px;padding:13px 14px}
+#homedash .home-track b,#homedash .goal-chip b{font-size:15.5px}
+#homedash .home-track small,#homedash .goal-chip small{color:#4b5a73}
+#homedash .home-block-head h3{font-size:20px}
+@media(max-width:640px){
+ #authOverlay.gate .gate-hero{margin:14px 14px 0;padding:24px 20px 20px;border-radius:20px}
+ #authOverlay.gate .gate-hero h1{font-size:35px}
+ #authOverlay.gate .gate-sub{font-size:15.5px}
+ .gate-firstq{width:100%;padding:16px;font-size:17px}
+ #authOverlay.gate .gate-goals{padding:20px 14px 2px}
+ #authOverlay.gate .gate-goal{min-height:74px;padding:13px 12px}
+ #homedash .home-top{padding:20px 18px 18px;border-radius:20px}
+ #homedash .home-purpose{font-size:29px}
+}
+</style>
 </body>
 
 </html>
