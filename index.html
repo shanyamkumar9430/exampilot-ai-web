@@ -2445,6 +2445,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <button class="home-stat" onclick="go('daily')" aria-label="Streak — open Daily Quiz" data-en-aria="Streak — open Daily Quiz" data-hi-aria="स्ट्रीक — रोज़ का क्विज़ खोलो"><span class="he" aria-hidden="true">🔥</span><span class="hs-txt"><b id="homeStreak">Day 1</b><small id="homeStreakSub">Streak</small></span></button>
 <button class="home-stat" onclick="go('rewards')" aria-label="Study Coins — open Rewards" data-en-aria="Study Coins — open Rewards" data-hi-aria="सिक्के — इनाम वाला हिस्सा खोलो"><span class="he" aria-hidden="true">🪙</span><span class="hs-txt"><b id="homeCoins">0</b><small data-en="Coins" data-hi="सिक्के">Coins</small></span></button>
 </div>
+<div class="win-card" id="winCard" data-no-lang aria-live="polite"><span class="win-ic" aria-hidden="true">🌱</span><span class="win-txt"><b>Your first win is waiting</b><small>Answer one question correctly — that is today&#x27;s small win.</small></span></div>
 <button type="button" class="home-continue2 hidden" id="homeContinue" aria-label="Continue where you left off" data-en-aria="Continue where you left off" data-hi-aria="जहाँ छोड़ा था, वहीं से जारी रखो">
 <span class="ci" id="homeContinueIcon" aria-hidden="true">▶️</span>
 <span class="ct"><b id="homeContinueTitle">Continue where you left off</b><small id="homeRecent"></small></span>
@@ -24215,6 +24216,541 @@ window.askTutor=function(key){
 };
 })();
 </script>
+
+<style>
+/* ===== Aaj ki chhoti jeet — favourite moment ===== */
+.win-card{margin:12px 0 0;background:linear-gradient(120deg,var(--butter-t,#fff7e6),var(--surface));border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow);color:var(--ink)}
+.win-card.won{background:linear-gradient(120deg,var(--mint-t,#e6f7ee),var(--surface))}
+.win-ic{font-size:28px;width:52px;height:52px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;flex:0 0 auto}
+.win-txt{flex:1 1 auto;min-width:0}
+.win-txt b{display:block;font-size:16.5px;line-height:1.3}
+.win-txt small{display:block;color:var(--muted);font-weight:600;font-size:13.5px;line-height:1.5;margin-top:2px}
+.win-dots{display:flex;gap:6px;margin-top:8px}
+.win-dots i{width:24px;height:8px;border-radius:99px;background:var(--line)}
+.win-dots i.on{background:var(--green)}
+.win-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;flex:0 1 auto}
+.win-btn{min-height:48px;padding:12px 16px;border-radius:12px;font-weight:800;font-size:14.5px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-family:inherit}
+.win-btn.primary{background:#1450d6;color:#fff;border-color:transparent}
+.win-btn.wa{background:#25d366;color:#062b16;border-color:transparent}
+.win-btn:focus-visible,.win-x:focus-visible,.win-copy:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.win-sheet{position:fixed;left:12px;right:12px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:130;max-width:540px;margin:0 auto;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.28);padding:18px;animation:winUp .35s ease}
+.win-sheet[hidden]{display:none}
+@keyframes winUp{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
+.win-sheet-top{display:flex;gap:12px;align-items:flex-start;padding-right:40px}
+.win-sheet-ic{font-size:34px;width:60px;height:60px;border-radius:50%;background:var(--mint-t,#e6f7ee);border:1px solid var(--line);display:grid;place-items:center;flex:0 0 auto}
+.win-kicker{font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--green);margin:2px 0 3px}
+.win-sheet h3{margin:0;font-size:21px;line-height:1.3}
+.win-sheet-sub{color:var(--muted);font-weight:600;font-size:14.5px;line-height:1.55;margin:8px 0 0}
+.win-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.win-chips span{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-weight:800;font-size:13px}
+.win-sheet-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.win-sheet-acts .win-btn{flex:1 1 160px}
+.win-copy{display:block;margin:10px auto 0;background:none;border:0;color:var(--muted);font-weight:700;font-size:13.5px;text-decoration:underline;cursor:pointer;min-height:44px;padding:8px 12px;font-family:inherit}
+.win-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--surface2);color:var(--ink);font-size:16px;cursor:pointer}
+@media(max-width:640px){
+ .win-card{flex-wrap:wrap}
+ .win-acts{flex:1 1 100%}
+ .win-acts .win-btn{flex:1 1 140px}
+ .win-sheet{padding:16px}
+ .win-sheet h3{font-size:19px}
+}
+@media (prefers-reduced-motion: reduce){.win-sheet{animation:none}}
+.win-name-wrap{margin:12px 0 2px}
+.win-name{display:inline-block;font-size:clamp(30px,8.5vw,40px);line-height:1.2;font-weight:900;color:#8a5200;transform:rotate(-1.5deg);padding:2px 12px;background:linear-gradient(transparent 58%,rgba(246,212,136,.95) 58%,rgba(246,212,136,.95) 94%,transparent 94%);word-break:break-word}
+@media (prefers-color-scheme: dark){.win-name{color:#f6d488;background:linear-gradient(transparent 58%,rgba(246,212,136,.28) 58%,rgba(246,212,136,.28) 94%,transparent 94%)}}
+html[data-theme="dark"] .win-name{color:#f6d488;background:linear-gradient(transparent 58%,rgba(246,212,136,.28) 58%,rgba(246,212,136,.28) 94%,transparent 94%)}
+html[data-theme="light"] .win-name{color:#8a5200;background:linear-gradient(transparent 58%,rgba(246,212,136,.95) 58%,rgba(246,212,136,.95) 94%,transparent 94%)}
+.win-name-edit{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);color:var(--muted);font-size:15px;cursor:pointer;vertical-align:middle}
+.win-name-label{display:block;font-size:13.5px;font-weight:800;color:var(--muted);margin-bottom:6px}
+.win-name-input{width:100%;min-height:56px;font-size:22px;font-weight:900;padding:10px 14px;border:2px dashed var(--gold,#f5a623);border-radius:12px;background:var(--surface2);color:var(--ink);font-family:inherit;box-sizing:border-box}
+.win-name-hint{display:block;color:var(--muted);font-weight:600;font-size:13px;line-height:1.5;margin-top:6px}
+.win-card-name{display:inline-block;font-size:21px;font-weight:900;line-height:1.2;color:#8a5200;transform:rotate(-1deg);padding:1px 8px;margin-bottom:3px;background:linear-gradient(transparent 58%,rgba(246,212,136,.95) 58%,rgba(246,212,136,.95) 94%,transparent 94%);word-break:break-word}
+@media (prefers-color-scheme: dark){.win-card-name{color:#f6d488;background:linear-gradient(transparent 58%,rgba(246,212,136,.28) 58%,rgba(246,212,136,.28) 94%,transparent 94%)}}
+html[data-theme="dark"] .win-card-name{color:#f6d488}
+html[data-theme="light"] .win-card-name{color:#8a5200}
+@media print{.win-sheet{display:none!important}}
+</style>
+<script>
+/* ===== Aaj ki chhoti jeet — pehla sahi jawab, roz ki jeet, dost ko challenge =====
+   record() har sahi/galat jawab par chalta hai (Daily, Practice, Mock sab),
+   wahi se asli ginti milti hai. Koi nakli number nahi. */
+(function(){
+"use strict";
+function L(en,hi){return (typeof state!=="undefined"&&state.lang==="hi")?hi:en}
+function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+var KEY="exampilot_win_v1";
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function fresh(firstEver,name){return {day:todayStr(),correct:0,attempted:0,run:0,bestRun:0,shown:{},firstEver:!!firstEver,name:name||""}}
+var W;
+try{
+ var saved=JSON.parse(localStorage.getItem(KEY)||"null");
+ if(saved&&saved.day===todayStr())W={day:saved.day,correct:+saved.correct||0,attempted:+saved.attempted||0,run:+saved.run||0,bestRun:+saved.bestRun||0,shown:saved.shown||{},firstEver:!!saved.firstEver,name:String(saved.name||"").slice(0,32)};
+ else W=fresh(saved&&saved.firstEver,saved&&saved.name);
+}catch(e){W=fresh(false)}
+/* purana student: pehla sahi jawab pehle hi ho chuka, dobara "pehla" nahi bolenge */
+if(typeof state!=="undefined"&&state.correct>0)W.firstEver=true;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(W))}catch(e){}}
+function studentName(){
+ if(W.name)return W.name;
+ try{
+  if(typeof currentUser!=="undefined"&&currentUser&&currentUser.name)
+   return String(currentUser.name).trim().slice(0,32);
+ }catch(e){}
+ return "";
+}
+function firstName(){
+ var n=studentName();
+ return n?n.split(/\s+/)[0].slice(0,24):"";
+}
+function shareUrl(){return (typeof SHARE_URL!=="undefined"&&SHARE_URL)?SHARE_URL:"https://shanyamkumar9430.github.io/exampilot-ai-web/"}
+function dailyScore(){
+ try{ if(typeof daily!=="undefined"&&daily&&typeof daily.score==="number")return daily.score; }catch(e){}
+ return null;
+}
+function challengeText(kind){
+ var n=W.correct,url=shareUrl(),ds=dailyScore(),t=challengeBody(kind,n,url,ds),nm=studentName();
+ return nm?t+"\n\u2014 "+nm:t;
+}
+function challengeBody(kind,n,url,ds){
+ if(kind==="first")return L(
+  "I just got my first correct answer on ExamPilot AI! \uD83C\uDF89\nToday's small win is done. Your turn \u2014 can you get one correct too?\nTry it free: "+url,
+  "मुझे ExamPilot AI पर अपना पहला सही जवाब मिला! \uD83C\uDF89\nआज की छोटी जीत हो गई। अब तुम्हारी बारी \u2014 क्या तुम भी एक सही जवाब दे सकते हो?\nमुफ़्त में आज़माओ: "+url);
+ if(kind==="three")return L(
+  "3 correct answers in a row on ExamPilot AI! \uD83D\uDD25\nCan you do 3 in a row too? Try it free: "+url,
+  "ExamPilot AI पर लगातार 3 सही जवाब! \uD83D\uDD25\nक्या तुम भी लगातार 3 सही कर सकते हो? मुफ़्त में आज़माओ: "+url);
+ if(kind==="daily")return L(
+  "I finished today's free Daily Quiz on ExamPilot AI! \u2705"+(ds!=null?" My score: "+ds+"/10.":"")+"\nCan you beat my score? Try it free: "+url,
+  "मैंने ExamPilot AI का आज का मुफ़्त रोज़ का क्विज़ पूरा किया! \u2705"+(ds!=null?" मेरा स्कोर: "+ds+"/10।":"")+"\nक्या तुम मेरा स्कोर तोड़ सकते हो? मुफ़्त में आज़माओ: "+url);
+ if(kind==="five"||kind==="ten"||n>=5)return L(
+  "I got "+n+" correct answers today on ExamPilot AI! \uD83C\uDF89\nYour turn \u2014 can you beat "+n+" today? Try it free: "+url,
+  "आज ExamPilot AI पर मेरे "+n+" सही जवाब हो गए! \uD83C\uDF89\nअब तुम्हारी बारी \u2014 क्या तुम आज "+n+" से आगे जा सकते हो? मुफ़्त में आज़माओ: "+url);
+ return L(
+  "Today's small win is done \u2705 I got my first correct answer of the day on ExamPilot AI.\nCan you beat it? Try today's free quiz: "+url,
+  "आज की छोटी जीत हो गई \u2705 ExamPilot AI पर आज का मेरा पहला सही जवाब मिल गया।\nक्या तुम इससे आगे जा सकते हो? आज का मुफ़्त क्विज़ आज़माओ: "+url);
+}
+function doWhatsApp(kind){
+ window.open("https://wa.me/?text="+encodeURIComponent(challengeText(kind)),"_blank","noopener,noreferrer");
+}
+function doCopy(kind){
+ var txt=challengeText(kind);
+ var msg=L("Challenge copied \u2014 paste it to a friend","चुनौती कॉपी हो गई \u2014 दोस्त को भेज दो");
+ if(typeof copyText==="function"){copyText(txt,msg);return}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){if(typeof toast==="function")toast(msg)},function(){});
+}
+
+/* ---- Home ki jeet-patti ---- */
+var card=document.getElementById("winCard");
+function dots(){
+ var target=W.correct>=5?10:5,filled=Math.min(W.correct,target),per=target/5,h="";
+ for(var i=0;i<5;i++)h+='<i class="'+(filled>=(i+1)*per?"on":"")+'"></i>';
+ return '<span class="win-dots" aria-hidden="true">'+h+"</span>";
+}
+function renderCard(){
+ if(!card)return;
+ var n=W.correct,name=firstName(),html="";
+ if(n<=0){
+  var returning=(typeof state!=="undefined"&&state.correct>0);
+  html='<span class="win-ic" aria-hidden="true">\uD83C\uDF31</span>'
+   +'<span class="win-txt"><b>'+esc(returning
+      ?L("Today's small win","आज की छोटी जीत")
+      :L("Your first win is waiting","तुम्हारी पहली जीत इंतज़ार कर रही है"))+"</b>"
+   +"<small>"+esc(returning
+      ?L("One correct answer and today counts. It takes a minute.","एक सही जवाब और आज का दिन गिनती में आ जाएगा। बस एक मिनट लगेगा।")
+      :L("Answer one question correctly \u2014 that is today's small win. It takes a minute.","एक सवाल सही करो \u2014 वही आज की छोटी जीत है। बस एक मिनट लगेगा।"))
+   +"</small></span>"
+   +'<span class="win-acts"><button type="button" class="win-btn primary" data-win-act="start">'
+   +esc(returning?L("Get today's win \u2192","आज की जीत लो \u2192"):L("Answer your first question \u2192","पहला सवाल करो \u2192"))
+   +"</button></span>";
+  card.classList.remove("won");
+ }else{
+  var next;
+  if(n<5)next=L((5-n)+" more correct answers for today's next small win (5).",
+                "आज की अगली छोटी जीत (5 सही) के लिए "+(5-n)+" और सही जवाब।");
+  else if(n<10)next=L((10-n)+" more correct answers to complete today's goal (10).",
+                "आज का लक्ष्य (10 सही) पूरा करने के लिए "+(10-n)+" और सही जवाब।");
+  else next=L("Today's goal is complete. Challenge a friend to beat "+n+".",
+                "आज का लक्ष्य पूरा हो गया। दोस्त को चुनौती दो कि वह "+n+" से आगे जाए।");
+  var fullName=studentName();
+  html='<span class="win-ic" aria-hidden="true">\uD83C\uDF89</span>'
+   +'<span class="win-txt">'
+   +(fullName?'<span class="win-card-name">'+esc(fullName)+"</span>":"")
+   +"<b>"+esc(L(
+      "Today's win: "+n+(n===1?" correct answer":" correct answers"),
+      "आज की जीत: "+n+" सही जवाब"))+"</b>"
+   +"<small>"+esc((name?L("Well done, "+name+"! ","शाबाश, "+name+"! "):"")+next)+"</small>"
+   +dots()+"</span>"
+   +'<span class="win-acts">'
+   +'<button type="button" class="win-btn primary" data-win-act="photo">'+esc(L("\uD83D\uDCF8 Photo card","\uD83D\uDCF8 फ़ोटो कार्ड"))+"</button>"
+   +'<button type="button" class="win-btn wa" data-win-act="wa">'+esc(L("Challenge a friend","दोस्त को चुनौती दो"))+"</button>"
+   +'<button type="button" class="win-btn" data-win-act="copy">'+esc(L("Copy challenge","चुनौती कॉपी करो"))+"</button>"
+   +"</span>";
+  card.classList.add("won");
+ }
+ card.innerHTML=html;
+}
+if(card)card.addEventListener("click",function(e){
+ var b=e.target.closest?e.target.closest("[data-win-act]"):null;
+ if(!b)return;
+ var act=b.getAttribute("data-win-act");
+ if(act==="start"){if(typeof go==="function")go("daily")}
+ else if(act==="wa")doWhatsApp(W.correct>=5?"five":"today");
+ else if(act==="copy")doCopy(W.correct>=5?"five":"today");
+ else if(act==="photo")shareWinPhoto(W.correct>=5?"five":"today");
+});
+
+/* ---- Jeet wala pal (neeche se aane wala card) ---- */
+var sheet=null,sheetKind=null;
+function ensureSheet(){
+ if(sheet)return sheet;
+ sheet=document.createElement("div");
+ sheet.className="win-sheet";sheet.hidden=true;
+ sheet.setAttribute("role","dialog");
+ sheet.setAttribute("aria-live","polite");
+ sheet.setAttribute("data-no-lang","");
+ document.body.appendChild(sheet);
+ sheet.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-win-act]"):null;
+  if(!b)return;
+  var act=b.getAttribute("data-win-act");
+  if(act==="wa")doWhatsApp(sheetKind||"today");
+  else if(act==="copy")doCopy(sheetKind||"today");
+  else if(act==="photo")shareWinPhoto(sheetKind||"today");
+  else if(act==="editname")editName();
+  else if(act==="keep"||act==="close")hideSheet();
+ });
+ document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&sheet&&!sheet.hidden)hideSheet();
+ });
+ sheet.addEventListener("input",function(e){
+  if(e.target&&e.target.id==="winNameInput"){
+   W.name=String(e.target.value||"").trim().slice(0,32);
+   save();renderCard();
+  }
+ });
+ sheet.addEventListener("keydown",function(e){
+  if(e.target&&e.target.id==="winNameInput"&&e.key==="Enter"){
+   e.preventDefault();
+   if(sheetKind)showSheet(sheetKind,true);
+  }
+ });
+ sheet.addEventListener("focusout",function(e){
+  if(e.target&&e.target.id==="winNameInput"&&W.name&&sheetKind){
+   if(e.relatedTarget&&sheet.contains(e.relatedTarget))return;
+   setTimeout(function(){if(sheet&&!sheet.hidden&&!sheet.contains(document.activeElement))showSheet(sheetKind,true)},60);
+  }
+ });
+ return sheet;
+}
+function hideSheet(){if(sheet)sheet.hidden=true;sheetKind=null}
+function confettiBurst(){
+ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var colors=["#f2a65a","#f6d488","#5fc79b","#6db3e8","#7fd0e8","#e88cae"];
+ var c=document.createElement("div");c.className="confetti-box";c.setAttribute("aria-hidden","true");
+ for(var i=0;i<30;i++){
+  var pc=document.createElement("i");
+  pc.style.left=(Math.random()*100)+"vw";
+  pc.style.background=colors[i%colors.length];
+  pc.style.animationDelay=(Math.random()*0.5)+"s";
+  pc.style.animationDuration=(1.9+Math.random()*0.9)+"s";
+  if(i%3===0)pc.style.borderRadius="50%";
+  c.appendChild(pc);
+ }
+ document.body.appendChild(c);
+ setTimeout(function(){c.remove()},3400);
+}
+function sheetCopy(kind){
+ var name=firstName(),n=W.correct,ds=dailyScore();
+ var well=name?L("Well done, "+name+"! ","शाबाश, "+name+"! "):"";
+ if(kind==="first")return {ic:"\uD83C\uDF89",
+  h:L("Your first correct answer!","तुम्हारा पहला सही जवाब!"),
+  s:well+L("This is how it starts \u2014 one question at a time. The first win is always the sweetest.",
+           "शुरुआत ऐसे ही होती है \u2014 एक-एक सवाल करके। पहली जीत सबसे मीठी होती है।")};
+ if(kind==="three")return {ic:"\uD83D\uDD25",
+  h:L("3 correct in a row!","लगातार 3 सही!"),
+  s:well+L("You are on a run. One more set like this and today is yours.",
+           "तुम रफ़्तार में हो। ऐसा एक और दौर और आज का दिन तुम्हारा।")};
+ if(kind==="five")return {ic:"\u2B50",
+  h:L("5 correct answers today!","आज 5 सही जवाब!"),
+  s:well+L("Half of today's goal is done. Small wins like this build the rank.",
+           "आज के लक्ष्य का आधा काम हो गया। ऐसी छोटी जीत ही रैंक बनाती है।")};
+ if(kind==="ten")return {ic:"\uD83C\uDFC6",
+  h:L("Today's goal complete \u2014 10 correct!","आज का लक्ष्य पूरा \u2014 10 सही!"),
+  s:well+L("Full day, full win. Now make a friend try to beat you.",
+           "पूरा दिन, पूरी जीत। अब दोस्त को कहो कि वह तुम्हें हराकर दिखाए।")};
+ if(kind==="daily")return {ic:"\u2705",
+  h:L("Daily Quiz complete!","रोज़ का क्विज़ पूरा!"),
+  s:well+L("Today's small win is locked in"+(ds!=null?" \u2014 score "+ds+"/10":"")+". Come back tomorrow and the streak grows.",
+           "आज की छोटी जीत पक्की हो गई"+(ds!=null?" \u2014 स्कोर "+ds+"/10":"")+"। कल फिर आओ, स्ट्रीक आगे बढ़ेगी।")};
+ return {ic:"\uD83C\uDF89",
+  h:L("Today's first win is yours!","आज की पहली जीत तुम्हारी!"),
+  s:well+L("One correct answer and today already counts. Keep this feeling \u2014 it is why students come back daily.",
+           "एक सही जवाब और आज का दिन गिनती में आ गया। यही ख़ुशी याद रखो \u2014 इसी से छात्र रोज़ वापस आते हैं।")};
+}
+function nameBlock(){
+ var nm=studentName();
+ if(nm)return '<div class="win-name-wrap"><span class="win-name">'+esc(nm)+"</span> "
+  +'<button type="button" class="win-name-edit" data-win-act="editname" aria-label="'
+  +esc(L("Change the name on your card","कार्ड पर नाम बदलो"))+'">\u270E</button></div>';
+ return '<div class="win-name-wrap"><label class="win-name-label" for="winNameInput">'
+  +esc(L("Your name, big on your card","तुम्हारा नाम, कार्ड पर बड़े अक्षरों में"))+"</label>"
+  +'<input class="win-name-input" id="winNameInput" type="text" maxlength="32" autocomplete="name" placeholder="'
+  +esc(L("Write your name","अपना नाम लिखो"))+'">'
+  +'<span class="win-name-hint">'
+  +esc(L("Like your name written on your cup \u2014 this card is yours. It stays in this browser.",
+          "जैसे कप पर तुम्हारा नाम लिखा हो \u2014 यह कार्ड तुम्हारा है। नाम इसी ब्राउज़र में रहेगा।"))
+  +"</span></div>";
+}
+function editName(){
+ if(!sheet)return;
+ var wrap=sheet.querySelector(".win-name-wrap");
+ if(!wrap)return;
+ wrap.innerHTML='<label class="win-name-label" for="winNameInput">'
+  +esc(L("Name on your card","कार्ड पर नाम"))+"</label>"
+  +'<input class="win-name-input" id="winNameInput" type="text" maxlength="32" autocomplete="name" value="'
+  +esc(studentName())+'">';
+ var inp=sheet.querySelector("#winNameInput");
+ if(inp){inp.focus();try{inp.setSelectionRange(inp.value.length,inp.value.length)}catch(e){}}
+}
+function showSheet(kind,quiet){
+ ensureSheet();
+ sheetKind=kind;
+ var c=sheetCopy(kind);
+ var coins=(typeof state!=="undefined"&&typeof state.coins==="number")?state.coins:0;
+ var streak=(typeof state!=="undefined"&&typeof state.streak==="number")?state.streak:1;
+ sheet.innerHTML=
+  '<button type="button" class="win-x" data-win-act="close" aria-label="'+esc(L("Close","बंद करो"))+'">\u2715</button>'
+  +'<div class="win-sheet-top"><span class="win-sheet-ic" aria-hidden="true">'+c.ic+"</span>"
+  +'<span><p class="win-kicker">'+esc(L("Today's small win","आज की छोटी जीत"))+"</p>"
+  +"<h3>"+esc(c.h)+"</h3></span></div>"
+  +nameBlock()
+  +'<p class="win-sheet-sub">'+esc(c.s)+"</p>"
+  +'<div class="win-chips">'
+  +"<span>\u2705 "+esc(L(W.correct+" correct today","आज "+W.correct+" सही"))+"</span>"
+  +"<span>\uD83E\uDE99 "+esc(L(coins+" coins",coins+" सिक्के"))+"</span>"
+  +"<span>\uD83D\uDD25 "+esc(L("Day "+streak+" streak","स्ट्रीक \u2014 दिन "+streak))+"</span>"
+  +"</div>"
+  +'<div class="win-sheet-acts">'
+  +'<button type="button" class="win-btn primary" data-win-act="photo">'+esc(L("\uD83D\uDCF8 Share photo card","\uD83D\uDCF8 फ़ोटो कार्ड भेजो"))+"</button>"
+  +'<button type="button" class="win-btn wa" data-win-act="wa">'+esc(L("Challenge a friend on WhatsApp","WhatsApp पर दोस्त को चुनौती दो"))+"</button>"
+  +'<button type="button" class="win-btn" data-win-act="keep">'+esc(L("Keep studying \u2192","पढ़ाई जारी रखो \u2192"))+"</button>"
+  +"</div>"
+  +'<button type="button" class="win-copy" data-win-act="copy">'+esc(L("Copy the challenge instead","चुनौती कॉपी कर लो"))+"</button>";
+ sheet.hidden=false;
+ if(!quiet){
+  confettiBurst();
+  var keep=sheet.querySelector('[data-win-act="keep"]');
+  if(keep)try{keep.focus({preventScroll:true})}catch(e){}
+ }
+}
+
+/* ---- Milestone ka hisaab (mock ke bulk record par ek hi pal) ---- */
+var pendingFirst=false,pendingDaily=false,batch=0,timer=null;
+function schedule(){
+ if(timer)clearTimeout(timer);
+ timer=setTimeout(check,800);
+}
+function check(){
+ timer=null;
+ var kind=null;
+ if(pendingFirst&&!W.shown.first)kind="first";
+ else if(W.correct>=10&&!W.shown.ten)kind="ten";
+ else if(W.correct>=5&&!W.shown.five)kind="five";
+ else if(W.bestRun>=3&&!W.shown.three&&batch<=6)kind="three";
+ else if(pendingDaily&&!W.shown.daily)kind="daily";
+ else if(W.correct>=1&&!W.shown.today)kind="today";
+ if(kind){
+  /* jo milestone saath me pure hue, unka alag pal nahi aayega */
+  if(pendingFirst)W.shown.first=true;
+  if(W.correct>=10)W.shown.ten=true;
+  if(W.correct>=5)W.shown.five=true;
+  if(W.bestRun>=3)W.shown.three=true;
+  if(pendingDaily)W.shown.daily=true;
+  if(W.correct>=1)W.shown.today=true;
+  W.shown[kind]=true;
+  save();
+  showSheet(kind,false);
+ }
+ pendingFirst=false;pendingDaily=false;batch=0;
+ renderCard();
+}
+function onAnswer(ok,beforeCorrect){
+ if(W.day!==todayStr()){var fe=W.firstEver,nm=W.name;W=fresh(fe,nm)}
+ W.attempted++;
+ if(ok){
+  if(beforeCorrect===0&&!W.firstEver){pendingFirst=true;W.firstEver=true}
+  W.correct++;W.run++;
+  if(W.run>W.bestRun)W.bestRun=W.run;
+ }else W.run=0;
+ batch++;
+ save();
+ renderCard();
+ schedule();
+}
+if(typeof record==="function"&&!record._winWrapped){
+ var _record=record;
+ record=function(trackId,ok){
+  var before=(typeof state!=="undefined"&&typeof state.correct==="number")?state.correct:0;
+  var r=_record.apply(this,arguments);
+  try{onAnswer(!!ok,before)}catch(e){}
+  return r;
+ };
+ record._winWrapped=true;
+}
+if(typeof finishDaily==="function"&&!finishDaily._winWrapped){
+ var _finishDaily=finishDaily;
+ finishDaily=function(){
+  var r=_finishDaily.apply(this,arguments);
+  try{
+   if(W.day!==todayStr()){var fe=W.firstEver,nm=W.name;W=fresh(fe,nm)}
+   pendingDaily=true;batch++;
+   save();renderCard();schedule();
+  }catch(e){}
+  return r;
+ };
+ finishDaily._winWrapped=true;
+}
+if(typeof setLang==="function"&&!setLang._winWrapped){
+ var _setLang=setLang;
+ setLang=function(l){
+  _setLang(l);
+  renderCard();
+  if(sheet&&!sheet.hidden&&sheetKind)showSheet(sheetKind,true);
+ };
+ setLang._winWrapped=true;
+}
+
+/* ---- Naam wala photo card: status / dost ko bhejne layak, saaf bharosa wala design ---- */
+function rr(ctx,x,y,w,h,r){
+ ctx.beginPath();
+ ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+ ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function wrapCenter(ctx,text,y,maxW,lineH){
+ var words=String(text||"").split(/\s+/),line="";
+ for(var i=0;i<words.length;i++){
+  var test=line?line+" "+words[i]:words[i];
+  if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,540,y);y+=lineH;line=words[i]}
+  else line=test;
+ }
+ if(line){ctx.fillText(line,540,y);y+=lineH}
+ return y;
+}
+function drawWinCard(kind){
+ var cv=document.createElement("canvas");cv.width=1080;cv.height=1350;
+ var ctx=cv.getContext("2d");
+ ctx.fillStyle="#f7faff";ctx.fillRect(0,0,1080,1350);
+ var g=ctx.createLinearGradient(0,0,1080,0);
+ g.addColorStop(0,"#0b2f7a");g.addColorStop(0.6,"#1450d6");g.addColorStop(1,"#2f7bff");
+ ctx.fillStyle=g;ctx.fillRect(0,0,1080,214);
+ ctx.fillStyle="#ffb020";ctx.fillRect(0,214,1080,10);
+ ctx.textAlign="center";
+ ctx.fillStyle="#ffffff";ctx.font="800 60px system-ui, sans-serif";
+ ctx.fillText("ExamPilot AI",540,108);
+ ctx.font="600 35px system-ui, sans-serif";ctx.fillStyle="#cfe4ff";
+ ctx.fillText(L("Practice for your exam, every day.","अपनी परीक्षा की रोज़ प्रैक्टिस।"),540,166);
+ /* halki confetti, saaf design bigde nahi */
+ var cols=["#f2a65a","#5fc79b","#6db3e8","#e88cae","#f6d488"];
+ for(var i=0;i<36;i++){
+  ctx.fillStyle=cols[i%cols.length];
+  ctx.globalAlpha=0.55;
+  var px=(i*173)%1040+20,py=260+((i*211)%820);
+  if(i%3===0){ctx.beginPath();ctx.arc(px,py,9,0,7);ctx.fill()}
+  else ctx.fillRect(px,py,16,10);
+ }
+ ctx.globalAlpha=1;
+ ctx.fillStyle="#0d6e4f";ctx.font="800 38px system-ui, sans-serif";
+ ctx.fillText(L("TODAY'S SMALL WIN","आज की छोटी जीत"),540,340);
+ /* naam sabse bada — cup par likhe naam ki tarah, halka tedha, marker ki lakeer ke saath */
+ var nm=studentName()||L("Well done!","शाबाश!");
+ var size=128;
+ ctx.font="900 "+size+"px system-ui, sans-serif";
+ while(ctx.measureText(nm).width>920&&size>52){size-=8;ctx.font="900 "+size+"px system-ui, sans-serif"}
+ var nw=ctx.measureText(nm).width;
+ ctx.save();ctx.translate(540,500);ctx.rotate(-0.022);
+ ctx.fillStyle="rgba(246,212,136,0.95)";
+ rr(ctx,-nw/2-26,-18,nw+52,34,17);ctx.fill();
+ ctx.fillStyle="#0f1e3d";ctx.fillText(nm,0,0);
+ ctx.restore();
+ var c=sheetCopy(kind);
+ ctx.fillStyle="#1450d6";ctx.font="800 56px system-ui, sans-serif";
+ var y=wrapCenter(ctx,c.h,640,900,70);
+ /* asli number, teen saaf dabbe */
+ var coins=(typeof state!=="undefined"&&typeof state.coins==="number")?state.coins:0;
+ var streak=(typeof state!=="undefined"&&typeof state.streak==="number")?state.streak:1;
+ var stats=[[String(W.correct),L("correct today","आज सही")],
+            [String(streak),L("day streak","दिन स्ट्रीक")],
+            [String(coins),L("coins","सिक्के")]];
+ var bw=300,bx=[60,390,720],by=Math.max(y+36,830);
+ for(var j=0;j<3;j++){
+  ctx.fillStyle="#ffffff";rr(ctx,bx[j],by,bw,190,26);ctx.fill();
+  ctx.strokeStyle="#dbe4f5";ctx.lineWidth=3;rr(ctx,bx[j],by,bw,190,26);ctx.stroke();
+  ctx.fillStyle="#0f1e3d";ctx.font="900 76px system-ui, sans-serif";
+  ctx.fillText(stats[j][0],bx[j]+bw/2,by+92);
+  ctx.fillStyle="#5a6b8c";ctx.font="700 34px system-ui, sans-serif";
+  ctx.fillText(stats[j][1],bx[j]+bw/2,by+148);
+ }
+ var dateTxt="";
+ try{dateTxt=new Date().toLocaleDateString(L("en-IN","hi-IN"),{day:"numeric",month:"long",year:"numeric"})}catch(e){}
+ var examTxt="";
+ try{
+  if(typeof currentUser!=="undefined"&&currentUser&&currentUser.exam&&typeof EXAM_NAMES!=="undefined")
+   examTxt=EXAM_NAMES[currentUser.exam]||"";
+ }catch(e){}
+ ctx.fillStyle="#5a6b8c";ctx.font="600 36px system-ui, sans-serif";
+ ctx.fillText([examTxt,dateTxt].filter(Boolean).join("  •  "),540,by+268);
+ ctx.fillStyle="#0e9f6e";rr(ctx,290,by+308,500,72,36);ctx.fill();
+ ctx.fillStyle="#ffffff";ctx.font="800 38px system-ui, sans-serif";
+ ctx.fillText(L("Everything is free","सब कुछ मुफ़्त है"),540,by+356);
+ ctx.fillStyle="#1450d6";ctx.font="700 34px system-ui, sans-serif";
+ ctx.fillText("shanyamkumar9430.github.io/exampilot-ai-web",540,1296);
+ return cv;
+}
+function shareWinPhoto(kind){
+ var cv;
+ try{cv=drawWinCard(kind)}catch(e){doCopy(kind);return}
+ var text=challengeText(kind);
+ cv.toBlob(function(blob){
+  if(!blob){doCopy(kind);return}
+  var file=null;
+  try{file=new File([blob],"exampilot-win-card.png",{type:"image/png"})}catch(e){}
+  if(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+   navigator.share({title:"ExamPilot AI",text:text,files:[file]}).catch(function(){});
+   return;
+  }
+  var u=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=u;a.download="exampilot-win-card.png";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(u)},800);
+  if(typeof toast==="function")toast(L(
+   "Photo card downloaded \u2014 send it to a friend or put it on your status",
+   "फ़ोटो कार्ड डाउनलोड हो गया \u2014 दोस्त को भेजो या स्टेटस पर लगाओ"));
+ },"image/png");
+}
+/* purane result photo card par bhi naam bade me (naam ho tabhi) */
+if(typeof drawResultCard==="function"&&!drawResultCard._winWrapped){
+ var _drawResultCard=drawResultCard;
+ drawResultCard=function(d){
+  var cv=_drawResultCard(d);
+  try{
+   var nm=studentName();
+   if(nm&&cv&&cv.getContext){
+    var ctx=cv.getContext("2d");
+    ctx.textAlign="center";
+    var size=58;
+    ctx.font="900 "+size+"px system-ui, sans-serif";
+    while(ctx.measureText(nm).width>800&&size>34){size-=4;ctx.font="900 "+size+"px system-ui, sans-serif"}
+    var w=Math.min(940,ctx.measureText(nm).width+110);
+    ctx.fillStyle="#ffffff";rr(ctx,540-w/2,200,w,80,40);ctx.fill();
+    ctx.fillStyle="#0b2f7a";ctx.fillText(nm,540,256);
+   }
+  }catch(e){}
+  return cv;
+ };
+ drawResultCard._winWrapped=true;
+}
+renderCard();
+})();
+</script>
+
 </body>
 
 </html>
