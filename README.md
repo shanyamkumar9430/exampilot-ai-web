@@ -1,10 +1,35 @@
 # ExamPilot AI
 
-Prepare smarter. Practice better. Everything in one place.
+**Practice for your exam, every day — everything is free.**
 
-ExamPilot AI is a simple web app I built for Indian students who are preparing for competitive exams. I made it because I was tired of opening five different apps and notes for one study session. So now the plan, practice, revision and tracking are all in one place.
+**Live site: https://shanyamkumar9430.github.io/exampilot-ai-web/**
 
-**Live site:** https://shanyamkumar9430.github.io/exampilot-ai-web/
+ExamPilot AI is a free web app for Indian students. Pick your exam and start practising in one tap — notes, MCQ practice, mock tests and daily practice, in Hindi + English. No account is needed to start.
+
+**Everything is free. No money, no lock.** All features are open for everyone — there is no paid or premium lock.
+
+### Exams covered
+
+- Board Class 8–12 (CBSE / State / ICSE)
+- SSC (CGL / CHSL / GD)
+- Railways (RRB NTPC / Group D)
+- State Govt (PSC / Police / Teaching)
+- NEET (Medical / Nursing)
+- JEE (Engineering / GATE)
+- CUET (University admission)
+- Bank / Aptitude (Bank / Placement)
+- CS / IT (GATE CS / Technical)
+- UPSC (IAS / IPS / Civil Services)
+- Bihar Govt (BPSC / Bihar Police)
+- GATE (M.Tech / PSU)
+- Defence (NDA / CDS / AFCAT)
+- University (CUET / UG Entrance)
+
+> **Honest note about your account and data:** In this web version, your account and progress are saved only in your own browser on this device, not on a server. So the same account and progress will not open on another phone or browser yet, and clearing your browser data may remove them. Please remember this before you rely on it.
+
+Made by **Shanyam Kumar**, a student.
+
+---
 
 ## What's inside
 
