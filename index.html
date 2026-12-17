@@ -2731,7 +2731,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <div class="vlist" id="vTopicList"></div>
 <p class="notice hidden" id="vTopicEmpty">Is search me kuch nahi mila — search khali karke dekho.</p>
 <div class="vquiz" id="vQuizBox">
-<div class="vquiz-head"><b>Mini Quiz — 5 sawal</b><span class="pill" id="vQuizScore"></span></div>
+<div class="vquiz-head"><b id="vQuizTitle" data-en="Mini Quiz — 5 questions" data-hi="छोटी परीक्षा — 5 सवाल">Mini Quiz — 5 questions</b><span class="pill" id="vQuizScore"></span></div>
 <div id="vQuizBody"></div>
 </div>
 </div>
@@ -7081,17 +7081,19 @@ function speedCalcQ(){
   else{a=4+Math.floor(Math.random()*16);q=a+"² (varg) = ?";ans=a*a}
   return {q:""+q,opts:speedOptions(ans,Math.max(6,Math.round(ans*0.25))),a:String(ans),type:"Calculation"};
 }
-var SPEED_VOCAB_FALLBACK=[["Brave","Bahadur"],["Honest","Imaandaar"],["Rapid","Tez"],["Ancient","Pracheen"],["Victory","Jeet"],["Silent","Shaant"],["Bright","Chamkeela"],["Difficult","Kathin"],["Begin","Shuru karna"],["Famous","Prasiddh"]];
+var SPEED_VOCAB_FALLBACK=[["Brave","बहादुर","courageous"],["Honest","ईमानदार","truthful"],["Rapid","तेज़","very fast"],["Ancient","प्राचीन","very old"],["Victory","जीत","success in a contest"],["Silent","शांत","making no sound"],["Bright","चमकीला","shining strongly"],["Difficult","कठिन","hard to do"],["Begin","शुरू करना","to start"],["Famous","प्रसिद्ध","known by many people"]];
 function speedVocabQ(){
+  /* EN mode me English arth, Hindi mode me Devanagari Hindi arth */
+  var hi=(typeof state!=="undefined"&&state.lang==="hi");
   var word,meaning,pool=[];
   if(typeof VOCAB!=="undefined"&&VOCAB.length>20){
-    var v=VOCAB[Math.floor(Math.random()*VOCAB.length)];word=v.w;meaning=v.hi;
-    var guard=0;while(pool.length<3&&guard<80){guard++;var o=VOCAB[Math.floor(Math.random()*VOCAB.length)];if(o.hi!==meaning&&pool.indexOf(o.hi)<0)pool.push(o.hi)}
+    var v=VOCAB[Math.floor(Math.random()*VOCAB.length)];word=v.w;meaning=hi?v.hi:v.en;
+    var guard=0;while(pool.length<3&&guard<80){guard++;var o=VOCAB[Math.floor(Math.random()*VOCAB.length)];var om=hi?o.hi:o.en;if(om!==meaning&&pool.indexOf(om)<0)pool.push(om)}
   }else{
-    var f=SPEED_VOCAB_FALLBACK[Math.floor(Math.random()*SPEED_VOCAB_FALLBACK.length)];word=f[0];meaning=f[1];
-    pool=advShuffle(SPEED_VOCAB_FALLBACK.filter(function(x){return x[1]!==meaning})).slice(0,3).map(function(x){return x[1]});
+    var f=SPEED_VOCAB_FALLBACK[Math.floor(Math.random()*SPEED_VOCAB_FALLBACK.length)];word=f[0];meaning=hi?f[1]:f[2];
+    pool=advShuffle(SPEED_VOCAB_FALLBACK.filter(function(x){return (hi?x[1]:x[2])!==meaning})).slice(0,3).map(function(x){return hi?x[1]:x[2]});
   }
-  return {q:"‘"+word+"’ ka Hindi matlab kya hai?",opts:advShuffle([meaning].concat(pool)),a:meaning,type:"Vocab"};
+  return {q:hi?("‘"+word+"’ का सही हिंदी अर्थ क्या है?"):("What is the correct English meaning of ‘"+word+"’?"),opts:advShuffle([meaning].concat(pool)),a:meaning,type:"Vocab"};
 }
 function speedReasonQ(){
   var kind=Math.floor(Math.random()*3);
@@ -10912,33 +10914,70 @@ function vTopicRender(q){
 function vShuffleRand(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function vQuizStart(){
  var T=VTOPICS[vCur];
- vQuiz={qs:vShuffleRand(T.items).slice(0,5),idx:0,score:0,answered:false};
+ vQuiz={qs:vShuffleRand(T.items).slice(0,5),idx:0,score:0,answered:false,chosen:-1,optItems:null};
  vQuizRender();
 }
-function vQuizRender(){
+/* Mini Quiz ki bhasha upar wale EN/हिंदी mode se chalti hai:
+   EN = English sawal + English options, हिंदी = Devanagari sawal + Devanagari options.
+   SSC Vocab me EN me English arth (it[2]) aur Hindi me Hindi arth (it[1]) poochha jata hai. */
+function vQuizField(){return vCur==="sscvocab"?(vHiLang()?1:2):1}
+function vQuizQuestion(it){
+ var hi=vHiLang(),w=it[0];
+ if(vCur==="sscvocab")return hi?('“'+w+'” का सही हिंदी अर्थ क्या है?'):('What is the correct English meaning of “'+w+'”?');
+ var Q={
+  roots:[ 'What does the root “'+w+'” mean?','मूल शब्द “'+w+'” का अर्थ क्या है?'],
+  syn:[ 'What is a synonym (same meaning) of “'+w+'”?','“'+w+'” का समानार्थी शब्द (एक जैसा अर्थ) कौन-सा है?'],
+  ant:[ 'What is an antonym (opposite meaning) of “'+w+'”?','“'+w+'” का विलोम शब्द (उल्टा अर्थ) कौन-सा है?'],
+  ows:[ 'What does “'+w+'” mean?','“'+w+'” का अर्थ क्या है?'],
+  idiom:[ 'What does the idiom “'+w+'” mean?','मुहावरे “'+w+'” का अर्थ क्या है?'],
+  spell:[ 'What is the correct spelling of the word meaning “'+w+'”?','“'+w+'” अर्थ वाले शब्द की सही वर्तनी कौन-सी है?'],
+  ssc:[ 'What is the correct meaning of “'+w+'”?','“'+w+'” का सही अर्थ क्या है?']
+ };
+ var pair=Q[vCur];
+ return pair?pair[hi?1:0]:VTOPICS[vCur].q.replace("{w}",w);
+}
+function vQuizRender(keep){
  var T=VTOPICS[vCur],box=$("vQuizBody");if(!box||!vQuiz)return;
- $("vQuizScore").textContent="Score: "+vQuiz.score+" / "+vQuiz.qs.length;
+ var hi=vHiLang(),field=vQuizField();
+ var title=$("vQuizTitle");if(title)title.textContent=hi?"छोटी परीक्षा — 5 सवाल":"Mini Quiz — 5 questions";
+ $("vQuizScore").textContent=(hi?"अंक: ":"Score: ")+vQuiz.score+" / "+vQuiz.qs.length;
  if(vQuiz.idx>=vQuiz.qs.length){
-  box.innerHTML='<p class="vq">'+(vCur==="sscvocab"?(vHiLang()?('छोटी परीक्षा पूरी — '+vQuiz.score+' / '+vQuiz.qs.length+' सही!'):('Mini Quiz complete — '+vQuiz.score+' / '+vQuiz.qs.length+' correct!')):('Mini Quiz complete — '+vQuiz.score+' / '+vQuiz.qs.length+' sahi!'))+'</p><button class="btn btn-blue" onclick="vQuizStart()">'+(vCur==="sscvocab"?(vHiLang()?'फिर से परीक्षा दो':'Take the quiz again'):'Phir Se Quiz Do')+'</button>';
+  box.innerHTML='<p class="vq">'+(hi?('छोटी परीक्षा पूरी — '+vQuiz.score+' / '+vQuiz.qs.length+' सही!'):('Mini Quiz complete — '+vQuiz.score+' / '+vQuiz.qs.length+' correct!'))+'</p><button class="btn btn-blue" onclick="vQuizStart()">'+(hi?'फिर से परीक्षा दो':'Take the quiz again')+'</button>';
   return;
  }
  var it=vQuiz.qs[vQuiz.idx];
- var opts=vShuffleRand([it[1]].concat(vShuffleRand(T.items.filter(function(x){return x[1]!==it[1]})).slice(0,3).map(function(x){return x[1]})));
- vQuiz.answered=false;vQuiz.opts=opts;vQuiz.ans=opts.indexOf(it[1]);
- box.innerHTML='<p class="vq">Q'+(vQuiz.idx+1)+'. '+vEsc(vCur==="sscvocab"?(vHiLang()?('“'+it[0]+'” का सही हिंदी अर्थ क्या है?'):('What is the correct Hindi meaning of “'+it[0]+'”?')):T.q.replace("{w}",it[0]))+'</p>'+
+ if(!keep||!vQuiz.optItems||vQuiz.optItems.indexOf(it)<0){
+  var seen={},distr=[];
+  vShuffleRand(T.items).forEach(function(x){
+   if(x!==it&&x[field]!==it[field]&&!seen[x[field]]&&distr.length<3){seen[x[field]]=1;distr.push(x)}
+  });
+  vQuiz.optItems=vShuffleRand([it].concat(distr));
+  vQuiz.answered=false;vQuiz.chosen=-1;
+ }
+ var opts=vQuiz.optItems.map(function(x){return x[field]});
+ vQuiz.opts=opts;vQuiz.ans=vQuiz.optItems.indexOf(it);
+ box.innerHTML='<p class="vq">Q'+(vQuiz.idx+1)+'. '+vEsc(vQuizQuestion(it))+'</p>'+
   opts.map(function(o,i){return '<button class="opt" onclick="vQuizAnswer('+i+')"><span class="ltr">'+"ABCD"[i]+'</span><span>'+vEsc(o)+'</span></button>'}).join("")+
   '<div class="explain" id="vQuizExp"></div>';
+ if(vQuiz.answered)vQuizShowExp();
+}
+function vQuizShowExp(){
+ var it=vQuiz.qs[vQuiz.idx],hi=vHiLang(),ok=vQuiz.chosen===vQuiz.ans;
+ var btns=$("vQuizBody").querySelectorAll(".opt");
+ btns.forEach(function(b,k){b.disabled=true;if(k===vQuiz.ans)b.classList.add("correct");else if(k===vQuiz.chosen)b.classList.add("wrong")});
+ $("vQuizScore").textContent=(hi?"अंक: ":"Score: ")+vQuiz.score+" / "+vQuiz.qs.length;
+ var exp=$("vQuizExp");if(!exp)return;exp.className="explain show";
+ var ansText=it[vQuizField()];
+ var detail=vCur==="sscvocab"
+  ? vEsc(ansText)+"<br><em>“"+vEsc(it[3])+"”</em>"+(it[4]?"<br>"+vEsc(hi?(it[6]||it[4]):it[4]):"")
+  : vEsc(it[2])+"<br><em>“"+vEsc(it[3])+"”</em>";
+ exp.innerHTML="<strong>"+(ok?(hi?"सही!":"Correct!"):(hi?"गलत — सही जवाब: ":"Wrong — correct answer: ")+vEsc(ansText))+"</strong><br>"+detail+
+  '<div style="margin-top:10px"><button class="btn btn-blue" onclick="vQuiz.idx++;vQuiz.optItems=null;vQuizRender()">'+(vQuiz.idx+1>=vQuiz.qs.length?(hi?"परिणाम देखो →":"See result →"):(hi?"अगला सवाल →":"Next question →"))+"</button></div>";
 }
 function vQuizAnswer(i){
- if(!vQuiz||vQuiz.answered)return;vQuiz.answered=true;
- var it=vQuiz.qs[vQuiz.idx],ok=i===vQuiz.ans;
- if(ok)vQuiz.score++;
- var btns=$("vQuizBody").querySelectorAll(".opt");
- btns.forEach(function(b,k){b.disabled=true;if(k===vQuiz.ans)b.classList.add("correct");else if(k===i)b.classList.add("wrong")});
- $("vQuizScore").textContent="Score: "+vQuiz.score+" / "+vQuiz.qs.length;
- var exp=$("vQuizExp");exp.className="explain show";
- exp.innerHTML="<strong>"+(vCur==="sscvocab"?(ok?(vHiLang()?"सही!":"Correct!"):(vHiLang()?"गलत — सही जवाब: ":"Wrong — correct answer: ")+vEsc(it[1])):(ok?"Sahi!":"Galat — sahi jawab: "+vEsc(it[1])))+"</strong><br>"+vEsc(it[2])+"<br><em>“"+vEsc(it[3])+"”</em>"+(it[4]?"<br>"+vEsc(vCur==="sscvocab"&&vHiLang()?(it[6]||it[4]):it[4]):"")+
-  '<div style="margin-top:10px"><button class="btn btn-blue" onclick="vQuiz.idx++;vQuizRender()">'+(vCur==="sscvocab"?(vQuiz.idx+1>=vQuiz.qs.length?(vHiLang()?"परिणाम देखो →":"See result →"):(vHiLang()?"अगला सवाल →":"Next question →")):(vQuiz.idx+1>=vQuiz.qs.length?"Result Dekho →":"Agla Sawal →"))+"</button></div>";
+ if(!vQuiz||vQuiz.answered)return;vQuiz.answered=true;vQuiz.chosen=i;
+ if(i===vQuiz.ans)vQuiz.score++;
+ vQuizShowExp();
 }
 /* ===== Word Power Starter — 8-session original compilation =====
    Fully original ExamPilot content: apne words, Hindi matlab, apne example
@@ -11155,40 +11194,43 @@ function wpOpen(id){
 function wpBack(){wpState.openId=null;wpState.quiz=null;wpRender();
  var panel=$("vPanel");if(panel)panel.scrollIntoView({behavior:"smooth",block:"start"});}
 function wpWordCard(s,w){
- var synLbl=s.root?"Isse bane words":"Synonym",antLbl="Ulta matlab / Jodi shabd";
+ var hi=vHiLang();
+ var synLbl=s.root?(hi?"इससे बने शब्द":"Words made from it"):(hi?"समानार्थी":"Synonym");
+ var antLbl=hi?"विलोम / जोड़ी शब्द":"Opposite / paired word";
  return '<article class="wp-word" data-no-lang><div class="wp-word-top"><div><h4>'+vEsc(w[0])+'</h4><span class="wp-pron">/'+vEsc(w[1])+'/</span></div>'
-  +'<button class="wp-speak" onclick="wpSpeak(\''+vEsc(w[0].replace(/-/g," ").replace(/'/g,""))+'\')" aria-label="'+vEsc(w[0])+' ka uchchaaran suno">Suno</button></div>'
+  +'<button class="wp-speak" onclick="wpSpeak(\''+vEsc(w[0].replace(/-/g," ").replace(/'/g,""))+'\')" aria-label="'+vEsc(w[0])+(hi?' का उच्चारण सुनो':' — listen to pronunciation')+'">'+(hi?'सुनो':'Listen')+'</button></div>'
   +'<p class="wp-hindi">'+vEsc(w[2])+'</p><p class="wp-eng">'+vEsc(w[3])+'</p>'
   +'<div class="wp-chips"><span class="wp-chip syn"><b>'+synLbl+':</b> '+vEsc(w[4])+'</span><span class="wp-chip ant"><b>'+antLbl+':</b> '+vEsc(w[5])+'</span></div>'
   +'<p class="wp-ex">“'+vEsc(w[6])+'”</p>'
-  +'<p class="wp-trick"><b>Memory trick:</b> '+vEsc(w[7])+'</p></article>';
+  +'<p class="wp-trick"><b>'+(hi?'याद करने की तरकीब:':'Memory trick:')+'</b> '+vEsc(w[7])+'</p></article>';
 }
-function wpRenderDetail(){
+function wpRenderDetail(keepQuiz){
  var box=$("wpBox"),s=wpSess(wpState.openId);if(!box||!s)return;
+ var hi=vHiLang();
  var p=wpProg(),done=!!p.done[s.id],best=p.best[s.id];
  var q=(wpState.detailSearch||"").trim().toLowerCase();
  var list=s.words.filter(function(w){return !q||w.join(" ").toLowerCase().indexOf(q)>-1});
- box.innerHTML='<button class="btn btn-soft" onclick="wpBack()">← Saare Sessions</button>'
-  +'<div class="wp-detail-head"><span class="wp-ic big">'+s.icon+'</span><div><h3>Session '+s.n+' — '+vEsc(s.t)+'</h3><p>'+vEsc(s.sub)+'</p>'
-  +'<div class="wp-chips" style="margin-top:8px"><span class="wp-chip">'+s.words.length+' words</span>'
-  +'<span class="wp-chip syn">FREE session</span>'
-  +(done?'<span class="wp-chip syn">Complete</span>':"")
-  +(best!=null?'<span class="wp-chip">Quiz best: '+best+'/5</span>':"")+'</div></div></div>'
-  +'<input type="search" class="wp-search" id="wpDetailSearch" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Is session me word ya matlab search karo" aria-label="Is session me search karo" value="'+vEsc(wpState.detailSearch)+'" oninput="wpDetailSearchChanged(this.value)">'
-  +'<p class="notice" style="margin-top:10px">'+list.length+' / '+s.words.length+' words dikh rahe hain. Pehle saare words padho, phir neeche mini quiz do.</p>'
+ box.innerHTML='<button class="btn btn-soft" onclick="wpBack()">'+(hi?'← सभी सत्र':'← All Sessions')+'</button>'
+  +'<div class="wp-detail-head"><span class="wp-ic big">'+s.icon+'</span><div><h3>'+(hi?'सत्र ':'Session ')+s.n+' — '+vEsc(s.t)+'</h3><p>'+vEsc(s.sub)+'</p>'
+  +'<div class="wp-chips" style="margin-top:8px"><span class="wp-chip">'+s.words.length+(hi?' शब्द':' words')+'</span>'
+  +'<span class="wp-chip syn">'+(hi?'मुफ़्त सत्र':'FREE session')+'</span>'
+  +(done?'<span class="wp-chip syn">'+(hi?'पूरा':'Complete')+'</span>':"")
+  +(best!=null?'<span class="wp-chip">'+(hi?'क्विज़ सर्वश्रेष्ठ: ':'Quiz best: ')+best+'/5</span>':"")+'</div></div></div>'
+  +'<input type="search" class="wp-search" id="wpDetailSearch" maxlength="60" autocomplete="off" spellcheck="false" placeholder="'+(hi?'इस सत्र में शब्द या अर्थ खोजो':'Search a word or meaning in this session')+'" aria-label="'+(hi?'इस सत्र में खोजो':'Search in this session')+'" value="'+vEsc(wpState.detailSearch)+'" oninput="wpDetailSearchChanged(this.value)">'
+  +'<p class="notice" style="margin-top:10px">'+list.length+' / '+s.words.length+(hi?' शब्द दिख रहे हैं। पहले सारे शब्द पढ़ो, फिर नीचे छोटी परीक्षा दो।':' words are showing. Read all the words first, then take the mini quiz below.')+'</p>'
   +(list.length?'<div class="wp-words">'+list.map(function(w){return wpWordCard(s,w)}).join("")+'</div>'
-    :'<p class="notice" style="margin-top:12px">Is search me koi word nahi mila — search khali karke dekho.</p>')
-  +'<div class="vquiz" id="wpQuizBox"><div class="vquiz-head"><b>Mini Quiz — 5 sawal (Session '+s.n+')</b><span class="pill" id="wpQuizScore"></span></div><div id="wpQuizBody"></div></div>'
-  +'<div class="sharebar" style="margin-top:16px"><button class="btn '+(done?"btn-soft":"btn-primary")+'" id="wpDoneBtn" onclick="wpMarkDone()">'+(done?"Session Complete Hai — Dobara Mark Karo":"Session Complete Mark Karo")+'</button>'
-  +'<button class="btn btn-soft" onclick="wpBack()">← Saare Sessions</button></div>'
-  +'<p class="notice" style="margin-top:10px">Progress isi phone/browser me save hoti hai, taaki agli baar wahi se aage badho jahan chhoda tha.</p>';
- wpQuizStart();
+    :'<p class="notice" style="margin-top:12px">'+(hi?'इस खोज में कोई शब्द नहीं मिला — खोज खाली करके देखो।':'No word found in this search — clear the search and try again.')+'</p>')
+  +'<div class="vquiz" id="wpQuizBox"><div class="vquiz-head"><b id="wpQuizTitle">'+(hi?('छोटी परीक्षा — 5 सवाल (सत्र '+s.n+')'):('Mini Quiz — 5 questions (Session '+s.n+')'))+'</b><span class="pill" id="wpQuizScore"></span></div><div id="wpQuizBody"></div></div>'
+  +'<div class="sharebar" style="margin-top:16px"><button class="btn '+(done?"btn-soft":"btn-primary")+'" id="wpDoneBtn" onclick="wpMarkDone()">'+(done?(hi?'सत्र पूरा है — फिर से चिह्नित करो':'Session Complete — Mark Again'):(hi?'सत्र पूरा चिह्नित करो':'Mark Session Complete'))+'</button>'
+  +'<button class="btn btn-soft" onclick="wpBack()">'+(hi?'← सभी सत्र':'← All Sessions')+'</button></div>'
+  +'<p class="notice" style="margin-top:10px">'+(hi?'प्रगति इसी फ़ोन/ब्राउज़र में सहेजी जाती है, ताकि अगली बार वहीं से आगे बढ़ो जहाँ छोड़ा था।':'Progress is saved in this phone/browser, so next time you continue from where you left off.')+'</p>';
+ if(keepQuiz&&wpState.quiz)wpQuizRender(true);else wpQuizStart();
 }
 function wpDetailSearchChanged(v){
  wpState.detailSearch=v;
  var pos=null,inp=$("wpDetailSearch");
  if(inp){try{pos=inp.selectionStart}catch(e){}}
- wpRenderDetail();
+ wpRenderDetail(true);
  var n=$("wpDetailSearch");
  if(n){n.focus();if(pos!=null){try{n.setSelectionRange(pos,pos)}catch(e){}}}
 }
@@ -11204,53 +11246,65 @@ function wpSpeak(word){
 function wpQuizStart(){
  var s=wpSess(wpState.openId);if(!s)return;
  var types=vShuffleRand([0,1,2,3,Math.floor(Math.random()*4)]);
- wpState.quiz={qs:vShuffle(s.words).slice(0,5).map(function(w,i){return{w:w,type:types[i]}}),idx:0,score:0,answered:false,opts:[],ans:-1};
+ wpState.quiz={qs:vShuffleRand(s.words).slice(0,5).map(function(w,i){return{w:w,type:types[i]}}),idx:0,score:0,answered:false,chosen:-1,opts:[],optWords:null,ans:-1};
  wpQuizRender();
 }
+/* Session Mini Quiz bhi EN/हिंदी mode se chalta hai:
+   EN me English arth, Hindi me Devanagari Hindi arth poochha jata hai. */
 function wpQuizQuestion(s,item){
- var w=item.w;
- if(item.type===0)return{q:"“"+w[0]+"” ka Hindi matlab kya hai?",field:2};
- if(item.type===1)return{q:s.root?"“"+w[0]+"” se bane / sambandhit words kaun se hain?":"“"+w[0]+"” ka synonym (same matlab) kya hai?",field:4};
- if(item.type===2)return{q:s.root?"“"+w[0]+"” ka ulta / jodi wala kaun sa hai?":"“"+w[0]+"” ka antonym / ulta-jodi shabd kya hai?",field:5};
- return{q:"Hindi matlab “"+w[2]+"” ke liye sahi English word kaun sa hai?",field:0};
+ var w=item.w,hi=vHiLang();
+ if(item.type===0)return hi?{q:"“"+w[0]+"” का सही हिंदी अर्थ क्या है?",field:2}:{q:"What is the correct English meaning of “"+w[0]+"”?",field:3};
+ if(item.type===1)return{q:hi?(s.root?"“"+w[0]+"” से बने / संबंधित शब्द कौन-से हैं?":"“"+w[0]+"” का समानार्थी शब्द (एक जैसा अर्थ) कौन-सा है?"):(s.root?"Which words are made from or related to “"+w[0]+"”?":"What is a synonym (same meaning) of “"+w[0]+"”?"),field:4};
+ if(item.type===2)return{q:hi?(s.root?"“"+w[0]+"” का उल्टा / जोड़ी वाला शब्द कौन-सा है?":"“"+w[0]+"” का विलोम शब्द (उल्टा अर्थ) कौन-सा है?"):(s.root?"Which is the opposite or paired word for “"+w[0]+"”?":"What is an antonym (opposite meaning) of “"+w[0]+"”?"),field:5};
+ return hi?{q:"हिंदी अर्थ “"+w[2]+"” के लिए सही अंग्रेज़ी शब्द कौन-सा है?",field:0}:{q:"Which English word means “"+w[3]+"”?",field:0};
 }
-function wpQuizRender(){
+function wpQuizRender(keep){
  var s=wpSess(wpState.openId),box=$("wpQuizBody"),quiz=wpState.quiz;
  if(!s||!box||!quiz)return;
- var scoreEl=$("wpQuizScore");if(scoreEl)scoreEl.textContent="Score: "+quiz.score+" / "+quiz.qs.length;
+ var hi=vHiLang();
+ var scoreEl=$("wpQuizScore");if(scoreEl)scoreEl.textContent=(hi?"अंक: ":"Score: ")+quiz.score+" / "+quiz.qs.length;
  if(quiz.idx>=quiz.qs.length){
   var p=wpProg();
   if(p.best[s.id]==null||quiz.score>p.best[s.id]){p.best[s.id]=quiz.score;wpSave(p)}
-  box.innerHTML='<p class="vq">Mini Quiz complete — '+quiz.score+' / '+quiz.qs.length+' sahi!</p>'
-   +'<p class="notice">'+(quiz.score===5?"Poora sahi — ye session pakka ho gaya!":quiz.score>=3?"Achha hai — galat wale words ek baar phir padh lo.":"Koi baat nahi — words dobara padh kar phir quiz do.")+'</p>'
-   +'<div class="sharebar" style="margin-top:12px"><button class="btn btn-blue" onclick="wpQuizStart()">Phir Se Quiz Do</button>'
-   +'<button class="btn btn-primary" onclick="wpMarkDone()">Session Complete Mark Karo</button></div>';
+  box.innerHTML='<p class="vq">'+(hi?('छोटी परीक्षा पूरी — '+quiz.score+' / '+quiz.qs.length+' सही!'):('Mini Quiz complete — '+quiz.score+' / '+quiz.qs.length+' correct!'))+'</p>'
+   +'<p class="notice">'+(quiz.score===5?(hi?"पूरा सही — यह सत्र पक्का हो गया!":"All correct — this session is solid!"):quiz.score>=3?(hi?"अच्छा है — गलत वाले शब्द एक बार फिर पढ़ लो।":"Good — read the wrong words once more."):(hi?"कोई बात नहीं — शब्द दोबारा पढ़कर फिर परीक्षा दो।":"No problem — read the words again and retake the quiz."))+'</p>'
+   +'<div class="sharebar" style="margin-top:12px"><button class="btn btn-blue" onclick="wpQuizStart()">'+(hi?'फिर से परीक्षा दो':'Take the quiz again')+'</button>'
+   +'<button class="btn btn-primary" onclick="wpMarkDone()">'+(hi?'सत्र पूरा चिह्नित करो':'Mark Session Complete')+'</button></div>';
   return;
  }
  var item=quiz.qs[quiz.idx],qq=wpQuizQuestion(s,item),correct=item.w[qq.field];
- var seen={},distr=[];
- vShuffle(s.words).forEach(function(w){
-  var v=w[qq.field];
-  if(v!==correct&&!seen[v]&&distr.length<3){seen[v]=1;distr.push(v)}
- });
- quiz.opts=vShuffleRand([correct].concat(distr));
- quiz.ans=quiz.opts.indexOf(correct);
- quiz.answered=false;
+ if(!keep||!quiz.optWords||quiz.optWords.indexOf(item.w)<0){
+  var seen={},distr=[];
+  vShuffleRand(s.words).forEach(function(w){
+   var v=w[qq.field];
+   if(w!==item.w&&v!==correct&&!seen[v]&&distr.length<3){seen[v]=1;distr.push(w)}
+  });
+  quiz.optWords=vShuffleRand([item.w].concat(distr));
+  quiz.answered=false;quiz.chosen=-1;
+ }
+ quiz.opts=quiz.optWords.map(function(w){return w[qq.field]});
+ quiz.ans=quiz.optWords.indexOf(item.w);
  box.innerHTML='<p class="vq">Q'+(quiz.idx+1)+'. '+vEsc(qq.q)+'</p>'
   +quiz.opts.map(function(o,i){return '<button class="opt" onclick="wpQuizAnswer('+i+')"><span class="ltr">'+"ABCD"[i]+'</span><span>'+vEsc(o)+'</span></button>'}).join("")
   +'<div class="explain" id="wpQuizExp"></div>';
+ if(quiz.answered)wpQuizShowExp();
+}
+function wpQuizShowExp(){
+ var quiz=wpState.quiz,s=wpSess(wpState.openId);
+ if(!quiz||!s)return;
+ var item=quiz.qs[quiz.idx],w=item.w,hi=vHiLang(),ok=quiz.chosen===quiz.ans;
+ var btns=$("wpQuizBody").querySelectorAll(".opt");
+ btns.forEach(function(b,k){b.disabled=true;if(k===quiz.ans)b.classList.add("correct");else if(k===quiz.chosen)b.classList.add("wrong")});
+ var scoreEl=$("wpQuizScore");if(scoreEl)scoreEl.textContent=(hi?"अंक: ":"Score: ")+quiz.score+" / "+quiz.qs.length;
+ var exp=$("wpQuizExp");if(!exp)return;exp.className="explain show";
+ exp.innerHTML="<strong>"+(ok?(hi?"सही!":"Correct!"):(hi?"गलत — सही जवाब: ":"Wrong — correct answer: ")+vEsc(quiz.opts[quiz.ans]))+"</strong><br>"
+  +"<b>"+vEsc(w[0])+"</b> /"+vEsc(w[1])+"/ — "+vEsc(hi?w[2]:w[3])+"<br><em>“"+vEsc(w[6])+"”</em><br>"+vEsc(w[7])
+  +'<div style="margin-top:10px"><button class="btn btn-blue" onclick="wpState.quiz.idx++;wpState.quiz.optWords=null;wpQuizRender()">'+(quiz.idx+1>=quiz.qs.length?(hi?"परिणाम देखो →":"See result →"):(hi?"अगला सवाल →":"Next question →"))+"</button></div>";
 }
 function wpQuizAnswer(i){
- var quiz=wpState.quiz;if(!quiz||quiz.answered)return;quiz.answered=true;
- var item=quiz.qs[quiz.idx],w=item.w,ok=i===quiz.ans;
- if(ok)quiz.score++;
- var btns=$("wpQuizBody").querySelectorAll(".opt");
- btns.forEach(function(b,k){b.disabled=true;if(k===quiz.ans)b.classList.add("correct");else if(k===i)b.classList.add("wrong")});
- var scoreEl=$("wpQuizScore");if(scoreEl)scoreEl.textContent="Score: "+quiz.score+" / "+quiz.qs.length;
- var exp=$("wpQuizExp");exp.className="explain show";
- exp.innerHTML="<strong>"+(ok?"Sahi!":"Galat — sahi jawab: "+vEsc(quiz.opts[quiz.ans]))+"</strong><br>"
-  +"<b>"+vEsc(w[0])+"</b> /"+vEsc(w[1])+"/ — "+vEsc(w[2])+" ("+vEsc(w[3])+")<br><em>“"+vEsc(w[6])+"”</em><br>"+vEsc(w[7])
-  +'<div style="margin-top:10px"><button class="btn btn-blue" onclick="wpState.quiz.idx++;wpQuizRender()">'+(quiz.idx+1>=quiz.qs.length?"Result Dekho →":"Agla Sawal →")+"</button></div>";
+ var quiz=wpState.quiz;if(!quiz||quiz.answered)return;quiz.answered=true;quiz.chosen=i;
+ if(i===quiz.ans)quiz.score++;
+ wpQuizShowExp();
 }
 function wpMarkDone(){
  var s=wpSess(wpState.openId);if(!s)return;
@@ -11263,7 +11317,7 @@ function wpMarkDone(){
 if(typeof unlockPremium==="function"){var _wpUnlock=unlockPremium;unlockPremium=function(src){_wpUnlock(src);if(typeof vCur!=="undefined"&&vCur==="roots")wpRender()}}
 if(typeof lockPremium==="function"){var _wpLock=lockPremium;lockPremium=function(){_wpLock();wpState.openId=null;if(typeof vCur!=="undefined"&&vCur==="roots")wpRender()}}
 vTopicRender("");vQuizStart();wpInit();
-if(typeof setLang==="function"&&!setLang._vocabWrapped){var _vocabSetLang=setLang;setLang=function(l){_vocabSetLang(l);var _vs=document.getElementById("vTopicSearch");vTopicRender(_vs?_vs.value:"");if(typeof vQuizRender==="function"&&vQuiz)vQuizRender()};setLang._vocabWrapped=true}
+if(typeof setLang==="function"&&!setLang._vocabWrapped){var _vocabSetLang=setLang;setLang=function(l){_vocabSetLang(l);var _vs=document.getElementById("vTopicSearch");vTopicRender(_vs?_vs.value:"");if(typeof vQuizRender==="function"&&vQuiz)vQuizRender(true);if(typeof wpState!=="undefined"&&wpState.openId)wpRenderDetail(true);else if(typeof vCur!=="undefined"&&vCur==="roots"&&typeof wpRender==="function")wpRender()};setLang._vocabWrapped=true}
 
 /* ---------- CBT-style mock layer ---------- */
 var cbt={mock:{visited:{},marked:{}},pm:{visited:{},marked:{}}};
@@ -16969,6 +17023,9 @@ function hiqProcess(){
  var byParent=new Map();
  document.querySelectorAll(".opt").forEach(function(btn){
   if(btn.closest(".hiq-toggle"))return;
+  /* Ye quiz khud EN/हिंदी mode ke hisaab se sawal+options banate hain —
+     inpar alag per-question toggle lagega to sawal ek bhasha, options dusri ho jayenge. */
+  if(btn.closest("#vQuizBody,#wpQuizBody,#vbQuizBox,#spOpts"))return;
   var p=btn.parentElement;if(!p)return;
   if(!byParent.has(p))byParent.set(p,[]);
   byParent.get(p).push(btn);
@@ -22589,6 +22646,8 @@ function renderVocabBuilder(){
    }).join("")+'</div>'
   :'<p class="notice" style="margin-top:8px">'+esc(L("No difficult words saved yet. Save the hard ones and revise only them.","अभी कोई कठिन शब्द सहेजा नहीं। कठिन शब्द सहेजो और सिर्फ़ उन्हीं को दोहराओ।"))+'</p>')
  +'</div>';
+ /* Bhasha badalne par chal raha quiz wahi sawal nayi bhasha me dikhaye, reset na ho */
+ if(typeof vbQuiz!=="undefined"&&vbQuiz&&vbQuiz.list&&vbQuiz.list.length)renderVbQ(true);
 }
 window.epToggleDiffWord=function(){
  var w=wordOfDay();if(!w)return;
@@ -22612,51 +22671,64 @@ window.epStartVbQuiz=function(){
   var cand=VOCAB[(idx+guard*37)%VOCAB.length];guard++;
   if(pool.indexOf(cand)<0)pool.push(cand);
  }
- vbQuiz={list:pool.slice(0,5),i:0,score:0,answered:false};
+ vbQuiz={list:pool.slice(0,5),i:0,score:0,answered:false,chosen:-1,optList:null};
  renderVbQ();
 };
-function renderVbQ(){
+function renderVbQ(keep){
  var box=document.getElementById("vbQuizBox");if(!box||!vbQuiz)return;
+ var hi=(typeof state!=="undefined"&&state.lang==="hi");
  if(vbQuiz.i>=vbQuiz.list.length){
   box.innerHTML='<p style="font-weight:800">'+esc(L("Quiz complete — score ","क्विज़ पूरा — अंक "))+vbQuiz.score+' / '+vbQuiz.list.length+'</p>'
    +'<button type="button" class="btn btn-soft" style="margin-top:10px" onclick="epStartVbQuiz()">'+esc(L("Play again","फिर खेलो"))+'</button>';
-  logActivity("Vocabulary quiz finished: "+vbQuiz.score+"/"+vbQuiz.list.length,"शब्द क्विज़ पूरा: "+vbQuiz.score+"/"+vbQuiz.list.length);
+  if(!keep)logActivity("Vocabulary quiz finished: "+vbQuiz.score+"/"+vbQuiz.list.length,"शब्द क्विज़ पूरा: "+vbQuiz.score+"/"+vbQuiz.list.length);
   return;
  }
  var w=vbQuiz.list[vbQuiz.i];
- var opts=[w.hi],guard=0;
- while(opts.length<4&&guard<200){
-  guard++;
-  var o=VOCAB[Math.floor(Math.random()*VOCAB.length)].hi;
-  if(o&&opts.indexOf(o)<0)opts.push(o);
+ /* EN mode me English arth, Hindi mode me Devanagari Hindi arth —
+    sawal aur options dono usi bhasha me rahenge. */
+ if(!keep||!vbQuiz.optList||vbQuiz.optList.indexOf(w)<0){
+  var pool=[w],guard=0;
+  while(pool.length<4&&guard<200){
+   guard++;
+   var cand=VOCAB[Math.floor(Math.random()*VOCAB.length)];
+   if(cand&&pool.indexOf(cand)<0&&(hi?cand.hi:cand.en)!==(hi?w.hi:w.en)&&pool.every(function(x){return (hi?x.hi:x.en)!==(hi?cand.hi:cand.en)}))pool.push(cand);
+  }
+  pool.sort(function(){return Math.random()-0.5});
+  vbQuiz.optList=pool;vbQuiz.answered=false;vbQuiz.chosen=-1;
  }
- opts.sort(function(){return Math.random()-0.5});
- vbQuiz.answered=false;vbQuiz.answer=w.hi;
+ vbQuiz.answer=hi?w.hi:w.en;
+ var opts=vbQuiz.optList.map(function(x){return hi?x.hi:x.en});
  box.innerHTML='<p class="notice">'+esc(L("Question ","सवाल "))+(vbQuiz.i+1)+' / '+vbQuiz.list.length+' • '+esc(L("Score ","अंक "))+vbQuiz.score+'</p>'
-  +'<h4 style="font-size:19px;margin:10px 0">'+esc(L("What is the Hindi meaning of ","इसका हिंदी अर्थ क्या है: "))+'“'+esc(w.w)+'”?</h4>'
-  +'<div>'+opts.map(function(o){
-     return '<button type="button" class="opt" onclick="epAnswerVb(this,\''+esc(o).replace(/'/g,"\\'")+'\')"><span>'+esc(o)+'</span></button>';
+  +'<h4 style="font-size:19px;margin:10px 0">'+esc(hi?("“"+w.w+"” का सही हिंदी अर्थ क्या है?"):("What is the correct English meaning of “"+w.w+"”?"))+'</h4>'
+  +'<div>'+opts.map(function(o,i){
+     return '<button type="button" class="opt" onclick="epAnswerVb(this,'+i+')"><span>'+esc(o)+'</span></button>';
     }).join("")+'</div><div class="explain" id="vbExp"></div>';
+ if(vbQuiz.answered)showVbExp();
 }
-window.epAnswerVb=function(btn,val){
- if(!vbQuiz||vbQuiz.answered)return;
- vbQuiz.answered=true;
- var w=vbQuiz.list[vbQuiz.i],ok=val===vbQuiz.answer;
- if(ok)vbQuiz.score++;
- var box=document.getElementById("vbQuizBox");
- box.querySelectorAll(".opt").forEach(function(b){
+function showVbExp(){
+ var box=document.getElementById("vbQuizBox");if(!box||!vbQuiz)return;
+ var w=vbQuiz.list[vbQuiz.i],hi=(typeof state!=="undefined"&&state.lang==="hi");
+ var ansIdx=vbQuiz.optList.indexOf(w),ok=vbQuiz.chosen===ansIdx;
+ box.querySelectorAll(".opt").forEach(function(b,k){
   b.disabled=true;
-  if(b.textContent.trim()===vbQuiz.answer)b.classList.add("correct");
-  else if(b===btn)b.classList.add("wrong");
+  if(k===ansIdx)b.classList.add("correct");
+  else if(k===vbQuiz.chosen)b.classList.add("wrong");
  });
- var exp=document.getElementById("vbExp");
- exp.innerHTML="<strong>"+esc(ok?L("Correct!","सही!"):L("Wrong — correct meaning: ","गलत — सही अर्थ: ")+w.hi)+"</strong><br>"
-  +esc(w.w)+" — "+esc(w.en)+"<br><em>"+esc(w.ex||"")+"</em>"
+ var exp=document.getElementById("vbExp");if(!exp)return;
+ exp.innerHTML="<strong>"+esc(ok?L("Correct!","सही!"):L("Wrong — correct meaning: ","गलत — सही अर्थ: ")+(hi?w.hi:w.en))+"</strong><br>"
+  +esc(w.w)+" — "+esc(hi?w.hi:w.en)+"<br><em>"+esc(w.ex||"")+"</em>"
   +'<div style="margin-top:10px"><button type="button" class="btn btn-blue" onclick="epNextVb()">'+esc(vbQuiz.i===vbQuiz.list.length-1?L("See result","परिणाम देखो"):L("Next question →","अगला सवाल →"))+'</button></div>';
  exp.classList.add("show");
+}
+window.epAnswerVb=function(btn,idx){
+ if(!vbQuiz||vbQuiz.answered)return;
+ vbQuiz.answered=true;vbQuiz.chosen=idx;
+ var w=vbQuiz.list[vbQuiz.i],ok=vbQuiz.optList&&vbQuiz.optList[idx]===w;
+ if(ok)vbQuiz.score++;
+ showVbExp();
  if(typeof record==="function")record("apt",ok);
 };
-window.epNextVb=function(){if(vbQuiz){vbQuiz.i++;renderVbQ()}};
+window.epNextVb=function(){if(vbQuiz){vbQuiz.i++;vbQuiz.optList=null;renderVbQ()}};
 /* ---------- Monthly revision (into daily section) ---------- */
 function mountMonthly(){
  var daily=document.getElementById("daily");if(!daily||document.getElementById("monthlyCard"))return;
