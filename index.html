@@ -2556,6 +2556,8 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <div class="home-more-in">
 <button class="iv-banner" onclick="go('interview')" aria-label="Mock Interview — start the short mock"><span class="mic" aria-hidden="true">🎤</span><span class="grow"><b data-en="Mock Interview" data-hi="मॉक इंटरव्यू">Mock Interview</b><small data-en="Practice and get your score too — a short 3-question mock and a full 8-question mock." data-hi="प्रैक्टिस करो, स्कोर भी मिलेगा — 3 सवाल का छोटा मॉक और 8 सवाल वाला पूरा मॉक।">Practice and get your score too — a short 3-question mock and a full 8-question mock.</small></span><span class="go" data-en="Start →" data-hi="शुरू करो →">Start →</span></button>
 <div class="home-more-links">
+<button onclick="go('decoder')" data-en="🧩 Question Decoder" data-hi="🧩 सवाल तोड़ना सीखो">🧩 Question Decoder</button>
+<button onclick="go('rescue')" data-en="🆘 Last-Day Rescue" data-hi="🆘 आख़िरी दिन वाला प्लान">🆘 Last-Day Rescue</button>
 <button onclick="go('tutor')" data-en="Ask the Tutor" data-hi="शिक्षक से पूछो">Ask the Tutor</button>
 <button onclick="go('doubt')" data-en="Doubt Solver" data-hi="संदेह हल">Doubt Solver</button>
 <button onclick="go('analytics')" data-en="My progress — weak topics" data-hi="मेरी प्रगति — कमज़ोर विषय">My progress — weak topics</button>
@@ -2573,9 +2575,9 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <div class="sec-head"><div><h2 data-en="What is here — in five parts" data-hi="यहाँ क्या-क्या है — पाँच हिस्सों में">What is here — in five parts</h2><p data-en="Open only what you need." data-hi="जो चाहिए वही खोलो।">Open only what you need.</p></div></div>
 <details class="fold"><summary data-en="See the full list" data-hi="पूरी सूची देखो">See the full list</summary><div class="catjump"><a href="#cat-practice" data-en="Practice" data-hi="प्रैक्टिस">Practice</a><a href="#cat-mock" data-en="Mock Tests" data-hi="मॉक टेस्ट">Mock Tests</a><a href="#cat-study" data-en="Study tools" data-hi="पढ़ाई के उपकरण">Study tools</a><a href="#cat-daily" data-en="Daily habit" data-hi="रोज़ की आदत">Daily habit</a><a href="#cat-advanced" data-en="More" data-hi="कुछ और">More</a></div>
 <div class="catgrid">
-<div class="catcard" id="cat-practice"><h3 data-en="Practice" data-hi="प्रैक्टिस">Practice</h3><p data-en="Daily questions, at your level." data-hi="रोज़ के सवाल, तुम्हारे स्तर के अनुसार।">Daily questions, at your level.</p><div class="catlinks"><button onclick="go('tracks')" data-en="Exam tracks" data-hi="परीक्षा ट्रैक">Exam tracks</button><button onclick="go('practice')" data-en="Topic-wise questions" data-hi="विषय अनुसार सवाल">Topic-wise questions</button><button onclick="go('board')" data-en="Board Exam 8–12" data-hi="बोर्ड परीक्षा 8–12">Board Exam 8–12</button><button onclick="go('qbank')" data-en="Question Bank" data-hi="प्रश्न बैंक">Question Bank</button><button onclick="openCompetition()" data-en="🎚️ Basic • Intermediate • Advance" data-hi="🎚️ आधार • मध्यम • उन्नत">🎚️ Basic • Intermediate • Advance</button><button onclick="go('pyqbank')" data-en="PYQ-style practice" data-hi="पुराने पैटर्न की प्रैक्टिस">PYQ-style practice</button></div></div>
+<div class="catcard" id="cat-practice"><h3 data-en="Practice" data-hi="प्रैक्टिस">Practice</h3><p data-en="Daily questions, at your level." data-hi="रोज़ के सवाल, तुम्हारे स्तर के अनुसार।">Daily questions, at your level.</p><div class="catlinks"><button onclick="go('tracks')" data-en="Exam tracks" data-hi="परीक्षा ट्रैक">Exam tracks</button><button onclick="go('practice')" data-en="Topic-wise questions" data-hi="विषय अनुसार सवाल">Topic-wise questions</button><button onclick="go('board')" data-en="Board Exam 8–12" data-hi="बोर्ड परीक्षा 8–12">Board Exam 8–12</button><button onclick="go('qbank')" data-en="Question Bank" data-hi="प्रश्न बैंक">Question Bank</button><button onclick="openCompetition()" data-en="🎚️ Basic • Intermediate • Advance" data-hi="🎚️ आधार • मध्यम • उन्नत">🎚️ Basic • Intermediate • Advance</button><button onclick="go('pyqbank')" data-en="PYQ-style practice" data-hi="पुराने पैटर्न की प्रैक्टिस">PYQ-style practice</button><button onclick="go('decoder')" data-en="🧩 Question Decoder — Sawal Todna Seekho" data-hi="🧩 सवाल तोड़ना सीखो">🧩 Question Decoder — Sawal Todna Seekho</button></div></div>
 <div class="catcard" id="cat-mock"><h3 data-en="Mock Tests" data-hi="मॉक टेस्ट">Mock Tests</h3><p data-en="With timer and negative marking, like the real exam." data-hi="टाइमर और ऋणात्मक अंकन के साथ, असली परीक्षा जैसा माहौल।">With timer and negative marking, like the real exam.</p><div class="catlinks"><button onclick="go('mock')" data-en="Mock Test" data-hi="मॉक टेस्ट">Mock Test</button><button onclick="go('pyqmock')" data-en="PYQ-pattern mock" data-hi="पुराने पैटर्न वाला मॉक">PYQ-pattern mock</button><button onclick="go('realtime')" data-en="Make a new paper" data-hi="नया पेपर बनाओ">Make a new paper</button><button onclick="openCompetition()" data-en="🎚️ Level timed test" data-hi="🎚️ स्तर समय परीक्षण">🎚️ Level timed test</button><button onclick="go('examhall')" data-en="Exam Hall Mock" data-hi="परीक्षा हॉल जैसा मॉक">Exam Hall Mock</button><button onclick="go('predictor')" data-en="Rank estimate" data-hi="रैंक का अंदाज़ा">Rank estimate</button></div></div>
-<div class="catcard" id="cat-study"><h3 data-en="Study tools" data-hi="पढ़ाई के उपकरण">Study tools</h3><p data-en="Notes, doubts and revision — your study material is here." data-hi="नोट्स, संदेह और रिवीज़न — पढ़ाई का सामान यहीं है।">Notes, doubts and revision — your study material is here.</p><div class="catlinks"><button onclick="go('aitools')" data-en="AI Notes, Flashcards & PDF" data-hi="AI नोट्स, फ़्लैशकार्ड और पीडीएफ़">AI Notes, Flashcards & PDF</button><button onclick="go('learn')" data-en="Learn — short lessons" data-hi="सीखो — छोटे पाठ">Learn — short lessons</button><button onclick="go('noteslib')" data-en="Notes" data-hi="नोट्स">Notes</button><button onclick="go('doubt')" data-en="Doubt Solver" data-hi="संदेह हल">Doubt Solver</button><button onclick="go('mistakes')" data-en="Mistake notebook" data-hi="गलतियों वाली कॉपी">Mistake notebook</button></div></div>
+<div class="catcard" id="cat-study"><h3 data-en="Study tools" data-hi="पढ़ाई के उपकरण">Study tools</h3><p data-en="Notes, doubts and revision — your study material is here." data-hi="नोट्स, संदेह और रिवीज़न — पढ़ाई का सामान यहीं है।">Notes, doubts and revision — your study material is here.</p><div class="catlinks"><button onclick="go('aitools')" data-en="AI Notes, Flashcards & PDF" data-hi="AI नोट्स, फ़्लैशकार्ड और पीडीएफ़">AI Notes, Flashcards & PDF</button><button onclick="go('learn')" data-en="Learn — short lessons" data-hi="सीखो — छोटे पाठ">Learn — short lessons</button><button onclick="go('noteslib')" data-en="Notes" data-hi="नोट्स">Notes</button><button onclick="go('doubt')" data-en="Doubt Solver" data-hi="संदेह हल">Doubt Solver</button><button onclick="go('mistakes')" data-en="Mistake notebook" data-hi="गलतियों वाली कॉपी">Mistake notebook</button><button onclick="go('rescue')" data-en="🆘 Last-Day Rescue — Ek Din Bacha Hai" data-hi="🆘 आख़िरी दिन वाला प्लान">🆘 Last-Day Rescue — Ek Din Bacha Hai</button></div></div>
 <div class="catcard" id="cat-daily"><h3 data-en="Daily habit" data-hi="रोज़ की आदत">Daily habit</h3><p data-en="Study a little every day, the habit will form itself." data-hi="रोज़ थोड़ा-थोड़ा पढ़ो, आदत खुद बन जाएगी।">Study a little every day, the habit will form itself.</p><div class="catlinks"><button onclick="go('daily')" data-en="Daily Quiz" data-hi="रोज़ का क्विज़">Daily Quiz</button><button onclick="go('vocab')" data-en="Daily 100 Vocabulary" data-hi="रोज़ के 100 शब्द">Daily 100 Vocabulary</button><button onclick="go('current')" data-en="Current Affairs" data-hi="करेंट अफेयर्स">Current Affairs</button><button onclick="go('challenge21')" data-en="21-Day Challenge" data-hi="21 दिन की चुनौती">21-Day Challenge</button><button onclick="go('start')" data-en="My plan" data-hi="मेरी योजना">My plan</button></div></div>
 <div class="catcard" id="cat-advanced"><h3 data-en="More" data-hi="कुछ और">More</h3><p data-en="Rank, coins and a report for your family." data-hi="रैंक, सिक्के और घर वालों के लिए रिपोर्ट।">Rank, coins and a report for your family.</p><div class="catlinks"><button onclick="go('analytics')" data-en="My progress" data-hi="मेरी प्रगति">My progress</button><button onclick="go('leaderboard')" data-en="Leaderboard" data-hi="रैंक सूची">Leaderboard</button><button onclick="go('rewards')" data-en="Coins and badges" data-hi="सिक्के और बैज">Coins and badges</button><button onclick="go('premium')" data-en="Premium — coming soon" data-hi="प्रीमियम — जल्द आ रहा है">Premium — coming soon</button><button onclick="go('install')" data-en="Install the app" data-hi="ऐप लगाओ">Install the app</button></div></div>
 </div></details>
@@ -2828,6 +2830,44 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <button class="btn btn-soft" onclick="go('mistakes')" data-en="📕 My mistake notebook →" data-hi="📕 मेरी गलतियों वाली कॉपी →">📕 My mistake notebook →</button></div>
 </div>
 <p class="notice" data-en="Papers belong to their respective exam bodies. ExamPilot only links to the official page — it does not copy, host or sell any paper, and claims no affiliation." data-hi="पेपर संबंधित परीक्षा संस्थाओं के हैं। ExamPilot केवल आधिकारिक पृष्ठ का लिंक देता है — कोई पेपर कॉपी, होस्ट या बेचता नहीं है और किसी संबद्धता का दावा नहीं करता।">Papers belong to their exam bodies. ExamPilot only links to the official page.</p>
+</div>
+</section>
+
+<section id="decoder" aria-label="Question Decoder — learn to break a hard question">
+<div class="sec-head"><div><h2 data-en="🧩 Question Decoder — Sawal Todna Seekho" data-hi="🧩 सवाल तोड़ना सीखो — Question Decoder">🧩 Question Decoder — Sawal Todna Seekho</h2>
+<p data-en="Many marks are lost not because the topic is unknown, but because the question is read wrong — NOT missed, unit missed, close option picked. Here you practise breaking a hard question in 4 steps, on original exam-pattern questions from SSC, Railways, Banking, Board, NEET, JEE, UPSC and CUET. All free." data-hi="बहुत से अंक इसलिए नहीं जाते कि विषय नहीं आता, बल्कि इसलिए जाते हैं कि सवाल गलत पढ़ा गया — 'नहीं' छूट गया, इकाई छूट गई, पास वाला विकल्प चुन लिया। यहाँ तुम 4 कदमों में कठिन सवाल तोड़ना सीखोगे — SSC, रेलवे, बैंकिंग, बोर्ड, NEET, JEE, UPSC और CUET के पैटर्न पर बने मूल सवालों से। सब मुफ़्त है।">Learn to break a hard question in 4 steps — keyword, real ask, eliminate 2, guess or leave.</p></div>
+<span class="pill" data-en="New • All FREE" data-hi="नया • सब मुफ़्त">New • All FREE</span></div>
+<div class="card">
+<div class="dec-steps" aria-hidden="true">
+<span><b>1</b><small data-en="Find the trap word" data-hi="जाल वाला शब्द पकड़ो">Find the trap word</small></span>
+<span><b>2</b><small data-en="What is really asked?" data-hi="असल में पूछा क्या है?">What is really asked?</small></span>
+<span><b>3</b><small data-en="Eliminate 2 options" data-hi="2 विकल्प काटो">Eliminate 2 options</small></span>
+<span><b>4</b><small data-en="Guess or leave?" data-hi="अंदाज़ा लगाओ या छोड़ो?">Guess or leave?</small></span>
+</div>
+<label class="lbl" data-en="Pick your exam's question" data-hi="अपनी परीक्षा का सवाल चुनो">Pick your exam's question</label>
+<div class="dec-chips" id="decChips" role="group" aria-label="Decoder exam"></div>
+<div id="decBody" aria-live="polite"></div>
+<details class="dec-rules">
+<summary data-en="📐 Guess-or-leave maths — one table for every exam" data-hi="📐 अंदाज़ा या छोड़ो — हर परीक्षा का हिसाब एक जगह">📐 Guess-or-leave maths — one table for every exam</summary>
+<div id="decRules"></div>
+</details>
+<p class="notice" style="margin-top:12px" data-en="These are original questions made on the exam pattern — not copied previous-year questions, and no year is claimed. Marking shown is the usual pattern; always confirm from your official notification, it can change." data-hi="ये परीक्षा पैटर्न पर बने मूल सवाल हैं — पिछले साल के सवालों की नकल नहीं, और किसी वर्ष का दावा नहीं है। अंकन सामान्य पैटर्न के अनुसार है; हमेशा अपनी आधिकारिक सूचना से जाँचो, वह बदल सकता है।">Original pattern questions. Confirm marking from your official notification.</p>
+</div>
+</section>
+
+<section id="rescue" aria-label="Last-Day Rescue plan">
+<div class="sec-head"><div><h2 data-en="🆘 Last-Day Rescue — Ek Din Bacha Hai" data-hi="🆘 आख़िरी दिन वाला प्लान — एक दिन बचा है">🆘 Last-Day Rescue — Ek Din Bacha Hai</h2>
+<p data-en="Exam tomorrow and everything feels left? Do not open a new chapter. Tell your exam and the hours you really have — you will get a priority order: your own mistakes first, then high-yield topics, formulas, one small test, and a calm checklist for the night. All free." data-hi="कल परीक्षा है और लग रहा है सब बचा है? नया अध्याय मत खोलो। अपनी परीक्षा और सच में बचे घंटे बताओ — तुम्हें क्रम मिलेगा: पहले तुम्हारी अपनी गलतियाँ, फिर ज़्यादा अंक वाले विषय, सूत्र, एक छोटा टेस्ट, और रात के लिए शांत सूची। सब मुफ़्त है।">Exam tomorrow? Get a priority revision order for the hours you really have.</p></div>
+<span class="pill" data-en="New • All FREE" data-hi="नया • सब मुफ़्त">New • All FREE</span></div>
+<div class="card">
+<label class="lbl" style="margin-top:0" data-en="1. Which exam is tomorrow?" data-hi="1. कल कौन-सी परीक्षा है?">1. Which exam is tomorrow?</label>
+<div class="dec-chips" id="resExams" role="group" aria-label="Rescue exam"></div>
+<label class="lbl" data-en="2. How many hours do you really have?" data-hi="2. सच में कितने घंटे बचे हैं?">2. How many hours do you really have?</label>
+<div class="dec-chips" id="resHours" role="group" aria-label="Hours left"></div>
+<label class="lbl" data-en="3. Weakest subject (optional — it will come first)" data-hi="3. सबसे कमज़ोर विषय (चाहो तो — वह पहले आएगा)">3. Weakest subject (optional)</label>
+<div class="dec-chips" id="resWeak" role="group" aria-label="Weakest subject"></div>
+<button type="button" class="btn btn-primary" id="resMakeBtn" style="width:100%;min-height:54px;font-size:16px;margin-top:16px" data-en="🆘 Make my rescue plan" data-hi="🆘 मेरा आख़िरी दिन वाला प्लान बनाओ">🆘 Make my rescue plan</button>
+<div id="resBody" aria-live="polite"></div>
 </div>
 </section>
 
@@ -10134,10 +10174,10 @@ document.addEventListener("keydown",function(e){
 (function(){
 var TABS={
  home:["homedash"],
- practice:["tracks","competition","pyqpapers","practice","board","cuet","chapterhub","qbank","interview","tools","adaptive","pyq","pyqbank","speed","writing","statepacks","categories"],
+ practice:["tracks","competition","pyqpapers","decoder","practice","board","cuet","chapterhub","qbank","interview","tools","adaptive","pyq","pyqbank","speed","writing","statepacks","categories"],
  mock:["mock","pyqmock","pyqpaper","realtime","examhall","predictor","cutoff"],
  daily:["daily","vocab","vocabbuilder","dailycard","current","challenge21","countdown","leaderboard","rewards"],
- study:["studyhub","aitools","learn","maths","start","planner","noteslib","doubt","tutor","voice","mistakes","sheet","analytics","alerts","extras","community","parentreport","lite","calm","tips"],
+ study:["studyhub","aitools","learn","maths","start","planner","rescue","noteslib","doubt","tutor","voice","mistakes","sheet","analytics","alerts","extras","community","parentreport","lite","calm","tips"],
  premium:["why","premium","referral","install"],
  legal:["trust","about","help","contact","privacy","security","terms"],
  landing:["landing"],
@@ -10145,13 +10185,13 @@ var TABS={
 };
 var HEADS={
  practice:["Practice","प्रैक्टिस","Choose your exam, start solving questions.","अपनी परीक्षा चुनो, सवाल लगाना शुरू करो।",
-  [["Exam Tracks","परीक्षा ट्रैक","tracks"],["🎚️ Question Levels","🎚️ सवाल स्तर","competition"],["📄 Previous Year Papers","📄 पिछले साल के पेपर","pyqpapers"],["Topic-wise MCQ","विषय अनुसार सवाल","practice"],["Board Exams 8–12","बोर्ड परीक्षा 8–12","board"],["Question Bank","प्रश्न बैंक","qbank"],["PYQ Practice","पुराने पैटर्न की प्रैक्टिस","pyqbank"],["Everything","सारी सुविधाएँ","categories"]]],
+  [["Exam Tracks","परीक्षा ट्रैक","tracks"],["🎚️ Question Levels","🎚️ सवाल स्तर","competition"],["📄 Previous Year Papers","📄 पिछले साल के पेपर","pyqpapers"],["🧩 Question Decoder","🧩 सवाल तोड़ना सीखो","decoder"],["Topic-wise MCQ","विषय अनुसार सवाल","practice"],["Board Exams 8–12","बोर्ड परीक्षा 8–12","board"],["Question Bank","प्रश्न बैंक","qbank"],["PYQ Practice","पुराने पैटर्न की प्रैक्टिस","pyqbank"],["Everything","सारी सुविधाएँ","categories"]]],
  mock:["Mock Tests","मॉक टेस्ट","Timer, question palette and negative marking — like the real exam.","टाइमर, सवाल पैलेट और ऋणात्मक अंकन — असली परीक्षा जैसा।",
   [["Mock Test","मॉक टेस्ट","mock"],["PYQ-Based Mock","पुराने पैटर्न वाला मॉक","pyqmock"],["New Paper","नया पेपर","realtime"],["Exam Hall Mock","परीक्षा हॉल जैसा मॉक","examhall"],["Rank & Cutoff","रैंक और कटऑफ़","predictor"]]],
  daily:["Daily","रोज़ का काम","Your daily quiz, vocab and streak.","रोज़ का क्विज़, शब्द और स्ट्रीक।",
   [["Daily Quiz","रोज़ का क्विज़","daily"],["Vocab 100","रोज़ के 100 शब्द","vocab"],["Current Affairs","करेंट अफेयर्स","current"],["21-Day Challenge","21 दिन की चुनौती","challenge21"],["Coins & Badges","सिक्के और बैज","rewards"]]],
  study:["Study","पढ़ाई","Notes, doubts and revision — open one thing at a time.","नोट्स, संदेह और रिवीज़न — एक बार में एक ही चीज़ खोलो।",
-  [["Study Tools","पढ़ाई के उपकरण","studyhub"],["AI Notes & PDF Quiz","AI नोट्स और पीडीएफ़ क्विज़","aitools"],["Ask the Tutor","शिक्षक से पूछो","tutor"],["Doubt Solver","संदेह हल","doubt"],["Learn Lessons","पाठ सीखो","learn"],["My Plan","मेरी योजना","start"],["Mistake Notebook","गलतियों वाली कॉपी","mistakes"],["My Progress","मेरी प्रगति","analytics"]]],
+  [["Study Tools","पढ़ाई के उपकरण","studyhub"],["AI Notes & PDF Quiz","AI नोट्स और पीडीएफ़ क्विज़","aitools"],["Ask the Tutor","शिक्षक से पूछो","tutor"],["Doubt Solver","संदेह हल","doubt"],["Learn Lessons","पाठ सीखो","learn"],["My Plan","मेरी योजना","start"],["🆘 Last-Day Rescue","🆘 आख़िरी दिन वाला प्लान","rescue"],["Mistake Notebook","गलतियों वाली कॉपी","mistakes"],["My Progress","मेरी प्रगति","analytics"]]],
  premium:["Premium Is Coming Soon","प्रीमियम जल्द आ रहा है","Everything is free right now. No payment is asked today.","अभी सब कुछ मुफ़्त है। आज कोई पैसा नहीं माँगा जा रहा।",
   [["Premium Coming Soon","प्रीमियम जल्द आ रहा है","premium"],["Invite Friends","दोस्तों को बुलाओ","referral"],["Install the App","ऐप लगाओ","install"]]],
  legal:["Information","जानकारी","About, Help Centre, Contact, Privacy and Terms.","परिचय, सहायता केंद्र, संपर्क, गोपनीयता और शर्तें।",
@@ -26844,6 +26884,619 @@ if(typeof setLang==="function"&&!setLang._fun){
 
  syncButtons();
  try{window.mockInfo()}catch(e){}
+})();
+</script>
+
+<style>
+/* Sawal Todna Seekho + Ek Din Bacha Hai */
+.dec-steps{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:6px}
+@media(min-width:700px){.dec-steps{grid-template-columns:repeat(4,1fr)}}
+.dec-steps span{display:flex;gap:9px;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
+.dec-steps b{width:28px;height:28px;flex:none;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px}
+.dec-steps small{font-weight:800;font-size:13px;line-height:1.35}
+.dec-chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.dec-chips button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 15px;font-weight:800;font-size:13.5px;min-height:44px}
+.dec-chips button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.dec-q{border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;background:var(--surface)}
+.dec-q h3{font-size:17.5px;line-height:1.55;margin:8px 0 4px}
+.dec-q mark{background:#ffe08a;color:#5b4300;border-radius:5px;padding:0 5px;font-weight:900}
+@media (prefers-color-scheme: dark){.dec-q mark{background:#8a6a14;color:#fff3d6}}
+html[data-theme="dark"] .dec-q mark{background:#8a6a14;color:#fff3d6}
+html[data-theme="light"] .dec-q mark{background:#ffe08a;color:#5b4300}
+.dec-stage{margin-top:16px;border-top:1.5px dashed var(--line);padding-top:14px}
+.dec-stage h4{margin:0 0 4px;font-size:16px;font-family:"Sora",sans-serif}
+.dec-stage p{margin:0 0 8px;color:var(--muted);font-size:14px;line-height:1.6}
+.dec-opt.elim{opacity:.55}
+.dec-opt.elim .dec-otext{text-decoration:line-through}
+.dec-opt .dec-tag{margin-left:auto;flex:none;font-size:12px;font-weight:900}
+.dec-fb{border-radius:14px;padding:13px 15px;margin-top:12px;font-size:14.5px;line-height:1.65;font-weight:600}
+.dec-fb.ok{background:rgba(14,159,110,.1);border:1.5px solid rgba(14,159,110,.55)}
+.dec-fb.bad{background:rgba(229,72,77,.08);border:1.5px solid rgba(229,72,77,.5)}
+.dec-fb.info{background:var(--surface2);border:1.5px solid var(--line)}
+.dec-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.dec-rules{margin-top:16px;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--surface)}
+.dec-rules summary{font-weight:800;cursor:pointer;min-height:28px}
+.dec-rules table{margin-top:10px}
+.res-block{display:flex;gap:13px;border:1.5px solid var(--line);border-radius:16px;padding:15px;margin-top:11px;background:var(--surface);align-items:flex-start}
+.res-block .rn{width:36px;height:36px;flex:none;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900}
+.res-block .rt{flex:1;min-width:0}
+.res-block b{font-size:15.5px;display:block}
+.res-block small{color:var(--muted);font-weight:600;line-height:1.6;display:block;margin-top:3px;font-size:13.5px}
+.res-block .rmin{flex:none;font-weight:900;font-family:"Sora",sans-serif;background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:7px 11px;font-size:13.5px;white-space:nowrap}
+.res-grid{display:grid;gap:12px;grid-template-columns:1fr;margin-top:14px}
+@media(min-width:760px){.res-grid{grid-template-columns:1fr 1fr}}
+.res-box{border:1.5px solid var(--line);border-radius:16px;padding:16px;background:var(--surface)}
+.res-box h4{margin:0 0 9px;font-size:15.5px;font-family:"Sora",sans-serif}
+.res-box ul{margin:0;padding-left:19px;line-height:1.85;font-size:14.5px}
+.res-check{display:flex;gap:11px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:13px;padding:12px 14px;margin:8px 0;font-weight:700;font-size:14.5px;color:var(--ink);min-height:48px}
+.res-check .box{width:27px;height:27px;flex:none;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-weight:900}
+.res-check.done{border-color:var(--green);background:rgba(14,159,110,.08)}
+.res-check.done .box{background:var(--green);color:#fff;border-color:var(--green)}
+</style>
+<script>
+/* ===== Sawal Todna Seekho (Question Decoder) + Ek Din Bacha Hai (Last-Day Rescue) =====
+   Student ki asli problem: topic aata hai, par sawal galat padh liya —
+   NOT/EXCEPT chhoota, unit chhooti, close option fas gaya, ya negative
+   marking me andha tukka lag gaya. Yahan 4 kadam ki aadat banti hai.
+   Saare sawal original hain, exam pattern par — koi PYQ copy nahi. */
+(function(){
+"use strict";
+function hi(){return (typeof state!=="undefined"&&state.lang==="hi")}
+function L(en,hn){return hi()?hn:en}
+function P(pair){return pair?L(pair[0],pair[1]):""}
+function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+function el(id){return document.getElementById(id)}
+
+/* ---------- Decoder ke sawal: har badi exam ka ek pattern sawal ---------- */
+var DEC=[
+{exam:["SSC","SSC"],topic:["Polity — Fundamental Rights","राजव्यवस्था — मौलिक अधिकार"],trap:["NOT trap","'नहीं' वाला जाल"],
+ q:["Which of the following is NOT a Fundamental Right?","निम्नलिखित में से कौन-सा मौलिक अधिकार नहीं है?"],kw:["NOT","नहीं"],
+ kwC:[["NOT — the question wants the odd one out","नहीं — सवाल अलग वाला विकल्प माँग रहा है"],
+      ["Fundamental — only the definition is asked","मौलिक — सिर्फ़ परिभाषा पूछी है"],
+      ["following — options must be read in order","निम्नलिखित — विकल्प क्रम से पढ़ने हैं"]],kwA:0,
+ kwWhy:["The moment you see NOT, flip your thinking: three options will be true, one will be false — that one is the answer. This is where most marks are lost, because students tick the first true option they see.",
+        "'नहीं' देखते ही दिमाग उल्टा कर लो: तीन सही होंगे, एक गलत — वही जवाब है। यहीं सबसे ज़्यादा अंक कटते हैं, क्योंकि छात्र पहला सही विकल्प देखकर टिक कर देता है।"],
+ askC:[["Find the one that is NOT a Fundamental Right","वह चुनो जो मौलिक अधिकार नहीं है"],
+       ["Find the most important Fundamental Right","सबसे महत्त्वपूर्ण मौलिक अधिकार चुनो"],
+       ["Find the first Fundamental Right in the Constitution","संविधान का पहला मौलिक अधिकार चुनो"]],askA:0,
+ askWhy:["The question is not asking for the biggest right. Three are real rights, one is not a right at all — find that one.",
+         "सवाल 'सबसे बड़ा अधिकार' नहीं पूछ रहा। तीन अधिकार असली हैं, एक अधिकार है ही नहीं — उसे ढूँढना है।"],
+ opts:[["Right to Equality","समानता का अधिकार"],["Right to Freedom","स्वतंत्रता का अधिकार"],
+       ["Right to Property","संपत्ति का अधिकार"],["Right against Exploitation","शोषण के विरुद्ध अधिकार"]],ans:2,elim:[0,1],
+ elimWhy:{0:["Equality is in Articles 14–18 — it is a real Fundamental Right, so in a NOT question it cannot be the answer. Cut it.",
+              "समानता अनुच्छेद 14–18 में है — यह असली मौलिक अधिकार है, इसलिए 'नहीं' वाले सवाल में यह जवाब नहीं हो सकता। काट दो।"],
+          1:["Freedom is in Articles 19–22 — also a real Fundamental Right. Cut it. Now only 2 remain.",
+              "स्वतंत्रता अनुच्छेद 19–22 में है — यह भी असली मौलिक अधिकार है। काट दो। अब सिर्फ़ 2 बचे।"]},
+ guess:["SSC marking is usually +2 / −0.5. You have cut 2 options, now it is 50–50. What will you do?",
+        "SSC में अंकन आम तौर पर +2 / −0.5 होता है। तुमने 2 विकल्प काट दिए, अब 50–50 है। क्या करोगे?"],guessA:0,
+ guessWhy:["The 50–50 maths: 50% × 2 − 50% × 0.5 = +0.75. That means about 3 extra marks over 4 such questions on average. Once 2 options are cut, attempting in SSC always pays.",
+           "50–50 पर हिसाब: 50% × 2 − 50% × 0.5 = +0.75। मतलब ऐसे 4 सवालों में औसतन 3 अंक का फ़ायदा। 2 विकल्प कट जाएँ तो SSC में अंदाज़ा हमेशा फ़ायदेमंद है।"],
+ aha:["Right to Property was removed from Fundamental Rights by the 44th Amendment (1978) — now it is only a legal right under Article 300A. In NOT questions, 'what used to be true but is not any more' is the trap.",
+      "संपत्ति का अधिकार 44वें संशोधन (1978) से मौलिक अधिकार से हटाया गया था — अब यह अनुच्छेद 300A के अंतर्गत सिर्फ़ कानूनी अधिकार है। 'नहीं' वाले सवाल में 'जो पहले था, अब नहीं है' वही फँसाता है।"]},
+{exam:["Railways","रेलवे"],topic:["Maths — Speed & Distance","गणित — चाल और दूरी"],trap:["Unit trap (km/h)","इकाई वाला जाल (km/h)"],
+ q:["A train 240 m long crosses a pole in 12 seconds. Its speed in km/h is:","240 मीटर लंबी रेलगाड़ी एक खंभे को 12 सेकंड में पार करती है। उसकी चाल km/h में है:"],kw:["km/h","km/h"],
+ kwC:[["km/h — answer must be converted; the m/s value is bait","km/h — जवाब बदलना पड़ेगा; m/s वाला मान जाल है"],
+      ["240 m — the length is useless information","240 मीटर — लंबाई बेकार जानकारी है"],
+      ["pole — the pole's length must also be added","खंभा — खंभे की लंबाई भी जोड़नी होगी"]],kwA:0,
+ kwWhy:["The last word of the question is the trap. 240 ÷ 12 = 20 comes easily and 20 sits in the options — that is the wrong answer, because it is m/s, not km/h.",
+        "सवाल का आख़िरी शब्द ही जाल है। 240 ÷ 12 = 20 आसानी से आएगा और विकल्प में 20 भी होगा — वही गलत जवाब है, क्योंकि वह m/s है, km/h नहीं।"],
+ askC:[["Speed in km/h, not in m/s","चाल km/h में, m/s में नहीं"],
+       ["Time to cross a platform","प्लेटफ़ॉर्म पार करने का समय"],
+       ["Length of the train","रेलगाड़ी की लंबाई"]],askA:0,
+ askWhy:["A pole has zero length, so distance = the train's length. And the answer must be in km/h — catch the unit first, calculate later.",
+         "खंभे की लंबाई शून्य होती है, इसलिए दूरी = रेलगाड़ी की लंबाई। और जवाब km/h में चाहिए — इकाई पहले पकड़ो, हिसाब बाद में।"],
+ opts:[["20 km/h","20 km/h"],["72 km/h","72 km/h"],["60 km/h","60 km/h"],["36 km/h","36 km/h"]],ans:1,elim:[0,3],
+ elimWhy:{0:["20 is the m/s value (240 ÷ 12). The question asks for km/h — this option is bait, cut it.",
+              "20 तो m/s वाला जवाब है (240 ÷ 12)। सवाल km/h माँग रहा है — यह विकल्प जाल है, काट दो।"],
+          3:["36 is half — no calculation gives it. Going from m/s to km/h the number grows, it does not shrink. Cut it.",
+              "36 आधा है — इसका कोई हिसाब नहीं बनता। m/s से km/h में जाने पर संख्या बढ़ती है, घटती नहीं। काट दो।"]},
+ guess:["Railways (RRB) marking is usually +1 / −1/3. Two options are cut, 50–50 remains. What will you do?",
+        "रेलवे (RRB) में अंकन आम तौर पर +1 / −1/3 होता है। 2 विकल्प कट गए, 50–50 बचा। क्या करोगे?"],guessA:0,
+ guessWhy:["The 50–50 maths: 50% × 1 − 50% × 0.33 = +0.33. The gain is certain. In Railways, once 2 options are cut, always attempt.",
+           "50–50 पर हिसाब: 50% × 1 − 50% × 0.33 = +0.33। फ़ायदा पक्का है। रेलवे में 2 विकल्प कटते ही जवाब लगाना चाहिए।"],
+ aha:["240 ÷ 12 = 20 m/s. To convert m/s to km/h multiply by 18/5: 20 × 18/5 = 72 km/h. The unconverted number always sits in the options as bait.",
+      "240 ÷ 12 = 20 m/s। m/s को km/h बनाने के लिए × 18/5: 20 × 18/5 = 72 km/h। विकल्प में हमेशा बिना बदला हुआ अंक जाल बनकर बैठा होता है।"]},
+{exam:["Banking","बैंकिंग"],topic:["Reasoning — Syllogism","तर्क — न्याय (Syllogism)"],trap:["'Definitely' trap","'निश्चित रूप से' वाला जाल"],
+ q:["Statements: All roses are flowers. Some flowers fade quickly. Which conclusion definitely follows?","कथन: सभी गुलाब फूल हैं। कुछ फूल जल्दी मुरझाते हैं। कौन-सा निष्कर्ष निश्चित रूप से निकलता है?"],kw:["definitely","निश्चित रूप से"],
+ kwC:[["definitely — the conclusion must be true in every case","निश्चित रूप से — निष्कर्ष हर हाल में सही होना चाहिए"],
+      ["roses — botany knowledge is needed","गुलाब — वनस्पति का ज्ञान चाहिए"],
+      ["some — some means all here","कुछ — यहाँ कुछ का मतलब सभी है"]],kwA:0,
+ kwWhy:["In bank reasoning, 'definitely' means true in every case. What is only 'possible' is not the answer — however true it feels.",
+        "बैंक तर्क में 'निश्चित रूप से' का मतलब है: हर हाल में सही। जो सिर्फ़ 'हो सकता है', वह जवाब नहीं है — चाहे कितना भी सही लगे।"],
+ askC:[["A guaranteed conclusion, not a possible one","पक्का निष्कर्ष, संभव वाला नहीं"],
+       ["The most likely conclusion","सबसे संभावित निष्कर्ष"],
+       ["A conclusion about all flowers","सभी फूलों के बारे में निष्कर्ष"]],askA:0,
+ askWhy:["'Almost true' is wrong here. Only what must follow from the statements counts.",
+         "'लगभग सही' यहाँ गलत है। सिर्फ़ वही चलेगा जो दिए गए कथन से मजबूरी में निकले।"],
+ opts:[["All roses fade quickly","सभी गुलाब जल्दी मुरझाते हैं"],["Some roses fade quickly","कुछ गुलाब जल्दी मुरझाते हैं"],
+       ["No rose fades quickly","कोई गुलाब जल्दी नहीं मुरझाता"],["None of these definitely follows","इनमें से कोई निश्चित रूप से नहीं निकलता"]],ans:3,elim:[0,2],
+ elimWhy:{0:["'Some flowers' can never give 'all roses'. Some ≠ All — cut this option first.",
+              "'कुछ फूल' से 'सभी गुलाब' कभी नहीं निकल सकता। कुछ ≠ सभी — यह विकल्प पहले काटो।"],
+          2:["The opposite is not certain either. The statements do not say roses never fade. Cut this too.",
+              "उल्टा भी पक्का नहीं है। कथन यह नहीं कहता कि गुलाब मुरझाते ही नहीं। यह भी काट दो।"]},
+ guess:["Banking marking is usually +1 / −0.25. Two options are cut. The 'Some roses' option feels very true. What will you do?",
+        "बैंकिंग में अंकन आम तौर पर +1 / −0.25 होता है। 2 विकल्प कट गए। 'कुछ गुलाब' वाला विकल्प बहुत सही लग रहा है। क्या करोगे?"],guessA:0,
+ guessWhy:["Attempt it — the 50–50 maths is 50% × 1 − 50% × 0.25 = +0.375, a clear gain. But attempt what logic left behind, not what merely 'feels true'.",
+           "जवाब लगाओ — 50–50 पर हिसाब 50% × 1 − 50% × 0.25 = +0.375, फ़ायदा है। लेकिन लगाना वही है जो तर्क से बचा है, जो 'सही लग रहा है' वह नहीं।"],
+ aha:["The flowers that fade could be flowers other than roses. So 'some roses fade' is possible, not certain. In syllogism, 'possible' = wrong.",
+      "जो फूल मुरझाते हैं, वे गुलाब के अलावा वाले फूल भी हो सकते हैं। इसलिए 'कुछ गुलाब मुरझाते हैं' हो सकता है, पर पक्का नहीं। न्याय में 'हो सकता है' = गलत।"]},
+{exam:["Board Class 10","बोर्ड कक्षा 10"],topic:["Science — Chemical Change","विज्ञान — रासायनिक परिवर्तन"],trap:["EXCEPT trap","'सिवाय' वाला जाल"],
+ q:["All of the following are signs of a chemical change EXCEPT:","निम्न सभी रासायनिक परिवर्तन के लक्षण हैं, सिवाय:"],kw:["EXCEPT","सिवाय"],
+ kwC:[["EXCEPT — three are signs, one is not; find that one","सिवाय — तीन लक्षण हैं, एक नहीं है; वही ढूँढो"],
+      ["chemical — a formula must be written","रासायनिक — सूत्र लिखना होगा"],
+      ["following — all four are correct","निम्न — चारों सही हैं"]],kwA:0,
+ kwWhy:["EXCEPT means a reversed question. Three options will say true things — rushing to tick them is the mistake.",
+        "EXCEPT / सिवाय मतलब उल्टा सवाल। तीन विकल्प सही बात कहेंगे — उन्हें टिक करने की जल्दी ही गलती है।"],
+ askC:[["The one that is NOT a sign of chemical change","वह जो रासायनिक परिवर्तन का लक्षण नहीं है"],
+       ["The best sign of chemical change","रासायनिक परिवर्तन का सबसे अच्छा लक्षण"],
+       ["The definition of chemical change","रासायनिक परिवर्तन की परिभाषा"]],askA:0,
+ askWhy:["The question wants the odd option, not a definition. Test every option with: 'Does this happen in a chemical change?'",
+         "सवाल परिभाषा नहीं, अलग वाला विकल्प माँग रहा है। हर विकल्प को 'यह रासायनिक परिवर्तन में होता है?' से जाँचो।"],
+ opts:[["A new substance is formed","नया पदार्थ बनता है"],["Colour may change","रंग बदल सकता है"],
+       ["The original substance can always be recovered easily","मूल पदार्थ हमेशा आसानी से वापस मिल सकता है"],["A gas may be released","गैस निकल सकती है"]],ans:2,elim:[0,3],
+ elimWhy:{0:["A new substance forming is the very sign of chemical change — a true sign, so not the EXCEPT answer. Cut it.",
+              "नया पदार्थ बनना ही रासायनिक परिवर्तन की पहचान है — यह सही लक्षण है, इसलिए 'सिवाय' का जवाब नहीं। काट दो।"],
+          3:["Gas being released is also a sign of chemical change (like zinc + acid). Cut it. Now 2 remain.",
+              "गैस निकलना भी रासायनिक परिवर्तन का लक्षण है (जैसे ज़िंक + अम्ल)। काट दो। अब 2 बचे।"]},
+ guess:["Board exams have no negative marking. Two options remain and you are not fully sure. What will you do?",
+        "बोर्ड परीक्षा में ऋणात्मक अंकन नहीं होता। 2 विकल्प बचे हैं और पूरा पक्का नहीं है। क्या करोगे?"],guessA:0,
+ guessWhy:["Attempt it, always. With no negative marking, leaving blank = a certain zero, and a guess = half a chance. Never leave a board question blank.",
+           "जवाब लगाओ, हमेशा। ऋणात्मक अंकन नहीं है तो खाली छोड़ना = पक्का शून्य, और अंदाज़ा = आधा मौका। बोर्ड में कोई सवाल खाली मत छोड़ो।"],
+ aha:["Easy recovery belongs to physical change — ice melts, then freezes again. In chemical change a new substance forms; the old one does not come back easily.",
+      "आसानी से वापस मिलना भौतिक परिवर्तन की बात है — बर्फ़ पिघली, फिर जम गई। रासायनिक परिवर्तन में नया पदार्थ बनता है, पुराना आसानी से वापस नहीं मिलता।"]},
+{exam:["NEET","NEET"],topic:["Biology — Human Physiology","जीवविज्ञान — मानव शरीर क्रिया"],trap:["NOT trap","'नहीं' वाला जाल"],
+ q:["Which of the following is NOT a function of the liver?","निम्न में से कौन-सा यकृत (liver) का कार्य नहीं है?"],kw:["NOT","नहीं"],
+ kwC:[["NOT — find the work the liver does not do","नहीं — वह काम ढूँढो जो यकृत नहीं करता"],
+      ["liver — the largest organ fact is asked","यकृत — सबसे बड़ा अंग वाला तथ्य पूछा है"],
+      ["function — only definition is asked","कार्य — सिर्फ़ परिभाषा पूछी है"]],kwA:0,
+ kwWhy:["NOT questions trap the most in NEET, because three options read as 'this is true'. Circle the NOT, then think in reverse.",
+        "NEET में 'नहीं' वाले सवाल सबसे ज़्यादा फँसाते हैं क्योंकि तीन विकल्प पढ़कर 'यह तो सही है' लगता है। 'नहीं' को घेरा लगाओ, फिर उल्टा सोचो।"],
+ askC:[["The work that is NOT done by the liver","वह काम जो यकृत नहीं करता"],
+       ["The most important function of the liver","यकृत का सबसे महत्त्वपूर्ण कार्य"],
+       ["The structure of the liver","यकृत की संरचना"]],askA:0,
+ askWhy:["Three jobs belong to the liver, one belongs to another organ. Find that one.",
+         "तीन काम यकृत के हैं, एक काम किसी और अंग का है। वही एक ढूँढना है।"],
+ opts:[["Bile production","पित्त बनाना"],["Glycogen storage","ग्लाइकोजन संचय"],
+       ["Insulin production","इंसुलिन बनाना"],["Detoxification","विषहरण"]],ans:2,elim:[0,1],
+ elimWhy:{0:["The liver itself makes bile (it is stored in the gall bladder). This is the liver's job — not the NOT answer. Cut it.",
+              "पित्त यकृत ही बनाता है (पित्ताशय में संचित होता है)। यह यकृत का काम है — 'नहीं' का जवाब नहीं। काट दो।"],
+          1:["Extra glucose is stored in the liver as glycogen. This is also the liver's job. Cut it.",
+              "अतिरिक्त ग्लूकोज़ ग्लाइकोजन बनकर यकृत में संचित होता है। यह भी यकृत का काम है। काट दो।"]},
+ guess:["Now think in reverse: suppose in the paper you knew nothing and could not cut even one option. NEET marking is +4 / −1, with 4 options. Sure questions are done, time is left. Will you guess blindly?",
+        "अब उल्टा सोचो: मान लो पेपर में तुम्हें कुछ नहीं आता था, एक भी विकल्प नहीं कट पाया। NEET अंकन +4 / −1 है, 4 विकल्प हैं। पक्के सवाल हो गए, समय बचा है। अंधा अंदाज़ा लगाओगे?"],guessA:0,
+ guessWhy:["Attempt it — but only after your sure questions. The blind-guess maths: 25% × 4 − 75% × 1 = 1 − 0.75 = +0.25. On average it gains a little, though 3 of 4 guesses will be wrong, so never spend sure-question time on blind guesses. Cutting 2 options first makes it +1.5 — far better.",
+           "जवाब लगाओ — लेकिन पक्के सवालों के बाद ही। अंधे अंदाज़े का हिसाब: 25% × 4 − 75% × 1 = 1 − 0.75 = +0.25। औसतन थोड़ा फ़ायदा है, हालाँकि 4 में से 3 अंदाज़े गलत होंगे, इसलिए पक्के सवालों का समय अंधे अंदाज़े पर मत लगाओ। पहले 2 विकल्प काटने से हिसाब +1.5 हो जाता है — कहीं बेहतर।"],
+ aha:["Insulin is made by the beta cells of the pancreas (Islets of Langerhans), not the liver. In NOT questions, 'another organ's job' is the answer.",
+      "इंसुलिन अग्नाशय की बीटा कोशिकाएँ (लैंगरहैंस द्वीप) बनाती हैं, यकृत नहीं। 'नहीं' वाले सवाल में 'दूसरे अंग का काम' ही जवाब होता है।"]},
+{exam:["JEE","JEE"],topic:["Physics — Motion","भौतिकी — गति"],trap:["'Maximum' trap","'अधिकतम' वाला जाल"],
+ q:["A ball is thrown vertically upward with speed 20 m/s. Taking g = 10 m/s², the maximum height reached is:","एक गेंद 20 m/s की चाल से ऊर्ध्वाधर ऊपर फेंकी जाती है। g = 10 m/s² लेने पर, अधिकतम ऊँचाई है:"],kw:["maximum","अधिकतम"],
+ kwC:[["maximum — at the top point, velocity becomes zero","अधिकतम — सबसे ऊपर वाले बिंदु पर वेग शून्य हो जाता है"],
+      ["vertically — direction does not matter","ऊर्ध्वाधर — दिशा से कोई फ़र्क नहीं पड़ता"],
+      ["20 m/s — height will also be 20 by luck","20 m/s — ऊँचाई भी किस्मत से 20 होगी"]],kwA:0,
+ kwWhy:["The word 'maximum' itself gives the formula: at the top, velocity is zero. Apply that condition and the question becomes small.",
+        "'अधिकतम' शब्द ही सूत्र बताता है: सबसे ऊपर वेग शून्य। वही शर्त लगाते ही सवाल छोटा हो जाता है।"],
+ askC:[["Height at the top, where velocity is zero","सबसे ऊपर की ऊँचाई, जहाँ वेग शून्य है"],
+       ["Time taken to reach the top","ऊपर पहुँचने का समय"],
+       ["Speed at the top","सबसे ऊपर की चाल"]],askA:0,
+ askWhy:["Height is asked, not time. The v = 0 condition gives h: v² = u² − 2gh.",
+         "समय नहीं, ऊँचाई पूछी है। v = 0 वाली शर्त से h निकलेगा: v² = u² − 2gh।"],
+ opts:[["10 m","10 m"],["20 m","20 m"],["40 m","40 m"],["5 m","5 m"]],ans:1,elim:[2,3],
+ elimWhy:{2:["40 comes when you forget the 2 in the formula (u²/g). The paper-setter always keeps this bait. Cut it.",
+              "40 तब आता है जब सूत्र में 2 भूल जाओ (u²/g)। पेपर बनाने वाला यह जाल हमेशा रखता है। काट दो।"],
+          3:["5 is far too small — a ball thrown at 20 m/s does not stop at 5 m. Use common sense and cut it.",
+              "5 बहुत छोटा है — 20 m/s से फेंकी गई गेंद 2 सेकंड में 5 m पर नहीं रुकती। अंदाज़ा लगाकर काट दो।"]},
+ guess:["JEE Main marking is usually +4 / −1. Two options are cut, 10 m and 20 m remain. What will you do?",
+        "JEE Main में अंकन आम तौर पर +4 / −1 होता है। 2 विकल्प कट गए, 10 m और 20 m बचे। क्या करोगे?"],guessA:0,
+ guessWhy:["Attempt it. The 50–50 maths: 50% × 4 − 50% × 1 = +1.5. In JEE too, once 2 options are cut the guess pays — not a blind guess, a cut-down guess.",
+           "जवाब लगाओ। 50–50 पर हिसाब: 50% × 4 − 50% × 1 = +1.5। JEE में भी 2 विकल्प कटते ही अंदाज़ा फ़ायदेमंद हो जाता है — अंधा अंदाज़ा नहीं, कटा हुआ अंदाज़ा।"],
+ aha:["h = u²/2g = 400/20 = 20 m. The options hold both baits — 40 (forgetting the 2) and 10 (halving wrongly). Every part of the formula has its bait in the options.",
+      "h = u²/2g = 400/20 = 20 m। विकल्प में 40 (2 भूलने वाला) और 10 (आधा वाला) दोनों जाल हैं — सूत्र के हर हिस्से का जाल विकल्प में होता है।"]},
+{exam:["UPSC","UPSC"],topic:["Polity — Money Bill","राजव्यवस्था — धन विधेयक"],trap:["Statement trap","कथन वाला जाल"],
+ q:["Statements: 1. The President can return a Money Bill for reconsideration. 2. A Money Bill can be introduced only in the Lok Sabha. Which statement(s) is/are correct?","कथन: 1. राष्ट्रपति धन विधेयक को पुनर्विचार के लिए लौटा सकते हैं। 2. धन विधेयक केवल लोकसभा में पेश किया जा सकता है। कौन-सा/से कथन सही है/हैं?"],kw:["only","केवल"],
+ kwC:[["only in statement 2 — that one word is the key rule","कथन 2 में 'केवल' — वही एक शब्द मुख्य नियम है"],
+      ["President — the President is most powerful, so statement 1 must be true","राष्ट्रपति — राष्ट्रपति सबसे शक्तिशाली हैं, इसलिए कथन 1 सही होगा"],
+      ["correct — in UPSC both statements are usually correct","सही — UPSC में दोनों कथन आम तौर पर सही होते हैं"]],kwA:0,
+ kwWhy:["In statement questions, judge each statement separately. One false statement cuts every option that includes it, all at once.",
+        "कथन वाले सवाल में हर कथन को अलग जाँचो। एक कथन गलत निकला तो उसे शामिल करने वाले सारे विकल्प एक साथ कट जाते हैं।"],
+ askC:[["Which statements are true — one false statement kills its combinations","कौन-से कथन सही हैं — एक गलत कथन अपने संयोजन काट देता है"],
+       ["Which statement is more important","कौन-सा कथन ज़्यादा महत्त्वपूर्ण है"],
+       ["The definition of a Money Bill","धन विधेयक की परिभाषा"]],askA:0,
+ askWhy:["Judge statement 1 first, then statement 2. Catch each one's truth separately; look at options later.",
+         "पहले कथन 1 जाँचो, फिर कथन 2। दोनों का सच अलग-अलग पकड़ो, विकल्प बाद में देखो।"],
+ opts:[["Only 1","केवल 1"],["Only 2","केवल 2"],["Both 1 and 2","1 और 2 दोनों"],["Neither 1 nor 2","न 1 न 2"]],ans:1,elim:[0,2],
+ elimWhy:{0:["Statement 1 is false: the President cannot return a Money Bill. So cut 'Only 1'.",
+              "कथन 1 गलत है: राष्ट्रपति धन विधेयक वापस नहीं भेज सकते। इसलिए 'केवल 1' काट दो।"],
+          2:["Statement 1 is false, so 'Both' goes too. One false statement cuts two options — that is the power of statement questions.",
+              "कथन 1 गलत है, तो 'दोनों' भी गया। एक गलत कथन दो विकल्प काट देता है — यही कथन सवाल की ताक़त है।"]},
+ guess:["Now think in reverse: suppose you knew nothing and cut no option. UPSC Prelims marking is usually +2 / −0.66. Will you guess blindly?",
+        "अब उल्टा सोचो: मान लो कुछ नहीं आता था, एक भी विकल्प नहीं कटा। UPSC Prelims अंकन आम तौर पर +2 / −0.66 होता है। अंधा अंदाज़ा लगाओगे?"],guessA:1,
+ guessWhy:["Leave it. The blind-guess maths: 25% × 2 − 75% × 0.66 = 0.5 − 0.495 ≈ 0 — break-even, no gain at all. In UPSC, attempt only questions where at least 1–2 options can be cut.",
+           "छोड़ दो। अंधे अंदाज़े का हिसाब: 25% × 2 − 75% × 0.66 = 0.5 − 0.495 ≈ 0 — बराबर है, कोई फ़ायदा नहीं। UPSC में वही सवाल लगाओ जिसमें कम से कम 1–2 विकल्प कट जाएँ।"],
+ aha:["A Money Bill comes only in the Lok Sabha, on the President's recommendation, and the President cannot return it. In statement questions, find the false statement first — half the question ends there.",
+      "धन विधेयक सिर्फ़ लोकसभा में, राष्ट्रपति की सिफ़ारिश से आता है, और राष्ट्रपति उसे वापस नहीं भेज सकते। कथन सवाल में पहले गलत कथन ढूँढो — आधा सवाल वहीं ख़त्म हो जाता है।"]},
+{exam:["CUET","CUET"],topic:["English — Vocabulary","अंग्रेज़ी — शब्दावली"],trap:["'Most appropriate' trap","'सबसे उपयुक्त' वाला जाल"],
+ q:["Choose the most appropriate synonym of 'Candid':","'Candid' का सबसे उपयुक्त पर्यायवाची चुनो:"],kw:["most appropriate","सबसे उपयुक्त"],
+ kwC:[["most appropriate — closest meaning wins; close options are the trap","सबसे उपयुक्त — सबसे पास का अर्थ जीतेगा; पास वाले विकल्प जाल हैं"],
+      ["synonym — opposite word is asked","पर्यायवाची — उल्टा शब्द पूछा है"],
+      ["Candid — it is related to 'candidate'","Candid — यह 'candidate' से जुड़ा है"]],kwA:0,
+ kwWhy:["'Most appropriate' means two options may feel right, but one is closest. The close-option trap is the heart of this question.",
+        "'सबसे उपयुक्त' मतलब: दो विकल्प सही लग सकते हैं, पर एक सबसे पास होगा। पास वाला जाल ही इस सवाल की जान है।"],
+ askC:[["The closest meaning of Candid","Candid का सबसे पास का अर्थ"],
+       ["The opposite meaning of Candid","Candid का उल्टा अर्थ"],
+       ["The correct spelling of Candid","Candid की सही वर्तनी"]],askA:0,
+ askWhy:["Synonym = same meaning. Cut the antonym option first, then pick the closest among the close ones.",
+         "पर्यायवाची = एक जैसा अर्थ। उल्टे अर्थ वाला विकल्प पहले काटो, फिर पास वालों में सबसे पास चुनो।"],
+ opts:[["Frank","Frank — स्पष्टवादी"],["Deceptive","Deceptive — धोखेबाज़"],
+       ["Rude","Rude — असभ्य"],["Shy","Shy — शर्मीला"]],ans:0,elim:[1,3],
+ elimWhy:{1:["Deceptive means misleading — the opposite of Candid (antonym). In synonym questions, cut the opposite option first.",
+              "Deceptive मतलब धोखा देने वाला — यह Candid का उल्टा है। पर्यायवाची वाले सवाल में उल्टा विकल्प सबसे पहले काटो।"],
+          3:["Shy has nothing to do with Candid. Cut it. Now Frank and Rude remain — that is the real fight.",
+              "Shy का Candid से कोई लेना-देना नहीं। काट दो। अब Frank और Rude बचे — यही असली लड़ाई है।"]},
+ guess:["Now think in reverse: suppose you did not know the word at all and cut no option. CUET marking is usually +5 / −1. Will you guess blindly?",
+        "अब उल्टा सोचो: मान लो शब्द बिल्कुल नहीं आता था, एक भी विकल्प नहीं कटा। CUET अंकन आम तौर पर +5 / −1 होता है। अंधा अंदाज़ा लगाओगे?"],guessA:0,
+ guessWhy:["Attempt it — CUET maths is different: 25% × 5 − 75% × 1 = 1.25 − 0.75 = +0.5. Here even a blind guess gains on average, because a correct answer gives 5 and a wrong one cuts only 1.",
+           "लगा दो — CUET का हिसाब अलग है: 25% × 5 − 75% × 1 = 1.25 − 0.75 = +0.5। यहाँ अंधा अंदाज़ा भी औसतन फ़ायदा देता है, क्योंकि सही पर 5 अंक हैं और गलत पर सिर्फ़ 1 कटता है।"],
+ aha:["Candid means speaking plainly — Frank. Rude is the close trap: being frank is not being rude. In vocabulary, the 'close but wrong' option is the biggest trap.",
+      "Candid मतलब साफ़-साफ़ बोलने वाला — Frank। Rude पास वाला जाल है: स्पष्टवादी होना असभ्य होना नहीं है। शब्दावली में 'पास वाला गलत' ही सबसे बड़ा जाल है।"]}
+];
+var dec={idx:0,stage:0,kwDone:false,askDone:false,elimDone:[],guessDone:false,score:0,tried:{},finished:{}};
+function decReset(i){dec.idx=i;dec.stage=0;dec.kwDone=false;dec.askDone=false;dec.elimDone=[];dec.guessDone=false;dec.tried={}}
+function decChips(){
+ var c=el("decChips");if(!c)return;
+ c.innerHTML=DEC.map(function(d,i){
+  return '<button type="button" class="'+(i===dec.idx?"on":"")+'" onclick="decPick('+i+')" aria-pressed="'+(i===dec.idx)+'">'
+   +esc(P(d.exam))+(dec.finished[i]?" ✓":"")+"</button>";
+ }).join("");
+}
+window.decPick=function(i){decReset(i);decChips();decRender()};
+function decQHtml(d){
+ var q=P(d.q),kw=P(d.kw);
+ var safe=esc(q);
+ if(dec.kwDone&&kw){var ek=esc(kw);var pos=safe.indexOf(ek);if(pos>-1)safe=safe.slice(0,pos)+"<mark>"+ek+"</mark>"+safe.slice(pos+ek.length)}
+ return '<div class="dec-q"><span class="pill">'+esc(P(d.exam))+" • "+esc(P(d.topic))+'</span> <span class="pill">'+esc(P(d.trap))+"</span>"
+  +"<h3>"+safe+"</h3>"
+  +d.opts.map(function(o,i){
+    var elim=dec.elimDone.indexOf(i)>-1;
+    var showAns=dec.guessDone&&i===d.ans;
+    var cls="opt dec-opt"+(elim?" elim":"")+(showAns?" correct":"");
+    var tag=elim?'<span class="dec-tag">✂ '+esc(L("cut","कटा"))+"</span>":(showAns?'<span class="dec-tag">✓ '+esc(L("answer","जवाब"))+"</span>":"");
+    var click=(dec.stage===2&&!elim&&!dec.guessDone)?' onclick="decElim('+i+')"':" disabled";
+    return '<button type="button" class="'+cls+'"'+click+'><span class="ltr">'+"ABCD"[i]+'</span><span class="dec-otext">'+esc(P(o))+"</span>"+tag+"</button>";
+   }).join("")
+  +"</div>";
+}
+function decChoiceStage(num,title,sub,choices,ans,why,key){
+ var done=(key==="kw"&&dec.kwDone)||(key==="ask"&&dec.askDone);
+ var h='<div class="dec-stage"><h4>'+esc(title)+"</h4><p>"+esc(sub)+"</p>";
+ h+=choices.map(function(c,i){
+  var cls="opt dec-opt";
+  if(done&&i===ans)cls+=" correct";
+  else if(done&&dec.tried[key]===i&&i!==ans)cls+=" wrong";
+  return '<button type="button" class="'+cls+'"'+(done?" disabled":' onclick="decChoice(\''+key+"',"+i+')"')+'><span class="ltr">'+"ABC"[i]+'</span><span class="dec-otext">'+esc(P(c))+"</span></button>";
+ }).join("");
+ if(done)h+='<div class="dec-fb ok"><strong>'+esc(L("✓ Right. ","✓ सही। "))+"</strong>"+esc(P(why))+"</div>";
+ else if(dec.tried[key]!=null)h+='<div class="dec-fb bad"><strong>'+esc(L("✗ Not this one. ","✗ यह नहीं। "))+"</strong>"+esc(L("Think again — read the question once more, slowly.","फिर सोचो — सवाल एक बार फिर धीरे पढ़ो।"))+"</div>";
+ return h+"</div>";
+}
+window.decChoice=function(key,i){
+ var d=DEC[dec.idx],ans=(key==="kw"?d.kwA:d.askA);
+ if(i===ans){
+  if(dec.tried[key]==null)dec.score++;
+  if(key==="kw"){dec.kwDone=true;dec.stage=1}else{dec.askDone=true;dec.stage=2}
+ }else dec.tried[key]=i;
+ decRender();
+};
+window.decElim=function(i){
+ var d=DEC[dec.idx];
+ if(d.elim.indexOf(i)>-1){
+  if(dec.elimDone.indexOf(i)===-1)dec.elimDone.push(i);
+  dec.tried.elimMsg=null;
+  if(dec.elimDone.length>=2){
+   if(dec.tried.elimWrong==null)dec.score++;
+   dec.stage=3;
+  }
+ }else{
+  dec.tried.elimWrong=i;
+  dec.tried.elimMsg=(i===d.ans)
+   ?L("✗ Stop! This is the correct answer — cut it and the question is gone. Cut an option that is surely wrong.","✗ रुको! यह तो सही जवाब है — इसे काटा तो सवाल गया। वह विकल्प काटो जो पक्का गलत है।")
+   :L("✗ This option is not surely wrong yet — it can stay in the final 2. First cut what simply cannot be the answer.","✗ यह विकल्प अभी पक्का गलत नहीं है — यह आख़िरी 2 में रह सकता है। पहले वह काटो जो बिल्कुल नहीं हो सकता।");
+ }
+ decRender();
+};
+window.decGuess=function(i){
+ if(dec.guessDone)return;
+ var d=DEC[dec.idx];
+ if(i===d.guessA){
+  if(dec.tried.guess==null)dec.score++;
+  dec.guessDone=true;dec.finished[dec.idx]=true;dec.stage=4;
+ }else dec.tried.guess=i;
+ decChips();decRender();
+};
+window.decNext=function(){
+ var n=(dec.idx+1)%DEC.length;decReset(n);decChips();decRender();
+ var s=el("decoder");if(s)s.scrollIntoView({behavior:"smooth",block:"start"});
+};
+function decRender(){
+ var body=el("decBody");if(!body)return;
+ var d=DEC[dec.idx];
+ var doneCount=Object.keys(dec.finished).length;
+ var h='<p class="notice" style="margin-top:10px"><strong>'+esc(L("Question "+(dec.idx+1)+" of "+DEC.length,"सवाल "+(dec.idx+1)+" / "+DEC.length))
+  +" • "+esc(L("Decoder score: ","डिकोडर स्कोर: "))+dec.score+" • "+esc(L(doneCount+" of "+DEC.length+" questions broken",""+DEC.length+" में से "+doneCount+" सवाल तोड़े"))+"</strong></p>";
+ h+=decQHtml(d);
+ if(dec.stage>=0)h+=decChoiceStage(1,L("Step 1 — Which word is the trap?","कदम 1 — जाल वाला शब्द कौन-सा है?"),
+   L("Read the question slowly. One word changes everything — tap it.","सवाल धीरे पढ़ो। एक शब्द सब बदल देता है — उसे चुनो।"),d.kwC,d.kwA,d.kwWhy,"kw");
+ if(dec.stage>=1)h+=decChoiceStage(2,L("Step 2 — What is actually asked?","कदम 2 — असल में पूछा क्या है?"),
+   L("Say the real ask in your own words before looking at options.","विकल्प देखने से पहले असली माँग अपने शब्दों में कहो।"),d.askC,d.askA,d.askWhy,"ask");
+ if(dec.stage>=2){
+  h+='<div class="dec-stage"><h4>'+esc(L("Step 3 — Eliminate 2 options","कदम 3 — 2 विकल्प काटो"))+"</h4><p>"
+   +esc(L("Tap an option above that surely cannot be the answer. Cut "+dec.elimDone.length+" of 2 so far.","ऊपर वह विकल्प चुनो जो पक्का जवाब नहीं हो सकता। अब तक "+dec.elimDone.length+" / 2 कटे।"))+"</p>";
+  dec.elimDone.forEach(function(i){
+   h+='<div class="dec-fb ok"><strong>✂ '+"ABCD"[i]+" "+esc(L("cut. ","कटा। "))+"</strong>"+esc(P(d.elimWhy[i]))+"</div>";
+  });
+  if(dec.tried.elimMsg)h+='<div class="dec-fb bad">'+esc(dec.tried.elimMsg)+"</div>";
+  h+="</div>";
+ }
+ if(dec.stage>=3){
+  h+='<div class="dec-stage"><h4>'+esc(L("Step 4 — Guess or leave?","कदम 4 — अंदाज़ा लगाओ या छोड़ो?"))+"</h4><p>"+esc(P(d.guess))+"</p>";
+  var gChoices=[["Attempt it","जवाब लगाओ"],["Leave it","छोड़ दो"]];
+  h+=gChoices.map(function(c,i){
+   var cls="opt dec-opt";
+   if(dec.guessDone&&i===d.guessA)cls+=" correct";
+   else if(!dec.guessDone&&dec.tried.guess===i)cls+=" wrong";
+   return '<button type="button" class="'+cls+'"'+(dec.guessDone?" disabled":' onclick="decGuess('+i+')"')+'><span class="ltr">'+(i===0?"🎯":"⏭")+'</span><span class="dec-otext">'+esc(P(c))+"</span></button>";
+  }).join("");
+  if(dec.guessDone)h+='<div class="dec-fb ok"><strong>'+esc(L("✓ Right decision. ","✓ सही फ़ैसला। "))+"</strong>"+esc(P(d.guessWhy))+"</div>";
+  else if(dec.tried.guess!=null)h+='<div class="dec-fb bad"><strong>'+esc(L("✗ The maths is the other way. ","✗ हिसाब उल्टा है। "))+"</strong>"+esc(L("Chance × sahi ke number, minus chance × katne wale number — phir socho.","मौका × सही के अंक, घटा मौका × कटने वाले अंक — फिर सोचो।"))+"</div>";
+  h+="</div>";
+ }
+ if(dec.stage>=4){
+  h+='<div class="dec-fb info"><strong>'+esc(L("💡 Aha trick: ","💡 आहा ट्रिक: "))+"</strong>"+esc(P(d.aha))+"</div>";
+  var allDone=Object.keys(dec.finished).length>=DEC.length;
+  if(allDone)h+='<div class="dec-fb ok"><strong>'+esc(L("🏆 All 8 questions broken! Decoder score: "+dec.score+" / "+(DEC.length*4)+". ","🏆 आठों सवाल तोड़ दिए! डिकोडर स्कोर: "+dec.score+" / "+(DEC.length*4)+"। "))
+   +"</strong>"+esc(L("Now use the same 4 steps in a timed mock — keyword, real ask, cut 2, then decide.","अब यही 4 कदम समय वाले मॉक में लगाओ — जाल शब्द, असली माँग, 2 काटो, फिर फ़ैसला।"))+"</div>";
+  h+='<div class="dec-actions"><button type="button" class="btn btn-primary" onclick="decNext()">'
+   +esc(allDone?L("Practise again →","फिर अभ्यास करो →"):L("Next question →","अगला सवाल →"))+"</button>"
+   +'<button type="button" class="btn btn-soft" onclick="go(\'mock\')">'+esc(L("Try in a mock test","मॉक टेस्ट में आज़माओ"))+"</button>"
+   +'<button type="button" class="btn btn-soft" onclick="go(\'rescue\')">'+esc(L("🆘 Exam tomorrow? Rescue plan","🆘 कल परीक्षा है? आख़िरी दिन वाला प्लान"))+"</button></div>";
+ }
+ body.innerHTML=h;
+}
+function decRulesRender(){
+ var r=el("decRules");if(!r)return;
+ var rows=[
+  ["SSC","+2 / −0.5",L("Attempt — blind guess gains +0.125 on average","लगाओ — अंधा अंदाज़ा औसतन +0.125 देता है"),L("Attempt","लगाओ")],
+  ["Railways (RRB)","+1 / −0.33",L("Leave — blind guess is break-even (about 0), no gain","छोड़ो — अंधा अंदाज़ा बराबर है (लगभग 0), कोई फ़ायदा नहीं"),L("Attempt","लगाओ")],
+  ["Banking (IBPS/SBI)","+1 / −0.25",L("Attempt — blind guess gains a little (+0.06 on average)","लगाओ — अंधा अंदाज़ा थोड़ा फ़ायदा देता है (औसतन +0.06)"),L("Attempt","लगाओ")],
+  ["NEET / JEE Main","+4 / −1",L("Attempt after sure questions — blind guess gains +0.25 on average, but 3 of 4 will be wrong","पक्के सवालों के बाद लगाओ — अंधा अंदाज़ा औसतन +0.25 देता है, पर 4 में से 3 गलत होंगे"),L("Attempt","लगाओ")],
+  ["UPSC Prelims","+2 / −0.66",L("Leave — blind guess is break-even (about 0), no gain","छोड़ो — अंधा अंदाज़ा बराबर है (लगभग 0), कोई फ़ायदा नहीं"),L("Attempt","लगाओ")],
+  ["CUET","+5 / −1",L("Attempt — blind guess gains +0.5 on average","लगाओ — अंधा अंदाज़ा औसतन +0.5 देता है"),L("Attempt","लगाओ")],
+  [L("Board","बोर्ड"),L("No negative","ऋणात्मक नहीं"),L("Attempt — never leave blank","लगाओ — कभी खाली मत छोड़ो"),L("Attempt","लगाओ")]
+ ];
+ r.innerHTML='<p class="notice" style="margin-top:10px">'+esc(L("The rule is one line: after cutting 2 options, attempting almost always gains. The real decision is the blind guess — and that depends only on marking. Usual marking pattern below; confirm from your official notification.",
+   "नियम एक पंक्ति का है: 2 विकल्प काटने के बाद जवाब लगाना लगभग हमेशा फ़ायदेमंद है। असली फ़ैसला अंधा अंदाज़ा है — और वह सिर्फ़ अंकन पर निर्भर है। नीचे सामान्य अंकन है; अपनी आधिकारिक सूचना से जाँचो।"))+"</p>"
+  +"<table><thead><tr><th>"+esc(L("Exam","परीक्षा"))+"</th><th>"+esc(L("Marking","अंकन"))+"</th><th>"+esc(L("Blind guess (4 options)","अंधा अंदाज़ा (4 विकल्प)"))+"</th><th>"+esc(L("After cutting 2","2 काटने के बाद"))+"</th></tr></thead><tbody>"
+  +rows.map(function(x){return "<tr><td><strong>"+esc(x[0])+"</strong></td><td>"+esc(x[1])+"</td><td>"+esc(x[2])+"</td><td><strong>"+esc(x[3])+"</strong></td></tr>"}).join("")
+  +"</tbody></table>";
+}
+
+/* ---------- Ek Din Bacha Hai: Last-Day Rescue ---------- */
+var RES_EXAMS=[
+{id:"ssc",name:["SSC","SSC"],
+ weak:[["Maths","गणित"],["English","अंग्रेज़ी"],["Reasoning","तर्क"],["GK","सामान्य ज्ञान"]],
+ high:[["Percentage, Ratio, Profit-Loss — formula + 10 quick questions","प्रतिशत, अनुपात, लाभ-हानि — सूत्र + 10 तेज़ सवाल"],
+       ["Algebra and Trigonometry basic identities","बीजगणित और त्रिकोणमिति की बुनियादी पहचानें"],
+       ["English: 50 repeated vocab words + error-spotting rules","अंग्रेज़ी: 50 बार-बार आने वाले शब्द + त्रुटि नियम"],
+       ["Polity: Articles, Amendments, Parliament basics","राजव्यवस्था: अनुच्छेद, संशोधन, संसद की बुनियाद"],
+       ["Reasoning: series, coding, direction — speed practice","तर्क: श्रृंखला, कूट, दिशा — गति अभ्यास"]],
+ formula:["Maths formula list + English grammar one-page rules, read aloud once","गणित सूत्र सूची + अंग्रेज़ी व्याकरण के एक पृष्ठ नियम, एक बार बोलकर पढ़ो"],
+ mock:["One 25-question Intermediate set with timer, then only check mistakes","टाइमर के साथ एक 25 सवाल का मध्यम सेट, फिर सिर्फ़ गलतियाँ देखो"]},
+{id:"rail",name:["Railways","रेलवे"],
+ weak:[["Maths","गणित"],["General Science","सामान्य विज्ञान"],["Reasoning","तर्क"],["GK / Current Affairs","सामान्य ज्ञान / करेंट अफेयर्स"]],
+ high:[["Number system, HCF-LCM, Percentage — quick formulas","संख्या पद्धति, HCF-LCM, प्रतिशत — तेज़ सूत्र"],
+       ["Time & Work, Speed-Distance-Train questions","समय-कार्य, चाल-दूरी-रेलगाड़ी सवाल"],
+       ["General Science: physics units, chemistry basics, human body","सामान्य विज्ञान: भौतिकी इकाइयाँ, रसायन बुनियाद, मानव शरीर"],
+       ["Reasoning: series, analogy, direction","तर्क: श्रृंखला, सादृश्य, दिशा"],
+       ["Static GK: capitals, rivers, awards, sports","स्थिर सामान्य ज्ञान: राजधानियाँ, नदियाँ, पुरस्कार, खेल"]],
+ formula:["Units table (km/h ↔ m/s), science formula list, one read-through","इकाई तालिका (km/h ↔ m/s), विज्ञान सूत्र सूची, एक बार पढ़ो"],
+ mock:["One 25-question Intermediate set with timer, then only check mistakes","टाइमर के साथ एक 25 सवाल का मध्यम सेट, फिर सिर्फ़ गलतियाँ देखो"]},
+{id:"bank",name:["Banking","बैंकिंग"],
+ weak:[["Quant","गणित (Quant)"],["Reasoning / Puzzles","तर्क / पहेली"],["English","अंग्रेज़ी"]],
+ high:[["Simplification and number series — speed drills","सरलीकरण और संख्या श्रृंखला — गति अभ्यास"],
+       ["Data Interpretation: percentage and ratio from tables","आँकड़े समझना: तालिका से प्रतिशत और अनुपात"],
+       ["Puzzles: seating and floor — one set, slowly and correctly","पहेली: बैठने और मंज़िल — एक सेट, धीरे और सही"],
+       ["English: error rules + 30 banking vocab words","अंग्रेज़ी: त्रुटि नियम + 30 बैंकिंग शब्द"],
+       ["Arithmetic: profit-loss, SI-CI, time-work formulas","अंकगणित: लाभ-हानि, साधारण-चक्रवृद्धि ब्याज, समय-कार्य सूत्र"]],
+ formula:["Squares, cubes, percentage-fraction table — read once, write once","वर्ग, घन, प्रतिशत-भिन्न तालिका — एक बार पढ़ो, एक बार लिखो"],
+ mock:["One timed sectional set (Quant or Reasoning), then only check mistakes","एक समय वाला खंड सेट (गणित या तर्क), फिर सिर्फ़ गलतियाँ देखो"]},
+{id:"board",name:["Board Class 10 / 12","बोर्ड कक्षा 10 / 12"],
+ weak:[["Maths","गणित"],["Science","विज्ञान"],["English / Hindi","अंग्रेज़ी / हिंदी"],["Social Science / Commerce","सामाजिक विज्ञान / वाणिज्य"]],
+ high:[["NCERT examples and exercise questions of big chapters","बड़े अध्यायों के NCERT उदाहरण और अभ्यास सवाल"],
+       ["Diagrams and definitions — neat diagram = easy marks","चित्र और परिभाषाएँ — साफ़ चित्र = आसान अंक"],
+       ["Formula list of every chapter, one page each subject","हर अध्याय की सूत्र सूची, हर विषय का एक पृष्ठ"],
+       ["Sample-paper pattern: which type of question carries how many marks","सैंपल पेपर पैटर्न: किस प्रकार के सवाल के कितने अंक"],
+       ["Long-answer points: heading, points, conclusion format","दीर्घ उत्तर के बिंदु: शीर्षक, बिंदु, निष्कर्ष का प्रारूप"]],
+ formula:["Formula + definition list, read aloud like a story once","सूत्र + परिभाषा सूची, कहानी की तरह एक बार बोलकर पढ़ो"],
+ mock:["One subject mock paper section with timer — writing practice, not just reading","टाइमर के साथ एक विषय पेपर का खंड — लिखने का अभ्यास, सिर्फ़ पढ़ना नहीं"]},
+{id:"neet",name:["NEET","NEET"],
+ weak:[["Biology","जीवविज्ञान"],["Physics","भौतिकी"],["Chemistry","रसायन विज्ञान"]],
+ high:[["NCERT Biology diagrams and tables — highest return","NCERT जीवविज्ञान के चित्र और तालिकाएँ — सबसे ज़्यादा फ़ायदा"],
+       ["Human physiology: digestion, breathing, circulation points","मानव शरीर क्रिया: पाचन, श्वसन, परिसंचरण के बिंदु"],
+       ["Genetics: ratios, pedigree, molecular biology terms","आनुवंशिकी: अनुपात, वंशावली, आणविक जीवविज्ञान शब्द"],
+       ["Physics formula numericals: mechanics + current electricity","भौतिकी सूत्र संख्यात्मक: यांत्रिकी + विद्युत धारा"],
+       ["Organic Chemistry: named reactions and reagents list","कार्बनिक रसायन: नाम वाली अभिक्रियाएँ और अभिकर्मक सूची"]],
+ formula:["Physics formula sheet + Chemistry reaction list, one fast read","भौतिकी सूत्र पत्र + रसायन अभिक्रिया सूची, एक तेज़ पठन"],
+ mock:["One 45-question mixed set (Bio-heavy) with timer, then only check mistakes","टाइमर के साथ एक 45 सवाल का मिला सेट (जीवविज्ञान ज़्यादा), फिर सिर्फ़ गलतियाँ देखो"]},
+{id:"jee",name:["JEE","JEE"],
+ weak:[["Maths","गणित"],["Physics","भौतिकी"],["Chemistry","रसायन विज्ञान"]],
+ high:[["Calculus: limits, derivatives, definite integral formulas","कलन: सीमा, अवकलज, निश्चित समाकल सूत्र"],
+       ["Coordinate geometry: straight line, circle, conic formulas","निर्देशांक ज्यामिति: सरल रेखा, वृत्त, शंकु सूत्र"],
+       ["Mechanics: motion, work-energy, rotation formulas + units","यांत्रिकी: गति, कार्य-ऊर्जा, घूर्णन सूत्र + इकाइयाँ"],
+       ["Electrostatics and current electricity numericals","स्थिर विद्युत और विद्युत धारा संख्यात्मक"],
+       ["Organic mechanisms and Physical Chemistry formula list","कार्बनिक क्रियाविधि और भौतिक रसायन सूत्र सूची"]],
+ formula:["All three subjects' formula sheets, one fast read each","तीनों विषयों के सूत्र पत्र, हर एक का एक तेज़ पठन"],
+ mock:["One 30-question mixed set with timer, then only check mistakes","टाइमर के साथ एक 30 सवाल का मिला सेट, फिर सिर्फ़ गलतियाँ देखो"]},
+{id:"upsc",name:["UPSC / State PCS","UPSC / राज्य PCS"],
+ weak:[["Polity","राजव्यवस्था"],["History","इतिहास"],["Geography","भूगोल"],["Economy / Environment","अर्थव्यवस्था / पर्यावरण"]],
+ high:[["Polity: Articles, Amendments, bodies and their heads","राजव्यवस्था: अनुच्छेद, संशोधन, संस्थाएँ और उनके प्रमुख"],
+       ["Modern History timeline: 1857 to 1947 key events in order","आधुनिक इतिहास समयरेखा: 1857 से 1947 की मुख्य घटनाएँ क्रम में"],
+       ["Geography: India map points — rivers, passes, national parks","भूगोल: भारत मानचित्र बिंदु — नदियाँ, दर्रे, राष्ट्रीय उद्यान"],
+       ["Economy basics: GDP, inflation, RBI, budget terms","अर्थव्यवस्था बुनियाद: GDP, मुद्रास्फीति, RBI, बजट शब्द"],
+       ["Environment: conventions, species, protected areas list","पर्यावरण: सम्मेलन, प्रजातियाँ, संरक्षित क्षेत्र सूची"]],
+ formula:["One-page fact list: articles, dates, map points — read twice","एक पृष्ठ तथ्य सूची: अनुच्छेद, तिथियाँ, मानचित्र बिंदु — दो बार पढ़ो"],
+ mock:["One 50-question set with timer, then only check mistakes","टाइमर के साथ एक 50 सवाल का सेट, फिर सिर्फ़ गलतियाँ देखो"]},
+{id:"state",name:["State / Bihar Govt","राज्य / बिहार सरकार"],
+ weak:[["State GK","राज्य सामान्य ज्ञान"],["Maths","गणित"],["Hindi / English","हिंदी / अंग्रेज़ी"],["Reasoning","तर्क"]],
+ high:[["Your state's GK: districts, rivers, schemes, famous persons","तुम्हारे राज्य का सामान्य ज्ञान: ज़िले, नदियाँ, योजनाएँ, प्रसिद्ध व्यक्ति"],
+       ["Polity basics: Constitution, Panchayati Raj, state government","राजव्यवस्था बुनियाद: संविधान, पंचायती राज, राज्य सरकार"],
+       ["Maths: percentage, ratio, average, time-work formulas","गणित: प्रतिशत, अनुपात, औसत, समय-कार्य सूत्र"],
+       ["Hindi/English grammar rules and 30 repeated words","हिंदी/अंग्रेज़ी व्याकरण नियम और 30 बार-बार आने वाले शब्द"],
+       ["Current affairs of the last 6 months — headline level only","पिछले 6 महीने के करेंट अफेयर्स — सिर्फ़ शीर्षक स्तर"]],
+ formula:["State fact list + maths formula list, one read each","राज्य तथ्य सूची + गणित सूत्र सूची, हर एक का एक पठन"],
+ mock:["One 25-question Intermediate set with timer, then only check mistakes","टाइमर के साथ एक 25 सवाल का मध्यम सेट, फिर सिर्फ़ गलतियाँ देखो"]},
+{id:"cuet",name:["CUET","CUET"],
+ weak:[["Domain subject","मुख्य विषय"],["General Test","सामान्य परीक्षण"],["English","अंग्रेज़ी"]],
+ high:[["Domain subject: NCERT chapter headings + key points revision","मुख्य विषय: NCERT अध्याय शीर्षक + मुख्य बिंदु रिवीज़न"],
+       ["General Test quant: percentage, ratio, average speed drills","सामान्य परीक्षण गणित: प्रतिशत, अनुपात, औसत गति अभ्यास"],
+       ["Reasoning: series, coding, blood relation quick practice","तर्क: श्रृंखला, कूट, रक्त संबंध तेज़ अभ्यास"],
+       ["English: comprehension approach + 40 repeated vocab words","अंग्रेज़ी: गद्यांश तरीका + 40 बार-बार आने वाले शब्द"],
+       ["GK: static facts and recent headline current affairs","सामान्य ज्ञान: स्थिर तथ्य और हाल के शीर्षक करेंट अफेयर्स"]],
+ formula:["Quant formula list + vocab list, one fast read","गणित सूत्र सूची + शब्द सूची, एक तेज़ पठन"],
+ mock:["One timed General Test set, then only check mistakes","एक समय वाला सामान्य परीक्षण सेट, फिर सिर्फ़ गलतियाँ देखो"]}
+];
+var res={exam:"ssc",hours:4,weak:"",made:false,checked:{}};
+function resExam(){for(var i=0;i<RES_EXAMS.length;i++)if(RES_EXAMS[i].id===res.exam)return RES_EXAMS[i];return RES_EXAMS[0]}
+function resChips(){
+ var e=el("resExams"),h=el("resHours"),w=el("resWeak");if(!e||!h||!w)return;
+ e.innerHTML=RES_EXAMS.map(function(x){
+  return '<button type="button" class="'+(x.id===res.exam?"on":"")+'" onclick="resPickExam(\''+x.id+'\')" aria-pressed="'+(x.id===res.exam)+'">'+esc(P(x.name))+"</button>";
+ }).join("");
+ h.innerHTML=[2,4,8,12].map(function(n){
+  var lbl=n===12?L("Full day (12 hours)","पूरा दिन (12 घंटे)"):L(n+" hours",n+" घंटे");
+  return '<button type="button" class="'+(n===res.hours?"on":"")+'" onclick="resPickHours('+n+')" aria-pressed="'+(n===res.hours)+'">⏱ '+esc(lbl)+"</button>";
+ }).join("");
+ var ex=resExam();
+ w.innerHTML='<button type="button" class="'+(res.weak===""?"on":"")+'" onclick="resPickWeak(-1)" aria-pressed="'+(res.weak==="")+'">'+esc(L("No, all equal","नहीं, सब बराबर"))+"</button>"
+  +ex.weak.map(function(s,i){
+   var on=res.weak===s[0];
+   return '<button type="button" class="'+(on?"on":"")+'" onclick="resPickWeak('+i+')" aria-pressed="'+on+'">'+esc(P(s))+"</button>";
+  }).join("");
+}
+window.resPickExam=function(id){res.exam=id;res.weak="";resChips();if(res.made)resRender()};
+window.resPickHours=function(n){res.hours=n;resChips();if(res.made)resRender()};
+window.resPickWeak=function(i){res.weak=i<0?"":resExam().weak[i][0];resChips();if(res.made)resRender()};
+function resMistakeTopics(){
+ var out=[];
+ try{
+  if(typeof mistakes!=="undefined"&&Array.isArray(mistakes)&&mistakes.length){
+   var m={};
+   mistakes.forEach(function(x){
+    var t=String(x.topic||x.subject||"").trim();if(!t||t==="General")t=String(x.subject||"").trim();
+    if(t)m[t]=(m[t]||0)+(x.count||1);
+   });
+   out=Object.keys(m).sort(function(a,b){return m[b]-m[a]}).slice(0,3).map(function(t){return t+" ("+m[t]+"×)"});
+  }
+ }catch(e){}
+ return out;
+}
+function fmtMin(m){
+ if(m<60)return L(m+" min",m+" मिनट");
+ var hh=Math.floor(m/60),mm=m%60;
+ return mm?L(hh+" hr "+mm+" min",hh+" घंटे "+mm+" मिनट"):L(hh+" hr",hh+" घंटे");
+}
+function resPlanBlocks(){
+ var ex=resExam(),total=res.hours*60;
+ var weights=[25,40,15,15,5],mins=[],used=0;
+ weights.forEach(function(w,i){
+  var m=i===weights.length-1?total-used:Math.max(10,Math.round(total*w/100/5)*5);
+  mins.push(m);used+=m;
+ });
+ var topics=resMistakeTopics();
+ var weakPair=null;
+ ex.weak.forEach(function(s){if(s[0]===res.weak)weakPair=s});
+ var highList=ex.high.slice();
+ var blocks=[];
+ blocks.push({t:L("1. Your own mistakes first","1. पहले तुम्हारी अपनी गलतियाँ"),min:mins[0],
+  d:topics.length
+   ?L("Your mistake notebook says these topics are costing you marks: ","तुम्हारी गलतियों वाली कॉपी कहती है ये विषय तुम्हारे अंक काट रहे हैं: ")+topics.join(" • ")
+     +L(". Revise only these questions and their concept. This is the fastest marks you can recover.","। सिर्फ़ इन्हीं सवालों और इनके concept को दोहराओ। यही सबसे तेज़ वापस मिलने वाले अंक हैं।")
+   :L("Your mistake notebook is empty right now — good, but it means we have no personal list. Use this time on the high-yield topics below, and let today's small test create your mistake list.",
+     "तुम्हारी गलतियों वाली कॉपी अभी खाली है — अच्छा है, पर मतलब हमारी पास निजी सूची नहीं है। यह समय नीचे वाले ज़्यादा अंक वाले विषयों पर लगाओ, और आज का छोटा टेस्ट तुम्हारी गलती सूची बना देगा।")});
+ blocks.push({t:L("2. High-yield topics","2. ज़्यादा अंक वाले विषय"),min:mins[1],
+  d:(weakPair?L("Start with your weakest subject — ","अपने सबसे कमज़ोर विषय से शुरू करो — ")+P(weakPair)+L(". Then go in this order: ","। फिर इस क्रम में जाओ: "):L("Go in this order: ","इस क्रम में जाओ: "))
+   +highList.map(function(x){return P(x)}).join(" → ")
+   +L(". These are the usually high-weightage areas — revise points and formulas, do not read full chapters.","। ये आम तौर पर ज़्यादा भार वाले क्षेत्र हैं — बिंदु और सूत्र दोहराओ, पूरे अध्याय मत पढ़ो।")});
+ blocks.push({t:L("3. Formula and one-page revision","3. सूत्र और एक पृष्ठ रिवीज़न"),min:mins[2],d:P(ex.formula)
+   +L(". Last day is for seeing everything once more, not for learning new things.","। आख़िरी दिन सब कुछ एक बार फिर देखने के लिए है, नई चीज़ सीखने के लिए नहीं।")});
+ blocks.push({t:L("4. One small timed test","4. एक छोटा समय वाला टेस्ट"),min:mins[3],d:P(ex.mock)
+   +L(". Use the Decoder's 4 steps in it: trap word, real ask, cut 2, guess or leave. Stop when time ends — checking mistakes matters more than finishing.",
+     "। इसमें डिकोडर के 4 कदम लगाओ: जाल शब्द, असली माँग, 2 काटो, अंदाज़ा या छोड़ो। समय ख़त्म होते ही रुको — गलतियाँ देखना पूरा करने से ज़्यादा ज़रूरी है।")});
+ blocks.push({t:L("5. Pack, eat, sleep — calm finish","5. सामान रखो, खाओ, सोओ — शांत समापन"),min:mins[4],
+  d:L("Keep admit card, ID, pens and water ready tonight itself. Light food, phone away, and sleep on time — a fresh brain tomorrow is worth more than one extra chapter tonight.",
+     "प्रवेश पत्र, पहचान पत्र, कलम और पानी आज रात ही रख दो। हल्का खाना, फ़ोन दूर, और समय पर नींद — कल का ताज़ा दिमाग आज रात के एक अतिरिक्त अध्याय से ज़्यादा कीमती है।")});
+ return blocks;
+}
+function resRender(){
+ var body=el("resBody");if(!body||!res.made)return;
+ var ex=resExam(),blocks=resPlanBlocks();
+ var h='<div class="dec-fb info" style="margin-top:16px"><strong>'+esc(L("🆘 Your rescue plan — ","🆘 तुम्हारा आख़िरी दिन वाला प्लान — "))+esc(P(ex.name))
+  +" • "+esc(fmtMin(res.hours*60))+"</strong><br>"
+  +esc(L("Rule for today: revise what you know, fix your own mistakes, sleep on time. No new chapter. Take a 10-minute break after every block — the minutes below are study minutes.",
+        "आज का नियम: जो आता है उसे दोहराओ, अपनी गलतियाँ सुधारो, समय पर सोओ। कोई नया अध्याय नहीं। हर खंड के बाद 10 मिनट का विराम लो — नीचे के मिनट पढ़ाई के मिनट हैं।"))+"</div>";
+ h+=blocks.map(function(b,i){
+  return '<div class="res-block"><span class="rn">'+(i+1)+'</span><span class="rt"><b>'+esc(b.t)+"</b><small>"+esc(b.d)+'</small></span><span class="rmin">⏱ '+esc(fmtMin(b.min))+"</span></div>";
+ }).join("");
+ var donts=[
+  L("Do not start a brand-new chapter or a new book today.","आज बिल्कुल नया अध्याय या नई किताब शुरू मत करो।"),
+  L("Do not give a full 3-hour mock if only a few hours are left.","अगर सिर्फ़ कुछ घंटे बचे हैं तो पूरा 3 घंटे का मॉक मत दो।"),
+  L("Do not compare with friends or scroll result posts.","दोस्तों से तुलना मत करो, परिणाम वाली पोस्ट मत देखो।"),
+  L("Do not study the whole night — sleep is also preparation.","पूरी रात मत पढ़ो — नींद भी तैयारी है।")
+ ];
+ var calm=[
+  L("Admit card + photo ID kept in the bag","प्रवेश पत्र + फ़ोटो पहचान पत्र बैग में रखा"),
+  L("2 pens, pencil, eraser — checked and working","2 कलम, पेंसिल, रबड़ — जाँचकर रखे"),
+  L("Exam centre route and reporting time known","परीक्षा केंद्र का रास्ता और पहुँचने का समय पता है"),
+  L("Light dinner done, water bottle ready","हल्का खाना हो गया, पानी की बोतल तैयार"),
+  L("Phone on silent, alarm set, sleep time fixed","फ़ोन शांत पर, अलार्म लगा, सोने का समय तय"),
+  L("2-minute breathing before sleep (Calm section)","सोने से पहले 2 मिनट की साँस (शांत वाला हिस्सा)")
+ ];
+ h+='<div class="res-grid"><div class="res-box"><h4>'+esc(L("🚫 Do not do this today","🚫 आज ये मत करो"))+"</h4><ul>"
+  +donts.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul></div>"
+  +'<div class="res-box"><h4>'+esc(L("🌙 Calm checklist — tap as you finish","🌙 शांत सूची — पूरा होते ही चुनो"))+"</h4>"
+  +calm.map(function(x,i){
+    var done=!!res.checked[i];
+    return '<button type="button" class="res-check'+(done?" done":"")+'" onclick="resCheck('+i+')" aria-pressed="'+done+'"><span class="box">'+(done?"✓":"")+"</span><span>"+esc(x)+"</span></button>";
+   }).join("")+"</div></div>";
+ h+='<div class="dec-actions">'
+  +'<button type="button" class="btn btn-blue" onclick="go(\'mistakes\')">'+esc(L("📕 Open mistake notebook","📕 गलतियों वाली कॉपी खोलो"))+"</button>"
+  +'<button type="button" class="btn btn-soft" onclick="go(\'decoder\')">'+esc(L("🧩 Practise Question Decoder","🧩 सवाल तोड़ना अभ्यास करो"))+"</button>"
+  +'<button type="button" class="btn btn-soft" onclick="go(\'calm\')">'+esc(L("🧘 Calm breathing","🧘 शांत साँस"))+"</button>"
+  +'<button type="button" class="btn btn-soft" onclick="resCopy()">'+esc(L("📋 Copy this plan","📋 यह प्लान कॉपी करो"))+"</button></div>";
+ body.innerHTML=h;
+}
+window.resCheck=function(i){res.checked[i]=!res.checked[i];resRender()};
+window.resCopy=function(){
+ var ex=resExam(),blocks=resPlanBlocks();
+ var txt=L("🆘 Last-Day Rescue — ","🆘 आख़िरी दिन वाला प्लान — ")+P(ex.name)+" • "+fmtMin(res.hours*60)+"\n"
+  +blocks.map(function(b){return b.t+" ("+fmtMin(b.min)+")\n"+b.d}).join("\n\n")
+  +"\n\n"+L("No new chapter. Sleep on time. All the best! — ExamPilot AI","कोई नया अध्याय नहीं। समय पर सोओ। शुभकामनाएँ! — ExamPilot AI");
+ if(typeof copyText==="function")copyText(txt,L("Rescue plan copied — paste it anywhere","प्लान कॉपी हो गया — कहीं भी चिपका दो"));
+ else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt);
+};
+var resBtn=el("resMakeBtn");
+if(resBtn)resBtn.addEventListener("click",function(){res.made=true;resRender();
+ var b=el("resBody");if(b)b.scrollIntoView({behavior:"smooth",block:"start"});});
+
+/* ---------- shuruaat + bhasha badle to dono hisse usi bhasha me ---------- */
+decChips();decRender();decRulesRender();resChips();
+if(typeof window.setLang==="function"&&!window.setLang._decRes){
+ var prevSetLang=window.setLang;
+ window.setLang=function(l){
+  var r=prevSetLang.apply(this,arguments);
+  try{decChips();decRender();decRulesRender();resChips();resRender()}catch(e){}
+  return r;
+ };
+ window.setLang._decRes=true;
+}
 })();
 </script>
 
