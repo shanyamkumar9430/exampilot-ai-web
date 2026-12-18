@@ -20742,7 +20742,7 @@ function marksWord(hiP,n){return hiP?(n+" अंक"):(n+(n===1?" mark":" marks"
 /* Hindi vaakya me ank Devanagari me (१००), EN me aam ank (100) */
 function devNum(n){return String(n).replace(/\d/g,function(d){return "०१२३४५६७८९"[+d]})}
 
-var S={title:"",text:"",mcq:10,fill:5,short:5,long:2,paper:null,showKey:false,seed:7,picked:{},open:false,fileMsg:"",fileKind:"info",photoPrev:"",busy:false};
+var S={title:"",text:"",mcq:10,fill:5,short:5,long:2,level:"inter",paper:null,showKey:false,seed:7,picked:{},pickOrder:[],celebrated:false,open:false,fileMsg:"",fileKind:"info",photoPrev:"",busy:false};
 var ov=null,card=null,chipBtn=null;
 
 /* ---------- chhota seeded random, taaki "naya paper" par sawal badlein ---------- */
@@ -20826,13 +20826,23 @@ function blankOut(sentence,term){
  return sentence.slice(0,idx)+"____________"+sentence.slice(idx+term.length);
 }
 function buildPaper(text,want,seed){
+ var level=(want&&want.level)||"inter";
  var lang=textLang(text);
  var sentences=splitSentences(text);
  var freq=wordFreq(sentences);
  var rand=rng(seed);
  var items=sentences.map(function(s){
   var terms=termsOf(s,freq);
-  return {s:s,terms:terms,score:terms.length?(terms[0].score+Math.min(s.length,160)/8):0};
+  var sc=terms.length?(terms[0].score+Math.min(s.length,160)/8):0;
+  /* level ke hisaab se vaakya chuno: Basic=paribhasha/seedha, Intermediate=ank/naam wala,
+     Advance=lamba, tulna/inkaar wala — sab kuch notes ke andar se hi */
+  var isDef=/\b(is|are|means|refers to|called|known as)\b|कहलाता|कहलाती|कहते हैं|अर्थ है/.test(s);
+  var hasNum=/\d/.test(s);
+  var hard=/\b(not|never|except|only|more|less|than|because|although|however|increase|decrease|depends)\b|नहीं|केवल|अधिक|कम|क्योंकि|बढ़|घट|निर्भर/.test(s);
+  if(level==="basic")sc+=isDef?26:0;
+  else if(level==="inter")sc+=(hasNum?18:0)+(isDef?6:0);
+  else sc+=(hard?24:0)+(hasNum?14:0)+Math.min(s.length,220)/10;
+  return {s:s,terms:terms,score:sc};
  }).filter(function(x){return x.terms.length>0});
  /* saare shabdon ka bhandaar — galat vikalp (distractor) ke liye */
  var pool={num:[],word:[]},seenP={};
@@ -20880,7 +20890,25 @@ function buildPaper(text,want,seed){
   }
   return null;
  }
+ function nearNums(term,n){
+  var m=String(term).match(/^(\d[\d,.]*)(.*)$/);if(!m)return [];
+  var base=parseFloat(m[1].replace(/,/g,""));if(!isFinite(base)||base===0)return [];
+  var suffix=m[2]||"",dec=(m[1].split(".")[1]||"").length;
+  var steps=level==="adv"?[0.1,-0.1,0.25,-0.2,0.5]:[0.25,-0.2,0.5,-0.5,1];
+  var out=[],seen={};
+  steps.forEach(function(f){
+   if(out.length>=n)return;
+   var v=base*(1+f);if(v<=0)return;
+   var s=dec?v.toFixed(dec):String(Math.round(v));
+   if(parseFloat(s)===base||seen[s])return;seen[s]=1;out.push(s+suffix);
+  });
+  return out;
+ }
  function distractors(term,kind,n){
+  if(kind==="num"&&level!=="basic"){
+   var nn=nearNums(term,n);
+   if(nn.length>=n)return nn.slice(0,n);
+  }
   var cands=shuffled(pool[kind].filter(function(x){
    if(x.toLowerCase()===term.toLowerCase())return false;
    /* ek hi shabd ke do roop (pattiyon/pattiyaan) ek saath nahi */
@@ -20893,7 +20921,16 @@ function buildPaper(text,want,seed){
   var ts=shape(term);
   cands.sort(function(a,b){
    var sa=(shape(a)===ts?0:1),sb=(shape(b)===ts?0:1);
+   if(level==="basic"){
+    /* Basic: alag dikhne wale vikalp — pehle concept pakka ho */
+    if(sa!==sb)return sb-sa;
+    return Math.abs(b.length-term.length)-Math.abs(a.length-term.length);
+   }
    if(sa!==sb)return sa-sb;
+   /* Intermediate/Advance: paas-paas ke vikalp, ek hi akshar se shuru hone wale pehle */
+   var ia=(a.charAt(0).toLowerCase()===term.charAt(0).toLowerCase()?0:1);
+   var ib=(b.charAt(0).toLowerCase()===term.charAt(0).toLowerCase()?0:1);
+   if(level==="adv"&&ia!==ib)return ia-ib;
    return Math.abs(a.length-term.length)-Math.abs(b.length-term.length);
   });
   var out=[],seen={};
@@ -20915,7 +20952,10 @@ function buildPaper(text,want,seed){
    var ds=distractors(t.term,t.kind,3);
    if(ds.length<3)continue;
    var opts=shuffled([t.term].concat(ds),rand);
-   mcqs.push({q:q,opts:opts,a:opts.indexOf(t.term),ans:t.term,src:it.s});
+   mcqs.push({q:q,opts:opts,a:opts.indexOf(t.term),ans:t.term,src:it.s,level:level,
+    trap:t.kind==="num"
+     ?(lang==="hi"?"पास के अंक ही जाल हैं — अध्याय की पंक्ति में दिया अंक ही सही है, अंदाज़ा नहीं।":"The nearby numbers are the trap — the number in your chapter line is the answer, not a guess.")
+     :(lang==="hi"?"मिलते-जुलते शब्द जाल हैं — अध्याय की पंक्ति पढ़कर ही विकल्प काटो।":"The similar-looking words are the trap — cut options only after reading your chapter line.")});
    usedAns[t.term.toLowerCase()]=1;
    done=true;
   }
@@ -20957,6 +20997,8 @@ function buildPaper(text,want,seed){
    if(mh&&mh[1].trim().split(/\s+/).length<=4)question=mh[1].trim()+" किसे कहते हैं? अपने शब्दों में लिखो।";
    else if(term3)question="\u201C"+term3+"\u201D के बारे में अपने शब्दों में लिखो।";
   }
+  if(question&&level==="inter")question+=lang==="hi"?" सिर्फ़ परिभाषा नहीं, कारण भी लिखो।":" Write the reason too, not only the definition.";
+  if(question&&level==="adv")question+=lang==="hi"?" साथ में एक आम भ्रम भी लिखो जिससे बचना है।":" Also write one common confusion to avoid.";
   if(question&&!seenShortQ[question]){
    seenShortQ[question]=1;
    if(term3)usedAns[term3.toLowerCase()]=1;
@@ -21041,7 +21083,7 @@ function buildPaper(text,want,seed){
     points:gPoints,ans:gPoints.join(" ")});
   }
  }
- return {lang:lang,asked:asked,mcqs:mcqs,fills:fills,shorts:shorts,longs:longs,
+ return {lang:lang,level:level,asked:asked,mcqs:mcqs,fills:fills,shorts:shorts,longs:longs,
          total:mcqs.length+fills.length+shorts.length+longs.length,
          marks:mcqs.length+fills.length+shorts.length*3+longs.length*5,
          sentences:sentences.length};
@@ -21229,7 +21271,8 @@ function paperHTML(){
  var p=S.paper;if(!p)return "";
  var hiP=p.lang==="hi",n=0,h="";
  h+='<div class="np-sheet" id="npSheet">';
- h+='<div class="np-paper-head"><b>'+esc(paperTitle())+"</b><small>ExamPilot AI • "+
+ var lvlName=p.level==="basic"?(hiP?"🌱 आधार स्तर":"🌱 Basic"):p.level==="adv"?(hiP?"🏆 उन्नत स्तर":"🏆 Advance"):(hiP?"🔥 मध्यम स्तर — चालाक सवाल":"🔥 Intermediate — tricky questions");
+ h+='<div class="np-paper-head"><b>'+esc(paperTitle())+"</b><small>ExamPilot AI • "+esc(lvlName)+" • "+
     p.total+" "+(hiP?"सवाल":"questions")+" • "+(hiP?"कुल अंक":"Total marks")+": "+p.marks+
     " • "+(hiP?"मुफ़्त":"Free")+"</small></div>";
  h+='<div class="np-name-line"><span>'+(hiP?"नाम: ________________":"Name: ________________")+
@@ -21265,10 +21308,18 @@ function paperHTML(){
      ' <span class="np-marks">'+marksWord(hiP,1)+" "+(hiP?"प्रत्येक":"each")+"</span></h3>";
   h+='<p class="np-sec-note">'+(hiP?"विकल्प पर टैप करके तुरंत जाँचो कि जवाब सही है या नहीं।":
      "Tap an option to check your answer right away.")+"</p>";
+  var doneN=Object.keys(S.picked).length,run=0,bestRun=0;
+  (S.pickOrder||[]).forEach(function(qi){if(S.picked[qi]===p.mcqs[qi].a){run++;if(run>bestRun)bestRun=run}else run=0});
+  h+='<div class="fun-strip" role="status"><span class="fun-chip">'+esc(lvlName)+'</span>'
+   +'<span class="fun-chip">🎯 '+(hiP?("जवाब दिए: "+doneN+" / "+p.mcqs.length):("Answered: "+doneN+" / "+p.mcqs.length))+'</span>'
+   +(bestRun>=2?'<span class="fun-chip fun-streak">🔥 '+(hiP?("लगातार सही: "+run+" (सर्वोत्तम "+bestRun+")"):("Correct in a row: "+run+" (best "+bestRun+")"))+'</span>':"")
+   +(doneN<p.mcqs.length?'<button type="button" class="fun-chip fun-next" id="npNextQBtn">'+(hiP?"एक और सवाल ↓":"One more question ↓")+'</button>':"")
+   +'</div><div class="progress fun-bar"><i style="width:'+(p.mcqs.length?Math.round(doneN/p.mcqs.length*100):0)+'%"></i></div>';
   p.mcqs.forEach(function(q,qi){n++;
    var picked=S.picked[qi];
-   h+='<div class="np-q"><p><b>'+n+".</b> "+esc(q.q)+
-      ' <span class="np-marks">'+marksWord(hiP,1)+"</span></p><div class=\"np-opts\">";
+   h+='<div class="np-q" id="npQ'+qi+'"><p><b>'+n+".</b> "+esc(q.q)+
+      ' <span class="np-marks">'+marksWord(hiP,1)+"</span></p>"
+      +'<p class="fun-hook">'+(hiP?"🎯 सोचकर काटो — पास वाले विकल्प ही असली परीक्षा हैं।":"🎯 Think and eliminate — the close options are the real test.")+'</p><div class="np-opts">';
    q.opts.forEach(function(o,oi){
     var cls="np-opt";
     if(picked!=null){if(oi===q.a)cls+=" right";else if(oi===picked)cls+=" wrong"}
@@ -21277,9 +21328,11 @@ function paperHTML(){
    });
    h+="</div>";
    if(picked!=null){
-    h+='<div class="np-ans on"><b>'+(picked===q.a?(hiP?"सही जवाब!":"Correct!"):(hiP?"सही जवाब:":"Correct answer:"))+
+    h+='<div class="np-ans on"><b>'+(picked===q.a?(hiP?"वाह! सही पकड़ा 🎉":"Yes! You caught it 🎉"):(hiP?"जाल में फँस गए — सही जवाब:":"Caught by the trap — correct answer:"))+
        "</b> "+"ABCD"[q.a]+") "+esc(q.ans)+
-       (q.src?'<br><span class="np-src"><b>'+(hiP?"समझो — तुम्हारे अध्याय की पंक्ति:":"Why — the line from your chapter:")+"</b> "+esc(q.src)+"</span>":"")+"</div>";
+       (picked!==q.a&&q.opts[picked]?'<br><span class="np-src">'+(hiP?("तुमने चुना था: "+esc(q.opts[picked])+" — अध्याय की पंक्ति इससे अलग कहती है।"):("You picked: "+esc(q.opts[picked])+" — your chapter line says otherwise."))+"</span>":"")+
+       (q.trap?'<br><span class="fun-aha">💡 '+(hiP?"समझो: ":"Aha: ")+esc(q.trap)+"</span>":"")+
+       (q.src?'<br><span class="np-src"><b>'+(hiP?"सबूत — तुम्हारे अध्याय की पंक्ति:":"Proof — the line from your chapter:")+"</b> "+esc(q.src)+"</span>":"")+"</div>";
    }
    h+="</div>";
   });
@@ -21347,10 +21400,12 @@ function paperHTML(){
  var pickedN=Object.keys(S.picked).length;
  if(p.mcqs.length&&pickedN>=p.mcqs.length){
   var rightN=p.mcqs.filter(function(q,qi){return S.picked[qi]===q.a}).length;
+  if(!S.celebrated&&rightN>=Math.ceil(p.mcqs.length*0.6)&&window.epFunConfetti){S.celebrated=true;setTimeout(function(){window.epFunConfetti(rightN===p.mcqs.length)},250)}
   h+='<div class="np-score" role="status"><b>'+(hiP?"तुम्हारा MCQ स्कोर: ":"Your MCQ score: ")+rightN+" / "+p.mcqs.length+"</b><span>"+
      (rightN===p.mcqs.length?(hiP?"पूरे सही — अब रिवीज़न कार्ड से पक्का करो।":"All correct — now lock it in with the revision cards.")
       :rightN>=Math.ceil(p.mcqs.length*0.6)?(hiP?"अच्छा है — गलत वाले कार्ड नीचे दोहराओ।":"Good — revise the wrong ones in the cards below.")
-      :(hiP?"कोई बात नहीं — नीचे के कार्ड पढ़कर फिर पेपर लगाओ।":"No problem — read the cards below, then try the paper again."))+"</span></div>";
+      :(hiP?"कोई बात नहीं — नीचे के कार्ड पढ़कर फिर पेपर लगाओ।":"No problem — read the cards below, then try the paper again."))+"</span>"
+   +'<button type="button" class="btn btn-blue" id="npScoreShare" style="margin-top:10px">'+(hiP?"📲 स्कोर दोस्त को भेजो — उसे भी चुनौती दो":"📲 Send your score — challenge a friend")+'</button></div>';
  }
  /* revision cards: sawal saamne, jawab + chapter ki line peeche */
  var cards=[];
@@ -21427,6 +21482,13 @@ function renderOverlay(){
     L("Clear","साफ़ करो")+"</button>"+
   "</div></div>"+
   '<div class="np-box"><h3>'+L("2. How many questions?","२. कितने सवाल?")+"</h3>"+
+   '<label class="np-lbl">'+L("Question level — how tricky should they be?","सवालों का स्तर — कितने चालाक हों?")+"</label>"+
+   '<div class="fun-levels" role="group" aria-label="'+esc(L("Question level","सवालों का स्तर"))+'">'+
+   [["basic",L("🌱 Basic","🌱 आधार स्तर"),L("Direct questions, easy options","सीधे सवाल, आसान विकल्प")],
+    ["inter",L("🔥 Intermediate","🔥 मध्यम स्तर"),L("Tricky — close options, traps","चालाक — पास के विकल्प, जाल")],
+    ["adv",L("🏆 Advance","🏆 उन्नत स्तर"),L("Full advance — hardest from your notes","पूरा उन्नत — नोट्स से सबसे कठिन")]]
+   .map(function(x){return '<button type="button" class="fun-lvl'+(S.level===x[0]?" on":"")+'" data-np-level="'+x[0]+'" aria-pressed="'+(S.level===x[0])+'"><b>'+esc(x[1])+"</b><small>"+esc(x[2])+"</small></button>"}).join("")+
+   "</div>"+
   '<div class="np-counts">'+
    '<div><label class="np-lbl" for="npMcqCount">'+L("Multiple choice (1 mark each)","बहुविकल्पीय (1 अंक प्रत्येक)")+"</label>"+
    '<select class="np-sel" id="npMcqCount">'+countOptions(S.mcq,[0,10,20,50,100])+"</select></div>"+
@@ -21466,7 +21528,7 @@ function showErr(msg){
 }
 function generate(){
  var text=S.text.trim();
- var want={mcq:S.mcq,fill:S.fill,short:S.short,long:S.long};
+ var want={mcq:S.mcq,fill:S.fill,short:S.short,long:S.long,level:S.level};
  if(want.mcq+want.fill+want.short+want.long===0){
   showErr(L("Choose at least one type of question above.","ऊपर कम से कम एक प्रकार के सवाल चुनो।"));return;
  }
@@ -21479,7 +21541,7 @@ function generate(){
   showErr(L("Questions could not be made from this text. Give full sentences from the chapter (not only headings or a list), then try again.",
             "इस पाठ से सवाल नहीं बन पाए। अध्याय के पूरे वाक्य दो (सिर्फ़ शीर्षक या सूची नहीं), फिर दोबारा कोशिश करो।"));return;
  }
- S.paper=paper;S.picked={};S.showKey=false;
+ S.paper=paper;S.picked={};S.pickOrder=[];S.celebrated=false;S.showKey=false;
  renderOverlay();
  var sheet=$("npSheet");
  if(sheet)setTimeout(function(){sheet.scrollIntoView({behavior:"smooth",block:"start"})},40);
@@ -22325,13 +22387,24 @@ function bindOverlay(){
  $("npClearBtn").addEventListener("click",function(){
   S.title="";S.text="";S.paper=null;S.picked={};S.showKey=false;clearFileState();renderOverlay();
  });
- $("npGenBtn").addEventListener("click",generate);
+  $("npGenBtn").addEventListener("click",generate);
+  paperBoxOwnerBind();
+  function paperBoxOwnerBind(){
+   document.querySelectorAll("[data-np-level]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+     S.level=btn.getAttribute("data-np-level");
+     var y=ov.scrollTop;renderOverlay();ov.scrollTop=y;
+    });
+   });
+  }
  var paperBox=$("npPaper");
  paperBox.querySelectorAll("[data-np-mcq]").forEach(function(btn){
-  btn.addEventListener("click",function(){
-   S.picked[+btn.getAttribute("data-np-mcq")]=+btn.getAttribute("data-np-opt");
-   var y=ov.scrollTop;renderOverlay();ov.scrollTop=y;
-  });
+   btn.addEventListener("click",function(){
+    var qi=+btn.getAttribute("data-np-mcq");
+    if(S.picked[qi]==null){S.pickOrder=S.pickOrder||[];S.pickOrder.push(qi)}
+    S.picked[qi]=+btn.getAttribute("data-np-opt");
+    var y=ov.scrollTop;renderOverlay();ov.scrollTop=y;
+   });
  });
  paperBox.querySelectorAll("[data-np-reveal]").forEach(function(btn){
   btn.addEventListener("click",function(){
@@ -22357,7 +22430,22 @@ function bindOverlay(){
    btn.textContent=on?L("Marked — see again","निशान लग गया — फिर देखना"):L("See again","फिर देखना है");
   });
  });
- if($("npPrintBtn"))$("npPrintBtn").addEventListener("click",downloadPrintFile);
+  if($("npNextQBtn"))$("npNextQBtn").addEventListener("click",function(){
+   if(!S.paper)return;
+   for(var i=0;i<S.paper.mcqs.length;i++)if(S.picked[i]==null){
+    var el=$("npQ"+i);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});break;
+   }
+  });
+  if($("npScoreShare"))$("npScoreShare").addEventListener("click",function(){
+   if(!S.paper)return;
+   var right=S.paper.mcqs.filter(function(q,qi){return S.picked[qi]===q.a}).length;
+   var lvl=S.paper.level==="basic"?L("Basic","आधार स्तर"):S.paper.level==="adv"?L("Advance","उन्नत स्तर"):L("Intermediate","मध्यम स्तर");
+   var msg=L("I scored "+right+"/"+S.paper.mcqs.length+" on a "+lvl+" paper made from my own notes/PDF on ExamPilot AI. Make yours from your chapter and beat me: ",
+             "मैंने ExamPilot AI पर अपने नोट्स/पीडीएफ़ से बने "+lvl+" पेपर में "+right+"/"+S.paper.mcqs.length+" अंक लाए। तुम भी अपने अध्याय से पेपर बनाओ और मुझे हराओ: ")
+    +"https://shanyamkumar9430.github.io/exampilot-ai-web/#notespaper";
+   window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
+  });
+  if($("npPrintBtn"))$("npPrintBtn").addEventListener("click",downloadPrintFile);
  if($("npCopyBtn"))$("npCopyBtn").addEventListener("click",function(){
   if(typeof copyText==="function")copyText(paperText(true),
    L("Paper copied — paste it anywhere.","पेपर कॉपी हो गया — कहीं भी चिपका दो।"));
@@ -23239,9 +23327,21 @@ window.epMakeNotes=function(){
  out.innerHTML='<h3 style="font-size:19px;margin-top:18px">'+esc(lastNote.title)+'</h3>'+noteHtml(blocks)
   +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">'
   +'<button type="button" class="btn btn-blue" onclick="epSaveNote()">'+esc(L("Save Notes","नोट्स सहेजो"))+'</button>'
-  +'<button type="button" class="btn btn-soft" onclick="epDownloadNote()">'+esc(L("Download PDF (print file)","पीडीएफ़ डाउनलोड (प्रिंट फ़ाइल)"))+'</button></div>'
-  +'<p class="notice" style="margin-top:8px">'+esc(L("Download gives a print file — open it and choose “Save as PDF” in print options. Notes are made from your text, so check them once against your book.","डाउनलोड से प्रिंट फ़ाइल मिलती है — उसे खोलकर प्रिंट विकल्पों में “PDF के रूप में सहेजें” चुनो। नोट्स तुम्हारे पाठ से बने हैं, इसलिए एक बार किताब से जाँच लो।"))+'</p>';
+   +'<button type="button" class="btn btn-soft" onclick="epDownloadNote()">'+esc(L("Download PDF (print file)","पीडीएफ़ डाउनलोड (प्रिंट फ़ाइल)"))+'</button>'
+   +'<button type="button" class="btn btn-primary" onclick="epNotesToQuestions()">'+esc(L("🎯 Now make tricky questions from this topic","🎯 अब इस विषय से चालाक सवाल बनाओ"))+'</button></div>'
+   +'<p class="notice" style="margin-top:8px">'+esc(L("Download gives a print file — open it and choose “Save as PDF” in print options. Notes are made from your text, so check them once against your book.","डाउनलोड से प्रिंट फ़ाइल मिलती है — उसे खोलकर प्रिंट विकल्पों में “PDF के रूप में सहेजें” चुनो। नोट्स तुम्हारे पाठ से बने हैं, इसलिए एक बार किताब से जाँच लो।"))+'</p>';
  if(window.epLogActivity)epLogActivity("AI notes generated: "+lastNote.title,"AI नोट्स बने: "+lastNote.title);
+};
+window.epNotesToQuestions=function(){
+ var text=(document.getElementById("noteText")||{}).value||"";
+ var topic=(document.getElementById("noteTopic")||{}).value||"";
+ if(text.trim().length<120&&topic)text=topicText(topic);
+ var genBox=document.getElementById("ep5GenText"),genTitle=document.getElementById("ep5GenTitle");
+ if(genBox&&text.trim())genBox.value=text.slice(0,30000);
+ if(genTitle&&topic)genTitle.value=topic;
+ var card=document.getElementById("ep5Generator");
+ if(card)card.scrollIntoView({behavior:"smooth",block:"start"});
+ if(typeof toast==="function")toast(L("Your topic is ready below — choose a level and tap Generate questions.","तुम्हारा विषय नीचे तैयार है — स्तर चुनो और सवाल बनाओ दबाओ।"));
 };
 window.epSaveNote=function(){
  if(!lastNote)return;
@@ -24143,7 +24243,8 @@ window.ep5CopyWeekly=function(){
 };
 
 /* ---------- PDF Question Generator (AI Study Tools ke andar) ---------- */
-var gen={mcqs:[],shorts:[],cards:[],summary:[],terms:[],title:"",picked:{},flipped:{},shown:{}};
+var gen={mcqs:[],shorts:[],cards:[],summary:[],terms:[],title:"",level:"inter",picked:{},pickOrder:[],flipped:{},shown:{},celebrated:false};
+var genLevel="inter";
 var GEN_STOP={the:1,and:1,for:1,with:1,that:1,this:1,from:1,are:1,was:1,were:1,has:1,have:1,had:1,not:1,but:1,all:1,can:1,its:1,into:1,than:1,then:1,when:1,which:1,who:1,what:1,where:1,how:1,more:1,most:1,other:1,some:1,such:1,only:1,over:1,after:1,before:1,because:1,through:1,between:1,each:1,every:1,any:1,one:1,two:1,first:1,their:1,they:1,them:1,these:1,those:1,there:1,here:1,about:1,under:1,used:1,using:1,use:1,called:1,known:1,made:1,make:1,makes:1,very:1,much:1,many:1,also:1,hai:1,hain:1,aur:1,mein:1};
 function genSentences(text){
  return String(text||"").replace(/\r/g,"").split(/\n+|(?<=[.!?।])\s+/)
@@ -24172,12 +24273,18 @@ function genKeyTerm(sentence,freq,used){
  });
  return best;
 }
-function buildGenerator(text){
+function buildGenerator(text,level){
+ level=level||"inter";
  var sentences=genSentences(text),freq=genTerms(text);
  var ranked=sentences.map(function(s,i){
   var score=0;
-  s.toLowerCase().split(/[^a-z0-9\u0900-\u097F-]+/).forEach(function(w){if(freq[w])score+=Math.min(freq[w],5)});
-  return {s:s,i:i,score:score};
+   s.toLowerCase().split(/[^a-z0-9\u0900-\u097F-]+/).forEach(function(w){if(freq[w])score+=Math.min(freq[w],5)});
+   var isDef=/\b(is|are|means|called|known as)\b|कहलाता|कहते हैं/.test(s);
+   var hard=/\b(not|except|only|more|less|than|because|however|increase|decrease)\b|नहीं|केवल|अधिक|कम|क्योंकि/.test(s);
+   if(level==="basic")score+=isDef?18:0;
+   else if(level==="inter")score+=/\d/.test(s)?12:0;
+   else score+=(hard?18:0)+(/\d/.test(s)?10:0)+Math.min(s.length,240)/12;
+   return {s:s,i:i,score:score};
  }).sort(function(a,b){return b.score-a.score});
  var pool=Object.keys(freq).filter(function(w){return freq[w]>=1})
   .sort(function(a,b){return freq[b]-freq[a]}).slice(0,80);
@@ -24188,9 +24295,14 @@ function buildGenerator(text){
   if(!term)return;
   var idx=x.s.toLowerCase().indexOf(term.toLowerCase());
   if(idx<0)return;
-  var distractors=pool.filter(function(w){
-   return w!==term.toLowerCase()&&Math.abs(w.length-term.length)<=6&&!/^\d/.test(w)===!/^\d/.test(term);
-  }).slice(0,12);
+   var distractors=pool.filter(function(w){
+    return w!==term.toLowerCase()&&!/^\d/.test(w)===!/^\d/.test(term);
+   }).sort(function(a,b){
+    if(level==="basic")return Math.abs(b.length-term.length)-Math.abs(a.length-term.length);
+    var ia=(a.charAt(0)===term.charAt(0).toLowerCase()?0:1),ib=(b.charAt(0)===term.charAt(0).toLowerCase()?0:1);
+    if(level==="adv"&&ia!==ib)return ia-ib;
+    return Math.abs(a.length-term.length)-Math.abs(b.length-term.length);
+   }).slice(0,12);
   if(distractors.length<3)return;
   var opts=[term];
   for(var i=0;i<distractors.length&&opts.length<4;i++){
@@ -24201,8 +24313,9 @@ function buildGenerator(text){
   if(opts.length<4)return;
   opts.sort(function(a,b){return (a.length*7+x.i)%5-(b.length*7+x.i)%5});
   used[term.toLowerCase()]=1;
-  mcqs.push({q:x.s.slice(0,idx)+"____________"+x.s.slice(idx+term.length),
-   opts:opts,a:opts.indexOf(term),ans:term,source:x.s});
+   mcqs.push({q:x.s.slice(0,idx)+"____________"+x.s.slice(idx+term.length),
+    opts:opts,a:opts.indexOf(term),ans:term,source:x.s,level:level,
+    trap:L("The similar-looking options are the trap — your chapter line is the proof.","मिलते-जुलते विकल्प ही जाल हैं — तुम्हारे अध्याय की पंक्ति ही सबूत है।")});
  });
  ranked.forEach(function(x){
   if(shorts.length>=5)return;
@@ -24226,7 +24339,7 @@ function buildGenerator(text){
  });
  var summary=ranked.slice(0,5).sort(function(a,b){return a.i-b.i}).map(function(x){return x.s});
  var terms=pool.slice(0,12);
- return {mcqs:mcqs,shorts:shorts,cards:cards,summary:summary,terms:terms,sentences:sentences.length};
+ return {mcqs:mcqs,shorts:shorts,cards:cards,summary:summary,terms:terms,sentences:sentences.length,level:level};
 }
 function renderGenerator(){
  var tools=document.getElementById("aitools");
@@ -24238,6 +24351,13 @@ function renderGenerator(){
   +'<p class="notice" style="margin-top:6px">'+esc(L("Upload your notes or textbook PDF — or paste its text — and get MCQs, short-answer questions, flashcards and a summary from that same chapter. The file is read on your phone only; nothing is uploaded.",
   "अपने नोट्स या किताब की पीडीएफ़ जोड़ो — या उसका पाठ चिपकाओ — और उसी अध्याय से बहुविकल्पीय सवाल, लघु उत्तरीय सवाल, फ़्लैशकार्ड और सारांश पाओ। फ़ाइल सिर्फ़ तुम्हारे फ़ोन पर पढ़ी जाती है; कुछ अपलोड नहीं होता।"))+'</p>'
   +'<p style="margin-top:8px"><span class="srcchip aigen">'+esc(L("Made from your chapter — check important facts in your book","तुम्हारे अध्याय से बना — ज़रूरी तथ्य किताब से जाँचो"))+'</span></p>'
+  +'<label class="lbl">'+esc(L("Question level — how tricky?","सवालों का स्तर — कितने चालाक?"))+'</label>'
+  +'<div class="fun-levels" role="group">'
+  +[["basic",L("🌱 Basic","🌱 आधार स्तर"),L("Direct, easy options","सीधे सवाल, आसान विकल्प")],
+     ["inter",L("🔥 Intermediate","🔥 मध्यम स्तर"),L("Tricky — close options","चालाक — पास के विकल्प")],
+     ["adv",L("🏆 Advance","🏆 उन्नत स्तर"),L("Hardest from your PDF","पीडीएफ़ से सबसे कठिन")]]
+   .map(function(x){return '<button type="button" class="fun-lvl'+(genLevel===x[0]?" on":"")+'" onclick="ep5GenLevel(\''+x[0]+'\')" aria-pressed="'+(genLevel===x[0])+'"><b>'+esc(x[1])+"</b><small>"+esc(x[2])+"</small></button>"}).join("")
+  +'</div>'
   +'<label class="lbl" for="ep5GenTitle">'+esc(L("Chapter title (optional)","अध्याय का शीर्षक (चाहो तो)"))+'</label>'
   +'<input type="text" id="ep5GenTitle" maxlength="80" placeholder="'+esc(L("e.g. Class 10 Science — Light","जैसे कक्षा 10 विज्ञान — प्रकाश"))+'">'
   +'<label class="lbl" for="ep5GenPdf">'+esc(L("Upload a text PDF","पाठ वाली पीडीएफ़ जोड़ो"))+'</label>'
@@ -24251,6 +24371,7 @@ function renderGenerator(){
  tools.appendChild(card);
  if(gen.mcqs.length||gen.summary.length)renderGenOut();
 }
+window.ep5GenLevel=function(l){genLevel=l;var c=document.getElementById("ep5Generator");if(c)c.remove();renderGenerator()};
 window.ep5GenPdfChanged=function(input){
  var f=input.files&&input.files[0],st=document.getElementById("ep5GenStatus");
  if(!f||!st)return;
@@ -24284,7 +24405,7 @@ window.ep5Generate=function(){
                          "थोड़ा और पाठ दो — अध्याय की कम से कम 8–10 पंक्तियाँ, या ऊपर उसकी पीडीएफ़ जोड़ो।");
   return;
  }
- var built=buildGenerator(text);
+ var built=buildGenerator(text,genLevel);
  if(built.mcqs.length<3&&built.summary.length<3){
   if(st)st.textContent=L("Questions could not be made from this text. Give full sentences from the chapter, not only headings.",
                          "इस पाठ से सवाल नहीं बन पाए। अध्याय के पूरे वाक्य दो, सिर्फ़ शीर्षक नहीं।");
@@ -24292,7 +24413,7 @@ window.ep5Generate=function(){
  }
  gen=built;
  gen.title=(document.getElementById("ep5GenTitle")||{}).value||L("My chapter","मेरा अध्याय");
- gen.picked={};gen.flipped={};gen.shown={};
+ gen.picked={};gen.pickOrder=[];gen.celebrated=false;gen.flipped={};gen.shown={};
  if(st)st.textContent=L("Ready: "+gen.mcqs.length+" MCQs, "+gen.shorts.length+" short-answer, "+gen.cards.length+" flashcards and a summary — all from your chapter.",
                         "तैयार: "+gen.mcqs.length+" बहुविकल्पीय, "+gen.shorts.length+" लघु उत्तरीय, "+gen.cards.length+" फ़्लैशकार्ड और सारांश — सब तुम्हारे अध्याय से।");
  if(window.epLogActivity)epLogActivity("PDF questions generated: "+gen.title,"पीडीएफ़ सवाल बने: "+gen.title);
@@ -24310,18 +24431,36 @@ function renderGenOut(){
    +"</div>";
  }
  if(gen.mcqs.length){
+  var lvlN=gen.level==="basic"?L("🌱 Basic","🌱 आधार स्तर"):gen.level==="adv"?L("🏆 Advance","🏆 उन्नत स्तर"):L("🔥 Intermediate — tricky","🔥 मध्यम स्तर — चालाक");
+  var doneN=Object.keys(gen.picked).length,run=0,bestRun=0;
+  (gen.pickOrder||[]).forEach(function(qi){if(gen.picked[qi]===gen.mcqs[qi].a){run++;if(run>bestRun)bestRun=run}else run=0});
   h+='<h4 style="font-size:16.5px;margin:18px 0 2px">'+esc(L("MCQs — tap an option to check","बहुविकल्पीय — विकल्प दबाकर जाँचो"))+'</h4>'
+   +'<div class="fun-strip" role="status"><span class="fun-chip">'+esc(lvlN)+'</span>'
+   +'<span class="fun-chip">🎯 '+esc(L("Answered: "+doneN+" / "+gen.mcqs.length,"जवाब दिए: "+doneN+" / "+gen.mcqs.length))+'</span>'
+   +(bestRun>=2?'<span class="fun-chip fun-streak">🔥 '+esc(L("Correct in a row: "+run+" (best "+bestRun+")","लगातार सही: "+run+" (सर्वोत्तम "+bestRun+")"))+'</span>':"")
+   +(gen.mcqs.length<10?'<span class="fun-chip">'+esc(L("Honest count: only "+gen.mcqs.length+" MCQs could be made from this text — add a longer chapter for more.","सच्ची गिनती: इस पाठ से सिर्फ़ "+gen.mcqs.length+" बहुविकल्पीय सवाल बन पाए — ज़्यादा के लिए लंबा अध्याय जोड़ो।"))+'</span>':"")
+   +'</div><div class="progress fun-bar"><i style="width:'+(gen.mcqs.length?Math.round(doneN/gen.mcqs.length*100):0)+'%"></i></div>'
    +gen.mcqs.map(function(q,qi){
      var picked=gen.picked[qi];
-     return '<div class="ep5-gen-q"><h4>'+(qi+1)+". "+esc(q.q)+"</h4>"
+      return '<div class="ep5-gen-q"><h4>'+(qi+1)+". "+esc(q.q)+"</h4>"
+       +'<p class="fun-hook">'+esc(L("🎯 Think and eliminate — the close options are the real test.","🎯 सोचकर काटो — पास वाले विकल्प ही असली परीक्षा हैं।"))+'</p>' 
       +q.opts.map(function(o,oi){
         var cls="opt";
         if(picked!=null){if(oi===q.a)cls+=" correct";else if(oi===picked)cls+=" wrong"}
         return '<button type="button" class="'+cls+'" onclick="ep5GenPick('+qi+","+oi+')"><span class="ltr">'+"ABCD"[oi]+"</span><span>"+esc(o)+"</span></button>";
        }).join("")
-      +(picked!=null?'<div class="explain show"><strong>'+esc(picked===q.a?L("Correct!","सही!"):L("Correct answer: ","सही जवाब: ")+q.ans)+"</strong><br>"+esc(q.source)+"</div>":"")
+       +(picked!=null?'<div class="explain show"><strong>'+esc(picked===q.a?L("Yes! You caught it 🎉","वाह! सही पकड़ा 🎉"):L("Caught by the trap — correct answer: ","जाल में फँस गए — सही जवाब: ")+q.ans)+"</strong>"
+         +(picked!==q.a&&q.opts[picked]?'<br>'+esc(L("You picked: "+q.opts[picked]+" — your chapter line says otherwise.","तुमने चुना था: "+q.opts[picked]+" — अध्याय की पंक्ति इससे अलग कहती है।")):"")
+         +(q.trap?'<br><span class="fun-aha">💡 '+esc(L("Aha: ","समझो: "))+esc(q.trap)+"</span>":"")
+         +'<br><strong>'+esc(L("Proof — your chapter line: ","सबूत — तुम्हारे अध्याय की पंक्ति: "))+"</strong>"+esc(q.source)+"</div>":"")
       +"</div>";
     }).join("");
+ }
+ if(gen.mcqs.length&&Object.keys(gen.picked).length>=gen.mcqs.length){
+  var rightN=gen.mcqs.filter(function(q,qi){return gen.picked[qi]===q.a}).length;
+  if(!gen.celebrated&&rightN>=Math.ceil(gen.mcqs.length*0.6)&&window.epFunConfetti){gen.celebrated=true;setTimeout(function(){window.epFunConfetti(rightN===gen.mcqs.length)},250)}
+  h+='<div class="np-score" role="status"><b>'+esc(L("Your score: "+rightN+" / "+gen.mcqs.length,"तुम्हारा स्कोर: "+rightN+" / "+gen.mcqs.length))+'</b>'
+   +'<button type="button" class="btn btn-blue" style="margin-top:10px" onclick="ep5GenShareScore()">'+esc(L("📲 Send your score — challenge a friend","📲 स्कोर दोस्त को भेजो — उसे भी चुनौती दो"))+'</button></div>';
  }
  if(gen.shorts.length){
   h+='<h4 style="font-size:16.5px;margin:18px 0 2px">'+esc(L("Short-answer questions","लघु उत्तरीय सवाल"))+'</h4>'
@@ -24346,8 +24485,17 @@ function renderGenOut(){
   +'<button type="button" class="btn btn-soft" onclick="ep5GenCopy()">'+esc(L("Copy as text","पाठ कॉपी करो"))+'</button></div>';
  out.innerHTML=h;
 }
+window.ep5GenShareScore=function(){
+ var rightN=gen.mcqs.filter(function(q,qi){return gen.picked[qi]===q.a}).length;
+ var lvl=gen.level==="basic"?L("Basic","आधार स्तर"):gen.level==="adv"?L("Advance","उन्नत स्तर"):L("Intermediate","मध्यम स्तर");
+ var msg=L("I scored "+rightN+"/"+gen.mcqs.length+" on "+lvl+" questions made from my own PDF/notes on ExamPilot AI. Make yours from your chapter and beat me: ",
+           "मैंने ExamPilot AI पर अपनी पीडीएफ़/नोट्स से बने "+lvl+" सवालों में "+rightN+"/"+gen.mcqs.length+" अंक लाए। तुम भी अपने अध्याय से सवाल बनाओ और मुझे हराओ: ")
+  +"https://shanyamkumar9430.github.io/exampilot-ai-web/";
+ window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
+};
 window.ep5GenPick=function(qi,oi){
  if(gen.picked[qi]!=null)return;
+ gen.pickOrder=gen.pickOrder||[];gen.pickOrder.push(qi);
  gen.picked[qi]=oi;
  var q=gen.mcqs[qi];
  if(q&&typeof nbCapture==="function"){
@@ -26076,6 +26224,327 @@ if(typeof renderQ==="function")try{renderQ()}catch(e){}
 if(typeof mockInfo==="function")try{mockInfo()}catch(e){}
 
 </script>
+<style>
+/* ===== Sawal me maja: hook, streak, timer, level badge ===== */
+.fun-strip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 2px}
+.fun-chip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:6px 12px;font-weight:800;font-size:12.5px;line-height:1.35}
+.fun-chip.fun-streak{background:linear-gradient(120deg,#ff7a1a,#ffb020);border-color:#ff7a1a;color:#fff}
+.fun-chip.fun-timer{font-variant-numeric:tabular-nums}
+.fun-chip.fun-timer.slow{border-color:#ffb020;color:#9a5b00}
+button.fun-chip.fun-next{cursor:pointer;background:var(--blue);border-color:var(--blue);color:#fff;min-height:36px}
+.fun-hook{width:100%;margin:2px 0 0;color:var(--muted);font-weight:700;font-size:13.5px;line-height:1.55}
+.fun-aha{font-weight:700}
+.fun-bar{margin:8px 0 4px}
+.progress i{transition:width .45s ease}
+.fun-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 14px}
+@media(max-width:560px){.fun-levels{grid-template-columns:1fr}}
+.fun-lvl{text-align:left;border:2px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:14px;padding:11px 13px;cursor:pointer;font:inherit}
+.fun-lvl b{display:block;font-size:14.5px}
+.fun-lvl small{display:block;color:var(--muted);font-weight:600;font-size:12.5px;line-height:1.45;margin-top:2px}
+.fun-lvl.on{border-color:var(--blue);background:var(--surface);box-shadow:0 0 0 2px rgba(47,123,255,.25)}
+@keyframes funPop{0%{transform:scale(1)}40%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes funShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.opt.correct,.np-opt.right{animation:funPop .45s ease}
+.opt.wrong,.np-opt.wrong{animation:funShake .35s ease}
+@media(prefers-reduced-motion:reduce){.opt.correct,.opt.wrong,.np-opt.right,.np-opt.wrong{animation:none}.progress i{transition:none}}
+</style>
+<script>
+/* ===== Sawal dekh kar maja: hook + streak + soft timer + aha trick =====
+   Daily, Topic Practice, PYQ practice aur Level (Basic/Intermediate/Advance)
+   practice par. Timed test me jawab ka ishara nahi milta — wahan sirf hook.
+   Home par kuch nahi badha. Sab FREE, EN pura English, Hindi puri Devanagari. */
+(function(){
+"use strict";
+function hi(){return typeof state!=="undefined"&&state.lang==="hi"}
+function L(en,hin){return hi()?hin:en}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+var HOOKS=[
+ [/percent|प्रतिशत|discount|interest|profit|loss|लाभ|हानि|ब्याज|छूट/i,
+  "Real-life check: a shop discount or bank interest is decided by this same idea — your money depends on it.",
+  "असली ज़िंदगी से जोड़ो: दुकान की छूट या बैंक का ब्याज इसी सोच से तय होता है — तुम्हारा पैसा इसी पर टिका है।",
+  "Trick: always ask — percent of what? The base is where the trap hides.",
+  "चाल: हमेशा पूछो — प्रतिशत किसका? जाल वहीं छिपा होता है।"],
+ [/speed|train|time and|distance|चाल|रेलगाड़ी|दूरी|समय/i,
+  "Imagine you are at the station and the train is leaving — this is that same race against time.",
+  "सोचो तुम स्टेशन पर हो और गाड़ी छूट रही है — यह वही समय से दौड़ है।",
+  "Trick: write distance, speed and time in one line first; units are the trap.",
+  "चाल: पहले दूरी, चाल और समय एक पंक्ति में लिखो; इकाइयाँ ही जाल हैं।"],
+ [/constitution|article|amendment|parliament|संविधान|अनुच्छेद|संसद|संशोधन/i,
+  "This rule runs the whole country — one article can change a citizen's life.",
+  "यह नियम पूरे देश को चलाता है — एक अनुच्छेद नागरिक की ज़िंदगी बदल सकता है।",
+  "Trick: link the article number with one keyword; close numbers are the trap.",
+  "चाल: अनुच्छेद संख्या को एक शब्द से जोड़ो; पास की संख्याएँ ही जाल हैं।"],
+ [/history|movement|war|revolt|इतिहास|आंदोलन|युद्ध|विद्रोह/i,
+  "Picture that day in India — people on the road, one decision changing history.",
+  "उस दिन के भारत की तस्वीर सोचो — सड़क पर लोग, एक फ़ैसला इतिहास बदल रहा है।",
+  "Trick: place the event on a timeline with the event before and after it.",
+  "चाल: घटना को उससे पहले और बाद की घटना के साथ समय-रेखा पर रखो।"],
+ [/geography|river|mountain|climate|भूगोल|नदी|पर्वत|जलवायु/i,
+  "Open the map in your mind — this place is somewhere you could actually stand.",
+  "मन में नक्शा खोलो — यह जगह ऐसी है जहाँ तुम सच में खड़े हो सकते हो।",
+  "Trick: direction and neighbouring states kill two options at once.",
+  "चाल: दिशा और पड़ोसी राज्य एक साथ दो विकल्प काट देते हैं।"],
+ [/biology|cell|plant|human body|disease|जीव|कोशिका|पौधा|शरीर|रोग/i,
+  "This is happening inside your own body or the plant outside your window, right now.",
+  "यह अभी तुम्हारे अपने शरीर में या खिड़की के बाहर वाले पौधे में हो रहा है।",
+  "Trick: similar names swap places in options — read every word, not just the first.",
+  "चाल: मिलते-जुलते नाम विकल्पों में जगह बदल लेते हैं — हर शब्द पढ़ो, सिर्फ़ पहला नहीं।"],
+ [/physics|force|energy|light|electric|भौतिकी|बल|ऊर्जा|प्रकाश|विद्युत/i,
+  "You see this every day — a fan, a bulb, a falling ball. The formula is just its name.",
+  "यह तुम रोज़ देखते हो — पंखा, बल्ब, गिरती गेंद। सूत्र बस उसका नाम है।",
+  "Trick: check the unit of every option; the wrong unit is a free elimination.",
+  "चाल: हर विकल्प की इकाई जाँचो; ग़लत इकाई वाला मुफ़्त में कट जाता है।"],
+ [/chemistry|acid|reaction|element|रसायन|अम्ल|अभिक्रिया|तत्व/i,
+  "Think of the kitchen or the lab shelf — this substance is already around you.",
+  "रसोई या प्रयोगशाला की अलमारी सोचो — यह पदार्थ तुम्हारे आस-पास ही है।",
+  "Trick: balance and charge first; options that break them are traps.",
+  "चाल: पहले संतुलन और आवेश देखो; जो विकल्प इन्हें तोड़े, वही जाल है।"],
+ [/vocab|synonym|antonym|word|शब्द|पर्याय|विलोम/i,
+  "One right word can win a mark in the paper and respect in an interview.",
+  "एक सही शब्द पेपर में अंक भी दिलाता है और साक्षात्कार में सम्मान भी।",
+  "Trick: make your own sentence with the word before you choose.",
+  "चाल: चुनने से पहले उस शब्द से अपना वाक्य बनाओ।"],
+ [/computer|programming|python|database|कंप्यूटर|प्रोग्राम/i,
+  "Your phone is doing this thousands of times while you read the question.",
+  "तुम्हारा फ़ोन सवाल पढ़ते समय यह हज़ारों बार कर रहा है।",
+  "Trick: trace it step by step on paper; do not run it only in your head.",
+  "चाल: इसे काग़ज़ पर कदम-दर-कदम चलाओ; सिर्फ़ मन में मत चलाओ।"],
+ [/maths|algebra|geometry|triangle|number|गणित|बीजगणित|ज्यामिति|त्रिभुज|संख्या/i,
+  "This is the same maths hiding in a shop bill, a cricket score and a bus fare.",
+  "यही गणित दुकान के बिल, क्रिकेट के स्कोर और बस के किराए में छिपा है।",
+  "Trick: estimate first — options far from your estimate die immediately.",
+  "चाल: पहले अंदाज़ा लगाओ — अंदाज़े से दूर वाले विकल्प तुरंत कट जाते हैं।"]
+];
+var GENERIC=[
+ ["Paper me yahi sawal fasata hai — options ko kaat-kaat ke aage badho, guess mat karo.",
+  "This is the question that traps students in the paper — eliminate options, do not guess.",
+  "पेपर में यही सवाल फँसाता है — विकल्प काट-काट कर आगे बढ़ो, अंदाज़ा मत लगाओ।"],
+ ["Ek sawal, ek mark, ek kadam selection ki taraf. Dhyaan se padho, phir chuno.",
+  "One question, one mark, one step towards selection. Read carefully, then choose.",
+  "एक सवाल, एक अंक, चयन की ओर एक कदम। ध्यान से पढ़ो, फिर चुनो।"],
+ ["Jaldi nahi, sahi chahiye. Do galat options kaato, jawab khud dikhega.",
+  "Not fast, correct. Cut two wrong options and the answer shows itself.",
+  "जल्दी नहीं, सही चाहिए। दो ग़लत विकल्प काटो, जवाब खुद दिखेगा।"]
+];
+function hookFor(topic,qtext){
+ var hay=(topic||"")+" "+(qtext||"");
+ for(var i=0;i<HOOKS.length;i++)if(HOOKS[i][0].test(hay))
+  return {hook:hi()?HOOKS[i][2]:HOOKS[i][1],trick:hi()?HOOKS[i][4]:HOOKS[i][3]};
+ var h=0;for(var j=0;j<hay.length;j++)h=(h*31+hay.charCodeAt(j))%997;
+ var g=GENERIC[h%GENERIC.length];
+ return {hook:hi()?g[2]:g[1],trick:L("Trick: cut the two most wrong options first, then choose between the last two.",
+                                      "चाल: पहले दो सबसे ग़लत विकल्प काटो, फिर बचे दो में से चुनो।")};
+}
+function levelOf(topic){
+ var s=topic||"";
+ if(/🏆|advance|उन्नत/i.test(s))return L("🏆 Advance","🏆 उन्नत स्तर");
+ if(/🔥|intermediate|मध्यम/i.test(s))return L("🔥 Intermediate","🔥 मध्यम स्तर");
+ return L("🌱 Basic","🌱 आधार स्तर");
+}
+/* confetti — jeet wale pal ke liye, reduced-motion ka samman */
+window.epFunConfetti=function(big){
+ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var cv=document.createElement("canvas");
+ cv.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999";
+ cv.width=innerWidth;cv.height=innerHeight;document.body.appendChild(cv);
+ var ctx=cv.getContext("2d"),cols=["#1450d6","#ff7a1a","#0e9f6e","#ffb020","#2f7bff"],parts=[];
+ var n=big?160:80;
+ for(var i=0;i<n;i++)parts.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*0.35,
+  w:6+Math.random()*7,h:8+Math.random()*8,vy:2.2+Math.random()*3.2,vx:-1.6+Math.random()*3.2,
+  r:Math.random()*Math.PI,vr:-0.12+Math.random()*0.24,c:cols[i%cols.length]});
+ var t0=Date.now();
+ (function frame(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(function(pt){
+   pt.x+=pt.vx;pt.y+=pt.vy;pt.r+=pt.vr;
+   ctx.save();ctx.translate(pt.x,pt.y);ctx.rotate(pt.r);ctx.fillStyle=pt.c;
+   ctx.fillRect(-pt.w/2,-pt.h/2,pt.w,pt.h);ctx.restore();
+  });
+  if(Date.now()-t0<2400)requestAnimationFrame(frame);else cv.remove();
+ })();
+};
+var SURF={};
+function surf(key){if(!SURF[key])SURF[key]={streak:0,best:0,start:0,timer:null,topic:"",q:"",answered:false};return SURF[key]}
+function stripEl(qId,stripId){
+ var q=document.getElementById(qId);if(!q)return null;
+ var el=document.getElementById(stripId);
+ if(!el){el=document.createElement("div");el.id=stripId;el.className="fun-strip";el.setAttribute("data-no-lang","");
+  q.parentNode.insertBefore(el,q)}
+ return el;
+}
+function fmtTime(s){return Math.floor(s/60)+":"+(s%60<10?"0":"")+(s%60)}
+function renderStrip(key,qId,stripId,topic,qtext,timed){
+ var st=surf(key);st.topic=topic||"";st.q=qtext||"";st.answered=false;st.start=Date.now();
+ var el=stripEl(qId,stripId);if(!el)return;
+ var hk=hookFor(topic,qtext);
+ el.innerHTML='<span class="fun-chip">'+esc(levelOf(topic))+'</span>'
+  +(timed?'<span class="fun-chip">'+esc(L("⏱ Timed challenge — exam pressure, real practice","⏱ समय चुनौती — परीक्षा का दबाव, असली अभ्यास"))+'</span>'
+         :'<span class="fun-chip fun-timer" id="'+stripId+'Timer">⏱ 0:00</span>')
+  +(st.streak>=2?'<span class="fun-chip fun-streak">🔥 '+esc(L(st.streak+" correct in a row — keep it burning!",st.streak+" लगातार सही — आग जलती रहने दो!"))+'</span>':"")
+  +'<p class="fun-hook">🎯 '+esc(hk.hook)+'</p>';
+ clearInterval(st.timer);
+ if(!timed)st.timer=setInterval(function(){
+  var t=document.getElementById(stripId+"Timer");
+  if(!t||st.answered){clearInterval(st.timer);return}
+  var s=Math.floor((Date.now()-st.start)/1000);
+  t.textContent="⏱ "+fmtTime(s)+(s>=45?L(" — think calmly, no hurry"," — शांत होकर सोचो, जल्दी नहीं"):"");
+  t.classList.toggle("slow",s>=45);
+ },1000);
+}
+function feedback(key,ok,expId,nextId,isLast){
+ var st=surf(key);if(st.answered)return;st.answered=true;clearInterval(st.timer);
+ if(ok){st.streak++;if(st.streak>st.best)st.best=st.streak}else st.streak=0;
+ var secs=Math.max(1,Math.round((Date.now()-st.start)/1000));
+ var exp=document.getElementById(expId);
+ if(exp&&!exp.querySelector(".fun-aha")){
+  var hk=hookFor(st.topic,st.q);
+  var div=document.createElement("div");div.className="fun-aha";div.setAttribute("data-no-lang","");
+  div.innerHTML="💡 "+esc(ok?L("Aha! ","समझो! "):L("No worry — this trap teaches the most. ","कोई बात नहीं — यही जाल सबसे ज़्यादा सिखाता है। "))
+   +esc(hk.trick)
+   +(ok&&st.streak>=3?"<br>🔥 "+esc(L(st.streak+" in a row! One more question — do not break the chain.","लगातार "+st.streak+" सही! एक और सवाल — शृंखला मत तोड़ो।")):"")
+   +(ok&&secs<=20?"<br>⚡ "+esc(L("Answered in "+secs+" seconds — exam speed!","सिर्फ़ "+secs+" सेकंड में जवाब — परीक्षा वाली गति!")):"");
+  exp.appendChild(div);
+ }
+ if(ok&&(st.streak===3||st.streak===5||st.streak===8))window.epFunConfetti(st.streak>=5);
+ var next=document.getElementById(nextId);
+ if(next&&!isLast)next.textContent=L("One more question →","एक और सवाल →");
+}
+/* ---- Daily Quiz ---- */
+if(typeof renderDaily==="function"&&!renderDaily._fun){
+ var _rd=renderDaily;
+ renderDaily=function(){var r=_rd.apply(this,arguments);
+  try{var item=daily.list[daily.idx];
+   renderStrip("daily","dQ","funDaily",(item?item.track:"")+" "+(item&&item.q?item.q.t:""),item&&item.q?item.q.q:"",false)}catch(e){}
+  return r};
+ renderDaily._fun=true;
+}
+if(typeof answerDaily==="function"&&!answerDaily._fun){
+ var _ad=answerDaily;
+ answerDaily=function(i){var ok=false,last=false;
+  try{ok=daily.list[daily.idx].q.a===i;last=daily.idx>=daily.list.length-1}catch(e){}
+  var r=_ad.apply(this,arguments);feedback("daily",ok,"dExp","dNext",last);return r};
+ answerDaily._fun=true;
+}
+if(typeof finishDaily==="function"&&!finishDaily._fun){
+ var _fd=finishDaily;
+ finishDaily=function(){var r=_fd.apply(this,arguments);
+  try{var st=surf("daily");
+   if(daily.score>=7)window.epFunConfetti(daily.score>=9);
+   var box=document.getElementById("dDoneText");
+   if(box&&st.best>=3&&!box.querySelector(".fun-best")){
+    var p=document.createElement("p");p.className="fun-best";p.setAttribute("data-no-lang","");
+    p.innerHTML="🔥 "+esc(L("Best streak today: "+st.best+" correct in a row. Send your score to a friend and challenge them!",
+                             "आज की सर्वोत्तम शृंखला: लगातार "+st.best+" सही। स्कोर दोस्त को भेजो और उसे चुनौती दो!"));
+    box.appendChild(p);
+   }}catch(e){}
+  return r};
+ finishDaily._fun=true;
+}
+/* ---- Topic Practice ---- */
+if(typeof renderQ==="function"&&!renderQ._fun){
+ var _rq=renderQ;
+ renderQ=function(){var r=_rq.apply(this,arguments);
+  try{var tp=document.getElementById("pTopic"),q=document.getElementById("pQ");
+   renderStrip("practice","pQ","funPractice",tp?tp.textContent:"",q?q.textContent:"",false)}catch(e){}
+  return r};
+ renderQ._fun=true;
+}
+if(typeof answerQ==="function"&&!answerQ._fun){
+ var _aq=answerQ;
+ answerQ=function(i,btn){var ok=false;
+  try{ok=curQ().a===i}catch(e){}
+  var r=_aq.apply(this,arguments);feedback("practice",ok,"pExp","pNext",false);return r};
+ answerQ._fun=true;
+}
+/* ---- PYQ practice ---- */
+if(typeof renderPyq==="function"&&!renderPyq._fun){
+ var _rp=renderPyq;
+ renderPyq=function(){var r=_rp.apply(this,arguments);
+  try{var tg=document.getElementById("pyqTag"),q=document.getElementById("pyqQ");
+   renderStrip("pyq","pyqQ","funPyq",tg?tg.textContent:"",q?q.textContent:"",false)}catch(e){}
+  return r};
+ renderPyq._fun=true;
+}
+if(typeof answerPyq==="function"&&!answerPyq._fun){
+ var _ap=answerPyq;
+ answerPyq=function(i){var ok=false;
+  try{ok=curPyq().a===i}catch(e){}
+  var r=_ap.apply(this,arguments);feedback("pyq",ok,"pyqExp","pyqNext",false);return r};
+ answerPyq._fun=true;
+}
+/* ---- Level / Competition ---- */
+if(typeof compRenderQ==="function"&&!compRenderQ._fun){
+ var _cr=compRenderQ;
+ compRenderQ=function(){var r=_cr.apply(this,arguments);
+  try{var lv=document.getElementById("compLevel"),ct=document.getElementById("compCount"),q=document.getElementById("compQ");
+   renderStrip("comp","compQ","funComp",(lv?lv.textContent:"")+" "+(ct?ct.textContent:""),q?q.textContent:"",
+    typeof comp!=="undefined"&&comp.mode==="timed")}catch(e){}
+  return r};
+ compRenderQ._fun=true;
+}
+if(typeof compAnswer==="function"&&!compAnswer._fun){
+ var _ca=compAnswer;
+ compAnswer=function(i,btn){
+  if(typeof comp!=="undefined"&&comp.mode==="timed")return _ca.apply(this,arguments);
+  var ok=false,last=false;
+  try{ok=compQs()[comp.idx][6]===i;last=comp.idx>=compQs().length-1}catch(e){}
+  var r=_ca.apply(this,arguments);feedback("comp",ok,"compExp","compNext",last);return r};
+ compAnswer._fun=true;
+}
+function compResultFun(correct,total){
+ var res=document.getElementById("compResult");if(!res)return;
+ var st=surf("comp");
+ if(total&&correct/total>=0.8)window.epFunConfetti(correct===total);
+ if(res.querySelector(".fun-share"))return;
+ var wrap=document.createElement("div");wrap.className="fun-share";wrap.setAttribute("data-no-lang","");
+ wrap.style.cssText="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center";
+ if(st.best>=3){
+  var s=document.createElement("span");s.className="fun-chip fun-streak";
+  s.textContent="🔥 "+L("Best streak: "+st.best+" in a row","सर्वोत्तम शृंखला: लगातार "+st.best+" सही");
+  wrap.appendChild(s);
+ }
+ var b=document.createElement("button");b.type="button";b.className="btn btn-blue";
+ b.textContent=L("📲 Send your score — challenge a friend","📲 स्कोर दोस्त को भेजो — उसे भी चुनौती दो");
+ b.onclick=function(){
+  var lvl="";try{lvl=compLevelName(hi())}catch(e){}
+  var msg=L("I scored "+correct+"/"+total+" in "+lvl+" on ExamPilot AI. Try the same level and beat me: ",
+            "मैंने ExamPilot AI पर "+lvl+" में "+correct+"/"+total+" अंक लाए। तुम भी यही स्तर लगाओ और मुझे हराओ: ")
+   +"https://shanyamkumar9430.github.io/exampilot-ai-web/";
+  window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
+ };
+ wrap.appendChild(b);res.appendChild(wrap);
+}
+if(typeof compFinishPractice==="function"&&!compFinishPractice._fun){
+ var _cf=compFinishPractice;
+ compFinishPractice=function(){var r=_cf.apply(this,arguments);
+  try{compResultFun(comp.score,compQs().length)}catch(e){}return r};
+ compFinishPractice._fun=true;
+}
+if(typeof compSubmit==="function"&&!compSubmit._fun){
+ var _cs=compSubmit;
+ compSubmit=function(auto){var r=_cs.apply(this,arguments);
+  try{var c=0,qs=compQs();qs.forEach(function(q,i){if(comp.ans[i]===q[6])c++});
+   compResultFun(c,qs.length)}catch(e){}return r};
+ compSubmit._fun=true;
+}
+/* language badle to hook bhi usi bhasha me */
+if(typeof setLang==="function"&&!setLang._fun){
+ var _sl=setLang;
+ setLang=function(l){var r=_sl.apply(this,arguments);
+  setTimeout(function(){
+   [["daily","dQ","funDaily"],["practice","pQ","funPractice"],["pyq","pyqQ","funPyq"],["comp","compQ","funComp"]]
+   .forEach(function(x){
+    var el=document.getElementById(x[2]),st=surf(x[0]);
+    if(el&&el.innerHTML&&!st.answered)
+     renderStrip(x[0],x[1],x[2],st.topic,st.q,x[0]==="comp"&&typeof comp!=="undefined"&&comp.mode==="timed");
+   });
+  },80);
+  return r};
+ setLang._fun=true;
+}
+})();
+</script>
+
 </body>
 
 </html>
