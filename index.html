@@ -2453,6 +2453,31 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 .comp-review p{margin:5px 0;font-size:14.5px;line-height:1.55}
 .comp-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .comp-actions .btn{flex:1 1 180px;min-height:50px}
+/* Question Levels: Basic / Intermediate / Advance */
+.lvl-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}
+@media(max-width:640px){.lvl-grid{grid-template-columns:1fr}}
+.lvl-card{border:2px solid var(--line);border-radius:15px;padding:14px;background:var(--surface);color:var(--ink);cursor:pointer;text-align:left;width:100%}
+.lvl-card b{font-size:16.5px;display:block}
+.lvl-card p{margin:5px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.lvl-card .lvl-meta{display:block;margin-top:9px;font-size:13px;font-weight:800}
+.lvl-card .lvl-prog{display:block;margin-top:3px;font-size:12.5px;color:var(--muted);font-weight:700}
+.lvl-card.on-basic{border-color:#35b26f;background:rgba(53,178,111,.10);box-shadow:inset 0 0 0 1px #35b26f}
+.lvl-card.on-inter{border-color:#e07b1f;background:var(--peach-t,#fff3e4);box-shadow:inset 0 0 0 1px #e07b1f}
+.lvl-card.on-adv{border-color:#c0392b;background:rgba(192,57,43,.08);box-shadow:inset 0 0 0 1px #c0392b}
+.comp-pattern{display:none;margin:10px 0 4px;padding:10px 12px;border-radius:11px;font-size:13.5px;font-weight:800;line-height:1.55;background:var(--peach-t,#fff3e4);border:1.5px solid #f2a65a;color:var(--ink)}
+.comp-pattern.show{display:block}
+.comp-pattern small{display:block;font-weight:700;color:var(--muted);margin-top:2px}
+#compLive.lvl-adv .comp-pattern{background:rgba(192,57,43,.10);border-color:#e0655f}
+.comp-verdict{margin:12px 0;padding:13px 14px;border-radius:13px;border:1.5px solid var(--line);background:var(--surface2);line-height:1.65;font-size:14.5px}
+.comp-verdict.low{border-color:#e0655f;background:rgba(224,101,95,.09)}
+.comp-verdict.good{border-color:#35b26f;background:rgba(53,178,111,.09)}
+/* Previous Year Papers — official links */
+.pyq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+@media(max-width:640px){.pyq-grid{grid-template-columns:1fr}}
+.pyq-card{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--surface)}
+.pyq-card b{font-size:15.5px;display:block}
+.pyq-card p{margin:5px 0 10px;color:var(--muted);font-size:13.5px;line-height:1.55}
+.pyq-card .btn{display:inline-flex;align-items:center;min-height:46px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -2468,7 +2493,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <p class="home-purpose" id="homePurpose">Practice for your exam, every day.</p>
 <p class="home-purpose-sub" id="homePurposeSub">Your daily quiz, words, practice, mock test and revision — all in one place.</p>
 <div id="homeGoalBox"></div>
-<button type="button" class="comp-banner" onclick="openCompetition()"><span class="ic" aria-hidden="true">🏆</span><span><b data-en="Competition Level — harder questions" data-hi="प्रतियोगिता स्तर — कठिन सवाल">Competition Level — harder questions</b><small data-en="Harder exam-pattern sets for every exam — SSC, Railway, Banking, UPSC, NEET, JEE, Board and more. Basic level stays for beginners. All free." data-hi="हर परीक्षा के लिए कठिन परीक्षा-पैटर्न सेट — एसएससी, रेलवे, बैंकिंग, यूपीएससी, नीट, जेईई, बोर्ड और अन्य। शुरुआत के लिए आसान स्तर भी है। सब मुफ़्त है।">Harder exam-pattern sets for every exam. Basic level stays for beginners. All free.</small></span><span class="go" data-en="Start →" data-hi="शुरू करो →">Start →</span></button>
+<button type="button" class="comp-banner" onclick="openCompetition()"><span class="ic" aria-hidden="true">🏆</span><span><b data-en="Question Levels — Basic • Intermediate • Advance" data-hi="सवाल स्तर — आधार • मध्यम • उन्नत">Question Levels — Basic • Intermediate • Advance</b><small data-en="Every exam now has 3 levels. Intermediate is tricky like the real question paper — revise a topic 5 times to cross it. Advance is full advance. All free." data-hi="हर परीक्षा में अब 3 स्तर हैं। मध्यम स्तर असली प्रश्न-पत्र जैसा चालाक है — उसे पार करने के लिए हर विषय 5 बार दोहराना पड़ेगा। उन्नत स्तर पूरा उन्नत है। सब मुफ़्त है।">Every exam now has 3 levels — Basic, tricky Intermediate and full Advance. All free.</small></span><span class="go" data-en="Start →" data-hi="शुरू करो →">Start →</span></button>
 
 <button class="home-countdown hidden" id="homeCountdown" onclick="go('countdown')" aria-label="View exam countdown" data-en-aria="View exam countdown" data-hi-aria="परीक्षा में कितने दिन बचे हैं, देखो"></button>
 <button type="button" class="home-start" id="homeStartBtn" onclick="go('daily')">Start today&#x27;s work: Daily Quiz →</button>
@@ -2531,8 +2556,8 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <div class="sec-head"><div><h2 data-en="What is here — in five parts" data-hi="यहाँ क्या-क्या है — पाँच हिस्सों में">What is here — in five parts</h2><p data-en="Open only what you need." data-hi="जो चाहिए वही खोलो।">Open only what you need.</p></div></div>
 <details class="fold"><summary data-en="See the full list" data-hi="पूरी सूची देखो">See the full list</summary><div class="catjump"><a href="#cat-practice" data-en="Practice" data-hi="प्रैक्टिस">Practice</a><a href="#cat-mock" data-en="Mock Tests" data-hi="मॉक टेस्ट">Mock Tests</a><a href="#cat-study" data-en="Study tools" data-hi="पढ़ाई के उपकरण">Study tools</a><a href="#cat-daily" data-en="Daily habit" data-hi="रोज़ की आदत">Daily habit</a><a href="#cat-advanced" data-en="More" data-hi="कुछ और">More</a></div>
 <div class="catgrid">
-<div class="catcard" id="cat-practice"><h3 data-en="Practice" data-hi="प्रैक्टिस">Practice</h3><p data-en="Daily questions, at your level." data-hi="रोज़ के सवाल, तुम्हारे स्तर के अनुसार।">Daily questions, at your level.</p><div class="catlinks"><button onclick="go('tracks')" data-en="Exam tracks" data-hi="परीक्षा ट्रैक">Exam tracks</button><button onclick="go('practice')" data-en="Topic-wise questions" data-hi="विषय अनुसार सवाल">Topic-wise questions</button><button onclick="go('board')" data-en="Board Exam 8–12" data-hi="बोर्ड परीक्षा 8–12">Board Exam 8–12</button><button onclick="go('qbank')" data-en="Question Bank" data-hi="प्रश्न बैंक">Question Bank</button><button onclick="openCompetition()" data-en="🏆 Competition Level" data-hi="🏆 प्रतियोगिता स्तर">🏆 Competition Level</button><button onclick="go('pyqbank')" data-en="PYQ-style practice" data-hi="पुराने पैटर्न की प्रैक्टिस">PYQ-style practice</button></div></div>
-<div class="catcard" id="cat-mock"><h3 data-en="Mock Tests" data-hi="मॉक टेस्ट">Mock Tests</h3><p data-en="With timer and negative marking, like the real exam." data-hi="टाइमर और ऋणात्मक अंकन के साथ, असली परीक्षा जैसा माहौल।">With timer and negative marking, like the real exam.</p><div class="catlinks"><button onclick="go('mock')" data-en="Mock Test" data-hi="मॉक टेस्ट">Mock Test</button><button onclick="go('pyqmock')" data-en="PYQ-pattern mock" data-hi="पुराने पैटर्न वाला मॉक">PYQ-pattern mock</button><button onclick="go('realtime')" data-en="Make a new paper" data-hi="नया पेपर बनाओ">Make a new paper</button><button onclick="openCompetition()" data-en="🏆 Competition timed test" data-hi="🏆 प्रतियोगिता समय परीक्षण">🏆 Competition timed test</button><button onclick="go('examhall')" data-en="Exam Hall Mock" data-hi="परीक्षा हॉल जैसा मॉक">Exam Hall Mock</button><button onclick="go('predictor')" data-en="Rank estimate" data-hi="रैंक का अंदाज़ा">Rank estimate</button></div></div>
+<div class="catcard" id="cat-practice"><h3 data-en="Practice" data-hi="प्रैक्टिस">Practice</h3><p data-en="Daily questions, at your level." data-hi="रोज़ के सवाल, तुम्हारे स्तर के अनुसार।">Daily questions, at your level.</p><div class="catlinks"><button onclick="go('tracks')" data-en="Exam tracks" data-hi="परीक्षा ट्रैक">Exam tracks</button><button onclick="go('practice')" data-en="Topic-wise questions" data-hi="विषय अनुसार सवाल">Topic-wise questions</button><button onclick="go('board')" data-en="Board Exam 8–12" data-hi="बोर्ड परीक्षा 8–12">Board Exam 8–12</button><button onclick="go('qbank')" data-en="Question Bank" data-hi="प्रश्न बैंक">Question Bank</button><button onclick="openCompetition()" data-en="🎚️ Basic • Intermediate • Advance" data-hi="🎚️ आधार • मध्यम • उन्नत">🎚️ Basic • Intermediate • Advance</button><button onclick="go('pyqbank')" data-en="PYQ-style practice" data-hi="पुराने पैटर्न की प्रैक्टिस">PYQ-style practice</button></div></div>
+<div class="catcard" id="cat-mock"><h3 data-en="Mock Tests" data-hi="मॉक टेस्ट">Mock Tests</h3><p data-en="With timer and negative marking, like the real exam." data-hi="टाइमर और ऋणात्मक अंकन के साथ, असली परीक्षा जैसा माहौल।">With timer and negative marking, like the real exam.</p><div class="catlinks"><button onclick="go('mock')" data-en="Mock Test" data-hi="मॉक टेस्ट">Mock Test</button><button onclick="go('pyqmock')" data-en="PYQ-pattern mock" data-hi="पुराने पैटर्न वाला मॉक">PYQ-pattern mock</button><button onclick="go('realtime')" data-en="Make a new paper" data-hi="नया पेपर बनाओ">Make a new paper</button><button onclick="openCompetition()" data-en="🎚️ Level timed test" data-hi="🎚️ स्तर समय परीक्षण">🎚️ Level timed test</button><button onclick="go('examhall')" data-en="Exam Hall Mock" data-hi="परीक्षा हॉल जैसा मॉक">Exam Hall Mock</button><button onclick="go('predictor')" data-en="Rank estimate" data-hi="रैंक का अंदाज़ा">Rank estimate</button></div></div>
 <div class="catcard" id="cat-study"><h3 data-en="Study tools" data-hi="पढ़ाई के उपकरण">Study tools</h3><p data-en="Notes, doubts and revision — your study material is here." data-hi="नोट्स, संदेह और रिवीज़न — पढ़ाई का सामान यहीं है।">Notes, doubts and revision — your study material is here.</p><div class="catlinks"><button onclick="go('aitools')" data-en="AI Notes, Flashcards & PDF" data-hi="AI नोट्स, फ़्लैशकार्ड और पीडीएफ़">AI Notes, Flashcards & PDF</button><button onclick="go('learn')" data-en="Learn — short lessons" data-hi="सीखो — छोटे पाठ">Learn — short lessons</button><button onclick="go('noteslib')" data-en="Notes" data-hi="नोट्स">Notes</button><button onclick="go('doubt')" data-en="Doubt Solver" data-hi="संदेह हल">Doubt Solver</button><button onclick="go('mistakes')" data-en="Mistake notebook" data-hi="गलतियों वाली कॉपी">Mistake notebook</button></div></div>
 <div class="catcard" id="cat-daily"><h3 data-en="Daily habit" data-hi="रोज़ की आदत">Daily habit</h3><p data-en="Study a little every day, the habit will form itself." data-hi="रोज़ थोड़ा-थोड़ा पढ़ो, आदत खुद बन जाएगी।">Study a little every day, the habit will form itself.</p><div class="catlinks"><button onclick="go('daily')" data-en="Daily Quiz" data-hi="रोज़ का क्विज़">Daily Quiz</button><button onclick="go('vocab')" data-en="Daily 100 Vocabulary" data-hi="रोज़ के 100 शब्द">Daily 100 Vocabulary</button><button onclick="go('current')" data-en="Current Affairs" data-hi="करेंट अफेयर्स">Current Affairs</button><button onclick="go('challenge21')" data-en="21-Day Challenge" data-hi="21 दिन की चुनौती">21-Day Challenge</button><button onclick="go('start')" data-en="My plan" data-hi="मेरी योजना">My plan</button></div></div>
 <div class="catcard" id="cat-advanced"><h3 data-en="More" data-hi="कुछ और">More</h3><p data-en="Rank, coins and a report for your family." data-hi="रैंक, सिक्के और घर वालों के लिए रिपोर्ट।">Rank, coins and a report for your family.</p><div class="catlinks"><button onclick="go('analytics')" data-en="My progress" data-hi="मेरी प्रगति">My progress</button><button onclick="go('leaderboard')" data-en="Leaderboard" data-hi="रैंक सूची">Leaderboard</button><button onclick="go('rewards')" data-en="Coins and badges" data-hi="सिक्के और बैज">Coins and badges</button><button onclick="go('premium')" data-en="Premium — coming soon" data-hi="प्रीमियम — जल्द आ रहा है">Premium — coming soon</button><button onclick="go('install')" data-en="Install the app" data-hi="ऐप लगाओ">Install the app</button></div></div>
@@ -2714,34 +2739,31 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <section id="tracks">
 <div class="sec-head"><div><h2 data-en="Choose your exam" data-hi="अपना परीक्षा ट्रैक चुनो">Apni exam chuno</h2><p data-en="12 tracks — Government, Medical, Engineering, UPSC, GATE, Defence and more, plus Board Exams (Class 8–12). Tap any track to start practising." data-hi="12 ट्रैक — सरकारी, मेडिकल, इंजीनियरिंग, UPSC, GATE, रक्षा और अन्य, साथ में बोर्ड परीक्षा (कक्षा 8–12)। किसी भी ट्रैक पर tap करके प्रैक्टिस शुरू करो।">9 tracks — Government, Medical, Engineering and Board Exams (Class 8–12). Tap any track to start practising.</p></div></div>
 <div class="grid" id="trackGrid"></div>
-<button type="button" class="comp-banner" onclick="openCompetition()"><span class="ic" aria-hidden="true">🏆</span><span><b data-en="Too basic? Try Competition Level" data-hi="बहुत आसान लग रहा है? प्रतियोगिता स्तर आज़माओ">Too basic? Try Competition Level</b><small data-en="Every exam above now has a harder competition-level set with timer and negative marking." data-hi="ऊपर की हर परीक्षा के लिए अब टाइमर और ऋणात्मक अंकन वाला कठिन प्रतियोगिता स्तर सेट है।">Every exam above now has a harder competition-level set.</small></span><span class="go" data-en="Start →" data-hi="शुरू करो →">Start →</span></button>
+<button type="button" class="comp-banner" onclick="openCompetition()"><span class="ic" aria-hidden="true">🏆</span><span><b data-en="Too basic? Go Intermediate, then Advance" data-hi="बहुत आसान लग रहा है? मध्यम, फिर उन्नत स्तर पर जाओ">Too basic? Go Intermediate, then Advance</b><small data-en="Every exam above has Basic, tricky Intermediate and full Advance sets, with timer and negative marking." data-hi="ऊपर की हर परीक्षा के लिए आधार, चालाक मध्यम और पूरा उन्नत सेट है, टाइमर और ऋणात्मक अंकन के साथ।">Every exam above has Basic, Intermediate and Advance sets.</small></span><span class="go" data-en="Start →" data-hi="शुरू करो →">Start →</span></button>
 </section>
 
-<section id="competition" aria-label="Competition Level practice">
-<div class="sec-head"><div><h2 data-en="🏆 Competition Level" data-hi="🏆 प्रतियोगिता स्तर">🏆 Competition Level</h2>
-<p data-en="Real exam-pattern questions — close options, multi-step and application based, with explanations. Original questions in the old-paper pattern, not verified previous-year questions." data-hi="असली परीक्षा पैटर्न के सवाल — पास-पास के विकल्प, कई चरण वाले और अनुप्रयोग आधारित, व्याख्या के साथ। मूल प्रश्न पुराने पेपर के पैटर्न पर हैं, सत्यापित पुराने प्रश्न नहीं हैं।">Real exam-pattern questions — close options, multi-step and application based, with explanations.</p></div>
+<section id="competition" aria-label="Question Levels practice">
+<div class="sec-head"><div><h2 data-en="🎚️ Question Levels — Basic • Intermediate • Advance" data-hi="🎚️ सवाल स्तर — आधार • मध्यम • उन्नत">🎚️ Question Levels — Basic • Intermediate • Advance</h2>
+<p data-en="Every field has 3 levels. Basic builds the foundation. Intermediate is tricky like the real question paper — close options and traps, so revise every topic at least 5 times to cross it. Advance is full advance — statement, case and data based. Original questions in the question-paper pattern, not copied previous-year questions." data-hi="हर क्षेत्र में 3 स्तर हैं। आधार स्तर नींव बनाता है। मध्यम स्तर असली प्रश्न-पत्र जैसा चालाक है — पास-पास के विकल्प और जाल, इसलिए उसे पार करने के लिए हर विषय कम से कम 5 बार दोहराओ। उन्नत स्तर पूरा उन्नत है — कथन, प्रकरण और आँकड़ा आधारित। मूल प्रश्न प्रश्न-पत्र के पैटर्न पर हैं, पिछले वर्ष के प्रश्नों की नकल नहीं हैं।">Every field has 3 levels — Basic, tricky Intermediate and full Advance.</p></div>
 <span class="pill" data-en="All FREE" data-hi="सब मुफ़्त">All FREE</span></div>
 <div class="card">
-<div class="comp-levels">
-<div class="comp-level"><b data-en="🌱 Basic level — for beginners" data-hi="🌱 आसान स्तर — शुरुआत के लिए">🌱 Basic level — for beginners</b>
-<p data-en="Topic-wise practice starts with basic questions so a new student can build concepts first. Nothing has been removed." data-hi="विषय अनुसार प्रैक्टिस आसान सवालों से शुरू होती है ताकि नया छात्र पहले अवधारणा बना सके। कुछ हटाया नहीं गया है।">Topic-wise practice starts with basic questions so a new student can build concepts first.</p>
-<button class="btn btn-soft" style="margin-top:10px;min-height:46px" onclick="go('practice')" data-en="Basic practice →" data-hi="आसान प्रैक्टिस →">Basic practice →</button></div>
-<div class="comp-level hot"><b data-en="🏆 Competition level — exam ready" data-hi="🏆 प्रतियोगिता स्तर — परीक्षा के लिए तैयार">🏆 Competition level — exam ready</b>
-<p data-en="Harder sets for every major exam, with timer and negative marking where your exam has it. Daily Quiz and Mock Tests now also mix in medium and competition questions." data-hi="हर बड़ी परीक्षा के लिए कठिन सेट, टाइमर और ऋणात्मक अंकन के साथ जहाँ आपकी परीक्षा में होता है। रोज़ के क्विज़ और मॉक टेस्ट में अब मध्यम और प्रतियोगिता सवाल भी मिलते हैं।">Harder sets for every major exam, with timer and negative marking where your exam has it.</p></div>
-</div>
-<label class="lbl" data-en="Choose your exam" data-hi="अपनी परीक्षा चुनो">Choose your exam</label>
+<label class="lbl" data-en="1. Choose your level" data-hi="1. अपना स्तर चुनो">1. Choose your level</label>
+<div class="lvl-grid" id="lvlGrid"></div>
+<label class="lbl" data-en="2. Choose your exam" data-hi="2. अपनी परीक्षा चुनो">2. Choose your exam</label>
 <div class="comp-chips" id="compChips"></div>
 <p class="comp-info" id="compInfo"></p>
-<div class="comp-modes" role="group" aria-label="Competition mode">
+<div class="comp-modes" role="group" aria-label="Level mode">
 <button type="button" id="compModePractice" onclick="compSetMode('practice')" data-en="✏️ Practice — answer + explanation" data-hi="✏️ प्रैक्टिस — जवाब + व्याख्या">✏️ Practice — answer + explanation</button>
 <button type="button" id="compModeTimed" onclick="compSetMode('timed')" data-en="⏱ Timed test — negative marking" data-hi="⏱ समय परीक्षण — ऋणात्मक अंकन">⏱ Timed test — negative marking</button>
 </div>
-<button class="btn btn-primary" style="width:100%;min-height:54px;font-size:16px" onclick="compStart()" data-en="▶ Start Competition Level" data-hi="▶ प्रतियोगिता स्तर शुरू करो">▶ Start Competition Level</button>
+<button class="btn btn-primary" id="compStartBtn" style="width:100%;min-height:54px;font-size:16px" onclick="compStart()">▶ Start</button>
+<button type="button" class="btn btn-soft" style="width:100%;min-height:50px;margin-top:10px" onclick="go('pyqpapers')" data-en="📄 Previous Year Papers — real official papers + pattern practice" data-hi="📄 पिछले साल के पेपर — असली आधिकारिक पेपर + पैटर्न प्रैक्टिस">📄 Previous Year Papers — real official papers + pattern practice</button>
 </div>
 <div class="card hidden" id="compLive" style="margin-top:14px">
-<div class="qmeta"><span class="pill" id="compLevel">Competition Level</span><span class="pill" id="compCount">Question 1</span><span class="pill" id="compScore">Score: 0</span><span class="pill" id="compTimer">⏱ 8:00</span></div>
+<div class="qmeta"><span class="pill" id="compLevel">Intermediate</span><span class="pill" id="compCount">Question 1</span><span class="pill" id="compScore">Score: 0</span><span class="pill" id="compTimer">⏱ 8:00</span></div>
 <div class="progress"><i id="compBar"></i></div>
 <h3 id="compQ" style="margin:16px 0 6px;font-size:18px;line-height:1.5"></h3>
+<p class="comp-pattern" id="compPattern"></p>
 <div id="compOpts"></div>
 <div class="explain" id="compExp"></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
@@ -2753,9 +2775,48 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <div class="card hidden" id="compResult" style="margin-top:14px"></div>
 </section>
 
+<section id="pyqpapers" aria-label="Previous Year Papers">
+<div class="sec-head"><div><h2 data-en="📄 Previous Year Papers" data-hi="📄 पिछले साल के पेपर">📄 Previous Year Papers</h2>
+<p data-en="Solving real previous-year papers feels different — so here are both: original PYQ-pattern practice inside ExamPilot, and links to real papers published by the exam bodies themselves on their official websites. ExamPilot does not copy or host anyone's paper, and is not affiliated with CBSE, UPSC, SSC, RRB or IBPS." data-hi="असली पिछले साल के पेपर हल करने का मज़ा अलग है — इसलिए यहाँ दोनों हैं: ExamPilot के अंदर मूल PYQ-पैटर्न प्रैक्टिस, और परीक्षा संस्थाओं द्वारा अपनी आधिकारिक वेबसाइट पर प्रकाशित असली पेपरों के लिंक। ExamPilot किसी का पेपर कॉपी या होस्ट नहीं करता और CBSE, UPSC, SSC, RRB या IBPS से संबद्ध नहीं है।">Real official papers from exam bodies, plus PYQ-pattern practice here.</p></div>
+<span class="pill" data-en="Official links • FREE" data-hi="आधिकारिक लिंक • मुफ़्त">Official links • FREE</span></div>
+<div class="card">
+<h3 style="font-size:17px;margin:2px 0 4px" data-en="1. Practise here — PYQ-pattern (original questions)" data-hi="1. यहाँ प्रैक्टिस करो — PYQ-पैटर्न (मूल प्रश्न)">1. Practise here — PYQ-pattern (original questions)</h3>
+<p class="notice" data-en="These are original questions made on the previous-year paper pattern, topic and difficulty — labelled pattern, never claimed as a real paper or a particular year." data-hi="ये पिछले साल के पेपर के पैटर्न, विषय और कठिनाई पर बने मूल प्रश्न हैं — पैटर्न लिखा है, असली पेपर या किसी वर्ष का दावा कभी नहीं है।">Original questions on the previous-year pattern — never claimed as a real paper.</p>
+<div class="comp-actions">
+<button class="btn btn-primary" onclick="go('pyq')" data-en="PYQ-pattern practice →" data-hi="PYQ-पैटर्न प्रैक्टिस →">PYQ-pattern practice →</button>
+<button class="btn btn-soft" onclick="go('pyqmock')" data-en="PYQ-pattern timed mock →" data-hi="PYQ-पैटर्न समय मॉक →">PYQ-pattern timed mock →</button>
+<button class="btn btn-soft" onclick="openCompetition(null,'inter')" data-en="🔥 Intermediate — paper-pattern tricky" data-hi="🔥 मध्यम स्तर — पेपर-पैटर्न चालाक">🔥 Intermediate — paper-pattern tricky</button>
+<button class="btn btn-soft" onclick="openCompetition(null,'adv')" data-en="🏆 Advance — full advance" data-hi="🏆 उन्नत स्तर — पूरा उन्नत">🏆 Advance — full advance</button>
+</div>
+<h3 style="font-size:17px;margin:20px 0 4px" data-en="2. Real previous-year papers — from the official website" data-hi="2. असली पिछले साल के पेपर — आधिकारिक वेबसाइट से">2. Real previous-year papers — from the official website</h3>
+<p class="notice" data-en="Download only from the official website. Do not pay any site or person for these papers — the exam bodies give them free." data-hi="केवल आधिकारिक वेबसाइट से डाउनलोड करो। इन पेपरों के लिए किसी साइट या व्यक्ति को पैसा मत दो — परीक्षा संस्थाएँ इन्हें मुफ़्त देती हैं।">Download only from the official website. Never pay anyone for these papers.</p>
+<div class="pyq-grid">
+<div class="pyq-card"><b data-en="🎓 CBSE Board — Class 10 &amp; 12" data-hi="🎓 CBSE बोर्ड — कक्षा 10 और 12">🎓 CBSE Board — Class 10 &amp; 12</b>
+<p data-en="CBSE itself publishes previous-year question papers on its official website. Choose your class, subject and year there." data-hi="CBSE स्वयं पिछले साल के प्रश्न-पत्र अपनी आधिकारिक वेबसाइट पर प्रकाशित करता है। वहाँ अपनी कक्षा, विषय और वर्ष चुनो।">CBSE publishes previous-year papers on its official website.</p>
+<a class="btn btn-primary" href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" data-en="Open CBSE official papers ↗" data-hi="CBSE आधिकारिक पेपर खोलो ↗">Open CBSE official papers ↗</a></div>
+<div class="pyq-card"><b data-en="🏛️ UPSC — Civil Services, NDA, CDS" data-hi="🏛️ UPSC — सिविल सेवा, NDA, CDS">🏛️ UPSC — Civil Services, NDA, CDS</b>
+<p data-en="UPSC publishes previous-year question papers of its examinations on its official website." data-hi="UPSC अपनी परीक्षाओं के पिछले साल के प्रश्न-पत्र अपनी आधिकारिक वेबसाइट पर प्रकाशित करता है।">UPSC publishes previous-year papers on its official website.</p>
+<a class="btn btn-primary" href="https://www.upsc.gov.in/exam-documents/question-papers/" target="_blank" rel="noopener noreferrer" data-en="Open UPSC official papers ↗" data-hi="UPSC आधिकारिक पेपर खोलो ↗">Open UPSC official papers ↗</a></div>
+<div class="pyq-card"><b data-en="🏛️ SSC — CGL, CHSL, GD, MTS" data-hi="🏛️ SSC — CGL, CHSL, GD, MTS">🏛️ SSC — CGL, CHSL, GD, MTS</b>
+<p data-en="SSC's official Previous Year Question Paper page is on ssc.gov.in. SSC also shows your paper with answer key in candidate login for a limited time after the exam, so this page may sometimes show no data — keep checking the candidate corner." data-hi="SSC का आधिकारिक पिछले साल के प्रश्न-पत्र वाला पृष्ठ ssc.gov.in पर है। SSC परीक्षा के बाद सीमित समय के लिए उम्मीदवार लॉगिन में उत्तर कुंजी के साथ पेपर भी दिखाता है, इसलिए इस पृष्ठ पर कभी-कभी कोई आँकड़ा नहीं दिख सकता — उम्मीदवार कोना देखते रहो।">SSC's official previous-year paper page, plus candidate-login papers after exams.</p>
+<a class="btn btn-primary" href="https://ssc.gov.in/for-candidates/previous-year-question-paper" target="_blank" rel="noopener noreferrer" data-en="Open SSC official page ↗" data-hi="SSC आधिकारिक पृष्ठ खोलो ↗">Open SSC official page ↗</a></div>
+<div class="pyq-card"><b data-en="🚆 Railways — RRB NTPC, Group D, ALP" data-hi="🚆 रेलवे — RRB NTPC, ग्रुप D, ALP">🚆 Railways — RRB NTPC, Group D, ALP</b>
+<p data-en="This is the official unified RRB website. Question paper, response sheet and answer-key links come under each recruitment notice (CEN) for a limited time — open your RRB's page from here and check the notice of your exam." data-hi="यह RRB की आधिकारिक एकीकृत वेबसाइट है। प्रश्न-पत्र, उत्तर पत्रक और उत्तर कुंजी के लिंक हर भर्ती सूचना (CEN) के अंतर्गत सीमित समय के लिए आते हैं — यहाँ से अपने RRB का पृष्ठ खोलो और अपनी परीक्षा की सूचना देखो।">Official RRB website — paper and answer-key links come under each CEN notice.</p>
+<a class="btn btn-primary" href="https://rrb.indianrailways.gov.in" target="_blank" rel="noopener noreferrer" data-en="Open official RRB website ↗" data-hi="आधिकारिक RRB वेबसाइट खोलो ↗">Open official RRB website ↗</a></div>
+<div class="pyq-card"><b data-en="🏦 Banking — IBPS / SBI" data-hi="🏦 बैंकिंग — IBPS / SBI">🏦 Banking — IBPS / SBI</b>
+<p data-en="Honest note: IBPS does not publish official previous-year papers publicly. So for banking, do pattern practice here — Intermediate and Advance banking sets are made on the real paper pattern." data-hi="साफ़ बात: IBPS आधिकारिक पिछले साल के पेपर सार्वजनिक रूप से प्रकाशित नहीं करता। इसलिए बैंकिंग के लिए यहाँ पैटर्न प्रैक्टिस करो — मध्यम और उन्नत बैंकिंग सेट असली पेपर पैटर्न पर बने हैं।">IBPS does not publish official papers publicly — do pattern practice here.</p>
+<button class="btn btn-soft" onclick="openCompetition('bank','inter')" data-en="🔥 Banking Intermediate practice →" data-hi="🔥 बैंकिंग मध्यम प्रैक्टिस →">🔥 Banking Intermediate practice →</button></div>
+<div class="pyq-card"><b data-en="✅ How to use a previous-year paper" data-hi="✅ पिछले साल का पेपर कैसे उपयोग करो">✅ How to use a previous-year paper</b>
+<p data-en="Solve the official paper with a timer, like the real exam. Note every wrong topic, revise that topic at least 5 times, then give the Intermediate set here. That is how a paper becomes marks." data-hi="आधिकारिक पेपर को टाइमर के साथ असली परीक्षा की तरह हल करो। हर गलत विषय नोट करो, उस विषय को कम से कम 5 बार दोहराओ, फिर यहाँ मध्यम सेट दो। ऐसे ही पेपर अंकों में बदलता है।">Solve timed, note wrong topics, revise 5 times, then Intermediate here.</p>
+<button class="btn btn-soft" onclick="go('mistakes')" data-en="📕 My mistake notebook →" data-hi="📕 मेरी गलतियों वाली कॉपी →">📕 My mistake notebook →</button></div>
+</div>
+<p class="notice" data-en="Papers belong to their respective exam bodies. ExamPilot only links to the official page — it does not copy, host or sell any paper, and claims no affiliation." data-hi="पेपर संबंधित परीक्षा संस्थाओं के हैं। ExamPilot केवल आधिकारिक पृष्ठ का लिंक देता है — कोई पेपर कॉपी, होस्ट या बेचता नहीं है और किसी संबद्धता का दावा नहीं करता।">Papers belong to their exam bodies. ExamPilot only links to the official page.</p>
+</div>
+</section>
+
 <section id="daily">
 <div class="sec-head"><div><h2 id="tDailyH">Daily Quiz</h2><p data-en="A new quiz every day — 10 questions mixed from all tracks. Come daily, build your streak and earn coins. Tomorrow’s quiz comes tomorrow — don’t miss today’s!" data-hi="हर दिन एक नया मुफ़्त क्विज़ — 10 सवाल, सारे tracks से मिलाकर। रोज़ आओ, स्ट्रीक बनाओ, कॉइन्स कमाओ। कल का क्विज़ कल मिलेगा, आज वाला मत छोड़ो!">A new free quiz every day — 10 questions mixed from all tracks. Come daily, build your streak and earn coins. Tomorrow’s quiz comes tomorrow — don’t miss today’s!</p></div><span class="pill" id="dailyDate"></span></div>
-<p class="notice" data-en="🏆 New: today's quiz mixes 6 basic/medium questions with 4 competition-level questions, so the level matches the real exam." data-hi="🏆 नया: आज के क्विज़ में 6 आसान/मध्यम सवालों के साथ 4 प्रतियोगिता स्तर के सवाल हैं, ताकि स्तर असली परीक्षा जैसा रहे।">🏆 New: today's quiz mixes basic/medium with competition-level questions.</p>
+<p class="notice" data-en="🎚️ Today's quiz mixes 6 basic questions with 2 Intermediate and 2 Advance questions, so the level matches the real exam." data-hi="🎚️ आज के क्विज़ में 6 आधार सवालों के साथ 2 मध्यम और 2 उन्नत सवाल हैं, ताकि स्तर असली परीक्षा जैसा रहे।">🎚️ Today's quiz mixes basic with Intermediate and Advance questions.</p>
 <div class="card" id="dailyCard">
 <div id="dailyStart">
 <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span style="font-size:38px">🔥</span><div style="flex:1;min-width:200px"><strong style="font-size:17px" data-en="Today’s quiz is ready — completely FREE" data-hi="आज का क्विज़ तैयार है — बिल्कुल मुफ़्त">Today’s quiz is ready — completely FREE</strong><p class="notice" style="margin-top:4px">10 questions • Koi negative marking nahi • Complete karne par +50 coins judenge aur streak +1 din. Roz quiz karne wale students ki revision sabse pakki hoti hai.</p></div><button class="btn btn-primary" onclick="startDaily()">▶ Start Today's Quiz</button></div>
@@ -3035,8 +3096,8 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <div class="card">
 <label class="lbl" for="pTrack">Exam track</label>
 <select id="pTrack"></select>
-<p class="notice" style="margin-top:10px" data-en="🌱 Basic level comes first here for beginners. Competition-level questions of your exam follow after them, labelled 🏆 Competition — or open the full timed set:" data-hi="🌱 यहाँ शुरुआत करने वालों के लिए आसान स्तर पहले आता है। आपकी परीक्षा के प्रतियोगिता स्तर के सवाल उसके बाद आते हैं, 🏆 प्रतियोगिता नाम के साथ — या पूरा समय वाला सेट खोलो:">🌱 Basic level comes first here for beginners. Competition-level questions follow after them.</p>
-<button type="button" class="comp-banner" onclick="openCompetition(compExamForTrack(document.getElementById('pTrack').value))"><span class="ic" aria-hidden="true">🏆</span><span><b data-en="Competition Level set" data-hi="प्रतियोगिता स्तर सेट">Competition Level set</b><small data-en="Harder exam-pattern questions, timed test and negative marking." data-hi="कठिन परीक्षा-पैटर्न सवाल, समय परीक्षण और ऋणात्मक अंकन।">Harder exam-pattern questions, timed test and negative marking.</small></span><span class="go" data-en="Start →" data-hi="शुरू करो →">Start →</span></button>
+<p class="notice" style="margin-top:10px" data-en="🌱 Basic level comes first here for beginners. Then tricky 🔥 Intermediate and full 🏆 Advance questions of your exam follow, labelled by level — or open the full level set:" data-hi="🌱 यहाँ शुरुआत करने वालों के लिए आधार स्तर पहले आता है। फिर आपकी परीक्षा के चालाक 🔥 मध्यम और पूरे 🏆 उन्नत सवाल स्तर के नाम के साथ आते हैं — या पूरा स्तर सेट खोलो:">🌱 Basic first, then Intermediate and Advance questions follow.</p>
+<button type="button" class="comp-banner" onclick="openCompetition(compExamForTrack(document.getElementById('pTrack').value))"><span class="ic" aria-hidden="true">🏆</span><span><b data-en="Basic • Intermediate • Advance set" data-hi="आधार • मध्यम • उन्नत सेट">Basic • Intermediate • Advance set</b><small data-en="Choose your level — tricky Intermediate, full Advance, timed test and negative marking." data-hi="अपना स्तर चुनो — चालाक मध्यम, पूरा उन्नत, समय परीक्षण और ऋणात्मक अंकन।">Choose your level — Intermediate, Advance, timed test.</small></span><span class="go" data-en="Start →" data-hi="शुरू करो →">Start →</span></button>
 <div class="qmeta" style="margin-top:14px"><span class="pill" id="pCount">Question 1</span><span class="pill" id="pTopic">Topic</span><span class="pill" id="pScore">Score: 0 / 0</span><button class="btn btn-soft" id="bmBtn" style="margin-left:auto;padding:8px 12px;min-height:40px" onclick="toggleBookmark()">Bookmark</button></div>
 <div class="progress"><i id="pBar"></i></div>
 <h3 id="pQ" style="margin:16px 0 6px;font-size:18px;line-height:1.45"></h3>
@@ -3048,7 +3109,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 
 
 <section id="board" aria-label="Board Exams Class 8 to 12">
-<button type="button" class="comp-banner" onclick="openCompetition('board')"><span class="ic" aria-hidden="true">🏆</span><span><b data-en="Board Competition Level — application questions" data-hi="बोर्ड प्रतियोगिता स्तर — अनुप्रयोग सवाल">Board Competition Level — application questions</b><small data-en="Class 10–12 application-based questions, harder than basic chapter practice. No negative marking, like the board exam." data-hi="कक्षा 10–12 के अनुप्रयोग आधारित सवाल, आसान अध्याय प्रैक्टिस से कठिन। बोर्ड परीक्षा की तरह ऋणात्मक अंकन नहीं।">Class 10–12 application-based questions. No negative marking.</small></span><span class="go" data-en="Start →" data-hi="शुरू करो →">Start →</span></button>
+<button type="button" class="comp-banner" onclick="openCompetition('board')"><span class="ic" aria-hidden="true">🎚️</span><span><b data-en="Board Levels — Basic • Intermediate • Advance" data-hi="बोर्ड स्तर — आधार • मध्यम • उन्नत">Board Levels — Basic • Intermediate • Advance</b><small data-en="Class 10–12 questions at 3 levels, from foundation to case-based Advance. No negative marking, like the board exam." data-hi="कक्षा 10–12 के सवाल 3 स्तरों पर, आधार से प्रकरण-आधारित उन्नत तक। बोर्ड परीक्षा की तरह ऋणात्मक अंकन नहीं।">Class 10–12 questions at 3 levels. No negative marking.</small></span><span class="go" data-en="Start →" data-hi="शुरू करो →">Start →</span></button>
 <div class="sec-head"><div><h2 data-en="Board Exam — Class 8 to 12" data-hi="बोर्ड परीक्षा — कक्षा 8 से 12">Board Exam — Class 8 se 12</h2><p data-en-html="Chapter-wise practice, board-pattern mocks, important questions and sample-paper style practice for CBSE, State Board and ICSE. <strong>Class 11–12 has all three streams — Science, Commerce and Arts/Humanities.</strong> Choose your class, stream and subject, and start right away. New: chapter-wise Board Question Bank with MCQ, 2–3 mark short and 5-mark long questions, case-study for CBSE pattern, and a full Subject Mock Paper at the end of every subject." data-hi-html="CBSE, राज्य बोर्ड और ICSE — तीनों के लिए अध्याय अनुसार प्रैक्टिस, बोर्ड-पैटर्न मॉक, महत्त्वपूर्ण सवाल और sample-पेपर शैली प्रैक्टिस। <strong>कक्षा 11–12 में तीनों streams हैं — विज्ञान, Commerce और Arts/Humanities।</strong> कक्षा चुनो, stream चुनो, विषय चुनो, सीधा शुरू करो। <strong>हर विषय में अब 5 अध्याय हैं</strong> — छोटे नोट्स, फ़ॉर्मूला, महत्त्वपूर्ण सवाल model जवाब के साथ, और मूल अभ्यास। <strong>नया: अध्याय अनुसार बोर्ड प्रश्न बैंक</strong> — MCQ, 2–3 अंक के लघु और 5 अंक के दीर्घ प्रश्न, CBSE पैटर्न के लिए केस-स्टडी, और हर विषय के अंत में पूरा विषय मॉक पेपर।">Chapter-wise practice, board-pattern mocks, important questions and sample-paper style practice for CBSE, State Board and ICSE. <strong>Class 11–12 has all three streams — Science, Commerce and Arts/Humanities.</strong> Choose your class, stream and subject, and start right away. <strong>Every subject now has 5 chapters</strong> — short notes, formulas, important questions with model answers, and original practice. <strong>New: chapter-wise Board Question Bank</strong> with MCQ, 2–3 mark short and 5-mark long questions, case-study for CBSE pattern, and a full Subject Mock Paper at the end of every subject.</p></div><span class="pill" data-en="Class 10/12 batch • all FREE" data-hi="कक्षा 10/12 बैच • सब मुफ़्त">Class 10/12 batch • all FREE</span></div>
 <div class="card">
 <div class="infobox" style="margin-top:0" data-en-html="<strong>One clear thing:</strong> all these questions, notes and sample-paper style sets are <strong>ExamPilot's original practice material</strong> — not copies of any real board paper. ExamPilot AI is <strong>not affiliated with CBSE, ICSE/CISCE or any State Board</strong>. Treat your board's official book and syllabus as final; practise here to understand the pattern." data-hi-html="<strong>एक साफ़ बात:</strong> ये सारे सवाल, नोट्स और सैंपल-पेपर शैली के सेट <strong>ExamPilot का मूल अभ्यास सामग्री</strong> हैं — किसी असली बोर्ड पेपर की नकल नहीं। ExamPilot AI <strong>CBSE, ICSE/CISCE या किसी राज्य बोर्ड से संबद्ध नहीं है</strong>। अपने बोर्ड की आधिकारिक किताब और पाठ्यक्रम को ही अंतिम मानो; यहाँ पैटर्न समझकर अभ्यास करो।"><strong>One clear thing:</strong> all these questions, notes and sample-paper style sets are <strong>ExamPilot's original practice material</strong> — not copies of any real board paper. ExamPilot AI is <strong>not affiliated with CBSE, ICSE/CISCE or any State Board</strong>. Treat your board's official book and syllabus as final; practise here to understand the pattern.</div>
@@ -3295,7 +3356,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <select id="mTrack"></select>
 <p class="notice" id="mockInfo" style="margin-top:10px"></p>
 <div id="mockPattern" aria-label="Mock pattern aur instructions"></div>
-<button type="button" class="comp-banner" onclick="openCompetition(compExamForTrack(document.getElementById('mTrack').value))"><span class="ic" aria-hidden="true">🏆</span><span><b data-en="Mock now includes competition questions" data-hi="मॉक में अब प्रतियोगिता सवाल भी हैं">Mock now includes competition questions</b><small data-en="Your exam mock mixes basic, medium and competition-level questions. For a pure hard set, open Competition Level." data-hi="आपकी परीक्षा के मॉक में आसान, मध्यम और प्रतियोगिता स्तर के सवाल मिले हुए हैं। केवल कठिन सेट के लिए प्रतियोगिता स्तर खोलो।">Your exam mock mixes basic, medium and competition-level questions.</small></span><span class="go" data-en="Open →" data-hi="खोलो →">Open →</span></button>
+<button type="button" class="comp-banner" onclick="openCompetition(compExamForTrack(document.getElementById('mTrack').value))"><span class="ic" aria-hidden="true">🏆</span><span><b data-en="Mock now includes Intermediate and Advance questions" data-hi="मॉक में अब मध्यम और उन्नत सवाल भी हैं">Mock now includes Intermediate and Advance questions</b><small data-en="Your exam mock mixes Basic, Intermediate and Advance questions. For a pure level set, open Question Levels." data-hi="आपकी परीक्षा के मॉक में आधार, मध्यम और उन्नत सवाल मिले हुए हैं। केवल एक स्तर का सेट चाहिए तो सवाल स्तर खोलो।">Your exam mock mixes Basic, Intermediate and Advance questions.</small></span><span class="go" data-en="Open →" data-hi="खोलो →">Open →</span></button>
 <button class="btn btn-primary" onclick="startMock()" data-en="▶ Start Mock" data-hi="▶ मॉक शुरू करो">▶ Start Mock</button>
 </div>
 <div class="card hidden" id="mockLive">
@@ -10048,7 +10109,7 @@ document.addEventListener("keydown",function(e){
 (function(){
 var TABS={
  home:["homedash"],
- practice:["tracks","competition","practice","board","cuet","chapterhub","qbank","interview","tools","adaptive","pyq","pyqbank","speed","writing","statepacks","categories"],
+ practice:["tracks","competition","pyqpapers","practice","board","cuet","chapterhub","qbank","interview","tools","adaptive","pyq","pyqbank","speed","writing","statepacks","categories"],
  mock:["mock","pyqmock","pyqpaper","realtime","examhall","predictor","cutoff"],
  daily:["daily","vocab","vocabbuilder","dailycard","current","challenge21","countdown","leaderboard","rewards"],
  study:["studyhub","aitools","learn","maths","start","planner","noteslib","doubt","tutor","voice","mistakes","sheet","analytics","alerts","extras","community","parentreport","lite","calm","tips"],
@@ -10059,7 +10120,7 @@ var TABS={
 };
 var HEADS={
  practice:["Practice","प्रैक्टिस","Choose your exam, start solving questions.","अपनी परीक्षा चुनो, सवाल लगाना शुरू करो।",
-  [["Exam Tracks","परीक्षा ट्रैक","tracks"],["🏆 Competition Level","🏆 प्रतियोगिता स्तर","competition"],["Topic-wise MCQ","विषय अनुसार सवाल","practice"],["Board Exams 8–12","बोर्ड परीक्षा 8–12","board"],["Question Bank","प्रश्न बैंक","qbank"],["PYQ Practice","पुराने पैटर्न की प्रैक्टिस","pyqbank"],["Everything","सारी सुविधाएँ","categories"]]],
+  [["Exam Tracks","परीक्षा ट्रैक","tracks"],["🎚️ Question Levels","🎚️ सवाल स्तर","competition"],["📄 Previous Year Papers","📄 पिछले साल के पेपर","pyqpapers"],["Topic-wise MCQ","विषय अनुसार सवाल","practice"],["Board Exams 8–12","बोर्ड परीक्षा 8–12","board"],["Question Bank","प्रश्न बैंक","qbank"],["PYQ Practice","पुराने पैटर्न की प्रैक्टिस","pyqbank"],["Everything","सारी सुविधाएँ","categories"]]],
  mock:["Mock Tests","मॉक टेस्ट","Timer, question palette and negative marking — like the real exam.","टाइमर, सवाल पैलेट और ऋणात्मक अंकन — असली परीक्षा जैसा।",
   [["Mock Test","मॉक टेस्ट","mock"],["PYQ-Based Mock","पुराने पैटर्न वाला मॉक","pyqmock"],["New Paper","नया पेपर","realtime"],["Exam Hall Mock","परीक्षा हॉल जैसा मॉक","examhall"],["Rank & Cutoff","रैंक और कटऑफ़","predictor"]]],
  daily:["Daily","रोज़ का काम","Your daily quiz, vocab and streak.","रोज़ का क्विज़, शब्द और स्ट्रीक।",
@@ -25396,91 +25457,390 @@ var COMP_EXAMS=[
 ["Social Science","सामाजिक विज्ञान","Which of the following best explains why the Non-Cooperation Movement was withdrawn in 1922?","1922 में असहयोग आंदोलन वापस क्यों लिया गया, इसका सर्वोत्तम कारण कौन-सा है?",["Congress won elections","Chauri Chaura incident turned violent","British accepted all demands","Gandhi left India"],["कांग्रेस चुनाव जीत गई","चौरी चौरा घटना हिंसक हो गई","अंग्रेज़ों ने सभी माँगें मान लीं","गांधी जी भारत छोड़ गए"],1,"After the Chauri Chaura violence (Feb 1922), Gandhi withdrew the movement because he wanted it to remain non-violent.","चौरी चौरा हिंसा (फ़रवरी 1922) के बाद गांधी जी ने आंदोलन वापस लिया, क्योंकि वे इसे अहिंसक रखना चाहते थे।"]]}
 ];
 
-/* ===== Competition Level practice =====
-   Students said questions were too basic. Basic practice stays for
-   beginners; this adds harder, exam-pattern sets per exam.
-   Original PYQ-style questions only — not verified PYQs. All FREE. */
+/* Question Levels — new original sets per exam.
+   Basic = foundation. Intermediate = tricky, close options, traps.
+   Advance new questions join the earlier Competition set = full Advance.
+   Tuple: [topicEn, topicHi, qEn, qHi, optsEn, optsHi, answerIndex, expEn, expHi] */
+var LEVEL_QS={
+ssc:{
+basic:[["Percentage", "प्रतिशत", "25% of 480 is:", "480 का 25% है:", ["100", "110", "120", "140"], ["100", "110", "120", "140"], 2, "25% means one-fourth. 480 ÷ 4 = 120.", "25% का अर्थ है चौथा भाग। 480 ÷ 4 = 120।"],
+["Polity", "राजव्यवस्था", "Fundamental Rights are given in which Part of the Constitution?", "मौलिक अधिकार संविधान के किस भाग में दिए गए हैं?", ["Part I", "Part II", "Part III", "Part IV"], ["भाग I", "भाग II", "भाग III", "भाग IV"], 2, "Part III (Articles 12–35) contains Fundamental Rights. Part IV has Directive Principles.", "भाग III (अनुच्छेद 12–35) में मौलिक अधिकार हैं। भाग IV में नीति निर्देशक तत्व हैं।"],
+["English — Synonym", "अंग्रेज़ी — समानार्थी", "Synonym of 'Rapid' is:", "'Rapid' का समानार्थी शब्द है:", ["Slow", "Fast", "Weak", "Calm"], ["Slow", "Fast", "Weak", "Calm"], 1, "Rapid means fast or quick.", "Rapid का अर्थ है तेज़।"],
+["Reasoning — Series", "तर्क — शृंखला", "2, 4, 6, 8, ?", "2, 4, 6, 8, ?", ["9", "10", "12", "14"], ["9", "10", "12", "14"], 1, "Even numbers increase by 2 each time, so next is 10.", "सम संख्याएँ हर बार 2 बढ़ती हैं, इसलिए अगली संख्या 10 है।"],
+["Average", "औसत", "Average of 10, 20, 30 and 40 is:", "10, 20, 30 और 40 का औसत है:", ["20", "25", "30", "100"], ["20", "25", "30", "100"], 1, "Sum = 100. Average = 100 ÷ 4 = 25.", "योग = 100। औसत = 100 ÷ 4 = 25।"]],
+inter:[["Percentage — Trap", "प्रतिशत — जाल", "A price first rises by 20% and then falls by 20%. Net change is:", "किसी कीमत में पहले 20% वृद्धि होती है, फिर 20% कमी होती है। कुल परिवर्तन है:", ["No change", "4% increase", "4% decrease", "8% decrease"], ["कोई परिवर्तन नहीं", "4% वृद्धि", "4% कमी", "8% कमी"], 2, "Take ₹100 → ₹120 → ₹96. Net loss ₹4 = 4% decrease. Trap: +20% and −20% do not cancel because the base changes.", "₹100 लो → ₹120 → ₹96। कुल हानि ₹4 = 4% कमी। जाल: +20% और −20% कटते नहीं, क्योंकि आधार बदल जाता है।"],
+["Time & Work — Trap", "समय और कार्य — जाल", "A alone does a work in 12 days and B alone in 18 days. Together they finish it in:", "A अकेला एक काम 12 दिन में और B अकेला 18 दिन में करता है। दोनों मिलकर काम कितने दिन में करेंगे?", ["6 days", "7 days", "36/5 days", "15 days"], ["6 दिन", "7 दिन", "36/5 दिन", "15 दिन"], 2, "One day work = 1/12 + 1/18 = 5/36, so time = 36/5 days. Trap: do not average 12 and 18.", "एक दिन का काम = 1/12 + 1/18 = 5/36, इसलिए समय = 36/5 दिन। जाल: 12 और 18 का औसत मत लो।"],
+["Algebra — Trap", "बीजगणित — जाल", "If x + 1/x = 4, then x² + 1/x² equals:", "यदि x + 1/x = 4 है, तो x² + 1/x² का मान है:", ["12", "14", "16", "18"], ["12", "14", "16", "18"], 1, "Square both sides: x² + 1/x² + 2 = 16, so answer = 14. Trap: forgetting the middle 2 gives 16.", "दोनों पक्षों का वर्ग करो: x² + 1/x² + 2 = 16, इसलिए उत्तर = 14। जाल: बीच का 2 भूलने पर 16 आ जाता है।"],
+["Ratio — Trap", "अनुपात — जाल", "Milk and water are in ratio 3 : 1 in a 40 litre mixture. 10 litres of water are added. New ratio of milk to water is:", "40 लीटर मिश्रण में दूध और पानी का अनुपात 3 : 1 है। 10 लीटर पानी और मिला दिया जाता है। दूध और पानी का नया अनुपात है:", ["3 : 2", "2 : 3", "4 : 1", "1 : 1"], ["3 : 2", "2 : 3", "4 : 1", "1 : 1"], 0, "Milk = 30 L, water = 10 L. After adding water: 30 : 20 = 3 : 2. Trap: milk does not change.", "दूध = 30 लीटर, पानी = 10 लीटर। पानी मिलाने पर: 30 : 20 = 3 : 2। जाल: दूध नहीं बदलता।"],
+["Polity — Statement", "राजव्यवस्था — कथन", "Which statement is correct?", "कौन-सा कथन सही है?", ["Rajya Sabha can be dissolved by the President", "Money Bill can be introduced only in Lok Sabha", "Governor is appointed by the Chief Minister", "Supreme Court judges are appointed by the Prime Minister"], ["राज्यसभा को राष्ट्रपति भंग कर सकता है", "धन विधेयक केवल लोकसभा में पेश किया जा सकता है", "राज्यपाल की नियुक्ति मुख्यमंत्री करता है", "सर्वोच्च न्यायालय के न्यायाधीशों की नियुक्ति प्रधानमंत्री करता है"], 1, "Money Bill starts only in Lok Sabha. Rajya Sabha is permanent, Governor is appointed by the President, and judges are appointed by the President.", "धन विधेयक केवल लोकसभा से शुरू होता है। राज्यसभा स्थायी है, राज्यपाल की नियुक्ति राष्ट्रपति करता है और न्यायाधीशों की नियुक्ति भी राष्ट्रपति करता है।"],
+["English — Error", "अंग्रेज़ी — त्रुटि", "Find the part with an error: 'One of my friends / are coming / to my house / today.'", "त्रुटि वाला भाग चुनो: 'One of my friends / are coming / to my house / today.'", ["One of my friends", "are coming", "to my house", "today"], ["One of my friends", "are coming", "to my house", "today"], 1, "'One' is singular, so verb is 'is coming'. Trap: 'friends' near the verb misleads you.", "'One' एकवचन है, इसलिए क्रिया 'is coming' होगी। जाल: क्रिया के पास वाला 'friends' भ्रम पैदा करता है।"],
+["Reasoning — Coding", "तर्क — कूट", "If CAT is coded as 24, how is DOG coded?", "यदि CAT का कूट 24 है, तो DOG का कूट क्या होगा?", ["24", "25", "26", "27"], ["24", "25", "26", "27"], 2, "Add letter positions: C+A+T = 3+1+20 = 24. D+O+G = 4+15+7 = 26.", "अक्षरों की क्रम संख्या जोड़ो: C+A+T = 3+1+20 = 24। D+O+G = 4+15+7 = 26।"],
+["Profit & Loss — Trap", "लाभ-हानि — जाल", "An article sold for ₹990 at 10% loss. If it is sold for ₹1,210 instead, profit percent is:", "एक वस्तु 10% हानि पर ₹990 में बेची जाती है। यदि उसे ₹1,210 में बेचा जाए, तो लाभ प्रतिशत है:", ["10%", "20%", "22%", "11%"], ["10%", "20%", "22%", "11%"], 0, "Cost price = 990 ÷ 0.9 = ₹1,100. Profit = ₹110 on ₹1,100 = 10%. Trap: percent is always on cost price, not selling price.", "क्रय मूल्य = 990 ÷ 0.9 = ₹1,100। लाभ = ₹1,100 पर ₹110 = 10%। जाल: प्रतिशत हमेशा क्रय मूल्य पर लगता है, विक्रय मूल्य पर नहीं।"]],
+adv:[["Data Interpretation — Case", "आँकड़ा विश्लेषण — प्रकरण", "A shop sells 400, 500, 600 and 500 items on Monday, Tuesday, Wednesday and Thursday. Which statement is correct?", "एक दुकान सोमवार, मंगलवार, बुधवार और गुरुवार को क्रमशः 400, 500, 600 और 500 वस्तुएँ बेचती है। कौन-सा कथन सही है?", ["Average sale is 550", "Wednesday sale is 20% more than Tuesday", "Monday to Wednesday increase is 20%", "Thursday sale is 10% less than Tuesday"], ["औसत बिक्री 550 है", "बुधवार की बिक्री मंगलवार से 20% अधिक है", "सोमवार से बुधवार तक वृद्धि 20% है", "गुरुवार की बिक्री मंगलवार से 10% कम है"], 1, "Average = 2000 ÷ 4 = 500. Wednesday vs Tuesday: (600−500)÷500 = 20% more. Monday→Wednesday is 50% more, Thursday equals Tuesday.", "औसत = 2000 ÷ 4 = 500। बुधवार बनाम मंगलवार: (600−500)÷500 = 20% अधिक। सोमवार से बुधवार 50% अधिक है, गुरुवार मंगलवार के बराबर है।"],
+["Trigonometry — Advance", "त्रिकोणमिति — उन्नत", "If sinθ + cosθ = √2, then sinθ · cosθ equals:", "यदि sinθ + cosθ = √2 है, तो sinθ · cosθ का मान है:", ["1", "1/2", "√2/2", "0"], ["1", "1/2", "√2/2", "0"], 1, "Square: sin²θ + cos²θ + 2sinθcosθ = 2. Since sin²+cos² = 1, we get 2sinθcosθ = 1, so product = 1/2.", "वर्ग करो: sin²θ + cos²θ + 2sinθcosθ = 2। sin²+cos² = 1 है, इसलिए 2sinθcosθ = 1, अर्थात गुणनफल = 1/2।"],
+["Number System — Advance", "संख्या पद्धति — उन्नत", "Remainder when 2¹⁰⁰ is divided by 3 is:", "2¹⁰⁰ को 3 से भाग देने पर शेषफल है:", ["0", "1", "2", "3"], ["0", "1", "2", "3"], 1, "2 ≡ −1 (mod 3). Even power 100 gives (−1)¹⁰⁰ = 1. Trap: do not try to calculate the huge number.", "2 ≡ −1 (मॉड 3)। सम घात 100 पर (−1)¹⁰⁰ = 1 मिलता है। जाल: इतनी बड़ी संख्या निकालने की कोशिश मत करो।"],
+["Polity — Pair", "राजव्यवस्था — जोड़ी", "Which pair is correctly matched?", "कौन-सी जोड़ी सही मिलाई गई है?", ["Article 32 — Amendment of Constitution", "Article 368 — Constitutional Remedies", "Article 356 — President's Rule in a State", "Article 360 — Election Commission"], ["अनुच्छेद 32 — संविधान संशोधन", "अनुच्छेद 368 — संवैधानिक उपचार", "अनुच्छेद 356 — राज्य में राष्ट्रपति शासन", "अनुच्छेद 360 — चुनाव आयोग"], 2, "Article 356 is President's Rule. Article 32 is Constitutional Remedies, 368 is amendment, 360 is Financial Emergency and 324 is Election Commission.", "अनुच्छेद 356 राज्य में राष्ट्रपति शासन है। अनुच्छेद 32 संवैधानिक उपचार, 368 संशोधन, 360 वित्तीय आपातकाल और 324 चुनाव आयोग है।"]],
+},
+rail:{
+basic:[["Speed & Distance", "चाल और दूरी", "A train covers 60 km in 2 hours. Its speed is:", "एक रेलगाड़ी 2 घंटे में 60 किमी चलती है। उसकी चाल है:", ["20 km/h", "30 km/h", "40 km/h", "120 km/h"], ["20 किमी/घंटा", "30 किमी/घंटा", "40 किमी/घंटा", "120 किमी/घंटा"], 1, "Speed = distance ÷ time = 60 ÷ 2 = 30 km/h.", "चाल = दूरी ÷ समय = 60 ÷ 2 = 30 किमी/घंटा।"],
+["Chemistry", "रसायन विज्ञान", "Chemical formula of water is:", "पानी का रासायनिक सूत्र है:", ["CO₂", "H₂O", "O₂", "NaCl"], ["CO₂", "H₂O", "O₂", "NaCl"], 1, "Water has 2 hydrogen atoms and 1 oxygen atom: H₂O.", "पानी में हाइड्रोजन के 2 परमाणु और ऑक्सीजन का 1 परमाणु होता है: H₂O।"],
+["Reasoning — Series", "तर्क — शृंखला", "5, 10, 15, 20, ?", "5, 10, 15, 20, ?", ["22", "25", "30", "40"], ["22", "25", "30", "40"], 1, "Numbers increase by 5, so next is 25.", "संख्याएँ 5-5 बढ़ती हैं, इसलिए अगली संख्या 25 है।"],
+["Maths — Square Root", "गणित — वर्गमूल", "Square root of 144 is:", "144 का वर्गमूल है:", ["11", "12", "14", "16"], ["11", "12", "14", "16"], 1, "12 × 12 = 144, so square root is 12.", "12 × 12 = 144, इसलिए वर्गमूल 12 है।"],
+["Physics — Unit", "भौतिकी — इकाई", "SI unit of electric current is:", "विद्युत धारा की SI इकाई है:", ["Volt", "Ohm", "Ampere", "Watt"], ["वोल्ट", "ओम", "एम्पीयर", "वाट"], 2, "Current is measured in Ampere. Volt is potential difference, Ohm is resistance, Watt is power.", "धारा एम्पीयर में मापी जाती है। वोल्ट विभवांतर, ओम प्रतिरोध और वाट शक्ति की इकाई है।"]],
+inter:[["Trains — Trap", "रेलगाड़ी — जाल", "Two trains 200 m and 250 m long move towards each other at 54 km/h and 36 km/h. Time to cross each other is:", "200 मीटर और 250 मीटर लंबी दो रेलगाड़ियाँ 54 किमी/घंटा और 36 किमी/घंटा से एक-दूसरे की ओर आती हैं। एक-दूसरे को पार करने में समय लगेगा:", ["15 seconds", "18 seconds", "20 seconds", "25 seconds"], ["15 सेकंड", "18 सेकंड", "20 सेकंड", "25 सेकंड"], 1, "Opposite direction: speeds add = 90 km/h = 25 m/s. Distance = 200+250 = 450 m. Time = 450 ÷ 25 = 18 s. Trap: both lengths and both speeds count.", "विपरीत दिशा में चालें जुड़ती हैं = 90 किमी/घंटा = 25 मीटर/सेकंड। दूरी = 200+250 = 450 मीटर। समय = 450 ÷ 25 = 18 सेकंड। जाल: दोनों लंबाइयाँ और दोनों चालें गिनी जाती हैं।"],
+["Time & Work — Trap", "समय और कार्य — जाल", "A is twice as efficient as B. Together they finish a work in 12 days. A alone will finish it in:", "A, B से दुगुना कार्यक्षम है। दोनों मिलकर काम 12 दिन में करते हैं। A अकेला काम कितने दिन में करेगा?", ["9 days", "18 days", "24 days", "36 days"], ["9 दिन", "18 दिन", "24 दिन", "36 दिन"], 1, "Let B do 1 unit/day, A does 2 units/day. Together 3 units/day × 12 = 36 units. A alone: 36 ÷ 2 = 18 days.", "मान लो B रोज़ 1 इकाई और A रोज़ 2 इकाई करता है। मिलकर 3 इकाई/दिन × 12 = 36 इकाई। A अकेला: 36 ÷ 2 = 18 दिन।"],
+["Percentage — Trap", "प्रतिशत — जाल", "Ticket fare rises by 25%, then a 20% discount is given on the new fare. Compared with the original fare, final fare is:", "टिकट का किराया 25% बढ़ता है, फिर नए किराए पर 20% छूट मिलती है। मूल किराए की तुलना में अंतिम किराया है:", ["5% more", "Same", "5% less", "10% less"], ["5% अधिक", "बराबर", "5% कम", "10% कम"], 1, "₹100 → ₹125 → 125 × 0.8 = ₹100. Final fare is same. Trap: 25 − 20 = 5 is wrong because bases differ.", "₹100 → ₹125 → 125 × 0.8 = ₹100। अंतिम किराया बराबर है। जाल: 25 − 20 = 5 गलत है, क्योंकि आधार अलग-अलग हैं।"],
+["Physics — Resistance", "भौतिकी — प्रतिरोध", "Resistors of 6 Ω and 3 Ω are connected in parallel. Equivalent resistance is:", "6 Ω और 3 Ω के प्रतिरोधक समांतर क्रम में जुड़े हैं। तुल्य प्रतिरोध है:", ["9 Ω", "4.5 Ω", "2 Ω", "1 Ω"], ["9 Ω", "4.5 Ω", "2 Ω", "1 Ω"], 2, "Parallel: 1/R = 1/6 + 1/3 = 1/2, so R = 2 Ω. Trap: adding directly (9 Ω) is for series.", "समांतर क्रम में: 1/R = 1/6 + 1/3 = 1/2, इसलिए R = 2 Ω। जाल: सीधे जोड़ना (9 Ω) श्रेणी क्रम के लिए है।"],
+["Chemistry — pH", "रसायन — pH", "Which statement about pH is correct?", "pH के बारे में कौन-सा कथन सही है?", ["pH 7 is acidic", "pH less than 7 is acidic", "pH more than 7 is acidic", "pH 0 is neutral"], ["pH 7 अम्लीय है", "pH 7 से कम अम्लीय है", "pH 7 से अधिक अम्लीय है", "pH 0 उदासीन है"], 1, "pH < 7 acidic, pH = 7 neutral, pH > 7 basic (alkaline).", "pH < 7 अम्लीय, pH = 7 उदासीन, pH > 7 क्षारीय होता है।"],
+["Reasoning — Direction", "तर्क — दिशा", "A person faces North, turns right, then right again, then left. Now he faces:", "एक व्यक्ति उत्तर की ओर है, दाएँ मुड़ता है, फिर दाएँ मुड़ता है, फिर बाएँ मुड़ता है। अब वह किस दिशा में है?", ["North", "East", "South", "West"], ["उत्तर", "पूर्व", "दक्षिण", "पश्चिम"], 1, "North → right = East → right = South → left = East.", "उत्तर → दाएँ = पूर्व → दाएँ = दक्षिण → बाएँ = पूर्व।"],
+["Average — Trap", "औसत — जाल", "Average of 5 numbers is 40. One number 60 is removed. Average of the remaining 4 numbers is:", "5 संख्याओं का औसत 40 है। एक संख्या 60 हटा दी जाती है। शेष 4 संख्याओं का औसत है:", ["30", "35", "38", "40"], ["30", "35", "38", "40"], 1, "Sum = 5 × 40 = 200. Remaining sum = 140. Average = 140 ÷ 4 = 35.", "योग = 5 × 40 = 200। शेष योग = 140। औसत = 140 ÷ 4 = 35।"],
+["Number System", "संख्या पद्धति", "Which number is divisible by 9?", "कौन-सी संख्या 9 से विभाज्य है?", ["12345", "12348", "12342", "12340"], ["12345", "12348", "12342", "12340"], 1, "Sum of digits of 12348 = 18, divisible by 9, so the number is divisible by 9.", "12348 के अंकों का योग = 18 है, जो 9 से विभाज्य है, इसलिए संख्या भी 9 से विभाज्य है।"]],
+adv:[["Time — Case", "समय — प्रकरण", "A train leaves at 14:40 on Monday and reaches at 06:10 on Tuesday. Journey time is:", "एक रेलगाड़ी सोमवार को 14:40 पर चलती है और मंगलवार को 06:10 पर पहुँचती है। यात्रा का समय है:", ["14 hours 30 minutes", "15 hours 30 minutes", "16 hours 30 minutes", "8 hours 30 minutes"], ["14 घंटे 30 मिनट", "15 घंटे 30 मिनट", "16 घंटे 30 मिनट", "8 घंटे 30 मिनट"], 1, "14:40 to midnight = 9 h 20 min. Midnight to 06:10 = 6 h 10 min. Total = 15 h 30 min. Trap: date change.", "14:40 से आधी रात तक = 9 घंटे 20 मिनट। आधी रात से 06:10 तक = 6 घंटे 10 मिनट। कुल = 15 घंटे 30 मिनट। जाल: तारीख़ बदल जाती है।"],
+["Physics — Energy", "भौतिकी — ऊर्जा", "Speed of a moving body becomes double, mass stays same. Its kinetic energy becomes:", "किसी गतिमान वस्तु की चाल दुगुनी हो जाती है, द्रव्यमान वही रहता है। उसकी गतिज ऊर्जा हो जाएगी:", ["Double", "Three times", "Four times", "Same"], ["दुगुनी", "तीन गुनी", "चार गुनी", "वही"], 2, "Kinetic energy = ½mv². Speed double means v² becomes 4 times, so energy becomes 4 times.", "गतिज ऊर्जा = ½mv²। चाल दुगुनी होने पर v² चार गुना हो जाता है, इसलिए ऊर्जा चार गुनी होगी।"],
+["Algebra — Advance", "बीजगणित — उन्नत", "If a + b = 10 and ab = 21, then a² + b² equals:", "यदि a + b = 10 और ab = 21 है, तो a² + b² का मान है:", ["100", "79", "58", "42"], ["100", "79", "58", "42"], 2, "a² + b² = (a+b)² − 2ab = 100 − 42 = 58.", "a² + b² = (a+b)² − 2ab = 100 − 42 = 58।"],
+["Geography — Statement", "भूगोल — कथन", "Which statement is correct?", "कौन-सा कथन सही है?", ["Tropic of Cancer passes through Bihar", "Standard meridian of India is 82°30′ East", "Equator passes through India", "India lies in the Southern Hemisphere"], ["कर्क रेखा बिहार से गुज़रती है", "भारत की मानक मध्याह्न रेखा 82°30′ पूर्व है", "विषुवत रेखा भारत से गुज़रती है", "भारत दक्षिणी गोलार्ध में है"], 1, "India's standard meridian is 82°30′E. Tropic of Cancer does not pass through Bihar, and India is in the Northern Hemisphere.", "भारत की मानक मध्याह्न रेखा 82°30′ पूर्व है। कर्क रेखा बिहार से नहीं गुज़रती और भारत उत्तरी गोलार्ध में है।"]],
+},
+bank:{
+basic:[["Simple Interest", "साधारण ब्याज", "Simple interest on ₹1,000 at 10% per year for 2 years is:", "₹1,000 पर 10% वार्षिक दर से 2 वर्ष का साधारण ब्याज है:", ["₹100", "₹200", "₹210", "₹1,200"], ["₹100", "₹200", "₹210", "₹1,200"], 1, "SI = P×R×T÷100 = 1000×10×2÷100 = ₹200.", "साधारण ब्याज = मूलधन×दर×समय÷100 = 1000×10×2÷100 = ₹200।"],
+["Number Series", "संख्या शृंखला", "3, 6, 9, 12, ?", "3, 6, 9, 12, ?", ["14", "15", "16", "18"], ["14", "15", "16", "18"], 1, "Numbers increase by 3, next is 15.", "संख्याएँ 3-3 बढ़ती हैं, अगली संख्या 15 है।"],
+["Percentage", "प्रतिशत", "50 is what percent of 200?", "50, 200 का कितना प्रतिशत है?", ["20%", "25%", "40%", "50%"], ["20%", "25%", "40%", "50%"], 1, "50 ÷ 200 × 100 = 25%.", "50 ÷ 200 × 100 = 25%।"],
+["Reasoning — Odd One", "तर्क — विषम", "Find the odd one out: Apple, Mango, Banana, Potato", "विषम चुनो: सेब, आम, केला, आलू", ["Apple", "Mango", "Banana", "Potato"], ["सेब", "आम", "केला", "आलू"], 3, "Apple, mango and banana are fruits. Potato is a vegetable.", "सेब, आम और केला फल हैं। आलू सब्ज़ी है।"],
+["English — Synonym", "अंग्रेज़ी — समानार्थी", "Synonym of 'Begin' is:", "'Begin' का समानार्थी शब्द है:", ["End", "Start", "Stop", "Close"], ["End", "Start", "Stop", "Close"], 1, "Begin means start.", "Begin का अर्थ है शुरू करना।"]],
+inter:[["CI vs SI — Trap", "चक्रवृद्धि बनाम साधारण — जाल", "Difference between compound interest and simple interest on ₹10,000 at 10% per year for 2 years is:", "₹10,000 पर 10% वार्षिक दर से 2 वर्ष में चक्रवृद्धि ब्याज और साधारण ब्याज का अंतर है:", ["₹0", "₹100", "₹200", "₹210"], ["₹0", "₹100", "₹200", "₹210"], 1, "SI = ₹2,000. CI = 10000×(1.1²−1) = ₹2,100. Difference = ₹100, which is interest on first year's interest.", "साधारण ब्याज = ₹2,000। चक्रवृद्धि ब्याज = 10000×(1.1²−1) = ₹2,100। अंतर = ₹100, जो पहले वर्ष के ब्याज पर ब्याज है।"],
+["Mixture — Alligation", "मिश्रण — मिश्रण नियम", "Milk at ₹30 per litre and ₹50 per litre are mixed to get mixture worth ₹44 per litre. Ratio of cheaper to costlier milk is:", "₹30 प्रति लीटर और ₹50 प्रति लीटर वाला दूध मिलाकर ₹44 प्रति लीटर का मिश्रण बनाया जाता है। सस्ते और महँगे दूध का अनुपात है:", ["7 : 3", "3 : 7", "2 : 3", "3 : 2"], ["7 : 3", "3 : 7", "2 : 3", "3 : 2"], 1, "Cheaper : costlier = (50−44) : (44−30) = 6 : 14 = 3 : 7. Trap: order reverses in alligation.", "सस्ता : महँगा = (50−44) : (44−30) = 6 : 14 = 3 : 7। जाल: मिश्रण नियम में क्रम उलट जाता है।"],
+["Boat & Stream — Trap", "नाव और धारा — जाल", "Boat goes 12 km/h downstream and 8 km/h upstream. Speed of the stream is:", "नाव धारा के साथ 12 किमी/घंटा और धारा के विरुद्ध 8 किमी/घंटा चलती है। धारा की चाल है:", ["10 km/h", "4 km/h", "2 km/h", "20 km/h"], ["10 किमी/घंटा", "4 किमी/घंटा", "2 किमी/घंटा", "20 किमी/घंटा"], 2, "Stream speed = (12 − 8) ÷ 2 = 2 km/h. Boat speed in still water is (12+8)÷2 = 10 km/h — that is the trap option.", "धारा की चाल = (12 − 8) ÷ 2 = 2 किमी/घंटा। स्थिर पानी में नाव की चाल (12+8)÷2 = 10 किमी/घंटा है — वही जाल वाला विकल्प है।"],
+["Reasoning — Syllogism", "तर्क — न्यायवाक्य", "Statements: All pens are pencils. Some pencils are erasers. Which conclusion definitely follows?", "कथन: सभी कलम पेंसिल हैं। कुछ पेंसिल रबर हैं। कौन-सा निष्कर्ष निश्चित रूप से निकलता है?", ["Some pens are erasers", "No pen is an eraser", "All erasers are pens", "None of these definitely follows"], ["कुछ कलम रबर हैं", "कोई कलम रबर नहीं है", "सभी रबर कलम हैं", "इनमें से कोई भी निश्चित रूप से नहीं निकलता"], 3, "The eraser part of pencils may or may not include pens. So no given conclusion is definite. Trap: 'some' does not force overlap with pens.", "पेंसिलों का रबर वाला भाग कलमों को शामिल कर भी सकता है और नहीं भी। इसलिए कोई दिया निष्कर्ष निश्चित नहीं है। जाल: 'कुछ' का अर्थ कलमों से मेल ज़रूरी नहीं है।"],
+["Approximation — Trap", "सन्निकटन — जाल", "Approximate value of 49.8% of 602 is:", "602 का 49.8% लगभग कितना है?", ["250", "300", "350", "240"], ["250", "300", "350", "240"], 1, "49.8% ≈ 50%, half of 602 ≈ 301, so about 300. In banking exams, approximate first, do not calculate exactly.", "49.8% ≈ 50%, 602 का आधा ≈ 301, अर्थात लगभग 300। बैंक परीक्षा में पहले सन्निकटन करो, पूरा हिसाब मत करो।"],
+["Age — Trap", "आयु — जाल", "Father and son ages are in ratio 3 : 1 and sum of ages is 48 years. After 6 years, ratio of their ages will be:", "पिता और पुत्र की आयु का अनुपात 3 : 1 है और आयु का योग 48 वर्ष है। 6 वर्ष बाद उनकी आयु का अनुपात होगा:", ["3 : 1", "7 : 3", "5 : 2", "9 : 4"], ["3 : 1", "7 : 3", "5 : 2", "9 : 4"], 1, "Now father 36, son 12. After 6 years: 42 : 18 = 7 : 3. Trap: add 6 to both ages, ratio does not stay same.", "अभी पिता 36, पुत्र 12 वर्ष का है। 6 वर्ष बाद: 42 : 18 = 7 : 3। जाल: दोनों की आयु में 6 जोड़ो, अनुपात वही नहीं रहता।"],
+["Partnership — Trap", "साझेदारी — जाल", "A invests ₹3,000 for 12 months and B invests ₹2,000 for 6 months. Profit should be divided in ratio A : B =", "A ₹3,000 बारह महीने के लिए और B ₹2,000 छह महीने के लिए लगाता है। लाभ A : B किस अनुपात में बँटेगा?", ["3 : 2", "3 : 1", "1 : 1", "2 : 3"], ["3 : 2", "3 : 1", "1 : 1", "2 : 3"], 1, "Profit ratio = capital × time. A: 3000×12 = 36000. B: 2000×6 = 12000. Ratio = 3 : 1. Trap: capital alone gives 3 : 2.", "लाभ का अनुपात = पूँजी × समय। A: 3000×12 = 36000। B: 2000×6 = 12000। अनुपात = 3 : 1। जाल: केवल पूँजी से 3 : 2 आता है।"],
+["Number Series — Trap", "संख्या शृंखला — जाल", "2, 6, 12, 20, 30, ?", "2, 6, 12, 20, 30, ?", ["36", "40", "42", "44"], ["36", "40", "42", "44"], 2, "Differences: 4, 6, 8, 10, next difference 12. Next number = 30 + 12 = 42.", "अंतर: 4, 6, 8, 10, अगला अंतर 12 होगा। अगली संख्या = 30 + 12 = 42।"]],
+adv:[["Data Interpretation — Case", "आँकड़ा विश्लेषण — प्रकरण", "Three branches have deposits of ₹120 lakh, ₹150 lakh and ₹90 lakh. Share of the second branch in total deposits is about:", "तीन शाखाओं में जमा राशि ₹120 लाख, ₹150 लाख और ₹90 लाख है। कुल जमा में दूसरी शाखा का हिस्सा लगभग है:", ["33.3%", "41.7%", "50%", "25%"], ["33.3%", "41.7%", "50%", "25%"], 1, "Total = 360 lakh. Second branch share = 150 ÷ 360 × 100 ≈ 41.7%.", "कुल = 360 लाख। दूसरी शाखा का हिस्सा = 150 ÷ 360 × 100 ≈ 41.7%।"],
+["Probability — Advance", "प्रायिकता — उन्नत", "A bag has 4 red and 6 black balls. Two balls are drawn one after another without replacement. Probability both are red is:", "थैले में 4 लाल और 6 काली गेंदें हैं। दो गेंदें बिना वापस रखे एक के बाद एक निकाली जाती हैं। दोनों के लाल होने की प्रायिकता है:", ["4/25", "2/15", "1/5", "8/45"], ["4/25", "2/15", "1/5", "8/45"], 1, "First red: 4/10. Second red: 3/9. Product = 12/90 = 2/15. Trap: with replacement it would be 4/25.", "पहली लाल: 4/10। दूसरी लाल: 3/9। गुणनफल = 12/90 = 2/15। जाल: वापस रखने पर 4/25 होता।"],
+["Quadratic — Statement", "द्विघात — कथन", "For equation x² − 5x + 6 = 0, which statement is correct?", "समीकरण x² − 5x + 6 = 0 के लिए कौन-सा कथन सही है?", ["Roots are 1 and 6", "Sum of roots is 5 and product is 6", "Sum of roots is −5", "Roots are −2 and −3"], ["मूल 1 और 6 हैं", "मूलों का योग 5 और गुणनफल 6 है", "मूलों का योग −5 है", "मूल −2 और −3 हैं"], 1, "Roots are 2 and 3. Sum = 5, product = 6. Trap: sign of sum is opposite to coefficient of x.", "मूल 2 और 3 हैं। योग = 5, गुणनफल = 6। जाल: योग का चिह्न x के गुणांक के विपरीत होता है।"],
+["Reasoning — Order", "तर्क — क्रम", "C is taller than A, A is taller than B, and D is the shortest of all. Who is the tallest?", "C, A से लंबा है, A, B से लंबा है और D सबसे छोटा है। सबसे लंबा कौन है?", ["A", "B", "C", "D"], ["A", "B", "C", "D"], 2, "Order: C > A > B > D. Tallest is C.", "क्रम: C > A > B > D। सबसे लंबा C है।"]],
+},
+state:{
+basic:[["Geography — Bihar", "भूगोल — बिहार", "Capital of Bihar is:", "बिहार की राजधानी है:", ["Patna", "Gaya", "Muzaffarpur", "Bhagalpur"], ["पटना", "गया", "मुज़फ़्फ़रपुर", "भागलपुर"], 0, "Patna is the capital of Bihar, on the bank of the Ganga.", "पटना बिहार की राजधानी है, गंगा के किनारे स्थित है।"],
+["Polity", "राजव्यवस्था", "Panchayati Raj was given constitutional status by which amendment?", "पंचायती राज को संवैधानिक दर्जा किस संशोधन से मिला?", ["42nd", "52nd", "73rd", "86th"], ["42वाँ", "52वाँ", "73वाँ", "86वाँ"], 2, "73rd Amendment (1992) gave constitutional status to Panchayati Raj. 74th was for municipalities.", "73वें संशोधन (1992) से पंचायती राज को संवैधानिक दर्जा मिला। 74वाँ संशोधन नगरपालिकाओं के लिए था।"],
+["Percentage", "प्रतिशत", "20% of 250 is:", "250 का 20% है:", ["25", "40", "50", "75"], ["25", "40", "50", "75"], 2, "20% = one-fifth. 250 ÷ 5 = 50.", "20% = पाँचवाँ भाग। 250 ÷ 5 = 50।"],
+["Hindi Grammar", "हिंदी व्याकरण", "'विद्यालय' शब्द में कौन-सी संधि है?", "'विद्यालय' शब्द में कौन-सी संधि है?", ["गुण संधि", "दीर्घ संधि", "वृद्धि संधि", "यण संधि"], ["गुण संधि", "दीर्घ संधि", "वृद्धि संधि", "यण संधि"], 1, "विद्या + आलय = विद्यालय. आ + आ = आ, यह दीर्घ संधि है।", "विद्या + आलय = विद्यालय। आ + आ = आ, यह दीर्घ संधि है।"],
+["History", "इतिहास", "India became independent in the year:", "भारत किस वर्ष स्वतंत्र हुआ?", ["1942", "1945", "1947", "1950"], ["1942", "1945", "1947", "1950"], 2, "India became independent on 15 August 1947. Constitution came into force in 1950.", "भारत 15 अगस्त 1947 को स्वतंत्र हुआ। संविधान 1950 में लागू हुआ।"]],
+inter:[["Polity — Governor", "राजव्यवस्था — राज्यपाल", "Which statement about the Governor is correct?", "राज्यपाल के बारे में कौन-सा कथन सही है?", ["Governor is elected by people of the State", "Governor is appointed by the President", "Governor is appointed by the Chief Minister", "Governor is appointed by the Prime Minister"], ["राज्यपाल राज्य की जनता द्वारा चुना जाता है", "राज्यपाल की नियुक्ति राष्ट्रपति करता है", "राज्यपाल की नियुक्ति मुख्यमंत्री करता है", "राज्यपाल की नियुक्ति प्रधानमंत्री करता है"], 1, "Governor is appointed by the President and holds office during the pleasure of the President.", "राज्यपाल की नियुक्ति राष्ट्रपति करता है और वह राष्ट्रपति के प्रसादपर्यंत पद पर रहता है।"],
+["History — Trap", "इतिहास — जाल", "Champaran Satyagraha, Gandhi ji's first satyagraha in India, was in:", "चंपारण सत्याग्रह, भारत में गांधी जी का पहला सत्याग्रह, किस वर्ष हुआ?", ["1917", "1919", "1920", "1930"], ["1917", "1919", "1920", "1930"], 0, "Champaran Satyagraha was in 1917 for indigo farmers. 1919 Jallianwala Bagh, 1920 Non-Cooperation, 1930 Dandi March — close years are the trap.", "चंपारण सत्याग्रह 1917 में नील किसानों के लिए हुआ। 1919 जलियाँवाला बाग़, 1920 असहयोग, 1930 दांडी यात्रा — पास-पास के वर्ष ही जाल हैं।"],
+["Average — Weighted", "औसत — भारित", "A class has 30 boys with average marks 60 and 20 girls with average marks 70. Average marks of whole class is:", "एक कक्षा में 30 लड़कों के औसत अंक 60 और 20 लड़कियों के औसत अंक 70 हैं। पूरी कक्षा के औसत अंक हैं:", ["64", "65", "66", "62"], ["64", "65", "66", "62"], 0, "Total marks = 30×60 + 20×70 = 1800 + 1400 = 3200. Students = 50. Average = 64. Trap: simple average of 60 and 70 is 65, wrong because group sizes differ.", "कुल अंक = 30×60 + 20×70 = 1800 + 1400 = 3200। विद्यार्थी = 50। औसत = 64। जाल: 60 और 70 का सीधा औसत 65 गलत है, क्योंकि समूहों का आकार अलग है।"],
+["Hindi Grammar — Trap", "हिंदी व्याकरण — जाल", "'परोपकार' शब्द का सही संधि-विच्छेद है:", "'परोपकार' शब्द का सही संधि-विच्छेद है:", ["पर + उपकार", "परो + पकार", "पर + ओपकार", "परा + उपकार"], ["पर + उपकार", "परो + पकार", "पर + ओपकार", "परा + उपकार"], 0, "पर + उपकार = परोपकार, गुण संधि (अ + उ = ओ)।", "पर + उपकार = परोपकार, गुण संधि (अ + उ = ओ)।"],
+["Reasoning — Blood Relation", "तर्क — रक्त संबंध", "Pointing to a man, a woman says: 'His mother is the only daughter of my mother.' How is the woman related to the man?", "एक पुरुष की ओर इशारा करके महिला कहती है: 'उसकी माँ मेरी माँ की इकलौती बेटी है।' महिला का पुरुष से क्या संबंध है?", ["Sister", "Mother", "Aunt", "Grandmother"], ["बहन", "माँ", "बुआ/मौसी", "दादी/नानी"], 1, "Only daughter of woman's mother is the woman herself. So she is the man's mother.", "महिला की माँ की इकलौती बेटी स्वयं महिला है। इसलिए वह पुरुष की माँ है।"],
+["Economy — Fiscal Deficit", "अर्थव्यवस्था — राजकोषीय घाटा", "Fiscal deficit means:", "राजकोषीय घाटा का अर्थ है:", ["Total expenditure minus total receipts excluding borrowings", "Only revenue expenditure minus revenue receipts", "Exports minus imports", "Tax collection minus subsidy"], ["कुल व्यय घटा उधार को छोड़कर कुल प्राप्तियाँ", "केवल राजस्व व्यय घटा राजस्व प्राप्तियाँ", "निर्यात घटा आयात", "कर संग्रह घटा सब्सिडी"], 0, "Fiscal deficit = total expenditure − total receipts (excluding borrowings). It shows how much government must borrow.", "राजकोषीय घाटा = कुल व्यय − कुल प्राप्तियाँ (उधार छोड़कर)। यह बताता है कि सरकार को कितना उधार लेना पड़ेगा।"],
+["Geography — Trap", "भूगोल — जाल", "Tropic of Cancer does NOT pass through which State?", "कर्क रेखा किस राज्य से नहीं गुज़रती?", ["Madhya Pradesh", "Jharkhand", "Bihar", "West Bengal"], ["मध्य प्रदेश", "झारखंड", "बिहार", "पश्चिम बंगाल"], 2, "Tropic of Cancer passes through 8 States including Madhya Pradesh, Jharkhand and West Bengal, but not Bihar.", "कर्क रेखा मध्य प्रदेश, झारखंड और पश्चिम बंगाल सहित 8 राज्यों से गुज़रती है, लेकिन बिहार से नहीं।"],
+["Geography — Bihar River", "भूगोल — बिहार नदी", "Which river joins the Ganga near Patna from the south?", "कौन-सी नदी दक्षिण से आकर पटना के पास गंगा में मिलती है?", ["Gandak", "Son", "Kosi", "Bagmati"], ["गंडक", "सोन", "कोसी", "बागमती"], 1, "Son river joins Ganga near Patna (Maner side) from the south. Gandak and Kosi join from the north.", "सोन नदी दक्षिण से आकर पटना के पास (मनेर की ओर) गंगा में मिलती है। गंडक और कोसी उत्तर से मिलती हैं।"]],
+adv:[["Polity — Pair", "राजव्यवस्था — जोड़ी", "Which pair is correctly matched?", "कौन-सी जोड़ी सही मिलाई गई है?", ["Article 243 — Municipalities", "Article 243A — Gram Sabha", "Article 370 — Panchayats", "Article 356 — Fundamental Rights"], ["अनुच्छेद 243 — नगरपालिकाएँ", "अनुच्छेद 243A — ग्राम सभा", "अनुच्छेद 370 — पंचायतें", "अनुच्छेद 356 — मौलिक अधिकार"], 1, "Article 243A is Gram Sabha, 243 is Panchayat definitions, municipalities start at 243P, and 356 is President's Rule.", "अनुच्छेद 243A ग्राम सभा है, 243 पंचायत परिभाषाएँ हैं, नगरपालिकाएँ 243P से शुरू होती हैं और 356 राष्ट्रपति शासन है।"],
+["Geography — Bihar Statement", "भूगोल — बिहार कथन", "Which statement is correct?", "कौन-सा कथन सही है?", ["Patna is on the north bank of Ganga", "Patna is on the south bank of Ganga", "Ganga does not flow through Bihar", "Bihar has a sea coast"], ["पटना गंगा के उत्तरी तट पर है", "पटना गंगा के दक्षिणी तट पर है", "गंगा बिहार से नहीं बहती", "बिहार का समुद्र तट है"], 1, "Patna stands on the south bank of the Ganga. Bihar is a landlocked State with no sea coast.", "पटना गंगा के दक्षिणी तट पर स्थित है। बिहार स्थल-आबद्ध राज्य है, इसका समुद्र तट नहीं है।"],
+["History — Pair", "इतिहास — जोड़ी", "Which pair is correctly matched?", "कौन-सी जोड़ी सही मिलाई गई है?", ["Quit India Movement — 1930", "Dandi March — 1942", "Non-Cooperation Movement — 1920", "Champaran Satyagraha — 1919"], ["भारत छोड़ो आंदोलन — 1930", "दांडी यात्रा — 1942", "असहयोग आंदोलन — 1920", "चंपारण सत्याग्रह — 1919"], 2, "Non-Cooperation began in 1920. Quit India 1942, Dandi March 1930, Champaran 1917 — years are swapped in trap options.", "असहयोग आंदोलन 1920 में शुरू हुआ। भारत छोड़ो 1942, दांडी यात्रा 1930, चंपारण 1917 — जाल वाले विकल्पों में वर्ष बदले गए हैं।"],
+["Data — Growth Case", "आँकड़ा — वृद्धि प्रकरण", "Population of a town rises from 80,000 to 92,000. Percentage increase is:", "किसी कस्बे की जनसंख्या 80,000 से बढ़कर 92,000 हो जाती है। प्रतिशत वृद्धि है:", ["12%", "15%", "13.04%", "20%"], ["12%", "15%", "13.04%", "20%"], 1, "Increase = 12,000. Percent on original: 12000 ÷ 80000 × 100 = 15%. Trap: dividing by new population gives 13.04%.", "वृद्धि = 12,000। प्रतिशत मूल पर: 12000 ÷ 80000 × 100 = 15%। जाल: नई जनसंख्या से भाग देने पर 13.04% आता है।"]],
+},
+upsc:{
+basic:[["Polity", "राजव्यवस्था", "Right to Life and Personal Liberty is given in:", "जीवन और व्यक्तिगत स्वतंत्रता का अधिकार किसमें दिया गया है?", ["Article 19", "Article 21", "Article 32", "Article 370"], ["अनुच्छेद 19", "अनुच्छेद 21", "अनुच्छेद 32", "अनुच्छेद 370"], 1, "Article 21 protects life and personal liberty. Article 19 is freedoms, 32 is constitutional remedies.", "अनुच्छेद 21 जीवन और व्यक्तिगत स्वतंत्रता की रक्षा करता है। अनुच्छेद 19 स्वतंत्रताएँ और 32 संवैधानिक उपचार है।"],
+["Economy", "अर्थव्यवस्था", "Reserve Bank of India was established in:", "भारतीय रिज़र्व बैंक की स्थापना हुई थी:", ["1935", "1947", "1950", "1969"], ["1935", "1947", "1950", "1969"], 0, "RBI was established in 1935 and nationalised in 1949.", "रिज़र्व बैंक की स्थापना 1935 में हुई और 1949 में इसका राष्ट्रीयकरण हुआ।"],
+["Geography — Monsoon", "भूगोल — मानसून", "South-West monsoon normally reaches Kerala around:", "दक्षिण-पश्चिम मानसून सामान्यतः केरल कब पहुँचता है?", ["Early May", "Early June", "Early July", "Early August"], ["मई की शुरुआत", "जून की शुरुआत", "जुलाई की शुरुआत", "अगस्त की शुरुआत"], 1, "South-West monsoon sets over Kerala around 1 June and covers India by mid-July.", "दक्षिण-पश्चिम मानसून लगभग 1 जून को केरल पहुँचता है और जुलाई के मध्य तक पूरे भारत में फैल जाता है।"],
+["Polity — DPSP", "राजव्यवस्था — नीति निर्देशक तत्व", "Directive Principles of State Policy are in:", "राज्य के नीति निर्देशक तत्व किसमें हैं?", ["Part III", "Part IV", "Part IVA", "Part V"], ["भाग III", "भाग IV", "भाग IVA", "भाग V"], 1, "DPSP are in Part IV (Articles 36–51). Part IVA is Fundamental Duties.", "नीति निर्देशक तत्व भाग IV (अनुच्छेद 36–51) में हैं। भाग IVA मौलिक कर्तव्य है।"],
+["History", "इतिहास", "First session of Indian National Congress was held in 1885 at:", "भारतीय राष्ट्रीय कांग्रेस का पहला अधिवेशन 1885 में कहाँ हुआ?", ["Delhi", "Bombay (Mumbai)", "Calcutta (Kolkata)", "Madras (Chennai)"], ["दिल्ली", "बंबई (मुंबई)", "कलकत्ता (कोलकाता)", "मद्रास (चेन्नई)"], 1, "First Congress session was in Bombay in 1885, presided by W. C. Bonnerjee.", "कांग्रेस का पहला अधिवेशन 1885 में बंबई में हुआ, अध्यक्षता डब्ल्यू. सी. बनर्जी ने की।"]],
+inter:[["Polity — Money Bill", "राजव्यवस्था — धन विधेयक", "Which statement about Money Bill is correct?", "धन विधेयक के बारे में कौन-सा कथन सही है?", ["Rajya Sabha can reject it", "Rajya Sabha can only recommend changes within 14 days", "President cannot return it for reconsideration in any case and Speaker has no role", "It can be introduced in either House"], ["राज्यसभा इसे अस्वीकार कर सकती है", "राज्यसभा 14 दिन के भीतर केवल बदलाव की सिफ़ारिश कर सकती है", "राष्ट्रपति इसे किसी भी स्थिति में वापस नहीं कर सकता और अध्यक्ष की कोई भूमिका नहीं है", "यह किसी भी सदन में पेश किया जा सकता है"], 1, "Rajya Sabha cannot reject or amend a Money Bill; it can only recommend changes within 14 days. Speaker certifies a Money Bill.", "राज्यसभा धन विधेयक को अस्वीकार या संशोधित नहीं कर सकती; वह 14 दिन के भीतर केवल सिफ़ारिश कर सकती है। धन विधेयक को अध्यक्ष प्रमाणित करता है।"],
+["Economy — Repo Rate", "अर्थव्यवस्था — रेपो दर", "Repo rate is the rate at which:", "रेपो दर वह दर है जिस पर:", ["Banks park money with RBI", "RBI lends money to commercial banks", "Government borrows from public", "Banks lend to farmers"], ["बैंक रिज़र्व बैंक के पास पैसा रखते हैं", "रिज़र्व बैंक वाणिज्यिक बैंकों को ऋण देता है", "सरकार जनता से उधार लेती है", "बैंक किसानों को ऋण देते हैं"], 1, "Repo rate: RBI lends to commercial banks. Reverse repo is opposite — banks park money with RBI. This pair is a common trap.", "रेपो दर पर रिज़र्व बैंक वाणिज्यिक बैंकों को ऋण देता है। रिवर्स रेपो इसका उल्टा है — बैंक रिज़र्व बैंक के पास पैसा रखते हैं। यह जोड़ी आम जाल है।"],
+["Geography — Western Disturbance", "भूगोल — पश्चिमी विक्षोभ", "Winter rainfall in north-west India is mainly caused by:", "उत्तर-पश्चिम भारत में शीतकालीन वर्षा मुख्यतः किससे होती है?", ["South-West monsoon", "Western disturbances", "North-East monsoon", "Cyclones from Bay of Bengal"], ["दक्षिण-पश्चिम मानसून", "पश्चिमी विक्षोभ", "उत्तर-पूर्व मानसून", "बंगाल की खाड़ी के चक्रवात"], 1, "Western disturbances come from the Mediterranean region and bring winter rain to north-west India.", "पश्चिमी विक्षोभ भूमध्यसागरीय क्षेत्र से आते हैं और उत्तर-पश्चिम भारत में शीतकालीन वर्षा लाते हैं।"],
+["Environment — Ramsar", "पर्यावरण — रामसर", "Ramsar Convention is related to:", "रामसर अभिसमय किससे संबंधित है?", ["Ozone layer", "Wetlands", "Hazardous waste", "Trade in endangered species"], ["ओज़ोन परत", "आर्द्रभूमि", "खतरनाक अपशिष्ट", "संकटग्रस्त प्रजातियों का व्यापार"], 1, "Ramsar is for wetlands. Montreal is ozone, Basel is hazardous waste, CITES is trade in endangered species.", "रामसर आर्द्रभूमि के लिए है। मॉन्ट्रियल ओज़ोन, बेसल खतरनाक अपशिष्ट और साइट्स संकटग्रस्त प्रजातियों के व्यापार के लिए है।"],
+["History — Land Revenue", "इतिहास — भू-राजस्व", "Permanent Settlement (1793) in Bengal was introduced by:", "बंगाल में स्थायी बंदोबस्त (1793) किसने लागू किया?", ["Lord Dalhousie", "Lord Cornwallis", "Thomas Munro", "Lord Curzon"], ["लॉर्ड डलहौज़ी", "लॉर्ड कॉर्नवालिस", "थॉमस मुनरो", "लॉर्ड कर्ज़न"], 1, "Cornwallis introduced Permanent Settlement in Bengal (1793). Munro is linked with Ryotwari in Madras — pair trap.", "कॉर्नवालिस ने बंगाल में स्थायी बंदोबस्त (1793) लागू किया। मुनरो मद्रास में रैयतवाड़ी से जुड़े हैं — जोड़ी वाला जाल है।"],
+["Polity — Fundamental Duties", "राजव्यवस्था — मौलिक कर्तव्य", "Which statement is correct?", "कौन-सा कथन सही है?", ["Fundamental Duties were in original Constitution of 1950", "They were added by 42nd Amendment, 1976", "There are 10 Fundamental Duties today", "They are enforceable by courts like Fundamental Rights"], ["मौलिक कर्तव्य 1950 के मूल संविधान में थे", "ये 42वें संशोधन, 1976 द्वारा जोड़े गए", "आज मौलिक कर्तव्य 10 हैं", "ये मौलिक अधिकारों की तरह न्यायालय द्वारा लागू कराए जा सकते हैं"], 1, "Fundamental Duties came by 42nd Amendment (1976), first 10, now 11 after 86th Amendment. They are not directly enforceable by courts.", "मौलिक कर्तव्य 42वें संशोधन (1976) से आए, पहले 10 थे, 86वें संशोधन के बाद अब 11 हैं। ये न्यायालय द्वारा सीधे लागू नहीं कराए जा सकते।"],
+["Geography — Soil", "भूगोल — मिट्टी", "Laterite soil is mainly formed due to:", "लैटेराइट मिट्टी मुख्यतः किस कारण बनती है?", ["Heavy rainfall and leaching", "Dry desert winds", "River flood deposits", "Volcanic ash"], ["भारी वर्षा और निक्षालन", "शुष्क मरुस्थलीय हवाएँ", "नदी बाढ़ के निक्षेप", "ज्वालामुखी राख"], 0, "Heavy rain washes away silica and lime (leaching), leaving iron-rich laterite soil.", "भारी वर्षा सिलिका और चूने को बहा ले जाती है (निक्षालन), जिससे लौह-युक्त लैटेराइट मिट्टी बनती है।"],
+["Science — Ozone", "विज्ञान — ओज़ोन", "Ozone layer, which absorbs ultraviolet rays, is mainly found in:", "ओज़ोन परत, जो पराबैंगनी किरणों को अवशोषित करती है, मुख्यतः कहाँ पाई जाती है?", ["Troposphere", "Stratosphere", "Mesosphere", "Exosphere"], ["क्षोभमंडल", "समतापमंडल", "मध्यमंडल", "बाह्यमंडल"], 1, "Ozone layer is in the stratosphere. Weather happens in troposphere, the lowest layer.", "ओज़ोन परत समतापमंडल में है। मौसम सबसे निचली परत क्षोभमंडल में होता है।"]],
+adv:[["Polity — Amendment Advance", "राजव्यवस्था — संशोधन उन्नत", "Which statement about Article 368 is correct?", "अनुच्छेद 368 के बारे में कौन-सा कथन सही है?", ["Every amendment needs ratification by all States", "Amendments affecting federal features need ratification by half of the States", "Amendment Bill can be introduced only in Rajya Sabha", "President can return Amendment Bill for reconsideration"], ["हर संशोधन के लिए सभी राज्यों का अनुसमर्थन चाहिए", "संघीय ढाँचे को प्रभावित करने वाले संशोधनों के लिए आधे राज्यों का अनुसमर्थन चाहिए", "संशोधन विधेयक केवल राज्यसभा में पेश किया जा सकता है", "राष्ट्रपति संशोधन विधेयक को पुनर्विचार के लिए वापस कर सकता है"], 1, "Federal-feature amendments need special majority plus ratification by half the State legislatures. President must give assent to an Amendment Bill.", "संघीय ढाँचे वाले संशोधनों के लिए विशेष बहुमत और आधे राज्य विधानमंडलों का अनुसमर्थन चाहिए। राष्ट्रपति को संशोधन विधेयक पर स्वीकृति देनी होती है।"],
+["Economy — Case", "अर्थव्यवस्था — प्रकरण", "Inflation is high and RBI raises repo rate. Most likely immediate effect is:", "मुद्रास्फीति अधिक है और रिज़र्व बैंक रेपो दर बढ़ाता है। सबसे संभावित तत्काल प्रभाव है:", ["Loans become cheaper", "Borrowing becomes costlier and demand may cool", "Exports immediately double", "Government debt disappears"], ["ऋण सस्ते हो जाएँगे", "उधार महँगा होगा और माँग ठंडी पड़ सकती है", "निर्यात तुरंत दुगुना हो जाएगा", "सरकारी ऋण समाप्त हो जाएगा"], 1, "Higher repo rate makes bank borrowing costlier, loans get expensive, spending slows and inflation pressure eases.", "रेपो दर बढ़ने से बैंकों का उधार महँगा होता है, ऋण महँगे होते हैं, खर्च धीमा पड़ता है और मुद्रास्फीति का दबाव घटता है।"],
+["Geography — El Niño", "भूगोल — अल नीनो", "El Niño is best described as:", "अल नीनो का सर्वोत्तम वर्णन है:", ["Cooling of central and eastern Pacific Ocean", "Warming of central and eastern Pacific Ocean", "Warming of Indian Ocean only", "Cold winds from Siberia"], ["मध्य और पूर्वी प्रशांत महासागर का ठंडा होना", "मध्य और पूर्वी प्रशांत महासागर का गर्म होना", "केवल हिंद महासागर का गर्म होना", "साइबेरिया से ठंडी हवाएँ"], 1, "El Niño is unusual warming of central/eastern Pacific and is often linked with weaker Indian monsoon. Cooling phase is La Niña.", "अल नीनो मध्य/पूर्वी प्रशांत का असामान्य गर्म होना है और अक्सर कमज़ोर भारतीय मानसून से जुड़ा होता है। ठंडा चरण ला नीना है।"],
+["Environment — Pair Advance", "पर्यावरण — जोड़ी उन्नत", "Which pair is correctly matched?", "कौन-सी जोड़ी सही मिलाई गई है?", ["CITES — Ozone layer", "Montreal Protocol — Wetlands", "Basel Convention — Hazardous waste", "Ramsar — Endangered species trade"], ["साइट्स — ओज़ोन परत", "मॉन्ट्रियल प्रोटोकॉल — आर्द्रभूमि", "बेसल अभिसमय — खतरनाक अपशिष्ट", "रामसर — संकटग्रस्त प्रजातियों का व्यापार"], 2, "Basel is hazardous waste. CITES is endangered species trade, Montreal is ozone, Ramsar is wetlands — all others are swapped.", "बेसल खतरनाक अपशिष्ट के लिए है। साइट्स संकटग्रस्त प्रजातियों का व्यापार, मॉन्ट्रियल ओज़ोन और रामसर आर्द्रभूमि है — बाकी सब बदले हुए हैं।"]],
+},
+neet:{
+basic:[["Biology — Cell", "जीव विज्ञान — कोशिका", "Powerhouse of the cell is:", "कोशिका का ऊर्जा गृह है:", ["Nucleus", "Ribosome", "Mitochondria", "Golgi body"], ["केंद्रक", "राइबोसोम", "माइटोकॉन्ड्रिया", "गॉल्जी काय"], 2, "Mitochondria produce ATP, the energy currency of cell.", "माइटोकॉन्ड्रिया ATP बनाता है, जो कोशिका की ऊर्जा मुद्रा है।"],
+["Chemistry — Atom", "रसायन — परमाणु", "Atomic number of carbon is:", "कार्बन का परमाणु क्रमांक है:", ["4", "6", "8", "12"], ["4", "6", "8", "12"], 1, "Carbon has 6 protons, so atomic number is 6. 12 is its common mass number.", "कार्बन में 6 प्रोटॉन होते हैं, इसलिए परमाणु क्रमांक 6 है। 12 उसकी सामान्य द्रव्यमान संख्या है।"],
+["Physics — Unit", "भौतिकी — इकाई", "SI unit of force is:", "बल की SI इकाई है:", ["Joule", "Newton", "Watt", "Pascal"], ["जूल", "न्यूटन", "वाट", "पास्कल"], 1, "Force is measured in Newton. Joule is energy, Watt is power, Pascal is pressure.", "बल न्यूटन में मापा जाता है। जूल ऊर्जा, वाट शक्ति और पास्कल दाब की इकाई है।"],
+["Biology — DNA", "जीव विज्ञान — DNA", "DNA double helix model was given by:", "DNA द्वि-कुंडलिनी मॉडल किसने दिया?", ["Darwin", "Watson and Crick", "Mendel", "Lamarck"], ["डार्विन", "वॉटसन और क्रिक", "मेंडल", "लैमार्क"], 1, "Watson and Crick gave DNA double helix model in 1953.", "वॉटसन और क्रिक ने 1953 में DNA द्वि-कुंडलिनी मॉडल दिया।"],
+["Chemistry — pH", "रसायन — pH", "pH of human blood is about:", "मानव रक्त का pH लगभग है:", ["6.4", "7.0", "7.4", "8.4"], ["6.4", "7.0", "7.4", "8.4"], 2, "Blood is slightly alkaline, pH about 7.4.", "रक्त हल्का क्षारीय होता है, pH लगभग 7.4।"]],
+inter:[["Genetics — Trap", "आनुवंशिकी — जाल", "Cross Aa × Aa is made. Fraction of offspring showing recessive phenotype is:", "Aa × Aa संकरण किया जाता है। अप्रभावी लक्षण दिखाने वाली संतानों का भाग है:", ["3/4", "1/2", "1/4", "1"], ["3/4", "1/2", "1/4", "1"], 2, "Genotypes: AA : Aa : aa = 1 : 2 : 1. Recessive phenotype (aa) = 1/4. Trap: 3/4 is dominant phenotype.", "जीनप्ररूप: AA : Aa : aa = 1 : 2 : 1। अप्रभावी लक्षण (aa) = 1/4। जाल: 3/4 प्रभावी लक्षण है।"],
+["Physics — Lens Trap", "भौतिकी — लेंस जाल", "Power of a lens is −2 D. Its focal length is:", "किसी लेंस की शक्ति −2 D है। उसकी फ़ोकस दूरी है:", ["−2 m", "−0.5 m", "0.5 m", "−5 m"], ["−2 मीटर", "−0.5 मीटर", "0.5 मीटर", "−5 मीटर"], 1, "Focal length f = 1/P = 1/(−2) = −0.5 m. Negative sign shows concave (diverging) lens.", "फ़ोकस दूरी f = 1/P = 1/(−2) = −0.5 मीटर। ऋणात्मक चिह्न अवतल (अपसारी) लेंस दिखाता है।"],
+["Chemistry — Mole Trap", "रसायन — मोल जाल", "Mass of 0.5 mole of CO₂ is: (molar mass CO₂ = 44 g/mol)", "0.5 मोल CO₂ का द्रव्यमान है: (CO₂ का मोलर द्रव्यमान = 44 ग्राम/मोल)", ["22 g", "44 g", "11 g", "88 g"], ["22 ग्राम", "44 ग्राम", "11 ग्राम", "88 ग्राम"], 0, "Mass = moles × molar mass = 0.5 × 44 = 22 g.", "द्रव्यमान = मोल × मोलर द्रव्यमान = 0.5 × 44 = 22 ग्राम।"],
+["Biology — Hormone Trap", "जीव विज्ञान — हॉर्मोन जाल", "Insulin is secreted by:", "इंसुलिन किससे स्रावित होता है?", ["Alpha cells of islets of Langerhans", "Beta cells of islets of Langerhans", "Thyroid gland", "Adrenal cortex"], ["लैंगरहैंस द्वीपों की अल्फा कोशिकाएँ", "लैंगरहैंस द्वीपों की बीटा कोशिकाएँ", "थायरॉइड ग्रंथि", "अधिवृक्क वल्कुट"], 1, "Beta cells secrete insulin; alpha cells secrete glucagon. This alpha-beta swap is a favourite trap.", "बीटा कोशिकाएँ इंसुलिन स्रावित करती हैं; अल्फा कोशिकाएँ ग्लूकागॉन स्रावित करती हैं। अल्फा-बीटा का यह बदलाव पसंदीदा जाल है।"],
+["Physics — Projectile Trap", "भौतिकी — प्रक्षेप्य जाल", "For a projectile, range is maximum when angle of projection is:", "किसी प्रक्षेप्य के लिए परास अधिकतम होती है जब प्रक्षेपण कोण हो:", ["30°", "45°", "60°", "90°"], ["30°", "45°", "60°", "90°"], 1, "Range is maximum at 45°. At 90° projectile goes straight up and range is zero — height trap.", "परास 45° पर अधिकतम होती है। 90° पर प्रक्षेप्य सीधा ऊपर जाता है और परास शून्य होती है — ऊँचाई वाला जाल है।"],
+["Chemistry — Oxidation State", "रसायन — ऑक्सीकरण अवस्था", "Oxidation state of sulphur in H₂SO₄ is:", "H₂SO₄ में सल्फर की ऑक्सीकरण अवस्था है:", ["+2", "+4", "+6", "−2"], ["+2", "+4", "+6", "−2"], 2, "2(+1) + x + 4(−2) = 0, so x = +6.", "2(+1) + x + 4(−2) = 0, इसलिए x = +6।"],
+["Biology — Photosynthesis", "जीव विज्ञान — प्रकाश संश्लेषण", "Which statement is correct?", "कौन-सा कथन सही है?", ["Light reaction occurs in stroma", "Calvin cycle occurs in stroma", "Calvin cycle occurs in thylakoid membrane", "Both occur in mitochondria"], ["प्रकाश अभिक्रिया स्ट्रोमा में होती है", "केल्विन चक्र स्ट्रोमा में होता है", "केल्विन चक्र थायलाकॉइड झिल्ली में होता है", "दोनों माइटोकॉन्ड्रिया में होते हैं"], 1, "Light reaction is on thylakoid membrane, Calvin cycle is in stroma of chloroplast.", "प्रकाश अभिक्रिया थायलाकॉइड झिल्ली पर होती है, केल्विन चक्र हरितलवक के स्ट्रोमा में होता है।"],
+["Biology — Heart", "जीव विज्ञान — हृदय", "Natural pacemaker of human heart is:", "मानव हृदय का प्राकृतिक पेसमेकर है:", ["AV node", "SA node", "Bundle of His", "Purkinje fibres"], ["AV नोड", "SA नोड", "हिस बंडल", "पर्किंजे तंतु"], 1, "SA node in right atrium starts heartbeat, so it is called pacemaker.", "दाएँ अलिंद में स्थित SA नोड हृदय स्पंदन शुरू करता है, इसलिए उसे पेसमेकर कहते हैं।"]],
+adv:[["Genetics — Test Cross", "आनुवंशिकी — परीक्षण संकरण", "Dihybrid test cross AaBb × aabb gives phenotypic ratio:", "द्विसंकर परीक्षण संकरण AaBb × aabb से लक्षणप्ररूप अनुपात मिलता है:", ["9 : 3 : 3 : 1", "1 : 1 : 1 : 1", "3 : 1", "1 : 2 : 1"], ["9 : 3 : 3 : 1", "1 : 1 : 1 : 1", "3 : 1", "1 : 2 : 1"], 1, "Test cross with double recessive gives 1 : 1 : 1 : 1. Trap: 9 : 3 : 3 : 1 is AaBb × AaBb self cross.", "द्वि-अप्रभावी के साथ परीक्षण संकरण से 1 : 1 : 1 : 1 मिलता है। जाल: 9 : 3 : 3 : 1, AaBb × AaBb स्व-संकरण का है।"],
+["Physics — SHM Energy", "भौतिकी — सरल आवर्त गति ऊर्जा", "In simple harmonic motion, which statement is correct?", "सरल आवर्त गति में कौन-सा कथन सही है?", ["Kinetic energy is maximum at extreme position", "Potential energy is maximum at mean position", "Kinetic energy is maximum at mean position", "Total energy changes every second"], ["गतिज ऊर्जा चरम स्थिति पर अधिकतम होती है", "स्थितिज ऊर्जा माध्य स्थिति पर अधिकतम होती है", "गतिज ऊर्जा माध्य स्थिति पर अधिकतम होती है", "कुल ऊर्जा हर सेकंड बदलती है"], 2, "At mean position speed is maximum, so kinetic energy is maximum. At extremes potential energy is maximum. Total energy stays constant.", "माध्य स्थिति पर चाल अधिकतम होती है, इसलिए गतिज ऊर्जा अधिकतम होती है। चरम स्थितियों पर स्थितिज ऊर्जा अधिकतम होती है। कुल ऊर्जा स्थिर रहती है।"],
+["Chemistry — Equilibrium", "रसायन — साम्य", "For N₂ + 3H₂ ⇌ 2NH₃, increasing pressure will shift equilibrium:", "N₂ + 3H₂ ⇌ 2NH₃ के लिए दाब बढ़ाने पर साम्य किस ओर जाएगा?", ["Towards reactants", "Towards products (NH₃)", "No shift", "Reaction stops"], ["अभिकारकों की ओर", "उत्पादों (NH₃) की ओर", "कोई स्थानांतरण नहीं", "अभिक्रिया रुक जाएगी"], 1, "Gas moles: reactants 4, products 2. Higher pressure favours side with fewer gas moles, so equilibrium shifts towards NH₃.", "गैस मोल: अभिकारक 4, उत्पाद 2। अधिक दाब कम गैस मोल वाली ओर का पक्ष लेता है, इसलिए साम्य NH₃ की ओर जाएगा।"],
+["Biology — Blood Group Case", "जीव विज्ञान — रक्त समूह प्रकरण", "Parents have genotypes Iᴬi and Iᴮi. Possible blood groups of children are:", "माता-पिता के जीनप्ररूप Iᴬi और Iᴮi हैं। बच्चों के संभावित रक्त समूह हैं:", ["Only AB", "A, B, AB and O all possible", "Only A and B", "Only O"], ["केवल AB", "A, B, AB और O सभी संभव", "केवल A और B", "केवल O"], 1, "Children can be IᴬIᴮ (AB), Iᴬi (A), Iᴮi (B) or ii (O). All four groups are possible.", "बच्चे IᴬIᴮ (AB), Iᴬi (A), Iᴮi (B) या ii (O) हो सकते हैं। चारों समूह संभव हैं।"]],
+},
+jee:{
+basic:[["Maths — Derivative", "गणित — अवकलज", "Derivative of x² with respect to x is:", "x के सापेक्ष x² का अवकलज है:", ["x", "2x", "x²", "2"], ["x", "2x", "x²", "2"], 1, "d/dx (xⁿ) = n·xⁿ⁻¹, so derivative of x² is 2x.", "d/dx (xⁿ) = n·xⁿ⁻¹, इसलिए x² का अवकलज 2x है।"],
+["Maths — Logarithm", "गणित — लघुगणक", "log₁₀ 100 equals:", "log₁₀ 100 का मान है:", ["1", "2", "10", "100"], ["1", "2", "10", "100"], 1, "10² = 100, so log₁₀ 100 = 2.", "10² = 100, इसलिए log₁₀ 100 = 2।"],
+["Physics — Unit", "भौतिकी — इकाई", "SI unit of velocity is:", "वेग की SI इकाई है:", ["m/s", "m/s²", "km", "Newton"], ["मीटर/सेकंड", "मीटर/सेकंड²", "किमी", "न्यूटन"], 0, "Velocity = displacement ÷ time, unit m/s. m/s² is acceleration.", "वेग = विस्थापन ÷ समय, इकाई मीटर/सेकंड। मीटर/सेकंड² त्वरण की इकाई है।"],
+["Chemistry — Atom", "रसायन — परमाणु", "Number of protons in oxygen atom (atomic number 8) is:", "ऑक्सीजन परमाणु (परमाणु क्रमांक 8) में प्रोटॉनों की संख्या है:", ["6", "8", "16", "2"], ["6", "8", "16", "2"], 1, "Atomic number equals number of protons, so 8 protons.", "परमाणु क्रमांक प्रोटॉनों की संख्या के बराबर होता है, इसलिए 8 प्रोटॉन।"],
+["Maths — AP", "गणित — समांतर श्रेणी", "Next term of AP 3, 7, 11, 15, ... is:", "समांतर श्रेणी 3, 7, 11, 15, ... का अगला पद है:", ["17", "18", "19", "20"], ["17", "18", "19", "20"], 2, "Common difference = 4. Next term = 15 + 4 = 19.", "सार्व अंतर = 4। अगला पद = 15 + 4 = 19।"]],
+inter:[["Maths — Limits Trap", "गणित — सीमा जाल", "lim (x→0) sin(3x)/x equals:", "lim (x→0) sin(3x)/x का मान है:", ["1", "3", "1/3", "0"], ["1", "3", "1/3", "0"], 1, "sin(3x)/x = 3 × sin(3x)/(3x) → 3 × 1 = 3. Trap: answering 1 forgets the 3 inside.", "sin(3x)/x = 3 × sin(3x)/(3x) → 3 × 1 = 3। जाल: 1 उत्तर देने में अंदर का 3 भूल जाता है।"],
+["Maths — Vectors", "गणित — सदिश", "Vectors (2, k) and (3, −1) are perpendicular. Value of k is:", "सदिश (2, k) और (3, −1) परस्पर लंबवत हैं। k का मान है:", ["−6", "6", "3/2", "−3/2"], ["−6", "6", "3/2", "−3/2"], 1, "Perpendicular means dot product zero: 2×3 + k×(−1) = 0, so 6 − k = 0, k = 6.", "लंबवत होने पर अदिश गुणनफल शून्य होता है: 2×3 + k×(−1) = 0, अर्थात 6 − k = 0, k = 6।"],
+["Chemistry — pH Trap", "रसायन — pH जाल", "pH of 0.01 M HCl solution is:", "0.01 M HCl विलयन का pH है:", ["1", "2", "12", "0.01"], ["1", "2", "12", "0.01"], 1, "[H⁺] = 10⁻², pH = −log(10⁻²) = 2. Trap: 12 would be for 0.01 M base.", "[H⁺] = 10⁻², pH = −log(10⁻²) = 2। जाल: 12, 0.01 M क्षार के लिए होता।"],
+["Physics — Dimensions", "भौतिकी — विमाएँ", "Unit of work, joule, in base units is:", "कार्य की इकाई जूल, मूल इकाइयों में है:", ["kg m s⁻¹", "kg m² s⁻²", "kg m² s⁻¹", "kg m s⁻²"], ["kg m s⁻¹", "kg m² s⁻²", "kg m² s⁻¹", "kg m s⁻²"], 1, "Work = force × distance = (kg m s⁻²) × m = kg m² s⁻².", "कार्य = बल × दूरी = (kg m s⁻²) × m = kg m² s⁻²।"],
+["Maths — Complex Trap", "गणित — सम्मिश्र जाल", "Modulus of complex number 3 + 4i is:", "सम्मिश्र संख्या 3 + 4i का मापांक है:", ["7", "5", "25", "1"], ["7", "5", "25", "1"], 1, "Modulus = √(3² + 4²) = √25 = 5. Trap: adding 3 + 4 = 7 is wrong.", "मापांक = √(3² + 4²) = √25 = 5। जाल: 3 + 4 = 7 जोड़ना गलत है।"],
+["Physics — Thermodynamics", "भौतिकी — ऊष्मागतिकी", "In isothermal expansion of an ideal gas, change in internal energy ΔU is:", "आदर्श गैस के समतापी प्रसार में आंतरिक ऊर्जा में परिवर्तन ΔU है:", ["Positive", "Negative", "Zero", "Equal to work done with same sign always"], ["धनात्मक", "ऋणात्मक", "शून्य", "हमेशा किए गए कार्य के बराबर उसी चिह्न के साथ"], 2, "Internal energy of ideal gas depends only on temperature. Temperature is constant, so ΔU = 0.", "आदर्श गैस की आंतरिक ऊर्जा केवल ताप पर निर्भर करती है। ताप स्थिर है, इसलिए ΔU = 0।"],
+["Maths — Probability", "गणित — प्रायिकता", "Two dice are thrown. Probability that sum is 7 is:", "दो पासे फेंके जाते हैं। योग 7 होने की प्रायिकता है:", ["1/36", "1/6", "7/36", "5/36"], ["1/36", "1/6", "7/36", "5/36"], 1, "Favourable pairs: (1,6),(2,5),(3,4),(4,3),(5,2),(6,1) = 6. Total 36. Probability = 6/36 = 1/6.", "अनुकूल जोड़े: (1,6),(2,5),(3,4),(4,3),(5,2),(6,1) = 6। कुल 36। प्रायिकता = 6/36 = 1/6।"],
+["Chemistry — Mole Concept", "रसायन — मोल अवधारणा", "Number of molecules in 2 moles of a substance is:", "किसी पदार्थ के 2 मोल में अणुओं की संख्या है:", ["6.022 × 10²³", "1.2044 × 10²⁴", "3.011 × 10²³", "2"], ["6.022 × 10²³", "1.2044 × 10²⁴", "3.011 × 10²³", "2"], 1, "1 mole = 6.022 × 10²³ molecules. 2 moles = 1.2044 × 10²⁴.", "1 मोल = 6.022 × 10²³ अणु। 2 मोल = 1.2044 × 10²⁴।"]],
+adv:[["Maths — Matrices", "गणित — आव्यूह", "A square matrix A has determinant zero. Which statement is correct?", "किसी वर्ग आव्यूह A का सारणिक शून्य है। कौन-सा कथन सही है?", ["A is invertible", "A is singular and its inverse does not exist", "A must be identity matrix", "A must be zero matrix"], ["A व्युत्क्रमणीय है", "A अव्युत्क्रमणीय (सिंगुलर) है और उसका व्युत्क्रम नहीं होता", "A तत्समक आव्यूह ही होगा", "A शून्य आव्यूह ही होगा"], 1, "Determinant zero means singular matrix, inverse does not exist. It need not be zero matrix.", "सारणिक शून्य होने का अर्थ है आव्यूह सिंगुलर है, व्युत्क्रम नहीं होता। उसका शून्य आव्यूह होना ज़रूरी नहीं है।"],
+["Physics — Rotation Advance", "भौतिकी — घूर्णन उन्नत", "A ring and a disc have same mass M and radius R. Ratio of moment of inertia of ring to disc about central axis is:", "एक वलय और एक चक्रिका का द्रव्यमान M और त्रिज्या R समान है। केंद्रीय अक्ष के परितः वलय और चक्रिका के जड़त्व आघूर्ण का अनुपात है:", ["1 : 2", "2 : 1", "1 : 1", "4 : 1"], ["1 : 2", "2 : 1", "1 : 1", "4 : 1"], 1, "Ring: MR². Disc: ½MR². Ratio = MR² ÷ ½MR² = 2 : 1.", "वलय: MR²। चक्रिका: ½MR²। अनुपात = MR² ÷ ½MR² = 2 : 1।"],
+["Chemistry — Kp Kc", "रसायन — Kp Kc", "For N₂ + 3H₂ ⇌ 2NH₃, relation between Kp and Kc is:", "N₂ + 3H₂ ⇌ 2NH₃ के लिए Kp और Kc का संबंध है:", ["Kp = Kc(RT)²", "Kp = Kc(RT)⁻²", "Kp = Kc", "Kp = Kc(RT)⁻¹"], ["Kp = Kc(RT)²", "Kp = Kc(RT)⁻²", "Kp = Kc", "Kp = Kc(RT)⁻¹"], 1, "Δn = 2 − (1+3) = −2. Kp = Kc(RT)^Δn = Kc(RT)⁻².", "Δn = 2 − (1+3) = −2। Kp = Kc(RT)^Δn = Kc(RT)⁻²।"],
+["Maths — Function Case", "गणित — फलन प्रकरण", "f(x) = x² − 3x + 2. Value of f(0) + f(1) + f(2) is:", "f(x) = x² − 3x + 2 है। f(0) + f(1) + f(2) का मान है:", ["0", "2", "4", "6"], ["0", "2", "4", "6"], 1, "f(0)=2, f(1)=0, f(2)=0. Sum = 2. Note 1 and 2 are roots, so f is zero there — that is the shortcut.", "f(0)=2, f(1)=0, f(2)=0। योग = 2। ध्यान दो, 1 और 2 मूल हैं, इसलिए वहाँ f शून्य है — यही छोटा रास्ता है।"]],
+},
+cuet:{
+basic:[["English — Synonym", "अंग्रेज़ी — समानार्थी", "Synonym of 'Happy' is:", "'Happy' का समानार्थी शब्द है:", ["Sad", "Joyful", "Angry", "Tired"], ["Sad", "Joyful", "Angry", "Tired"], 1, "Happy means joyful.", "Happy का अर्थ है प्रसन्न।"],
+["GK", "सामान्य ज्ञान", "Capital of Japan is:", "जापान की राजधानी है:", ["Seoul", "Beijing", "Tokyo", "Bangkok"], ["सियोल", "बीजिंग", "टोक्यो", "बैंकॉक"], 2, "Tokyo is capital of Japan. Seoul is South Korea, Beijing is China.", "टोक्यो जापान की राजधानी है। सियोल दक्षिण कोरिया और बीजिंग चीन की राजधानी है।"],
+["Percentage", "प्रतिशत", "10% of 500 is:", "500 का 10% है:", ["5", "50", "100", "500"], ["5", "50", "100", "500"], 1, "10% means one-tenth: 500 ÷ 10 = 50.", "10% का अर्थ है दसवाँ भाग: 500 ÷ 10 = 50।"],
+["Reasoning — Series", "तर्क — शृंखला", "1, 3, 5, 7, ?", "1, 3, 5, 7, ?", ["8", "9", "10", "11"], ["8", "9", "10", "11"], 1, "Odd numbers increase by 2, next is 9.", "विषम संख्याएँ 2-2 बढ़ती हैं, अगली संख्या 9 है।"],
+["Economics", "अर्थशास्त्र", "When price of a good rises, quantity demanded generally:", "किसी वस्तु की कीमत बढ़ने पर माँग की मात्रा सामान्यतः:", ["Rises", "Falls", "Stays always same", "Becomes zero"], ["बढ़ती है", "घटती है", "हमेशा वही रहती है", "शून्य हो जाती है"], 1, "Law of demand: price up, quantity demanded down, other things equal.", "माँग का नियम: कीमत बढ़ने पर माँग की मात्रा घटती है, अन्य बातें समान रहने पर।"]],
+inter:[["English — Grammar Trap", "अंग्रेज़ी — व्याकरण जाल", "Choose correct sentence:", "सही वाक्य चुनो:", ["Each of the students have a book", "Each of the students has a book", "Each of the student has a book", "Each students has a book"], ["Each of the students have a book", "Each of the students has a book", "Each of the student has a book", "Each students has a book"], 1, "'Each' is singular, so verb is 'has'. Trap: 'students' near verb misleads.", "'Each' एकवचन है, इसलिए क्रिया 'has' होगी। जाल: क्रिया के पास वाला 'students' भ्रम पैदा करता है।"],
+["Maths — Functions Trap", "गणित — फलन जाल", "f(x) = 2x + 3. Value of f(f(1)) is:", "f(x) = 2x + 3 है। f(f(1)) का मान है:", ["5", "10", "13", "7"], ["5", "10", "13", "7"], 2, "f(1) = 5. Then f(5) = 2×5 + 3 = 13. Trap: stopping at f(1)=5.", "f(1) = 5। फिर f(5) = 2×5 + 3 = 13। जाल: f(1)=5 पर रुक जाना।"],
+["Economics — Demand Shift", "अर्थशास्त्र — माँग स्थानांतरण", "Income of consumers rises and good is a normal good. Demand curve will:", "उपभोक्ताओं की आय बढ़ती है और वस्तु सामान्य वस्तु है। माँग वक्र:", ["Shift left", "Shift right", "Move along same curve only", "Disappear"], ["बाएँ खिसकेगा", "दाएँ खिसकेगा", "केवल उसी वक्र पर चलेगा", "गायब हो जाएगा"], 1, "Higher income raises demand for normal good at every price, so demand curve shifts right. Price change causes movement along curve — that is the trap difference.", "अधिक आय पर सामान्य वस्तु की माँग हर कीमत पर बढ़ती है, इसलिए माँग वक्र दाएँ खिसकता है। कीमत बदलने से वक्र पर गति होती है — यही जाल वाला अंतर है।"],
+["Reasoning — Coding", "तर्क — कूट", "If BOOK is coded as 43, how is PEN coded? (Hint: add letter positions)", "यदि BOOK का कूट 43 है, तो PEN का कूट क्या होगा? (संकेत: अक्षरों की क्रम संख्या जोड़ो)", ["35", "33", "30", "40"], ["35", "33", "30", "40"], 0, "B+O+O+K = 2+15+15+11 = 43. P+E+N = 16+5+14 = 35.", "B+O+O+K = 2+15+15+11 = 43। P+E+N = 16+5+14 = 35।"],
+["English — Antonym Trap", "अंग्रेज़ी — विलोम जाल", "Antonym of 'Scarce' is:", "'Scarce' का विलोम शब्द है:", ["Rare", "Abundant", "Costly", "Empty"], ["Rare", "Abundant", "Costly", "Empty"], 1, "Scarce means in short supply; antonym is abundant (plentiful). Rare is synonym — trap.", "Scarce का अर्थ है कमी वाला; विलोम abundant (प्रचुर) है। Rare समानार्थी है — वही जाल है।"],
+["Percentage — Successive", "प्रतिशत — क्रमिक", "Marks increase by 10% and then again by 10%. Total increase is:", "अंक पहले 10% बढ़ते हैं, फिर फिर 10% बढ़ते हैं। कुल वृद्धि है:", ["20%", "21%", "19%", "10%"], ["20%", "21%", "19%", "10%"], 1, "100 → 110 → 121. Total increase 21%. Trap: adding 10 + 10 = 20 ignores second increase on bigger base.", "100 → 110 → 121। कुल वृद्धि 21%। जाल: 10 + 10 = 20 जोड़ने में बड़े आधार पर दूसरी वृद्धि छूट जाती है।"],
+["History — Statement", "इतिहास — कथन", "Which statement is correct?", "कौन-सा कथन सही है?", ["Jallianwala Bagh massacre was in 1919", "Quit India Movement was in 1930", "Dandi March was in 1942", "First Congress session was in 1905"], ["जलियाँवाला बाग़ हत्याकांड 1919 में हुआ", "भारत छोड़ो आंदोलन 1930 में हुआ", "दांडी यात्रा 1942 में हुई", "कांग्रेस का पहला अधिवेशन 1905 में हुआ"], 0, "Jallianwala Bagh was 13 April 1919. Quit India 1942, Dandi March 1930, first Congress session 1885.", "जलियाँवाला बाग़ 13 अप्रैल 1919 को हुआ। भारत छोड़ो 1942, दांडी यात्रा 1930, कांग्रेस का पहला अधिवेशन 1885 में हुआ।"],
+["Maths — Probability Trap", "गणित — प्रायिकता जाल", "A card is drawn from a pack of 52 cards. Probability it is a king is:", "52 पत्तों की गड्डी से एक पत्ता निकाला जाता है। उसके बादशाह होने की प्रायिकता है:", ["1/52", "1/13", "4/13", "1/4"], ["1/52", "1/13", "4/13", "1/4"], 1, "Kings are 4 out of 52. Probability = 4/52 = 1/13. Trap: 1/52 is for one specific card.", "बादशाह 52 में 4 होते हैं। प्रायिकता = 4/52 = 1/13। जाल: 1/52 एक निश्चित पत्ते के लिए है।"]],
+adv:[["Data — Marks Case", "आँकड़ा — अंक प्रकरण", "A student scores 70, 80, 90 and 60 in four subjects out of 100 each. Average percentage is:", "एक छात्र चार विषयों में 100-100 में से 70, 80, 90 और 60 अंक लाता है। औसत प्रतिशत है:", ["70%", "75%", "80%", "300%"], ["70%", "75%", "80%", "300%"], 1, "Total = 300 out of 400. Percentage = 300 ÷ 400 × 100 = 75%.", "कुल = 400 में से 300। प्रतिशत = 300 ÷ 400 × 100 = 75%।"],
+["English — Inference Case", "अंग्रेज़ी — निष्कर्ष प्रकरण", "Passage: 'Ravi revised the same chapter five times. In the test, tricky options could not trap him.' Best inference is:", "गद्यांश: 'रवि ने एक ही अध्याय पाँच बार दोहराया। परीक्षण में चालाक विकल्प उसे फँसा नहीं सके।' सर्वोत्तम निष्कर्ष है:", ["Revision makes concepts strong against traps", "Ravi memorised the paper", "Tricky questions should be skipped", "One reading is always enough"], ["Revision makes concepts strong against traps", "Ravi memorised the paper", "Tricky questions should be skipped", "One reading is always enough"], 0, "Passage links repeated revision with not falling for tricky options. Other options go beyond or against passage.", "गद्यांश बार-बार दोहराने को चालाक विकल्पों से न फँसने से जोड़ता है। अन्य विकल्प गद्यांश से आगे या उसके विरुद्ध हैं।"],
+["Economics — Elasticity Case", "अर्थशास्त्र — लोच प्रकरण", "Price rises by 10% and quantity demanded falls by 20%. Price elasticity of demand (absolute value) is:", "कीमत 10% बढ़ती है और माँग की मात्रा 20% घटती है। माँग की कीमत लोच (निरपेक्ष मान) है:", ["0.5", "2", "10", "20"], ["0.5", "2", "10", "20"], 1, "Elasticity = % change in quantity ÷ % change in price = 20 ÷ 10 = 2. Demand is elastic.", "लोच = मात्रा में % परिवर्तन ÷ कीमत में % परिवर्तन = 20 ÷ 10 = 2। माँग लोचदार है।"],
+["Maths — Sets Case", "गणित — समुच्चय प्रकरण", "n(A) = 20, n(B) = 15 and n(A ∩ B) = 5. Then n(A ∪ B) equals:", "n(A) = 20, n(B) = 15 और n(A ∩ B) = 5 है। तब n(A ∪ B) का मान है:", ["40", "35", "30", "25"], ["40", "35", "30", "25"], 2, "n(A ∪ B) = n(A) + n(B) − n(A ∩ B) = 20 + 15 − 5 = 30. Trap: common part counted twice if not subtracted.", "n(A ∪ B) = n(A) + n(B) − n(A ∩ B) = 20 + 15 − 5 = 30। जाल: न घटाने पर साझा भाग दो बार गिना जाता है।"]],
+},
+gate:{
+basic:[["Digital — Binary", "डिजिटल — बाइनरी", "Binary number 1010 in decimal is:", "बाइनरी संख्या 1010 दशमलव में है:", ["8", "10", "12", "5"], ["8", "10", "12", "5"], 1, "1010 = 8 + 0 + 2 + 0 = 10.", "1010 = 8 + 0 + 2 + 0 = 10।"],
+["Data Structure", "डेटा संरचना", "Stack follows which order?", "स्टैक किस क्रम का पालन करता है?", ["FIFO", "LIFO", "Random", "Sorted"], ["FIFO", "LIFO", "यादृच्छिक", "क्रमबद्ध"], 1, "Stack is Last In First Out (LIFO). Queue is FIFO.", "स्टैक Last In First Out (LIFO) है। कतार FIFO है।"],
+["Networks", "नेटवर्क", "Default port of HTTP is:", "HTTP का डिफ़ॉल्ट पोर्ट है:", ["21", "25", "80", "443"], ["21", "25", "80", "443"], 2, "HTTP uses port 80, HTTPS uses 443.", "HTTP पोर्ट 80 का उपयोग करता है, HTTPS 443 का।"],
+["DBMS", "DBMS", "Primary key in a table must be:", "किसी तालिका में प्राथमिक कुंजी होनी चाहिए:", ["Unique and not null", "Duplicate allowed", "Always text", "Always foreign key"], ["अद्वितीय और शून्य नहीं", "दोहराव अनुमत", "हमेशा पाठ", "हमेशा विदेशी कुंजी"], 0, "Primary key uniquely identifies each row and cannot be null.", "प्राथमिक कुंजी हर पंक्ति को अद्वितीय रूप से पहचानती है और शून्य नहीं हो सकती।"],
+["Complexity", "जटिलता", "Linear search in worst case takes time:", "रैखिक खोज में सबसे खराब स्थिति में समय लगता है:", ["O(1)", "O(log n)", "O(n)", "O(n²)"], ["O(1)", "O(log n)", "O(n)", "O(n²)"], 2, "In worst case element is at end or absent, so all n elements are checked: O(n).", "सबसे खराब स्थिति में तत्व अंत में होता है या होता ही नहीं, इसलिए सभी n तत्व जाँचे जाते हैं: O(n)।"]],
+inter:[["Complexity — Trap", "जटिलता — जाल", "Loop: for (i = 1; i < n; i = i*2) { for (j = 0; j < n; j++) { } } Time complexity is:", "लूप: for (i = 1; i < n; i = i*2) { for (j = 0; j < n; j++) { } } समय जटिलता है:", ["O(n²)", "O(n log n)", "O(log n)", "O(n)"], ["O(n²)", "O(n log n)", "O(log n)", "O(n)"], 1, "Outer loop runs log n times (i doubles), inner runs n times. Total O(n log n). Trap: two loops does not always mean n².", "बाहरी लूप log n बार चलता है (i दुगुना होता है), आंतरिक n बार। कुल O(n log n)। जाल: दो लूप का अर्थ हमेशा n² नहीं होता।"],
+["OS — Deadlock Trap", "OS — गतिरोध जाल", "Banker's algorithm is used for:", "बैंकर एल्गोरिदम किसके लिए उपयोग होता है?", ["Deadlock prevention", "Deadlock avoidance", "Deadlock detection only", "Page replacement"], ["गतिरोध रोकथाम", "गतिरोध परिहार", "केवल गतिरोध पहचान", "पृष्ठ प्रतिस्थापन"], 1, "Banker's algorithm avoids deadlock by checking safe state before allocating. Prevention removes a necessary condition — different idea, common trap.", "बैंकर एल्गोरिदम आवंटन से पहले सुरक्षित अवस्था जाँचकर गतिरोध का परिहार करता है। रोकथाम में आवश्यक शर्त हटाई जाती है — अलग विचार है, आम जाल है।"],
+["DBMS — BCNF", "DBMS — BCNF", "A relation is in BCNF if for every functional dependency X → Y:", "कोई संबंध BCNF में होता है यदि हर फलनात्मक निर्भरता X → Y के लिए:", ["X is a super key", "Y is a super key", "X is not a key", "Y is prime attribute only"], ["X सुपर कुंजी है", "Y सुपर कुंजी है", "X कुंजी नहीं है", "Y केवल अभाज्य गुण है"], 0, "BCNF rule: every determinant (left side X) must be a super key.", "BCNF नियम: हर निर्धारक (बायाँ पक्ष X) सुपर कुंजी होना चाहिए।"],
+["Networks — Subnet Trap", "नेटवर्क — सबनेट जाल", "Number of usable host addresses in a /24 IPv4 subnet is:", "/24 IPv4 सबनेट में उपयोग योग्य होस्ट पतों की संख्या है:", ["256", "255", "254", "24"], ["256", "255", "254", "24"], 2, "/24 gives 256 addresses, minus network and broadcast addresses = 254 usable hosts.", "/24 से 256 पते मिलते हैं, नेटवर्क और प्रसारण पते घटाने पर = 254 उपयोग योग्य होस्ट।"],
+["Digital Logic — XOR", "डिजिटल तर्क — XOR", "Output of XOR gate is 1 when inputs are:", "XOR गेट का निर्गम 1 होता है जब निवेश हों:", ["Both 0", "Both 1", "Different (0,1 or 1,0)", "Always"], ["दोनों 0", "दोनों 1", "अलग-अलग (0,1 या 1,0)", "हमेशा"], 2, "XOR gives 1 only when inputs differ. Same inputs give 0.", "XOR तभी 1 देता है जब निवेश अलग-अलग हों। समान निवेश पर 0 मिलता है।"],
+["Probability — Trap", "प्रायिकता — जाल", "A fair coin is tossed 3 times. Probability of getting exactly 2 heads is:", "एक निष्पक्ष सिक्का 3 बार उछाला जाता है। ठीक 2 चित आने की प्रायिकता है:", ["1/8", "3/8", "1/2", "1/4"], ["1/8", "3/8", "1/2", "1/4"], 1, "Favourable: HHT, HTH, THH = 3 out of 8 outcomes. Probability = 3/8.", "अनुकूल: HHT, HTH, THH = 8 परिणामों में 3। प्रायिकता = 3/8।"],
+["Theory of Computation", "गणना सिद्धांत", "Which language is regular?", "कौन-सी भाषा नियमित (regular) है?", ["{aⁿbⁿ : n ≥ 0}", "{aⁿ : n ≥ 0}", "{ww : w is any string}", "{aⁿbⁿcⁿ : n ≥ 0}"], ["{aⁿbⁿ : n ≥ 0}", "{aⁿ : n ≥ 0}", "{ww : w is any string}", "{aⁿbⁿcⁿ : n ≥ 0}"], 1, "{aⁿ} needs no counting memory, finite automaton can accept it. aⁿbⁿ needs counting, not regular.", "{aⁿ} के लिए गिनती की स्मृति नहीं चाहिए, परिमित स्वचालित यंत्र इसे स्वीकार कर सकता है। aⁿbⁿ में गिनती चाहिए, वह नियमित नहीं है।"],
+["Data Structure — BST", "डेटा संरचना — BST", "Inorder traversal of a Binary Search Tree gives keys in:", "द्विआधारी खोज वृक्ष का इनऑर्डर भ्रमण कुंजियों को किस क्रम में देता है?", ["Random order", "Sorted ascending order", "Reverse order always", "Level order"], ["यादृच्छिक क्रम", "क्रमबद्ध आरोही क्रम", "हमेशा उल्टा क्रम", "स्तर क्रम"], 1, "In BST, left < root < right, so inorder traversal prints sorted ascending order.", "BST में बायाँ < मूल < दायाँ होता है, इसलिए इनऑर्डर भ्रमण क्रमबद्ध आरोही क्रम देता है।"]],
+adv:[["OS — Belady Anomaly", "OS — बेलाडी विसंगति", "Belady's anomaly, where more frames can cause more page faults, can occur in:", "बेलाडी विसंगति, जहाँ अधिक फ़्रेम से अधिक पृष्ठ दोष हो सकते हैं, किसमें हो सकती है?", ["LRU", "FIFO", "Optimal", "LFU only"], ["LRU", "FIFO", "Optimal", "LFU only"], 1, "FIFO can show Belady's anomaly. LRU and Optimal are stack algorithms and do not show it.", "FIFO में बेलाडी विसंगति हो सकती है। LRU और Optimal स्टैक एल्गोरिदम हैं और इनमें यह नहीं होती।"],
+["Complexity — Recurrence", "जटिलता — पुनरावृत्ति", "Recurrence T(n) = 2T(n/2) + n solves to:", "पुनरावृत्ति T(n) = 2T(n/2) + n का हल है:", ["O(n)", "O(n log n)", "O(n²)", "O(log n)"], ["O(n)", "O(n log n)", "O(n²)", "O(log n)"], 1, "By Master theorem, a=2, b=2, f(n)=n matches n^(log₂2)=n, so T(n) = Θ(n log n). Merge sort case.", "मास्टर प्रमेय से, a=2, b=2, f(n)=n, n^(log₂2)=n के बराबर है, इसलिए T(n) = Θ(n log n)। यह मर्ज सॉर्ट वाला मामला है।"],
+["DBMS — Transaction", "DBMS — लेनदेन", "A schedule is conflict-serializable if its precedence graph is:", "कोई अनुसूची संघर्ष-क्रमबद्ध होती है यदि उसका पूर्वता ग्राफ़ हो:", ["Cyclic", "Acyclic", "Complete", "Empty always"], ["चक्रीय", "अचक्रीय", "पूर्ण", "हमेशा खाली"], 1, "Conflict-serializable exactly when precedence graph has no cycle.", "संघर्ष-क्रमबद्ध तभी होती है जब पूर्वता ग्राफ़ में कोई चक्र न हो।"],
+["Networks — TCP UDP", "नेटवर्क — TCP UDP", "Which statement is correct?", "कौन-सा कथन सही है?", ["UDP guarantees delivery and order", "TCP is connection-oriented and reliable", "TCP is used because it is faster than UDP always", "UDP has three-way handshake"], ["UDP वितरण और क्रम की गारंटी देता है", "TCP संयोजन-उन्मुख और विश्वसनीय है", "TCP इसलिए उपयोग होता है क्योंकि वह हमेशा UDP से तेज़ है", "UDP में त्रि-मार्गी हैंडशेक होता है"], 1, "TCP is connection-oriented, reliable, ordered. UDP is connectionless, no delivery guarantee, lower overhead.", "TCP संयोजन-उन्मुख, विश्वसनीय और क्रमबद्ध है। UDP संयोजनरहित है, वितरण की गारंटी नहीं देता, उसका अतिरिक्त भार कम है।"]],
+},
+defence:{
+basic:[["Maths — Trigonometry", "गणित — त्रिकोणमिति", "sin 90° equals:", "sin 90° का मान है:", ["0", "1/2", "1", "√3/2"], ["0", "1/2", "1", "√3/2"], 2, "sin 90° = 1. cos 90° = 0 — pair trap.", "sin 90° = 1। cos 90° = 0 — जोड़ी वाला जाल है।"],
+["Geography", "भूगोल", "Capital of Arunachal Pradesh is:", "अरुणाचल प्रदेश की राजधानी है:", ["Dispur", "Itanagar", "Imphal", "Kohima"], ["दिसपुर", "ईटानगर", "इम्फाल", "कोहिमा"], 1, "Itanagar is capital of Arunachal Pradesh. Dispur is Assam, Imphal Manipur, Kohima Nagaland.", "ईटानगर अरुणाचल प्रदेश की राजधानी है। दिसपुर असम, इम्फाल मणिपुर और कोहिमा नागालैंड की राजधानी है।"],
+["Physics — Unit", "भौतिकी — इकाई", "SI unit of power is:", "शक्ति की SI इकाई है:", ["Joule", "Watt", "Newton", "Volt"], ["जूल", "वाट", "न्यूटन", "वोल्ट"], 1, "Power is measured in Watt. Joule is energy.", "शक्ति वाट में मापी जाती है। जूल ऊर्जा की इकाई है।"],
+["History", "इतिहास", "Indian National Army (INA) was led by:", "भारतीय राष्ट्रीय सेना (INA) का नेतृत्व किसने किया?", ["Bhagat Singh", "Subhas Chandra Bose", "Sardar Patel", "Lal Bahadur Shastri"], ["भगत सिंह", "सुभाष चंद्र बोस", "सरदार पटेल", "लाल बहादुर शास्त्री"], 1, "Subhas Chandra Bose led INA with slogan 'Jai Hind'.", "सुभाष चंद्र बोस ने 'जय हिंद' के नारे के साथ INA का नेतृत्व किया।"],
+["English — Synonym", "अंग्रेज़ी — समानार्थी", "Synonym of 'Brave' is:", "'Brave' का समानार्थी शब्द है:", ["Coward", "Courageous", "Weak", "Afraid"], ["Coward", "Courageous", "Weak", "Afraid"], 1, "Brave means courageous. Coward is opposite.", "Brave का अर्थ है साहसी। Coward उसका विलोम है।"]],
+inter:[["Maths — Logarithm Trap", "गणित — लघुगणक जाल", "log₂ 32 equals:", "log₂ 32 का मान है:", ["4", "5", "6", "16"], ["4", "5", "6", "16"], 1, "2⁵ = 32, so log₂ 32 = 5.", "2⁵ = 32, इसलिए log₂ 32 = 5।"],
+["Physics — Mirror Trap", "भौतिकी — दर्पण जाल", "A plane mirror forms image that is:", "समतल दर्पण द्वारा बना प्रतिबिंब होता है:", ["Real and inverted", "Virtual and erect, same size", "Magnified always", "Smaller always"], ["वास्तविक और उल्टा", "आभासी और सीधा, समान आकार का", "हमेशा बड़ा", "हमेशा छोटा"], 1, "Plane mirror image is virtual, erect and same size as object, laterally inverted.", "समतल दर्पण का प्रतिबिंब आभासी, सीधा और वस्तु के समान आकार का होता है, पार्श्व रूप से उल्टा होता है।"],
+["Geography — Pass", "भूगोल — दर्रा", "Nathu La pass is in which State?", "नाथू ला दर्रा किस राज्य में है?", ["Arunachal Pradesh", "Sikkim", "Uttarakhand", "Himachal Pradesh"], ["अरुणाचल प्रदेश", "सिक्किम", "उत्तराखंड", "हिमाचल प्रदेश"], 1, "Nathu La is in Sikkim, connecting India with Tibet region of China.", "नाथू ला सिक्किम में है, भारत को चीन के तिब्बत क्षेत्र से जोड़ता है।"],
+["Reasoning — Direction", "तर्क — दिशा", "A soldier walks 10 m North, then 10 m East. Distance from starting point is about:", "एक सैनिक 10 मीटर उत्तर, फिर 10 मीटर पूर्व चलता है। प्रारंभ बिंदु से दूरी लगभग है:", ["20 m", "14.14 m", "10 m", "0 m"], ["20 मीटर", "14.14 मीटर", "10 मीटर", "0 मीटर"], 1, "Displacement = √(10² + 10²) = √200 ≈ 14.14 m. Trap: total path is 20 m, displacement is less.", "विस्थापन = √(10² + 10²) = √200 ≈ 14.14 मीटर। जाल: कुल पथ 20 मीटर है, विस्थापन कम है।"],
+["Maths — Percentage Trap", "गणित — प्रतिशत जाल", "A's salary is 25% more than B's salary. B's salary is how much percent less than A's?", "A का वेतन B के वेतन से 25% अधिक है। B का वेतन A के वेतन से कितने प्रतिशत कम है?", ["25%", "20%", "15%", "30%"], ["25%", "20%", "15%", "30%"], 1, "Let B = 100, A = 125. Difference 25 on base 125 = 20% less. Trap: answer is not 25% because base changes.", "मान लो B = 100, A = 125। अंतर 25, आधार 125 पर = 20% कम। जाल: उत्तर 25% नहीं है, क्योंकि आधार बदल जाता है।"],
+["English — Error", "अंग्रेज़ी — त्रुटि", "Find the part with an error: 'He does not / knows / the answer / today.'", "त्रुटि वाला भाग चुनो: 'He does not / knows / the answer / today.'", ["He does not", "knows", "the answer", "today"], ["He does not", "knows", "the answer", "today"], 1, "After 'does', base verb 'know' is used, not 'knows'.", "'does' के बाद मूल क्रिया 'know' आती है, 'knows' नहीं।"],
+["Polity — Armed Forces", "राजव्यवस्था — सशस्त्र बल", "Supreme Commander of Indian Armed Forces is:", "भारतीय सशस्त्र बलों के सर्वोच्च सेनापति हैं:", ["Prime Minister", "Defence Minister", "President of India", "Chief of Defence Staff"], ["प्रधानमंत्री", "रक्षा मंत्री", "भारत के राष्ट्रपति", "प्रमुख रक्षा अध्यक्ष"], 2, "President of India is Supreme Commander of Armed Forces under Constitution.", "संविधान के अनुसार भारत के राष्ट्रपति सशस्त्र बलों के सर्वोच्च सेनापति हैं।"],
+["Maths — Trigonometry Trap", "गणित — त्रिकोणमिति जाल", "If tanθ = 1, then sinθ (θ acute) equals:", "यदि tanθ = 1 है, तो sinθ (θ न्यून कोण) का मान है:", ["1", "1/√2", "√3/2", "1/2"], ["1", "1/√2", "√3/2", "1/2"], 1, "tanθ = 1 means θ = 45°. sin45° = 1/√2.", "tanθ = 1 का अर्थ θ = 45° है। sin45° = 1/√2।"]],
+adv:[["Maths — Quadratic Advance", "गणित — द्विघात उन्नत", "Roots of x² − 4x + 4 = 0 are:", "x² − 4x + 4 = 0 के मूल हैं:", ["2 and 2 (equal roots)", "4 and 0", "−2 and −2", "No real roots"], ["2 और 2 (बराबर मूल)", "4 और 0", "−2 और −2", "कोई वास्तविक मूल नहीं"], 0, "x² − 4x + 4 = (x−2)², so roots are equal: 2 and 2. Discriminant = 16 − 16 = 0.", "x² − 4x + 4 = (x−2)², इसलिए मूल बराबर हैं: 2 और 2। विविक्तकर = 16 − 16 = 0।"],
+["Physics — Work Energy Case", "भौतिकी — कार्य ऊर्जा प्रकरण", "A body of mass 2 kg moves at 5 m/s. Its kinetic energy is:", "2 किग्रा द्रव्यमान की वस्तु 5 मीटर/सेकंड से चलती है। उसकी गतिज ऊर्जा है:", ["10 J", "25 J", "50 J", "5 J"], ["10 जूल", "25 जूल", "50 जूल", "5 जूल"], 1, "KE = ½mv² = ½ × 2 × 25 = 25 J. Trap: forgetting half gives 50 J.", "गतिज ऊर्जा = ½mv² = ½ × 2 × 25 = 25 जूल। जाल: आधा भूलने पर 50 जूल आता है।"],
+["History — Pair Advance", "इतिहास — जोड़ी उन्नत", "Which pair is correctly matched?", "कौन-सी जोड़ी सही मिलाई गई है?", ["Quit India Movement — 1942", "Dandi March — 1920", "Non-Cooperation — 1930", "Champaran — 1919"], ["भारत छोड़ो आंदोलन — 1942", "दांडी यात्रा — 1920", "असहयोग आंदोलन — 1930", "चंपारण — 1919"], 0, "Quit India was 1942. Dandi March 1930, Non-Cooperation 1920, Champaran 1917.", "भारत छोड़ो 1942 में हुआ। दांडी यात्रा 1930, असहयोग 1920, चंपारण 1917 में हुआ।"],
+["Geography — Statement Advance", "भूगोल — कथन उन्नत", "Which statement is correct?", "कौन-सा कथन सही है?", ["Standard meridian 82°30′E passes near Mirzapur", "Tropic of Cancer passes through Delhi", "India's southernmost point is Kanyakumari on mainland and Indira Point is in Andaman and Nicobar — both statements in this option are wrong", "Equator passes through India"], ["मानक मध्याह्न रेखा 82°30′ पूर्व मिर्ज़ापुर के पास से गुज़रती है", "कर्क रेखा दिल्ली से गुज़रती है", "भारत का दक्षिणतम बिंदु मुख्य भूमि पर कन्याकुमारी है और इंदिरा पॉइंट अंडमान-निकोबार में है — इस विकल्प के दोनों कथन गलत हैं", "विषुवत रेखा भारत से गुज़रती है"], 0, "Standard meridian 82°30′E passes near Mirzapur (Uttar Pradesh). Tropic of Cancer does not pass through Delhi.", "मानक मध्याह्न रेखा 82°30′ पूर्व मिर्ज़ापुर (उत्तर प्रदेश) के पास से गुज़रती है। कर्क रेखा दिल्ली से नहीं गुज़रती।"]],
+},
+board:{
+basic:[["Maths — Quadratic", "गणित — द्विघात", "Roots of x² − 5x + 6 = 0 are:", "x² − 5x + 6 = 0 के मूल हैं:", ["2 and 3", "1 and 6", "−2 and −3", "5 and 6"], ["2 और 3", "1 और 6", "−2 और −3", "5 और 6"], 0, "x² − 5x + 6 = (x−2)(x−3), roots 2 and 3.", "x² − 5x + 6 = (x−2)(x−3), मूल 2 और 3 हैं।"],
+["Biology", "जीव विज्ञान", "Which organelle is site of photosynthesis?", "प्रकाश संश्लेषण का स्थान कौन-सा कोशिकांग है?", ["Mitochondria", "Chloroplast", "Nucleus", "Ribosome"], ["माइटोकॉन्ड्रिया", "हरितलवक", "केंद्रक", "राइबोसोम"], 1, "Photosynthesis occurs in chloroplast containing chlorophyll.", "प्रकाश संश्लेषण पर्णहरित वाले हरितलवक में होता है।"],
+["Chemistry — Acid", "रसायन — अम्ल", "Which of these is an acid?", "इनमें से कौन अम्ल है?", ["NaOH", "HCl", "Ca(OH)₂", "NH₄OH"], ["NaOH", "HCl", "Ca(OH)₂", "NH₄OH"], 1, "HCl is hydrochloric acid. Others are bases.", "HCl हाइड्रोक्लोरिक अम्ल है। अन्य क्षार हैं।"],
+["Maths — Triangle", "गणित — त्रिभुज", "Sum of angles of a triangle is:", "त्रिभुज के कोणों का योग है:", ["90°", "180°", "270°", "360°"], ["90°", "180°", "270°", "360°"], 1, "Angles of any triangle add up to 180°.", "किसी भी त्रिभुज के कोणों का योग 180° होता है।"],
+["English — Grammar", "अंग्रेज़ी — व्याकरण", "Choose correct sentence:", "सही वाक्य चुनो:", ["She go to school daily", "She goes to school daily", "She going to school daily", "She gone to school daily"], ["She go to school daily", "She goes to school daily", "She going to school daily", "She gone to school daily"], 1, "With 'she' (third person singular), verb takes 's': goes.", "'she' (तृतीय पुरुष एकवचन) के साथ क्रिया में 's' लगता है: goes।"]],
+inter:[["Maths — Identity Trap", "गणित — सर्वसमिका जाल", "(1 − sin²θ) equals:", "(1 − sin²θ) का मान है:", ["sin²θ", "cos²θ", "tan²θ", "1"], ["sin²θ", "cos²θ", "tan²θ", "1"], 1, "sin²θ + cos²θ = 1, so 1 − sin²θ = cos²θ.", "sin²θ + cos²θ = 1, इसलिए 1 − sin²θ = cos²θ।"],
+["Maths — AP Trap", "गणित — समांतर श्रेणी जाल", "10th term of AP 2, 5, 8, 11, ... is:", "समांतर श्रेणी 2, 5, 8, 11, ... का 10वाँ पद है:", ["29", "32", "30", "27"], ["29", "32", "30", "27"], 0, "a = 2, d = 3. a₁₀ = a + 9d = 2 + 27 = 29. Trap: using 10d gives 32.", "a = 2, d = 3। a₁₀ = a + 9d = 2 + 27 = 29। जाल: 10d लेने पर 32 आता है।"],
+["Physics — Light", "भौतिकी — प्रकाश", "Image formed by concave mirror when object is beyond centre of curvature is:", "वस्तु वक्रता केंद्र से परे होने पर अवतल दर्पण द्वारा बना प्रतिबिंब होता है:", ["Virtual and magnified", "Real, inverted and diminished", "Real and same size", "Virtual and diminished"], ["आभासी और बड़ा", "वास्तविक, उल्टा और छोटा", "वास्तविक और समान आकार का", "आभासी और छोटा"], 1, "Beyond C, concave mirror forms real, inverted, diminished image between C and F.", "C से परे वस्तु होने पर अवतल दर्पण C और F के बीच वास्तविक, उल्टा और छोटा प्रतिबिंब बनाता है।"],
+["Chemistry — pH Trap", "रसायन — pH जाल", "Solution with pH 3 is:", "pH 3 वाला विलयन है:", ["Strongly basic", "Acidic", "Neutral", "Weakly basic"], ["प्रबल क्षारीय", "अम्लीय", "उदासीन", "दुर्बल क्षारीय"], 1, "pH below 7 is acidic. Lower pH means stronger acid.", "pH 7 से कम अम्लीय होता है। pH जितना कम, अम्ल उतना प्रबल।"],
+["Biology — Heredity", "जीव विज्ञान — आनुवंशिकता", "Father of genetics is:", "आनुवंशिकी के जनक हैं:", ["Darwin", "Gregor Mendel", "Lamarck", "Watson"], ["डार्विन", "ग्रेगर मेंडल", "लैमार्क", "वॉटसन"], 1, "Mendel's pea plant experiments founded genetics.", "मेंडल के मटर के पौधे वाले प्रयोगों से आनुवंशिकी की नींव पड़ी।"],
+["Maths — Probability Trap", "गणित — प्रायिकता जाल", "Probability of getting a red card from well-shuffled pack of 52 cards is:", "अच्छी तरह फेंटी गई 52 पत्तों की गड्डी से लाल पत्ता मिलने की प्रायिकता है:", ["1/4", "1/2", "13/52", "1/13"], ["1/4", "1/2", "13/52", "1/13"], 1, "Red cards are 26 out of 52. Probability = 26/52 = 1/2.", "लाल पत्ते 52 में 26 होते हैं। प्रायिकता = 26/52 = 1/2।"],
+["Social Science — Trap", "सामाजिक विज्ञान — जाल", "Non-Cooperation Movement was withdrawn after which incident?", "असहयोग आंदोलन किस घटना के बाद वापस लिया गया?", ["Jallianwala Bagh", "Chauri Chaura", "Dandi March", "Quit India"], ["जलियाँवाला बाग़", "चौरी चौरा", "दांडी यात्रा", "भारत छोड़ो"], 1, "After Chauri Chaura violence in 1922, Gandhi ji withdrew Non-Cooperation Movement.", "1922 में चौरी चौरा हिंसा के बाद गांधी जी ने असहयोग आंदोलन वापस लिया।"],
+["Maths — Similar Triangles", "गणित — समरूप त्रिभुज", "Two similar triangles have sides in ratio 2 : 3. Ratio of their areas is:", "दो समरूप त्रिभुजों की भुजाओं का अनुपात 2 : 3 है। उनके क्षेत्रफलों का अनुपात है:", ["2 : 3", "4 : 9", "8 : 27", "3 : 2"], ["2 : 3", "4 : 9", "8 : 27", "3 : 2"], 1, "Area ratio = square of side ratio = 2² : 3² = 4 : 9. Trap: using side ratio directly.", "क्षेत्रफल अनुपात = भुजा अनुपात का वर्ग = 2² : 3² = 4 : 9। जाल: भुजा अनुपात सीधे लेना।"]],
+adv:[["Maths — Mensuration Case", "गणित — क्षेत्रमिति प्रकरण", "Volume of a cylinder with radius 7 cm and height 10 cm is: (π = 22/7)", "7 सेमी त्रिज्या और 10 सेमी ऊँचाई वाले बेलन का आयतन है: (π = 22/7)", ["1540 cm³", "440 cm³", "220 cm³", "3080 cm³"], ["1540 सेमी³", "440 सेमी³", "220 सेमी³", "3080 सेमी³"], 0, "Volume = πr²h = 22/7 × 49 × 10 = 1540 cm³. Trap: 440 is curved surface area type calculation.", "आयतन = πr²h = 22/7 × 49 × 10 = 1540 सेमी³। जाल: 440 वक्र पृष्ठ क्षेत्रफल जैसी गणना है।"],
+["Maths — Discriminant Case", "गणित — विविक्तकर प्रकरण", "For quadratic equation 2x² − 4x + 3 = 0, nature of roots is:", "द्विघात समीकरण 2x² − 4x + 3 = 0 के मूलों की प्रकृति है:", ["Real and equal", "Real and distinct", "No real roots", "One root zero"], ["वास्तविक और बराबर", "वास्तविक और भिन्न", "कोई वास्तविक मूल नहीं", "एक मूल शून्य"], 2, "Discriminant D = b² − 4ac = 16 − 24 = −8 < 0, so no real roots.", "विविक्तकर D = b² − 4ac = 16 − 24 = −8 < 0, इसलिए कोई वास्तविक मूल नहीं है।"],
+["Physics — Electricity Case", "भौतिकी — विद्युत प्रकरण", "Two resistors 4 Ω and 4 Ω are in parallel, connected to 4 V battery. Total current from battery is:", "4 Ω और 4 Ω के दो प्रतिरोधक समांतर क्रम में 4 V बैटरी से जुड़े हैं। बैटरी से कुल धारा है:", ["0.5 A", "1 A", "2 A", "4 A"], ["0.5 एम्पीयर", "1 एम्पीयर", "2 एम्पीयर", "4 एम्पीयर"], 2, "Parallel resistance = 2 Ω. Current = V/R = 4/2 = 2 A.", "समांतर प्रतिरोध = 2 Ω। धारा = V/R = 4/2 = 2 एम्पीयर।"],
+["Chemistry — Reaction Statement", "रसायन — अभिक्रिया कथन", "Reaction CaCO₃ → CaO + CO₂ is an example of:", "अभिक्रिया CaCO₃ → CaO + CO₂ किसका उदाहरण है?", ["Combination reaction", "Decomposition reaction", "Displacement reaction", "Double displacement"], ["संयोजन अभिक्रिया", "अपघटन अभिक्रिया", "विस्थापन अभिक्रिया", "द्विविस्थापन"], 1, "One compound breaks into two simpler substances on heating: decomposition reaction.", "एक यौगिक गर्म करने पर दो सरल पदार्थों में टूटता है: अपघटन अभिक्रिया।"]],
+},
+};
+
+/* ===== Question Levels: Basic / Intermediate / Advance =====
+   Students said questions were too basic. Now every exam has 3 levels.
+   Earlier Competition set becomes part of Advance (no duplicate section).
+   Original question-paper-pattern questions only — not verified PYQs,
+   no copied previous-year questions, no invented year/shift claim. All FREE. */
 /* sahi jawab ki jagah ghumao taaki A/B/C/D barabar aaye */
-COMP_EXAMS.forEach(function(e,ei){e.qs.forEach(function(q,qi){
- var target=(ei*8+qi)%4,shift=target-q[6];
+function lvlRotate(qs,seed){qs.forEach(function(q,qi){
+ var target=(seed+qi)%4,shift=target-q[6];
  if(shift){[4,5].forEach(function(k){var old=q[k].slice();q[k]=old.map(function(_,i){return old[(i-shift+4)%4]})});q[6]=target}
-})});
-var comp={exam:"ssc",mode:"practice",idx:0,ans:{},score:0,answered:false,left:0,timer:null,done:false};
+})}
+COMP_EXAMS.forEach(function(e,ei){lvlRotate(e.qs,ei*8)});
+COMP_EXAMS.forEach(function(e,ei){
+ var L=LEVEL_QS[e.id]||{basic:[],inter:[],adv:[]};
+ lvlRotate(L.basic,ei*3+1);lvlRotate(L.inter,ei*3+2);lvlRotate(L.adv,ei*3+3);
+ e.levels={basic:L.basic,inter:L.inter,adv:e.qs.concat(L.adv)};
+});
+var LEVEL_META={
+ basic:{icon:"🌱",en:"Basic",hi:"आधार स्तर",
+  descEn:"Foundation questions. Build the concept first, then move up.",
+  descHi:"नींव वाले सवाल। पहले अवधारणा पक्की करो, फिर ऊपर बढ़ो।"},
+ inter:{icon:"🔥",en:"Intermediate",hi:"मध्यम स्तर",
+  descEn:"Tricky, like the real question paper — close options, traps and common mistakes. Revise every topic at least 5 times to cross this level.",
+  descHi:"असली प्रश्न-पत्र जैसा चालाक — पास-पास के विकल्प, जाल और आम गलतियाँ। इस स्तर को पार करने के लिए हर विषय कम से कम 5 बार दोहराओ।"},
+ adv:{icon:"🏆",en:"Advance",hi:"उन्नत स्तर",
+  descEn:"Full advance — hardest exam pattern, statement, case and data based. For students who have crossed Intermediate.",
+  descHi:"पूरा उन्नत — सबसे कठिन परीक्षा पैटर्न, कथन, प्रकरण और आँकड़ा आधारित। मध्यम स्तर पार कर चुके छात्रों के लिए।"}
+};
+var LEVEL_ORDER=["basic","inter","adv"];
+var comp={exam:"ssc",level:"inter",mode:"practice",idx:0,ans:{},score:0,answered:false,left:0,timer:null,done:false,wrongTopics:[],lastPick:null};
 function compLang(){return (typeof state!=="undefined"&&state.lang==="hi")?"hi":"en"}
 function compExam(){for(var i=0;i<COMP_EXAMS.length;i++)if(COMP_EXAMS[i].id===comp.exam)return COMP_EXAMS[i];return COMP_EXAMS[0]}
-function compT(en,hi){return compLang()==="hi"?hi:en}
+function compQs(){return compExam().levels[comp.level]}
+function compLevelName(hi){var m=LEVEL_META[comp.level];return m.icon+" "+(hi?m.hi:m.en)}
+function compMins(e,count){return Math.max(4,Math.round(e.mins*count/8))}
 function compEsc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 var COMP_TRACK_EXAM={ssc:"ssc",rail:"rail",apt:"bank",bihar:"state",states:"state",upsc:"upsc",med:"neet",eng:"jee",university:"cuet",cuet:"cuet",gate:"gate",defence:"defence",board:"board",csit:"gate"};
 function compExamForTrack(t){return COMP_TRACK_EXAM[t]||null}
-function openCompetition(id){
+/* progress per level, saved in this browser */
+var LVL_KEY="exampilot_levels_v1";
+function lvlProgAll(){try{var p=JSON.parse(localStorage.getItem(LVL_KEY)||"{}");return (p&&typeof p==="object")?p:{}}catch(e){return{}}}
+function lvlSaveResult(correct,total){
+ var all=lvlProgAll(),k=comp.exam+"_"+comp.level;
+ var p=all[k]||{attempts:0,best:0,bestTotal:total,last:0,total:total};
+ p.attempts++;p.last=correct;p.total=total;
+ if(correct>=p.best){p.best=correct;p.bestTotal=total}
+ p.when=Date.now();all[k]=p;
+ try{localStorage.setItem(LVL_KEY,JSON.stringify(all))}catch(e){}
+ return p;
+}
+function openCompetition(id,level){
  if(!id){try{var g=(typeof GOAL_KEY!=="undefined")?sessionStorage.getItem(GOAL_KEY):null;id=compExamForTrack(g)}catch(e){}}
  if(!id){var pt=document.getElementById("pTrack");if(pt)id=compExamForTrack(pt.value)}
  if(id)comp.exam=id;
+ if(level&&LEVEL_META[level])comp.level=level;
  compReset();
  if(typeof go==="function")go("competition");
 }
+function compSetLevel(l){if(LEVEL_META[l]){comp.level=l;compReset()}}
 function compReset(){
- clearInterval(comp.timer);comp.idx=0;comp.ans={};comp.score=0;comp.answered=false;comp.done=false;
+ clearInterval(comp.timer);comp.idx=0;comp.ans={};comp.score=0;comp.answered=false;comp.done=false;comp.wrongTopics=[];comp.lastPick=null;
  var live=document.getElementById("compLive"),res=document.getElementById("compResult");
  if(live)live.classList.add("hidden");if(res)res.classList.add("hidden");
  compRenderSetup();
 }
 function compRenderSetup(){
- var hi=compLang()==="hi",box=document.getElementById("compChips");if(!box)return;
- box.innerHTML="";
- COMP_EXAMS.forEach(function(e){
-  var b=document.createElement("button");b.type="button";
-  b.className="comp-chip"+(e.id===comp.exam?" on":"");
-  b.setAttribute("aria-pressed",e.id===comp.exam?"true":"false");
-  b.innerHTML="<b>"+compEsc(hi?e.hi:e.en)+"</b><small>"+e.qs.length+(hi?" सवाल":" questions")+"</small>";
-  b.onclick=function(){comp.exam=e.id;compReset()};
-  box.appendChild(b);
- });
- var e=compExam(),info=document.getElementById("compInfo");
+ var hi=compLang()==="hi",e=compExam(),prog=lvlProgAll();
+ var grid=document.getElementById("lvlGrid");
+ if(grid){
+  grid.innerHTML="";
+  LEVEL_ORDER.forEach(function(lv){
+   var m=LEVEL_META[lv],qs=e.levels[lv],p=prog[e.id+"_"+lv];
+   var b=document.createElement("button");b.type="button";
+   b.className="lvl-card"+(lv===comp.level?" on-"+lv:"");
+   b.setAttribute("aria-pressed",lv===comp.level?"true":"false");
+   var progTxt=p
+    ?(hi?("सर्वोत्तम: "+p.best+" / "+p.bestTotal+" • "+p.attempts+" बार दिया")
+        :("Best: "+p.best+" / "+p.bestTotal+" • "+p.attempts+" attempt"+(p.attempts>1?"s":"")))
+    :(hi?"अभी नहीं दिया — पहला प्रयास करो":"Not tried yet — take your first attempt");
+   b.innerHTML="<b>"+m.icon+" "+compEsc(hi?m.hi:m.en)+"</b><p>"+compEsc(hi?m.descHi:m.descEn)+"</p>"
+    +"<span class='lvl-meta'>"+qs.length+(hi?" सवाल":" questions")+"</span>"
+    +"<span class='lvl-prog'>"+compEsc(progTxt)+"</span>";
+   b.onclick=(function(l){return function(){compSetLevel(l)}})(lv);
+   grid.appendChild(b);
+  });
+ }
+ var box=document.getElementById("compChips");
+ if(box){
+  box.innerHTML="";
+  COMP_EXAMS.forEach(function(x){
+   var total=x.levels.basic.length+x.levels.inter.length+x.levels.adv.length;
+   var b=document.createElement("button");b.type="button";
+   b.className="comp-chip"+(x.id===comp.exam?" on":"");
+   b.setAttribute("aria-pressed",x.id===comp.exam?"true":"false");
+   b.innerHTML="<b>"+compEsc(hi?x.hi:x.en)+"</b><small>"+total+(hi?" सवाल • 3 स्तर":" questions • 3 levels")+"</small>";
+   b.onclick=(function(id){return function(){comp.exam=id;compReset()}})(x.id);
+   box.appendChild(b);
+  });
+ }
+ var qs=compQs(),info=document.getElementById("compInfo");
  if(info){
   var mark=hi
-   ?("सही पर +"+e.pos+" अंक"+(e.neg>0?(", गलत पर −"+e.neg+" अंक"):", गलत पर कोई ऋणात्मक अंकन नहीं")+" • समय "+e.mins+" मिनट")
-   :("+"+e.pos+" for correct"+(e.neg>0?(", −"+e.neg+" for wrong"):", no negative marking")+" • "+e.mins+" minutes");
-  info.innerHTML="<strong>"+compEsc(hi?e.hi:e.en)+"</strong> — "+compEsc(hi?e.fullHi:e.fullEn)+"<br>"+mark
-   +"<br>"+(hi?"मूल प्रश्न, पुराने पेपर के पैटर्न पर आधारित — ये सत्यापित पुराने प्रश्न नहीं हैं। सब मुफ़्त है।"
-              :"Original questions in the old-paper pattern — these are not verified previous-year questions. Everything is free.");
+   ?("सही पर +"+e.pos+" अंक"+(e.neg>0?(", गलत पर −"+e.neg+" अंक"):", गलत पर कोई ऋणात्मक अंकन नहीं")+" • समय "+compMins(e,qs.length)+" मिनट")
+   :("+"+e.pos+" for correct"+(e.neg>0?(", −"+e.neg+" for wrong"):", no negative marking")+" • "+compMins(e,qs.length)+" minutes");
+  info.innerHTML="<strong>"+compEsc(hi?e.hi:e.en)+"</strong> — "+compEsc(hi?e.fullHi:e.fullEn)
+   +"<br><strong>"+compEsc(compLevelName(hi))+"</strong> • "+qs.length+(hi?" सवाल":" questions")+" • "+mark
+   +"<br>"+(hi?"मूल प्रश्न, प्रश्न-पत्र के पैटर्न पर आधारित — ये पिछले वर्ष के प्रश्नों की नकल नहीं हैं और किसी वर्ष का दावा नहीं है। सब मुफ़्त है। आपकी प्रगति इसी ब्राउज़र में सहेजी रहती है।"
+              :"Original questions in the question-paper pattern — not copied previous-year questions, and no year is claimed. Everything is free. Your progress is saved in this browser.");
  }
  var p=document.getElementById("compModePractice"),t=document.getElementById("compModeTimed");
  if(p)p.classList.toggle("on",comp.mode==="practice");
  if(t)t.classList.toggle("on",comp.mode==="timed");
+ var start=document.getElementById("compStartBtn");
+ if(start)start.textContent=hi
+  ?("▶ "+LEVEL_META[comp.level].hi+" शुरू करो — "+e.hi+" ("+qs.length+" सवाल)")
+  :("▶ Start "+LEVEL_META[comp.level].en+" — "+e.en+" ("+qs.length+" questions)");
 }
 function compSetMode(m){comp.mode=m;compReset()}
 function compStart(){
- var e=compExam();
- comp.idx=0;comp.ans={};comp.score=0;comp.answered=false;comp.done=false;
+ var e=compExam(),qs=compQs();
+ comp.idx=0;comp.ans={};comp.score=0;comp.answered=false;comp.done=false;comp.wrongTopics=[];comp.lastPick=null;
  document.getElementById("compResult").classList.add("hidden");
- document.getElementById("compLive").classList.remove("hidden");
+ var live=document.getElementById("compLive");
+ live.classList.remove("hidden");
+ live.classList.remove("lvl-basic","lvl-inter","lvl-adv");
+ live.classList.add("lvl-"+comp.level);
  clearInterval(comp.timer);
  var timerEl=document.getElementById("compTimer");
  if(comp.mode==="timed"){
-  comp.left=e.mins*60;timerEl.classList.remove("hidden");compTick();
+  comp.left=compMins(e,qs.length)*60;timerEl.classList.remove("hidden");compTick();
   comp.timer=setInterval(function(){comp.left--;compTick();if(comp.left<=0)compSubmit(true)},1000);
  }else timerEl.classList.add("hidden");
  compRenderQ();
+ live.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function compTick(){
  var el=document.getElementById("compTimer");if(!el)return;
- var s=Math.max(0,comp.left),m=Math.floor(s/60),x=s%60;
- el.textContent="⏱ "+m+":"+(x<10?"0":"")+x;
+ var s=Math.max(0,comp.left),mm=Math.floor(s/60),x=s%60;
+ el.textContent="⏱ "+mm+":"+(x<10?"0":"")+x;
  el.classList.toggle("comp-low",s<=60);
 }
-function compRenderQ(){
- var e=compExam(),q=e.qs[comp.idx],hi=compLang()==="hi";
+function compPatternHtml(e,q,hi){
+ if(comp.level==="basic")return "";
+ var topic=hi?q[1]:q[0];
+ if(hi)return "📄 प्रश्न-पत्र पैटर्न: "+compEsc(e.fullHi)+" • विषय: "+compEsc(topic)
+  +"<small>मूल अभ्यास प्रश्न है — पिछले वर्ष के प्रश्न की नकल नहीं है, इसलिए किसी वर्ष का दावा नहीं लिखा है।</small>";
+ return "📄 Question-paper pattern: "+compEsc(e.fullEn)+" • Topic: "+compEsc(topic)
+  +"<small>Original practice question — not a copied previous-year question, so no year is claimed.</small>";
+}
+function compRenderPattern(){
+ var e=compExam(),qs=compQs(),q=qs[comp.idx],hi=compLang()==="hi";
+ var el=document.getElementById("compPattern");if(!el||!q)return;
+ var html=compPatternHtml(e,q,hi);
+ el.innerHTML=html;el.classList.toggle("show",!!html);
+}
+function compRenderQ(keepAnswered){
+ var e=compExam(),qs=compQs(),q=qs[comp.idx],hi=compLang()==="hi";
+ var wasAnswered=keepAnswered&&comp.answered&&comp.mode==="practice";
  comp.answered=false;
  document.getElementById("compCount").textContent=hi
-  ?("सवाल "+(comp.idx+1)+" / "+e.qs.length+" • "+q[1])
-  :("Question "+(comp.idx+1)+" of "+e.qs.length+" • "+q[0]);
- document.getElementById("compLevel").textContent=hi?"प्रतियोगिता स्तर":"Competition Level";
+  ?("सवाल "+(comp.idx+1)+" / "+qs.length+" • "+q[1])
+  :("Question "+(comp.idx+1)+" of "+qs.length+" • "+q[0]);
+ document.getElementById("compLevel").textContent=compLevelName(hi);
  var sc=document.getElementById("compScore");
  if(comp.mode==="practice")sc.textContent=(hi?"स्कोर: ":"Score: ")+comp.score+" / "+comp.idx;
- else sc.textContent=(hi?"जवाब दिए: ":"Answered: ")+Object.keys(comp.ans).length+" / "+e.qs.length;
- document.getElementById("compBar").style.width=(comp.idx/e.qs.length*100)+"%";
+ else sc.textContent=(hi?"जवाब दिए: ":"Answered: ")+Object.keys(comp.ans).length+" / "+qs.length;
+ document.getElementById("compBar").style.width=(comp.idx/qs.length*100)+"%";
  document.getElementById("compQ").textContent=hi?q[3]:q[2];
+ compRenderPattern();
  var exp=document.getElementById("compExp");exp.className="explain";exp.innerHTML="";
  document.getElementById("compNext").classList.add("hidden");
  var prev=document.getElementById("compPrev");
@@ -25495,22 +25855,48 @@ function compRenderQ(){
   b.onclick=function(){compAnswer(i,b)};
   box.appendChild(b);
  });
+ if(wasAnswered&&comp.lastPick!=null){
+  comp.answered=true;
+  var ok2=comp.lastPick===q[6];
+  var kids=box.children;
+  for(var j2=0;j2<kids.length;j2++){
+   kids[j2].disabled=true;
+   if(j2===q[6])kids[j2].classList.add("correct");
+   else if(j2===comp.lastPick)kids[j2].classList.add("wrong");
+  }
+  var exp2=document.getElementById("compExp");
+  exp2.className="explain show";
+  exp2.innerHTML="<strong>"+(ok2?(hi?"सही जवाब ✓":"Correct ✓"):(hi?"गलत — सही जवाब ऊपर हरा है। यह सवाल गलतियों वाली कॉपी में जुड़ गया है।":"Wrong — the correct answer is green above. This question is added to your mistake notebook."))
+   +"</strong><br>"+compEsc(hi?q[8]:q[7]);
+  document.getElementById("compScore").textContent=(hi?"स्कोर: ":"Score: ")+comp.score+" / "+(comp.idx+1);
+  var next2=document.getElementById("compNext");
+  next2.classList.remove("hidden");
+  next2.textContent=comp.idx>=qs.length-1?(hi?"परिणाम देखो →":"See result →"):(hi?"अगला सवाल →":"Next question →");
+ }
+}
+function compCapture(e,q,chosen,ok){
+ if(typeof nbCapture!=="function")return;
+ var hi=compLang()==="hi";
+ try{nbCapture({ok:ok,q:hi?q[3]:q[2],o:hi?q[5]:q[4],a:q[6],chosen:chosen,
+  e:q[7],h:q[8],source:compLevelName(hi),subject:hi?e.hi:e.en,
+  topic:hi?q[1]:q[0],trackId:e.track||"apt"})}catch(err){}
 }
 function compAnswer(i,btn){
- var e=compExam(),q=e.qs[comp.idx],hi=compLang()==="hi";
+ var e=compExam(),qs=compQs(),q=qs[comp.idx],hi=compLang()==="hi";
  if(comp.mode==="timed"){
   comp.ans[comp.idx]=i;
   var opts=document.getElementById("compOpts").children;
   for(var k=0;k<opts.length;k++)opts[k].classList.toggle("comp-picked",k===i);
-  document.getElementById("compScore").textContent=(hi?"जवाब दिए: ":"Answered: ")+Object.keys(comp.ans).length+" / "+e.qs.length;
+  document.getElementById("compScore").textContent=(hi?"जवाब दिए: ":"Answered: ")+Object.keys(comp.ans).length+" / "+qs.length;
   document.getElementById("compNext").classList.remove("hidden");
-  document.getElementById("compNext").textContent=comp.idx>=e.qs.length-1
+  document.getElementById("compNext").textContent=comp.idx>=qs.length-1
    ?(hi?"जमा करो ✓":"Submit ✓"):(hi?"अगला सवाल →":"Next question →");
   return;
  }
- if(comp.answered)return;comp.answered=true;
- var ok=i===q[6];if(ok)comp.score++;
+ if(comp.answered)return;comp.answered=true;comp.lastPick=i;
+ var ok=i===q[6];if(ok)comp.score++;else comp.wrongTopics.push(hi?q[1]:q[0]);
  if(typeof record==="function"&&e.track)record(e.track,ok);
+ compCapture(e,q,i,ok);
  var opts2=document.getElementById("compOpts").children;
  for(var j=0;j<opts2.length;j++){
   opts2[j].disabled=true;
@@ -25519,66 +25905,113 @@ function compAnswer(i,btn){
  }
  var exp=document.getElementById("compExp");
  exp.className="explain show";
- exp.innerHTML="<strong>"+(ok?(hi?"सही जवाब ✓":"Correct ✓"):(hi?"गलत — सही जवाब ऊपर हरा है।":"Wrong — the correct answer is green above."))
+ exp.innerHTML="<strong>"+(ok?(hi?"सही जवाब ✓":"Correct ✓"):(hi?"गलत — सही जवाब ऊपर हरा है। यह सवाल गलतियों वाली कॉपी में जुड़ गया है।":"Wrong — the correct answer is green above. This question is added to your mistake notebook."))
   +"</strong><br>"+compEsc(hi?q[8]:q[7]);
  document.getElementById("compScore").textContent=(hi?"स्कोर: ":"Score: ")+comp.score+" / "+(comp.idx+1);
  var next=document.getElementById("compNext");
  next.classList.remove("hidden");
- next.textContent=comp.idx>=e.qs.length-1?(hi?"परिणाम देखो →":"See result →"):(hi?"अगला सवाल →":"Next question →");
+ next.textContent=comp.idx>=qs.length-1?(hi?"परिणाम देखो →":"See result →"):(hi?"अगला सवाल →":"Next question →");
 }
 function compNextQ(){
- var e=compExam();
- if(comp.idx>=e.qs.length-1){
+ var qs=compQs();
+ if(comp.idx>=qs.length-1){
   if(comp.mode==="timed")compSubmit(false);else compFinishPractice();
   return;
  }
  comp.idx++;compRenderQ();
 }
 function compPrevQ(){if(comp.idx>0){comp.idx--;compRenderQ()}}
+function compNextLevel(){
+ var i=LEVEL_ORDER.indexOf(comp.level);
+ return i<LEVEL_ORDER.length-1?LEVEL_ORDER[i+1]:null;
+}
+function compVerdictHtml(correct,total,hi){
+ var pct=total?Math.round(correct/total*100):0,next=compNextLevel();
+ var cls=pct<50?"low":(pct>=80?"good":""),txt="";
+ if(pct<50){
+  txt=hi?("<strong>अभी यह स्तर पक्का नहीं हुआ है ("+pct+"%)।</strong> ऊपर मत बढ़ो। गलत हुए हर विषय को कम से कम <strong>5 बार दोहराओ</strong>, गलतियों वाली कॉपी से सिर्फ़ अपनी गलतियों की प्रैक्टिस करो, फिर यही स्तर फिर दो। मध्यम स्तर तभी पार होता है जब विषय बार-बार दोहराया गया हो।")
+        :("<strong>This level is not solid yet ("+pct+"%).</strong> Do not move up. Revise every wrong topic at least <strong>5 times</strong>, practise only your mistakes from the mistake notebook, then repeat this same level. Intermediate is crossed only when a topic is revised again and again.");
+ }else if(pct<80){
+  txt=hi?("<strong>पास आ गए हो ("+pct+"%)।</strong> गलत हुए विषयों को 5 बार दोहराओ और यही स्तर एक बार समय के साथ दो। 80% से ऊपर आते ही अगला स्तर खोलो।")
+        :("<strong>You are close ("+pct+"%).</strong> Revise the wrong topics 5 times and take this level once with the timer. Cross 80% and then open the next level.");
+ }else{
+  txt=next
+   ?(hi?("<strong>बहुत बढ़िया ("+pct+"%) — यह स्तर पार हो गया।</strong> अब अगला स्तर खोलो: "+LEVEL_META[next].icon+" "+LEVEL_META[next].hi+"। वहाँ जाल और गहरे होंगे, इसलिए विषय दोहराते रहो।")
+       :("<strong>Very good ("+pct+"%) — this level is crossed.</strong> Now open the next level: "+LEVEL_META[next].icon+" "+LEVEL_META[next].en+". Traps get deeper there, so keep revising topics."))
+   :(hi?("<strong>शानदार ("+pct+"%) — उन्नत स्तर भी पक्का है।</strong> अब समय वाला परीक्षण बार-बार दो और गलतियों वाली कॉपी खाली रखो।")
+       :("<strong>Excellent ("+pct+"%) — even Advance is solid.</strong> Now repeat the timed test and keep your mistake notebook empty."));
+ }
+ return "<div class='comp-verdict "+cls+"'>"+txt+"</div>";
+}
+function compResultActions(correct,total,hi){
+ var pct=total?correct/total*100:0,next=compNextLevel(),html="<div class='comp-actions'>";
+ if(correct<total)html+="<button class='btn btn-primary' onclick=\"go('mistakes')\">"+(hi?"📕 गलतियों वाली कॉपी से दोहराओ":"📕 Revise from mistake notebook")+"</button>";
+ html+="<button class='btn "+(correct<total?"btn-soft":"btn-primary")+"' onclick='compStart()'>"+(hi?"↻ यही स्तर फिर दो":"↻ Repeat this level")+"</button>";
+ if(next&&pct>=80)html+="<button class='btn btn-primary' onclick=\"compSetLevel('"+next+"');compStart()\">"+LEVEL_META[next].icon+" "+(hi?("अगला स्तर: "+LEVEL_META[next].hi):("Next level: "+LEVEL_META[next].en))+" →</button>";
+ if(comp.mode==="practice")html+="<button class='btn btn-soft' onclick=\"compSetMode('timed');compStart()\">"+(hi?"⏱ समय वाला परीक्षण दो":"⏱ Take the timed test")+"</button>";
+ html+="<button class='btn btn-soft' onclick='compReset()'>"+(hi?"स्तर / परीक्षा बदलो":"Change level / exam")+"</button></div>";
+ return html;
+}
+function compWrongTopicsHtml(hi){
+ if(!comp.wrongTopics.length)return "";
+ var seen={},list=[];
+ comp.wrongTopics.forEach(function(t){if(!seen[t]){seen[t]=1;list.push(t)}});
+ return "<p><strong>"+(hi?"दोहराने वाले विषय: ":"Topics to revise: ")+"</strong>"+compEsc(list.join(", "))+"</p>";
+}
 function compFinishPractice(){
- var e=compExam(),hi=compLang()==="hi";
+ var e=compExam(),qs=compQs(),hi=compLang()==="hi";
+ var saved=lvlSaveResult(comp.score,qs.length);
  document.getElementById("compLive").classList.add("hidden");
  var res=document.getElementById("compResult");res.classList.remove("hidden");
- res.innerHTML="<h3>"+(hi?"प्रतियोगिता स्तर — परिणाम":"Competition Level — Result")+"</h3>"
-  +"<p class='comp-big'>"+comp.score+" / "+e.qs.length+"</p>"
-  +"<p>"+(hi?"ये असली परीक्षा के स्तर के सवाल थे। गलत हुए सवालों की व्याख्या फिर से पढ़ो, फिर समय वाला परीक्षण दो।"
-            :"These were real exam-level questions. Re-read the explanations of the ones you missed, then try the timed test.")+"</p>"
-  +"<div class='comp-actions'><button class='btn btn-primary' onclick=\"compSetMode('timed');compStart()\">"+(hi?"⏱ समय वाला परीक्षण दो":"⏱ Take the timed test")+"</button>"
-  +"<button class='btn btn-soft' onclick='compReset()'>"+(hi?"दूसरी परीक्षा चुनो":"Choose another exam")+"</button></div>";
+ res.innerHTML="<h3>"+compEsc(hi?e.hi:e.en)+" — "+compEsc(compLevelName(hi))+(hi?" परिणाम":" Result")+"</h3>"
+  +"<p class='comp-big'>"+comp.score+" / "+qs.length+"</p>"
+  +"<p class='notice'>"+(hi?("सर्वोत्तम: "+saved.best+" / "+saved.bestTotal+" • कुल प्रयास: "+saved.attempts+" (इसी ब्राउज़र में सहेजा है)")
+                            :("Best: "+saved.best+" / "+saved.bestTotal+" • Attempts: "+saved.attempts+" (saved in this browser)"))+"</p>"
+  +compVerdictHtml(comp.score,qs.length,hi)
+  +compWrongTopicsHtml(hi)
+  +compResultActions(comp.score,qs.length,hi);
+ compRenderSetup();
  res.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function compSubmit(auto){
  if(comp.done)return;comp.done=true;clearInterval(comp.timer);
- var e=compExam(),hi=compLang()==="hi",c=0,w=0,sk=0;
- e.qs.forEach(function(q,i){
-  if(comp.ans[i]===undefined)sk++;
-  else if(comp.ans[i]===q[6]){c++;if(typeof record==="function"&&e.track)record(e.track,true)}
-  else{w++;if(typeof record==="function"&&e.track)record(e.track,false)}
+ var e=compExam(),qs=compQs(),hi=compLang()==="hi",c=0,w=0,sk=0;
+ comp.wrongTopics=[];
+ qs.forEach(function(q,i){
+  if(comp.ans[i]===undefined){sk++;comp.wrongTopics.push(hi?q[1]:q[0]);compCapture(e,q,null,false)}
+  else if(comp.ans[i]===q[6]){c++;if(typeof record==="function"&&e.track)record(e.track,true);compCapture(e,q,comp.ans[i],true)}
+  else{w++;comp.wrongTopics.push(hi?q[1]:q[0]);if(typeof record==="function"&&e.track)record(e.track,false);compCapture(e,q,comp.ans[i],false)}
  });
+ var saved=lvlSaveResult(c,qs.length);
  var marks=Math.round((c*e.pos-w*e.neg)*100)/100;
- var max=e.qs.length*e.pos;
+ var max=qs.length*e.pos;
  document.getElementById("compLive").classList.add("hidden");
  var res=document.getElementById("compResult");res.classList.remove("hidden");
- var html="<h3>"+compEsc(hi?e.hi:e.en)+" — "+(hi?"प्रतियोगिता स्तर परिणाम":"Competition Level Result")+"</h3>"
+ var html="<h3>"+compEsc(hi?e.hi:e.en)+" — "+compEsc(compLevelName(hi))+(hi?" परिणाम":" Result")+"</h3>"
   +(auto?"<p class='notice'>"+(hi?"समय समाप्त — परीक्षण अपने आप जमा हो गया।":"Time over — the test was submitted automatically.")+"</p>":"")
   +"<p class='comp-big'>"+marks+" / "+max+"</p>"
   +"<p>"+(hi?("सही: "+c+" • गलत: "+w+" • छोड़े: "+sk+" • सही पर +"+e.pos+(e.neg>0?(", गलत पर −"+e.neg):", ऋणात्मक अंकन नहीं"))
-            :("Correct: "+c+" • Wrong: "+w+" • Skipped: "+sk+" • +"+e.pos+" per correct"+(e.neg>0?(", −"+e.neg+" per wrong"):", no negative marking")))+"</p>";
- e.qs.forEach(function(q,i){
+            :("Correct: "+c+" • Wrong: "+w+" • Skipped: "+sk+" • +"+e.pos+" per correct"+(e.neg>0?(", −"+e.neg+" per wrong"):", no negative marking")))+"</p>"
+  +"<p class='notice'>"+(hi?("सर्वोत्तम: "+saved.best+" / "+saved.bestTotal+" • कुल प्रयास: "+saved.attempts+" (इसी ब्राउज़र में सहेजा है)")
+                            :("Best: "+saved.best+" / "+saved.bestTotal+" • Attempts: "+saved.attempts+" (saved in this browser)"))+"</p>"
+  +compVerdictHtml(c,qs.length,hi)
+  +compWrongTopicsHtml(hi);
+ qs.forEach(function(q,i){
   var mine=comp.ans[i],ok=mine===q[6];
+  var pat=compPatternHtml(e,q,hi);
   html+="<div class='comp-review "+(mine===undefined?"skip":ok?"ok":"bad")+"'>"
    +"<p><strong>Q"+(i+1)+".</strong> "+compEsc(hi?q[3]:q[2])+"</p>"
+   +(pat?"<p class='comp-pattern show'>"+pat+"</p>":"")
    +"<p>"+(hi?"तुम्हारा जवाब: ":"Your answer: ")+"<strong>"+(mine===undefined?(hi?"छोड़ा":"Skipped"):compEsc((hi?q[5]:q[4])[mine]))+"</strong>"
    +" • "+(hi?"सही जवाब: ":"Correct answer: ")+"<strong>"+compEsc((hi?q[5]:q[4])[q[6]])+"</strong></p>"
    +"<p class='notice'>"+compEsc(hi?q[8]:q[7])+"</p></div>";
  });
- html+="<div class='comp-actions'><button class='btn btn-primary' onclick='compStart()'>"+(hi?"फिर से दो":"Try again")+"</button>"
-  +"<button class='btn btn-soft' onclick='compReset()'>"+(hi?"दूसरी परीक्षा चुनो":"Choose another exam")+"</button></div>";
+ html+=compResultActions(c,qs.length,hi);
  res.innerHTML=html;
+ compRenderSetup();
  res.scrollIntoView({behavior:"smooth",block:"start"});
 }
-/* Daily Quiz mix: 6 basic/medium + 4 competition-level, rotating daily */
-var _compDailySet=(typeof dailySet==="function")?dailySet:null;
+/* Daily Quiz mix: 6 basic + 2 Intermediate + 2 Advance, rotating daily */
 dailySet=function(){
  var all=[];
  if(typeof TRACKS!=="undefined")TRACKS.forEach(function(t){
@@ -25590,24 +26023,26 @@ dailySet=function(){
   while(used[idx]&&guard<200){idx=(idx+5)%all.length;guard++}
   used[idx]=1;out.push(all[idx]);
  }
- var pool=[];
- COMP_EXAMS.forEach(function(e){e.qs.forEach(function(q){pool.push({e:e,q:q})})});
- var hi=compLang()==="hi",usedC={};
- for(var j=0;j<4;j++){
-  var ci=(day*13+j*29)%pool.length,g2=0;
-  while(usedC[ci]&&g2<300){ci=(ci+7)%pool.length;g2++}
-  usedC[ci]=1;var item=pool[ci],q=item.q;
-  out.push({q:{q:hi?q[3]:q[2],o:hi?q[5]:q[4],a:q[6],
-    t:(hi?"प्रतियोगिता स्तर • ":"Competition • ")+(hi?q[1]:q[0]),
-    e:q[7],h:q[8]},
-   track:(hi?item.e.hi:item.e.en)+" • "+(hi?"प्रतियोगिता स्तर":"Competition"),tid:item.e.track||"ssc"});
- }
- /* interleave so hard ones are spread through the quiz */
- var mixed=[out[0],out[6],out[1],out[2],out[7],out[3],out[8],out[4],out[5],out[9]];
+ var hi=compLang()==="hi";
+ ["inter","adv"].forEach(function(lv,li){
+  var pool=[];
+  COMP_EXAMS.forEach(function(e){e.levels[lv].forEach(function(q){pool.push({e:e,q:q})})});
+  var usedC={};
+  for(var j=0;j<2;j++){
+   var ci=(day*13+li*101+j*29)%pool.length,g2=0;
+   while(usedC[ci]&&g2<300){ci=(ci+7)%pool.length;g2++}
+   usedC[ci]=1;var item=pool[ci],q=item.q,m=LEVEL_META[lv];
+   out.push({q:{q:hi?q[3]:q[2],o:hi?q[5]:q[4],a:q[6],
+     t:m.icon+" "+(hi?m.hi:m.en)+" • "+(hi?q[1]:q[0]),
+     e:q[7],h:q[8]},
+    track:(hi?item.e.hi:item.e.en)+" • "+m.icon+" "+(hi?m.hi:m.en),tid:item.e.track||"ssc"});
+  }
+ });
+ var mixed=[out[0],out[6],out[1],out[2],out[8],out[3],out[7],out[4],out[5],out[9]];
  return mixed.filter(Boolean);
 };
-/* Mock / topic practice mix: competition questions join their exam track,
-   after the basic ones, clearly labelled. Basic level stays first. */
+/* Mock / topic practice mix: Intermediate then Advance questions join their
+   exam track after the basic ones, clearly labelled by level. */
 (function(){
  if(typeof TRACKS==="undefined")return;
  COMP_EXAMS.forEach(function(e){
@@ -25615,25 +26050,31 @@ dailySet=function(){
   var t=null;
   TRACKS.forEach(function(x){if(x.id===e.track)t=x});
   if(!t||t._compAdded)return;t._compAdded=true;
-  e.qs.forEach(function(q){
-   t.qs.push({q:q[2],o:q[4],a:q[6],t:"🏆 Competition • "+q[0],e:q[7],h:q[8],comp:true});
+  ["inter","adv"].forEach(function(lv){
+   var m=LEVEL_META[lv];
+   e.levels[lv].forEach(function(q){
+    t.qs.push({q:q[2],o:q[4],a:q[6],t:m.icon+" "+m.en+" • "+q[0],e:q[7],h:q[8],comp:true,level:lv});
+   });
   });
  });
 })();
-/* language switch par competition UI bhi turant badle */
+/* language switch par level UI bhi turant badle */
 ["langEn","langHi"].forEach(function(id){
  var b=document.getElementById(id);
  if(b)b.addEventListener("click",function(){
   setTimeout(function(){
    compRenderSetup();
    var live=document.getElementById("compLive");
-   if(live&&!live.classList.contains("hidden")&&!comp.done&&!comp.answered)compRenderQ();
+   if(live&&!live.classList.contains("hidden")&&!comp.done){
+    compRenderQ(comp.answered);
+   }
   },60);
  });
 });
 compRenderSetup();
 if(typeof renderQ==="function")try{renderQ()}catch(e){}
 if(typeof mockInfo==="function")try{mockInfo()}catch(e){}
+
 </script>
 </body>
 
