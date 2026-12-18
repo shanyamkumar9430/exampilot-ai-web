@@ -2422,6 +2422,38 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 #homedash{content-visibility:visible}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+<style>
+/* Competition Level */
+.comp-banner{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin:12px 0;padding:14px 16px;border:2px solid #f2a65a;background:var(--peach-t,#fff3e4);border-radius:16px;cursor:pointer;color:var(--ink)}
+.comp-banner .ic{font-size:26px;flex:none}
+.comp-banner b{font-size:16px;display:block}
+.comp-banner small{color:var(--muted);font-size:13px;line-height:1.45;display:block;margin-top:2px}
+.comp-banner .go{margin-left:auto;font-weight:800;color:var(--blue);flex:none}
+.comp-levels{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+@media(max-width:560px){.comp-levels{grid-template-columns:1fr}}
+.comp-level{border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;background:var(--surface)}
+.comp-level.hot{border-color:#f2a65a;background:var(--peach-t,#fff3e4)}
+.comp-level b{font-size:15px}
+.comp-level p{margin:4px 0 0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.comp-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.comp-chip{flex:1 1 30%;min-width:104px;min-height:56px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:13px;padding:9px 10px;cursor:pointer;text-align:left}
+.comp-chip b{display:block;font-size:15px}
+.comp-chip small{color:var(--muted);font-size:12px}
+.comp-chip.on{border-color:#e07b1f;background:var(--peach-t,#fff3e4);box-shadow:inset 0 0 0 1px #e07b1f}
+.comp-modes{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.comp-modes button{flex:1 1 160px;min-height:52px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:13px;font-weight:800;font-size:15px;cursor:pointer;padding:10px}
+.comp-modes button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.comp-info{font-size:14px;line-height:1.6;color:var(--muted);margin:8px 0}
+.comp-info strong{color:var(--ink)}
+.opt.comp-picked{border-color:var(--blue);background:var(--surface2)}
+#compTimer.comp-low{color:#d92d20}
+.comp-big{font-size:34px;font-weight:900;margin:8px 0}
+.comp-review{border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin:10px 0;background:var(--surface)}
+.comp-review.ok{border-color:#35b26f}.comp-review.bad{border-color:#e0655f}
+.comp-review p{margin:5px 0;font-size:14.5px;line-height:1.55}
+.comp-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.comp-actions .btn{flex:1 1 180px;min-height:50px}
+</style>
 </head>
 <body>
 <script>document.documentElement.classList.add("js-tabs","auth-gate")</script>
@@ -2436,6 +2468,8 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <p class="home-purpose" id="homePurpose">Practice for your exam, every day.</p>
 <p class="home-purpose-sub" id="homePurposeSub">Your daily quiz, words, practice, mock test and revision — all in one place.</p>
 <div id="homeGoalBox"></div>
+<button type="button" class="comp-banner" onclick="openCompetition()"><span class="ic" aria-hidden="true">🏆</span><span><b data-en="Competition Level — harder questions" data-hi="प्रतियोगिता स्तर — कठिन सवाल">Competition Level — harder questions</b><small data-en="Harder exam-pattern sets for every exam — SSC, Railway, Banking, UPSC, NEET, JEE, Board and more. Basic level stays for beginners. All free." data-hi="हर परीक्षा के लिए कठिन परीक्षा-पैटर्न सेट — एसएससी, रेलवे, बैंकिंग, यूपीएससी, नीट, जेईई, बोर्ड और अन्य। शुरुआत के लिए आसान स्तर भी है। सब मुफ़्त है।">Harder exam-pattern sets for every exam. Basic level stays for beginners. All free.</small></span><span class="go" data-en="Start →" data-hi="शुरू करो →">Start →</span></button>
+
 <button class="home-countdown hidden" id="homeCountdown" onclick="go('countdown')" aria-label="View exam countdown" data-en-aria="View exam countdown" data-hi-aria="परीक्षा में कितने दिन बचे हैं, देखो"></button>
 <button type="button" class="home-start" id="homeStartBtn" onclick="go('daily')">Start today&#x27;s work: Daily Quiz →</button>
 <p class="home-free-line" data-en="Everything is free right now — no lock, no payment." data-hi="अभी सब कुछ मुफ़्त है — कोई लॉक नहीं, कोई पैसा नहीं।">Everything is free right now — no lock, no payment.</p>
@@ -2497,8 +2531,8 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <div class="sec-head"><div><h2 data-en="What is here — in five parts" data-hi="यहाँ क्या-क्या है — पाँच हिस्सों में">What is here — in five parts</h2><p data-en="Open only what you need." data-hi="जो चाहिए वही खोलो।">Open only what you need.</p></div></div>
 <details class="fold"><summary data-en="See the full list" data-hi="पूरी सूची देखो">See the full list</summary><div class="catjump"><a href="#cat-practice" data-en="Practice" data-hi="प्रैक्टिस">Practice</a><a href="#cat-mock" data-en="Mock Tests" data-hi="मॉक टेस्ट">Mock Tests</a><a href="#cat-study" data-en="Study tools" data-hi="पढ़ाई के उपकरण">Study tools</a><a href="#cat-daily" data-en="Daily habit" data-hi="रोज़ की आदत">Daily habit</a><a href="#cat-advanced" data-en="More" data-hi="कुछ और">More</a></div>
 <div class="catgrid">
-<div class="catcard" id="cat-practice"><h3 data-en="Practice" data-hi="प्रैक्टिस">Practice</h3><p data-en="Daily questions, at your level." data-hi="रोज़ के सवाल, तुम्हारे स्तर के अनुसार।">Daily questions, at your level.</p><div class="catlinks"><button onclick="go('tracks')" data-en="Exam tracks" data-hi="परीक्षा ट्रैक">Exam tracks</button><button onclick="go('practice')" data-en="Topic-wise questions" data-hi="विषय अनुसार सवाल">Topic-wise questions</button><button onclick="go('board')" data-en="Board Exam 8–12" data-hi="बोर्ड परीक्षा 8–12">Board Exam 8–12</button><button onclick="go('qbank')" data-en="Question Bank" data-hi="प्रश्न बैंक">Question Bank</button><button onclick="go('pyqbank')" data-en="PYQ-style practice" data-hi="पुराने पैटर्न की प्रैक्टिस">PYQ-style practice</button></div></div>
-<div class="catcard" id="cat-mock"><h3 data-en="Mock Tests" data-hi="मॉक टेस्ट">Mock Tests</h3><p data-en="With timer and negative marking, like the real exam." data-hi="टाइमर और ऋणात्मक अंकन के साथ, असली परीक्षा जैसा माहौल।">With timer and negative marking, like the real exam.</p><div class="catlinks"><button onclick="go('mock')" data-en="Mock Test" data-hi="मॉक टेस्ट">Mock Test</button><button onclick="go('pyqmock')" data-en="PYQ-pattern mock" data-hi="पुराने पैटर्न वाला मॉक">PYQ-pattern mock</button><button onclick="go('realtime')" data-en="Make a new paper" data-hi="नया पेपर बनाओ">Make a new paper</button><button onclick="go('examhall')" data-en="Exam Hall Mock" data-hi="परीक्षा हॉल जैसा मॉक">Exam Hall Mock</button><button onclick="go('predictor')" data-en="Rank estimate" data-hi="रैंक का अंदाज़ा">Rank estimate</button></div></div>
+<div class="catcard" id="cat-practice"><h3 data-en="Practice" data-hi="प्रैक्टिस">Practice</h3><p data-en="Daily questions, at your level." data-hi="रोज़ के सवाल, तुम्हारे स्तर के अनुसार।">Daily questions, at your level.</p><div class="catlinks"><button onclick="go('tracks')" data-en="Exam tracks" data-hi="परीक्षा ट्रैक">Exam tracks</button><button onclick="go('practice')" data-en="Topic-wise questions" data-hi="विषय अनुसार सवाल">Topic-wise questions</button><button onclick="go('board')" data-en="Board Exam 8–12" data-hi="बोर्ड परीक्षा 8–12">Board Exam 8–12</button><button onclick="go('qbank')" data-en="Question Bank" data-hi="प्रश्न बैंक">Question Bank</button><button onclick="openCompetition()" data-en="🏆 Competition Level" data-hi="🏆 प्रतियोगिता स्तर">🏆 Competition Level</button><button onclick="go('pyqbank')" data-en="PYQ-style practice" data-hi="पुराने पैटर्न की प्रैक्टिस">PYQ-style practice</button></div></div>
+<div class="catcard" id="cat-mock"><h3 data-en="Mock Tests" data-hi="मॉक टेस्ट">Mock Tests</h3><p data-en="With timer and negative marking, like the real exam." data-hi="टाइमर और ऋणात्मक अंकन के साथ, असली परीक्षा जैसा माहौल।">With timer and negative marking, like the real exam.</p><div class="catlinks"><button onclick="go('mock')" data-en="Mock Test" data-hi="मॉक टेस्ट">Mock Test</button><button onclick="go('pyqmock')" data-en="PYQ-pattern mock" data-hi="पुराने पैटर्न वाला मॉक">PYQ-pattern mock</button><button onclick="go('realtime')" data-en="Make a new paper" data-hi="नया पेपर बनाओ">Make a new paper</button><button onclick="openCompetition()" data-en="🏆 Competition timed test" data-hi="🏆 प्रतियोगिता समय परीक्षण">🏆 Competition timed test</button><button onclick="go('examhall')" data-en="Exam Hall Mock" data-hi="परीक्षा हॉल जैसा मॉक">Exam Hall Mock</button><button onclick="go('predictor')" data-en="Rank estimate" data-hi="रैंक का अंदाज़ा">Rank estimate</button></div></div>
 <div class="catcard" id="cat-study"><h3 data-en="Study tools" data-hi="पढ़ाई के उपकरण">Study tools</h3><p data-en="Notes, doubts and revision — your study material is here." data-hi="नोट्स, संदेह और रिवीज़न — पढ़ाई का सामान यहीं है।">Notes, doubts and revision — your study material is here.</p><div class="catlinks"><button onclick="go('aitools')" data-en="AI Notes, Flashcards & PDF" data-hi="AI नोट्स, फ़्लैशकार्ड और पीडीएफ़">AI Notes, Flashcards & PDF</button><button onclick="go('learn')" data-en="Learn — short lessons" data-hi="सीखो — छोटे पाठ">Learn — short lessons</button><button onclick="go('noteslib')" data-en="Notes" data-hi="नोट्स">Notes</button><button onclick="go('doubt')" data-en="Doubt Solver" data-hi="संदेह हल">Doubt Solver</button><button onclick="go('mistakes')" data-en="Mistake notebook" data-hi="गलतियों वाली कॉपी">Mistake notebook</button></div></div>
 <div class="catcard" id="cat-daily"><h3 data-en="Daily habit" data-hi="रोज़ की आदत">Daily habit</h3><p data-en="Study a little every day, the habit will form itself." data-hi="रोज़ थोड़ा-थोड़ा पढ़ो, आदत खुद बन जाएगी।">Study a little every day, the habit will form itself.</p><div class="catlinks"><button onclick="go('daily')" data-en="Daily Quiz" data-hi="रोज़ का क्विज़">Daily Quiz</button><button onclick="go('vocab')" data-en="Daily 100 Vocabulary" data-hi="रोज़ के 100 शब्द">Daily 100 Vocabulary</button><button onclick="go('current')" data-en="Current Affairs" data-hi="करेंट अफेयर्स">Current Affairs</button><button onclick="go('challenge21')" data-en="21-Day Challenge" data-hi="21 दिन की चुनौती">21-Day Challenge</button><button onclick="go('start')" data-en="My plan" data-hi="मेरी योजना">My plan</button></div></div>
 <div class="catcard" id="cat-advanced"><h3 data-en="More" data-hi="कुछ और">More</h3><p data-en="Rank, coins and a report for your family." data-hi="रैंक, सिक्के और घर वालों के लिए रिपोर्ट।">Rank, coins and a report for your family.</p><div class="catlinks"><button onclick="go('analytics')" data-en="My progress" data-hi="मेरी प्रगति">My progress</button><button onclick="go('leaderboard')" data-en="Leaderboard" data-hi="रैंक सूची">Leaderboard</button><button onclick="go('rewards')" data-en="Coins and badges" data-hi="सिक्के और बैज">Coins and badges</button><button onclick="go('premium')" data-en="Premium — coming soon" data-hi="प्रीमियम — जल्द आ रहा है">Premium — coming soon</button><button onclick="go('install')" data-en="Install the app" data-hi="ऐप लगाओ">Install the app</button></div></div>
@@ -2680,10 +2714,48 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <section id="tracks">
 <div class="sec-head"><div><h2 data-en="Choose your exam" data-hi="अपना परीक्षा ट्रैक चुनो">Apni exam chuno</h2><p data-en="12 tracks — Government, Medical, Engineering, UPSC, GATE, Defence and more, plus Board Exams (Class 8–12). Tap any track to start practising." data-hi="12 ट्रैक — सरकारी, मेडिकल, इंजीनियरिंग, UPSC, GATE, रक्षा और अन्य, साथ में बोर्ड परीक्षा (कक्षा 8–12)। किसी भी ट्रैक पर tap करके प्रैक्टिस शुरू करो।">9 tracks — Government, Medical, Engineering and Board Exams (Class 8–12). Tap any track to start practising.</p></div></div>
 <div class="grid" id="trackGrid"></div>
+<button type="button" class="comp-banner" onclick="openCompetition()"><span class="ic" aria-hidden="true">🏆</span><span><b data-en="Too basic? Try Competition Level" data-hi="बहुत आसान लग रहा है? प्रतियोगिता स्तर आज़माओ">Too basic? Try Competition Level</b><small data-en="Every exam above now has a harder competition-level set with timer and negative marking." data-hi="ऊपर की हर परीक्षा के लिए अब टाइमर और ऋणात्मक अंकन वाला कठिन प्रतियोगिता स्तर सेट है।">Every exam above now has a harder competition-level set.</small></span><span class="go" data-en="Start →" data-hi="शुरू करो →">Start →</span></button>
+</section>
+
+<section id="competition" aria-label="Competition Level practice">
+<div class="sec-head"><div><h2 data-en="🏆 Competition Level" data-hi="🏆 प्रतियोगिता स्तर">🏆 Competition Level</h2>
+<p data-en="Real exam-pattern questions — close options, multi-step and application based, with explanations. Original questions in the old-paper pattern, not verified previous-year questions." data-hi="असली परीक्षा पैटर्न के सवाल — पास-पास के विकल्प, कई चरण वाले और अनुप्रयोग आधारित, व्याख्या के साथ। मूल प्रश्न पुराने पेपर के पैटर्न पर हैं, सत्यापित पुराने प्रश्न नहीं हैं।">Real exam-pattern questions — close options, multi-step and application based, with explanations.</p></div>
+<span class="pill" data-en="All FREE" data-hi="सब मुफ़्त">All FREE</span></div>
+<div class="card">
+<div class="comp-levels">
+<div class="comp-level"><b data-en="🌱 Basic level — for beginners" data-hi="🌱 आसान स्तर — शुरुआत के लिए">🌱 Basic level — for beginners</b>
+<p data-en="Topic-wise practice starts with basic questions so a new student can build concepts first. Nothing has been removed." data-hi="विषय अनुसार प्रैक्टिस आसान सवालों से शुरू होती है ताकि नया छात्र पहले अवधारणा बना सके। कुछ हटाया नहीं गया है।">Topic-wise practice starts with basic questions so a new student can build concepts first.</p>
+<button class="btn btn-soft" style="margin-top:10px;min-height:46px" onclick="go('practice')" data-en="Basic practice →" data-hi="आसान प्रैक्टिस →">Basic practice →</button></div>
+<div class="comp-level hot"><b data-en="🏆 Competition level — exam ready" data-hi="🏆 प्रतियोगिता स्तर — परीक्षा के लिए तैयार">🏆 Competition level — exam ready</b>
+<p data-en="Harder sets for every major exam, with timer and negative marking where your exam has it. Daily Quiz and Mock Tests now also mix in medium and competition questions." data-hi="हर बड़ी परीक्षा के लिए कठिन सेट, टाइमर और ऋणात्मक अंकन के साथ जहाँ आपकी परीक्षा में होता है। रोज़ के क्विज़ और मॉक टेस्ट में अब मध्यम और प्रतियोगिता सवाल भी मिलते हैं।">Harder sets for every major exam, with timer and negative marking where your exam has it.</p></div>
+</div>
+<label class="lbl" data-en="Choose your exam" data-hi="अपनी परीक्षा चुनो">Choose your exam</label>
+<div class="comp-chips" id="compChips"></div>
+<p class="comp-info" id="compInfo"></p>
+<div class="comp-modes" role="group" aria-label="Competition mode">
+<button type="button" id="compModePractice" onclick="compSetMode('practice')" data-en="✏️ Practice — answer + explanation" data-hi="✏️ प्रैक्टिस — जवाब + व्याख्या">✏️ Practice — answer + explanation</button>
+<button type="button" id="compModeTimed" onclick="compSetMode('timed')" data-en="⏱ Timed test — negative marking" data-hi="⏱ समय परीक्षण — ऋणात्मक अंकन">⏱ Timed test — negative marking</button>
+</div>
+<button class="btn btn-primary" style="width:100%;min-height:54px;font-size:16px" onclick="compStart()" data-en="▶ Start Competition Level" data-hi="▶ प्रतियोगिता स्तर शुरू करो">▶ Start Competition Level</button>
+</div>
+<div class="card hidden" id="compLive" style="margin-top:14px">
+<div class="qmeta"><span class="pill" id="compLevel">Competition Level</span><span class="pill" id="compCount">Question 1</span><span class="pill" id="compScore">Score: 0</span><span class="pill" id="compTimer">⏱ 8:00</span></div>
+<div class="progress"><i id="compBar"></i></div>
+<h3 id="compQ" style="margin:16px 0 6px;font-size:18px;line-height:1.5"></h3>
+<div id="compOpts"></div>
+<div class="explain" id="compExp"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+<button class="btn btn-soft hidden" id="compPrev" onclick="compPrevQ()" data-en="← Previous" data-hi="← पिछला">← Previous</button>
+<button class="btn btn-blue hidden" id="compNext" onclick="compNextQ()">Next question →</button>
+<button class="btn btn-primary hidden" id="compSubmit" onclick="compSubmit(false)" data-en="Submit test ✓" data-hi="परीक्षण जमा करो ✓">Submit test ✓</button>
+</div>
+</div>
+<div class="card hidden" id="compResult" style="margin-top:14px"></div>
 </section>
 
 <section id="daily">
 <div class="sec-head"><div><h2 id="tDailyH">Daily Quiz</h2><p data-en="A new quiz every day — 10 questions mixed from all tracks. Come daily, build your streak and earn coins. Tomorrow’s quiz comes tomorrow — don’t miss today’s!" data-hi="हर दिन एक नया मुफ़्त क्विज़ — 10 सवाल, सारे tracks से मिलाकर। रोज़ आओ, स्ट्रीक बनाओ, कॉइन्स कमाओ। कल का क्विज़ कल मिलेगा, आज वाला मत छोड़ो!">A new free quiz every day — 10 questions mixed from all tracks. Come daily, build your streak and earn coins. Tomorrow’s quiz comes tomorrow — don’t miss today’s!</p></div><span class="pill" id="dailyDate"></span></div>
+<p class="notice" data-en="🏆 New: today's quiz mixes 6 basic/medium questions with 4 competition-level questions, so the level matches the real exam." data-hi="🏆 नया: आज के क्विज़ में 6 आसान/मध्यम सवालों के साथ 4 प्रतियोगिता स्तर के सवाल हैं, ताकि स्तर असली परीक्षा जैसा रहे।">🏆 New: today's quiz mixes basic/medium with competition-level questions.</p>
 <div class="card" id="dailyCard">
 <div id="dailyStart">
 <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span style="font-size:38px">🔥</span><div style="flex:1;min-width:200px"><strong style="font-size:17px" data-en="Today’s quiz is ready — completely FREE" data-hi="आज का क्विज़ तैयार है — बिल्कुल मुफ़्त">Today’s quiz is ready — completely FREE</strong><p class="notice" style="margin-top:4px">10 questions • Koi negative marking nahi • Complete karne par +50 coins judenge aur streak +1 din. Roz quiz karne wale students ki revision sabse pakki hoti hai.</p></div><button class="btn btn-primary" onclick="startDaily()">▶ Start Today's Quiz</button></div>
@@ -2963,6 +3035,8 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <div class="card">
 <label class="lbl" for="pTrack">Exam track</label>
 <select id="pTrack"></select>
+<p class="notice" style="margin-top:10px" data-en="🌱 Basic level comes first here for beginners. Competition-level questions of your exam follow after them, labelled 🏆 Competition — or open the full timed set:" data-hi="🌱 यहाँ शुरुआत करने वालों के लिए आसान स्तर पहले आता है। आपकी परीक्षा के प्रतियोगिता स्तर के सवाल उसके बाद आते हैं, 🏆 प्रतियोगिता नाम के साथ — या पूरा समय वाला सेट खोलो:">🌱 Basic level comes first here for beginners. Competition-level questions follow after them.</p>
+<button type="button" class="comp-banner" onclick="openCompetition(compExamForTrack(document.getElementById('pTrack').value))"><span class="ic" aria-hidden="true">🏆</span><span><b data-en="Competition Level set" data-hi="प्रतियोगिता स्तर सेट">Competition Level set</b><small data-en="Harder exam-pattern questions, timed test and negative marking." data-hi="कठिन परीक्षा-पैटर्न सवाल, समय परीक्षण और ऋणात्मक अंकन।">Harder exam-pattern questions, timed test and negative marking.</small></span><span class="go" data-en="Start →" data-hi="शुरू करो →">Start →</span></button>
 <div class="qmeta" style="margin-top:14px"><span class="pill" id="pCount">Question 1</span><span class="pill" id="pTopic">Topic</span><span class="pill" id="pScore">Score: 0 / 0</span><button class="btn btn-soft" id="bmBtn" style="margin-left:auto;padding:8px 12px;min-height:40px" onclick="toggleBookmark()">Bookmark</button></div>
 <div class="progress"><i id="pBar"></i></div>
 <h3 id="pQ" style="margin:16px 0 6px;font-size:18px;line-height:1.45"></h3>
@@ -2974,6 +3048,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 
 
 <section id="board" aria-label="Board Exams Class 8 to 12">
+<button type="button" class="comp-banner" onclick="openCompetition('board')"><span class="ic" aria-hidden="true">🏆</span><span><b data-en="Board Competition Level — application questions" data-hi="बोर्ड प्रतियोगिता स्तर — अनुप्रयोग सवाल">Board Competition Level — application questions</b><small data-en="Class 10–12 application-based questions, harder than basic chapter practice. No negative marking, like the board exam." data-hi="कक्षा 10–12 के अनुप्रयोग आधारित सवाल, आसान अध्याय प्रैक्टिस से कठिन। बोर्ड परीक्षा की तरह ऋणात्मक अंकन नहीं।">Class 10–12 application-based questions. No negative marking.</small></span><span class="go" data-en="Start →" data-hi="शुरू करो →">Start →</span></button>
 <div class="sec-head"><div><h2 data-en="Board Exam — Class 8 to 12" data-hi="बोर्ड परीक्षा — कक्षा 8 से 12">Board Exam — Class 8 se 12</h2><p data-en-html="Chapter-wise practice, board-pattern mocks, important questions and sample-paper style practice for CBSE, State Board and ICSE. <strong>Class 11–12 has all three streams — Science, Commerce and Arts/Humanities.</strong> Choose your class, stream and subject, and start right away. New: chapter-wise Board Question Bank with MCQ, 2–3 mark short and 5-mark long questions, case-study for CBSE pattern, and a full Subject Mock Paper at the end of every subject." data-hi-html="CBSE, राज्य बोर्ड और ICSE — तीनों के लिए अध्याय अनुसार प्रैक्टिस, बोर्ड-पैटर्न मॉक, महत्त्वपूर्ण सवाल और sample-पेपर शैली प्रैक्टिस। <strong>कक्षा 11–12 में तीनों streams हैं — विज्ञान, Commerce और Arts/Humanities।</strong> कक्षा चुनो, stream चुनो, विषय चुनो, सीधा शुरू करो। <strong>हर विषय में अब 5 अध्याय हैं</strong> — छोटे नोट्स, फ़ॉर्मूला, महत्त्वपूर्ण सवाल model जवाब के साथ, और मूल अभ्यास। <strong>नया: अध्याय अनुसार बोर्ड प्रश्न बैंक</strong> — MCQ, 2–3 अंक के लघु और 5 अंक के दीर्घ प्रश्न, CBSE पैटर्न के लिए केस-स्टडी, और हर विषय के अंत में पूरा विषय मॉक पेपर।">Chapter-wise practice, board-pattern mocks, important questions and sample-paper style practice for CBSE, State Board and ICSE. <strong>Class 11–12 has all three streams — Science, Commerce and Arts/Humanities.</strong> Choose your class, stream and subject, and start right away. <strong>Every subject now has 5 chapters</strong> — short notes, formulas, important questions with model answers, and original practice. <strong>New: chapter-wise Board Question Bank</strong> with MCQ, 2–3 mark short and 5-mark long questions, case-study for CBSE pattern, and a full Subject Mock Paper at the end of every subject.</p></div><span class="pill" data-en="Class 10/12 batch • all FREE" data-hi="कक्षा 10/12 बैच • सब मुफ़्त">Class 10/12 batch • all FREE</span></div>
 <div class="card">
 <div class="infobox" style="margin-top:0" data-en-html="<strong>One clear thing:</strong> all these questions, notes and sample-paper style sets are <strong>ExamPilot's original practice material</strong> — not copies of any real board paper. ExamPilot AI is <strong>not affiliated with CBSE, ICSE/CISCE or any State Board</strong>. Treat your board's official book and syllabus as final; practise here to understand the pattern." data-hi-html="<strong>एक साफ़ बात:</strong> ये सारे सवाल, नोट्स और सैंपल-पेपर शैली के सेट <strong>ExamPilot का मूल अभ्यास सामग्री</strong> हैं — किसी असली बोर्ड पेपर की नकल नहीं। ExamPilot AI <strong>CBSE, ICSE/CISCE या किसी राज्य बोर्ड से संबद्ध नहीं है</strong>। अपने बोर्ड की आधिकारिक किताब और पाठ्यक्रम को ही अंतिम मानो; यहाँ पैटर्न समझकर अभ्यास करो।"><strong>One clear thing:</strong> all these questions, notes and sample-paper style sets are <strong>ExamPilot's original practice material</strong> — not copies of any real board paper. ExamPilot AI is <strong>not affiliated with CBSE, ICSE/CISCE or any State Board</strong>. Treat your board's official book and syllabus as final; practise here to understand the pattern.</div>
@@ -3220,6 +3295,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <select id="mTrack"></select>
 <p class="notice" id="mockInfo" style="margin-top:10px"></p>
 <div id="mockPattern" aria-label="Mock pattern aur instructions"></div>
+<button type="button" class="comp-banner" onclick="openCompetition(compExamForTrack(document.getElementById('mTrack').value))"><span class="ic" aria-hidden="true">🏆</span><span><b data-en="Mock now includes competition questions" data-hi="मॉक में अब प्रतियोगिता सवाल भी हैं">Mock now includes competition questions</b><small data-en="Your exam mock mixes basic, medium and competition-level questions. For a pure hard set, open Competition Level." data-hi="आपकी परीक्षा के मॉक में आसान, मध्यम और प्रतियोगिता स्तर के सवाल मिले हुए हैं। केवल कठिन सेट के लिए प्रतियोगिता स्तर खोलो।">Your exam mock mixes basic, medium and competition-level questions.</small></span><span class="go" data-en="Open →" data-hi="खोलो →">Open →</span></button>
 <button class="btn btn-primary" onclick="startMock()" data-en="▶ Start Mock" data-hi="▶ मॉक शुरू करो">▶ Start Mock</button>
 </div>
 <div class="card hidden" id="mockLive">
@@ -8357,6 +8433,10 @@ function applyAuthUI(){
     if(typeof renderSmart==="function")try{renderSmart()}catch(e){}
     if(typeof restartPractice==="function")try{restartPractice()}catch(e){}
     if(typeof mockInfo==="function")try{mockInfo()}catch(e){}
+/* track card ki ginti bhi naye sawalon ke saath milao */
+try{document.querySelectorAll("#trackGrid .track .meta").forEach(function(el,i){
+ if(typeof TRACKS!=="undefined"&&TRACKS[i])el.textContent=TRACKS[i].full+" • "+TRACKS[i].qs.length+" MCQs →";
+})}catch(e){}
   }else{
     if(btn)btn.textContent="Login";
     if(lo)lo.classList.add("hidden");
@@ -9968,7 +10048,7 @@ document.addEventListener("keydown",function(e){
 (function(){
 var TABS={
  home:["homedash"],
- practice:["tracks","practice","board","cuet","chapterhub","qbank","interview","tools","adaptive","pyq","pyqbank","speed","writing","statepacks","categories"],
+ practice:["tracks","competition","practice","board","cuet","chapterhub","qbank","interview","tools","adaptive","pyq","pyqbank","speed","writing","statepacks","categories"],
  mock:["mock","pyqmock","pyqpaper","realtime","examhall","predictor","cutoff"],
  daily:["daily","vocab","vocabbuilder","dailycard","current","challenge21","countdown","leaderboard","rewards"],
  study:["studyhub","aitools","learn","maths","start","planner","noteslib","doubt","tutor","voice","mistakes","sheet","analytics","alerts","extras","community","parentreport","lite","calm","tips"],
@@ -9979,7 +10059,7 @@ var TABS={
 };
 var HEADS={
  practice:["Practice","प्रैक्टिस","Choose your exam, start solving questions.","अपनी परीक्षा चुनो, सवाल लगाना शुरू करो।",
-  [["Exam Tracks","परीक्षा ट्रैक","tracks"],["Topic-wise MCQ","विषय अनुसार सवाल","practice"],["Board Exams 8–12","बोर्ड परीक्षा 8–12","board"],["Question Bank","प्रश्न बैंक","qbank"],["PYQ Practice","पुराने पैटर्न की प्रैक्टिस","pyqbank"],["Everything","सारी सुविधाएँ","categories"]]],
+  [["Exam Tracks","परीक्षा ट्रैक","tracks"],["🏆 Competition Level","🏆 प्रतियोगिता स्तर","competition"],["Topic-wise MCQ","विषय अनुसार सवाल","practice"],["Board Exams 8–12","बोर्ड परीक्षा 8–12","board"],["Question Bank","प्रश्न बैंक","qbank"],["PYQ Practice","पुराने पैटर्न की प्रैक्टिस","pyqbank"],["Everything","सारी सुविधाएँ","categories"]]],
  mock:["Mock Tests","मॉक टेस्ट","Timer, question palette and negative marking — like the real exam.","टाइमर, सवाल पैलेट और ऋणात्मक अंकन — असली परीक्षा जैसा।",
   [["Mock Test","मॉक टेस्ट","mock"],["PYQ-Based Mock","पुराने पैटर्न वाला मॉक","pyqmock"],["New Paper","नया पेपर","realtime"],["Exam Hall Mock","परीक्षा हॉल जैसा मॉक","examhall"],["Rank & Cutoff","रैंक और कटऑफ़","predictor"]]],
  daily:["Daily","रोज़ का काम","Your daily quiz, vocab and streak.","रोज़ का क्विज़, शब्द और स्ट्रीक।",
@@ -25210,6 +25290,350 @@ function homePathToggle(btn){
  foldToggle(btn,document.getElementById("homePath"),
   "See all of today's work","आज का सारा काम देखो","Show less","कम दिखाओ");
 }
+</script>
+<script>
+/* Competition Level — original PYQ-style questions (not verified PYQs).
+   Har exam: [topicEn, topicHi, qEn, qHi, optsEn, optsHi, answerIndex, expEn, expHi] */
+var COMP_EXAMS=[
+{id:"ssc",en:"SSC",hi:"एसएससी",fullEn:"SSC CGL / CHSL / GD pattern",fullHi:"एसएससी सीजीएल / सीएचएसएल / जीडी पैटर्न",pos:2,neg:0.5,mins:8,track:"ssc",qs:[
+["Profit & Loss","लाभ-हानि","A sells an article to B at 20% profit. B sells it to C at 10% loss. If C pays ₹1,080, what was A's cost price?","A किसी वस्तु को B को 20% लाभ पर बेचता है। B उसे C को 10% हानि पर बेचता है। यदि C ₹1,080 देता है, तो A का क्रय मूल्य क्या था?",["₹960","₹1,000","₹1,080","₹900"],["₹960","₹1,000","₹1,080","₹900"],1,"B's selling price = ₹1,080, so B's cost = 1080 ÷ 0.9 = ₹1,200. A's cost = 1200 ÷ 1.2 = ₹1,000. Reverse the chain step by step.","B का विक्रय मूल्य ₹1,080 है, इसलिए B का क्रय मूल्य = 1080 ÷ 0.9 = ₹1,200। A का क्रय मूल्य = 1200 ÷ 1.2 = ₹1,000। शृंखला को उल्टा चलकर हल करो।"],
+["Algebra","बीजगणित","If x + 1/x = 3, then x³ + 1/x³ equals:","यदि x + 1/x = 3 है, तो x³ + 1/x³ का मान है:",["18","21","27","9"],["18","21","27","9"],0,"Cube both sides: x³ + 1/x³ + 3(x + 1/x) = 27, so x³ + 1/x³ = 27 − 3×3 = 18.","दोनों पक्षों का घन करो: x³ + 1/x³ + 3(x + 1/x) = 27, इसलिए x³ + 1/x³ = 27 − 3×3 = 18।"],
+["Speed & Distance","चाल और दूरी","A train 180 m long crosses a 240 m platform in 21 seconds. Its speed is:","180 मीटर लंबी रेलगाड़ी 240 मीटर लंबे प्लेटफ़ॉर्म को 21 सेकंड में पार करती है। उसकी चाल है:",["60 km/h","66 km/h","72 km/h","80 km/h"],["60 किमी/घंटा","66 किमी/घंटा","72 किमी/घंटा","80 किमी/घंटा"],2,"Total distance = 180 + 240 = 420 m. Speed = 420 ÷ 21 = 20 m/s = 20 × 18/5 = 72 km/h.","कुल दूरी = 180 + 240 = 420 मीटर। चाल = 420 ÷ 21 = 20 मीटर/सेकंड = 20 × 18/5 = 72 किमी/घंटा।"],
+["Ratio","अनुपात","In a class, boys and girls are in the ratio 5 : 4. When 9 more girls join, the ratio becomes 1 : 1. How many students were there originally?","एक कक्षा में लड़के और लड़कियाँ 5 : 4 के अनुपात में हैं। 9 लड़कियाँ और आ जाने पर अनुपात 1 : 1 हो जाता है। शुरू में कुल कितने विद्यार्थी थे?",["72","81","90","63"],["72","81","90","63"],1,"Let boys = 5x, girls = 4x. Then 5x = 4x + 9, so x = 9. Original total = 9x = 81.","मान लो लड़के = 5x, लड़कियाँ = 4x। तब 5x = 4x + 9, इसलिए x = 9। शुरू का कुल = 9x = 81।"],
+["Polity","राजव्यवस्था","Which Article of the Constitution lays down the procedure for amending the Constitution?","संविधान के किस अनुच्छेद में संविधान संशोधन की प्रक्रिया दी गई है?",["Article 356","Article 360","Article 368","Article 324"],["अनुच्छेद 356","अनुच्छेद 360","अनुच्छेद 368","अनुच्छेद 324"],2,"Article 368 gives the amendment procedure. Article 356 is President's Rule in a State, 360 is Financial Emergency and 324 is about the Election Commission.","अनुच्छेद 368 में संशोधन की प्रक्रिया है। अनुच्छेद 356 राज्य में राष्ट्रपति शासन, 360 वित्तीय आपातकाल और 324 चुनाव आयोग से जुड़ा है।"],
+["Reasoning — Coding","तर्क — कूट","If CAT is coded as 3120 and BAT as 2120, how is DOG coded?","यदि CAT का कूट 3120 और BAT का कूट 2120 है, तो DOG का कूट क्या होगा?",["4157","4715","1547","4156"],["4157","4715","1547","4156"],0,"Letters are replaced by their positions: C=3, A=1, T=20 gives 3120. So D=4, O=15, G=7 gives 4157.","अक्षरों की जगह उनकी क्रम संख्या लिखी गई है: C=3, A=1, T=20 से 3120 बनता है। इसलिए D=4, O=15, G=7 से 4157 बनेगा।"],
+["English — Error","अंग्रेज़ी — त्रुटि","Find the part with an error: 'Neither of the two brothers / were present / in the meeting / yesterday.'","त्रुटि वाला भाग चुनो: 'Neither of the two brothers / were present / in the meeting / yesterday.'",["Neither of the two brothers","were present","in the meeting","yesterday"],["Neither of the two brothers","were present","in the meeting","yesterday"],1,"'Neither' is singular, so the verb must be 'was present', not 'were present'.","'Neither' एकवचन है, इसलिए क्रिया 'was present' होगी, 'were present' नहीं।"],
+["Compound Interest","चक्रवृद्धि ब्याज","On ₹10,000 at 10% per year for 2 years, the difference between compound interest and simple interest is:","₹10,000 पर 10% वार्षिक दर से 2 वर्ष में चक्रवृद्धि ब्याज और साधारण ब्याज का अंतर है:",["₹90","₹110","₹121","₹100"],["₹90","₹110","₹121","₹100"],3,"For 2 years, CI − SI = P × (r/100)² = 10000 × (0.10)² = ₹100.","2 वर्ष के लिए चक्रवृद्धि − साधारण ब्याज = मूलधन × (दर/100)² = 10000 × (0.10)² = ₹100।"]]},
+{id:"rail",en:"Railways",hi:"रेलवे",fullEn:"RRB NTPC / Group D / ALP pattern",fullHi:"आरआरबी एनटीपीसी / ग्रुप डी / एएलपी पैटर्न",pos:1,neg:0.25,mins:8,track:"rail",qs:[
+["Number System","संख्या पद्धति","The HCF of two numbers is 12 and their LCM is 360. If one number is 60, the other number is:","दो संख्याओं का महत्तम समापवर्तक 12 और लघुत्तम समापवर्त्य 360 है। यदि एक संख्या 60 है, तो दूसरी संख्या है:",["60","72","84","90"],["60","72","84","90"],1,"Product of numbers = HCF × LCM = 12 × 360 = 4320. Other number = 4320 ÷ 60 = 72.","संख्याओं का गुणनफल = महत्तम × लघुत्तम = 12 × 360 = 4320। दूसरी संख्या = 4320 ÷ 60 = 72।"],
+["Reasoning — Series","तर्क — श्रेणी","Find the next term: 3, 8, 15, 24, 35, ?","अगला पद बताओ: 3, 8, 15, 24, 35, ?",["44","46","48","50"],["44","46","48","50"],2,"Differences increase by 2: +5, +7, +9, +11, so next +13. 35 + 13 = 48.","अंतर हर बार 2 बढ़ता है: +5, +7, +9, +11, इसलिए अगला +13। 35 + 13 = 48।"],
+["Time & Work","समय और कार्य","A can finish a work in 12 days and B in 18 days. Working together, they will finish it in:","A किसी काम को 12 दिन में और B 18 दिन में पूरा करता है। दोनों मिलकर काम कितने दिन में पूरा करेंगे?",["6 days","7 days","7.2 days","8 days"],["6 दिन","7 दिन","7.2 दिन","8 दिन"],2,"One day's work = 1/12 + 1/18 = 5/36. Time = 36/5 = 7.2 days.","एक दिन का काम = 1/12 + 1/18 = 5/36। समय = 36/5 = 7.2 दिन।"],
+["Physics — Electricity","भौतिकी — विद्युत","Resistors of 6 Ω and 3 Ω are connected in parallel across a 12 V battery. The total current drawn is:","6 Ω और 3 Ω के प्रतिरोध 12 V बैटरी से समांतर क्रम में जुड़े हैं। कुल धारा कितनी होगी?",["2 A","4 A","6 A","9 A"],["2 A","4 A","6 A","9 A"],2,"Parallel resistance = (6 × 3)/(6 + 3) = 2 Ω. Current = V/R = 12/2 = 6 A.","समांतर प्रतिरोध = (6 × 3)/(6 + 3) = 2 Ω। धारा = V/R = 12/2 = 6 A।"],
+["Chemistry","रसायन विज्ञान","Acid rain is mainly caused by which gas released from burning fossil fuels?","जीवाश्म ईंधन जलने से निकलने वाली मुख्यतः किस गैस से अम्ल वर्षा होती है?",["Carbon dioxide","Sulphur dioxide","Nitrogen","Methane"],["कार्बन डाइऑक्साइड","सल्फ़र डाइऑक्साइड","नाइट्रोजन","मीथेन"],1,"Sulphur dioxide dissolves in rainwater to form sulphurous/sulphuric acid, causing acid rain. Carbon dioxide mainly drives global warming.","सल्फ़र डाइऑक्साइड वर्षा के पानी में घुलकर अम्ल बनाती है, जिससे अम्ल वर्षा होती है। कार्बन डाइऑक्साइड मुख्यतः वैश्विक तापन बढ़ाती है।"],
+["Speed & Distance","चाल और दूरी","Two trains 150 m and 200 m long move towards each other at 54 km/h and 36 km/h. They will cross each other in:","150 मीटर और 200 मीटर लंबी दो रेलगाड़ियाँ 54 किमी/घंटा और 36 किमी/घंटा की चाल से एक-दूसरे की ओर आ रही हैं। वे एक-दूसरे को कितने समय में पार करेंगी?",["12 seconds","14 seconds","16 seconds","18 seconds"],["12 सेकंड","14 सेकंड","16 सेकंड","18 सेकंड"],1,"Relative speed = 54 + 36 = 90 km/h = 25 m/s. Distance = 150 + 200 = 350 m. Time = 350 ÷ 25 = 14 seconds.","सापेक्ष चाल = 54 + 36 = 90 किमी/घंटा = 25 मीटर/सेकंड। दूरी = 150 + 200 = 350 मीटर। समय = 350 ÷ 25 = 14 सेकंड।"],
+["Reasoning — Direction","तर्क — दिशा","A man walks 6 km north, turns right and walks 8 km, then turns right and walks 6 km. How far is he from the starting point?","एक आदमी 6 किमी उत्तर चलता है, दाएँ मुड़कर 8 किमी चलता है, फिर दाएँ मुड़कर 6 किमी चलता है। वह शुरू के स्थान से कितनी दूर है?",["6 km","8 km","10 km","14 km"],["6 किमी","8 किमी","10 किमी","14 किमी"],1,"The north 6 km and the final south 6 km cancel out. He is 8 km east of the start.","उत्तर के 6 किमी और अंत में दक्षिण के 6 किमी कट जाते हैं। वह शुरुआत से 8 किमी पूर्व में है।"],
+["Percentage","प्रतिशत","An article priced at ₹500 gets successive discounts of 20% and then 10%. The final price is:","₹500 की वस्तु पर पहले 20% और फिर 10% की क्रमिक छूट मिलती है। अंतिम मूल्य है:",["₹350","₹360","₹370","₹400"],["₹350","₹360","₹370","₹400"],1,"After 20% discount: 500 × 0.8 = ₹400. After another 10%: 400 × 0.9 = ₹360. Successive discounts are not simply 30%.","20% छूट के बाद: 500 × 0.8 = ₹400। फिर 10% छूट के बाद: 400 × 0.9 = ₹360। क्रमिक छूट सीधे 30% नहीं होती।"]]},
+{id:"bank",en:"Banking",hi:"बैंकिंग",fullEn:"IBPS / SBI Clerk & PO pattern",fullHi:"आईबीपीएस / एसबीआई क्लर्क और पीओ पैटर्न",pos:1,neg:0.25,mins:8,track:"apt",qs:[
+["Boat & Stream","नाव और धारा","A boat goes 18 km/h downstream and 12 km/h upstream. The speed of the stream is:","नाव धारा की दिशा में 18 किमी/घंटा और धारा के विपरीत 12 किमी/घंटा चलती है। धारा की चाल है:",["2 km/h","3 km/h","5 km/h","15 km/h"],["2 किमी/घंटा","3 किमी/घंटा","5 किमी/घंटा","15 किमी/घंटा"],1,"Stream speed = (downstream − upstream)/2 = (18 − 12)/2 = 3 km/h. Boat speed in still water is 15 km/h.","धारा की चाल = (धारा की दिशा − विपरीत दिशा)/2 = (18 − 12)/2 = 3 किमी/घंटा। शांत जल में नाव की चाल 15 किमी/घंटा है।"],
+["Number Series","संख्या श्रेणी","Find the next term: 7, 16, 34, 70, 142, ?","अगला पद बताओ: 7, 16, 34, 70, 142, ?",["214","256","284","286"],["214","256","284","286"],3,"Pattern: ×2 + 2 each time. 7×2+2=16, 16×2+2=34, so 142×2+2 = 286.","नियम: हर बार ×2 + 2। 7×2+2=16, 16×2+2=34, इसलिए 142×2+2 = 286।"],
+["Partnership","साझेदारी","A invests ₹40,000 for 12 months and B invests ₹60,000 for 8 months. Profit is ₹28,000. B's share is:","A ₹40,000 पूरे 12 महीने और B ₹60,000 केवल 8 महीने लगाता है। लाभ ₹28,000 है। B का हिस्सा है:",["₹12,000","₹14,000","₹16,000","₹18,000"],["₹12,000","₹14,000","₹16,000","₹18,000"],1,"Capital × time: A = 40000×12 = 480000; B = 60000×8 = 480000. Ratio 1:1, so B gets ₹14,000.","पूँजी × समय: A = 40000×12 = 480000; B = 60000×8 = 480000। अनुपात 1:1 है, इसलिए B को ₹14,000 मिलेंगे।"],
+["Mixture","मिश्रण","In what ratio must water be mixed with milk costing ₹60 per litre to get a mixture worth ₹48 per litre? (Water is free)","₹60 प्रति लीटर वाले दूध में पानी किस अनुपात में मिलाया जाए कि मिश्रण ₹48 प्रति लीटर का हो जाए? (पानी मुफ़्त है)",["Water : Milk = 1 : 4","Water : Milk = 4 : 1","Water : Milk = 1 : 5","Water : Milk = 2 : 5"],["पानी : दूध = 1 : 4","पानी : दूध = 4 : 1","पानी : दूध = 1 : 5","पानी : दूध = 2 : 5"],0,"By alligation: water : milk = (60 − 48) : (48 − 0) = 12 : 48 = 1 : 4.","मिश्रण नियम से: पानी : दूध = (60 − 48) : (48 − 0) = 12 : 48 = 1 : 4।"],
+["Reasoning — Syllogism","तर्क — न्याय","Statements: All pens are books. Some books are copies. Which conclusion definitely follows?","कथन: सभी कलम किताबें हैं। कुछ किताबें कॉपियाँ हैं। कौन-सा निष्कर्ष निश्चित रूप से निकलता है?",["Some pens are copies","All copies are pens","Some books are pens","No pen is a copy"],["कुछ कलम कॉपियाँ हैं","सभी कॉपियाँ कलम हैं","कुछ किताबें कलम हैं","कोई कलम कॉपी नहीं है"],2,"Since all pens are books, at least some books are pens. The copies may or may not include pens, so the other conclusions are not certain.","सभी कलम किताबें हैं, इसलिए कुछ किताबें अवश्य कलम हैं। कॉपियों में कलम हों या न हों, यह निश्चित नहीं है, इसलिए बाकी निष्कर्ष निश्चित नहीं हैं।"],
+["Age Problem","आयु प्रश्न","The present ages of A and B are in the ratio 3 : 5. After 10 years the ratio becomes 5 : 7. A's present age is:","A और B की वर्तमान आयु का अनुपात 3 : 5 है। 10 वर्ष बाद अनुपात 5 : 7 हो जाता है। A की वर्तमान आयु है:",["15 years","20 years","25 years","30 years"],["15 वर्ष","20 वर्ष","25 वर्ष","30 वर्ष"],0,"Let ages be 3x and 5x. (3x+10)/(5x+10) = 5/7 gives 21x+70 = 25x+50, x = 5. A = 15 years.","आयु 3x और 5x मानो। (3x+10)/(5x+10) = 5/7 से 21x+70 = 25x+50, x = 5। A की आयु 15 वर्ष है।"],
+["Profit & Loss","लाभ-हानि","A trader marks goods 40% above cost price and then gives 25% discount. His profit percent is:","दुकानदार वस्तु पर क्रय मूल्य से 40% अधिक मूल्य अंकित करता है और फिर 25% छूट देता है। उसका लाभ प्रतिशत है:",["15%","10%","5%","12%"],["15%","10%","5%","12%"],2,"Take CP = 100. Marked price = 140. After 25% discount SP = 140 × 0.75 = 105. Profit = 5%.","क्रय मूल्य 100 मानो। अंकित मूल्य = 140। 25% छूट के बाद विक्रय मूल्य = 140 × 0.75 = 105। लाभ = 5%।"],
+["Data Interpretation","आँकड़े समझना","A shop sells 120, 150, 180 and 210 items in four weeks. The average weekly sale is how much percent more than the first week's sale?","दुकान चार सप्ताह में 120, 150, 180 और 210 वस्तुएँ बेचती है। औसत साप्ताहिक बिक्री पहले सप्ताह की बिक्री से कितने प्रतिशत अधिक है?",["25%","30%","37.5%","45%"],["25%","30%","37.5%","45%"],2,"Average = (120+150+180+210)/4 = 660/4 = 165. Increase over 120 is 45, and 45/120 × 100 = 37.5%.","औसत = (120+150+180+210)/4 = 660/4 = 165। 120 से वृद्धि 45 है, और 45/120 × 100 = 37.5%।"]]},
+{id:"state",en:"State / Bihar Govt",hi:"राज्य / बिहार सरकार",fullEn:"BPSC / State PSC / Police pattern",fullHi:"बीपीएससी / राज्य लोक सेवा / पुलिस पैटर्न",pos:1,neg:0.25,mins:8,track:"bihar",qs:[
+["Polity","राजव्यवस्था","Panchayati Raj institutions got constitutional status through which amendment?","पंचायती राज संस्थाओं को संवैधानिक दर्जा किस संशोधन से मिला?",["52nd Amendment","61st Amendment","73rd Amendment","74th Amendment"],["52वाँ संशोधन","61वाँ संशोधन","73वाँ संशोधन","74वाँ संशोधन"],2,"The 73rd Amendment (1992) gave constitutional status to Panchayati Raj; the 74th did the same for municipalities (urban bodies).","73वें संशोधन (1992) से पंचायती राज को संवैधानिक दर्जा मिला; 74वें संशोधन से नगरपालिकाओं को मिला।"],
+["Geography — Bihar","भूगोल — बिहार","The Son river, a major tributary of the Ganga flowing through Bihar, originates from:","बिहार से बहने वाली गंगा की प्रमुख सहायक नदी सोन का उद्गम कहाँ से है?",["Amarkantak","Vindhya range near Jabalpur","Chota Nagpur plateau","Rajmahal hills"],["अमरकंटक","जबलपुर के पास विंध्य श्रेणी","छोटा नागपुर पठार","राजमहल पहाड़ियाँ"],0,"The Son originates at Amarkantak in Madhya Pradesh and joins the Ganga near Patna.","सोन नदी का उद्गम मध्य प्रदेश के अमरकंटक से है और यह पटना के पास गंगा में मिलती है।"],
+["History","इतिहास","The Champaran Satyagraha of 1917 was mainly against which system?","1917 का चंपारण सत्याग्रह मुख्यतः किस व्यवस्था के विरुद्ध था?",["Zamindari abolition","Tinkathia system of indigo cultivation","Salt tax","Rowlatt Act"],["ज़मींदारी उन्मूलन","नील खेती की तिनकठिया व्यवस्था","नमक कर","रौलेट अधिनियम"],1,"Under tinkathia, farmers were forced to grow indigo on 3/20 of their land. Gandhi's first satyagraha in India opposed this.","तिनकठिया व्यवस्था में किसानों को अपनी ज़मीन के 3/20 भाग पर नील उगाना पड़ता था। गांधी जी का भारत में पहला सत्याग्रह इसी के विरुद्ध था।"],
+["Polity","राजव्यवस्था","Fundamental Duties were added to the Constitution on the recommendation of which committee?","मौलिक कर्तव्य संविधान में किस समिति की सिफ़ारिश पर जोड़े गए?",["Sarkaria Commission","Swaran Singh Committee","Balwant Rai Mehta Committee","Kothari Commission"],["सरकारिया आयोग","स्वर्ण सिंह समिति","बलवंत राय मेहता समिति","कोठारी आयोग"],1,"The Swaran Singh Committee recommended Fundamental Duties; they were added by the 42nd Amendment, 1976, in Article 51A.","स्वर्ण सिंह समिति ने मौलिक कर्तव्यों की सिफ़ारिश की; ये 42वें संशोधन, 1976 द्वारा अनुच्छेद 51A में जोड़े गए।"],
+["Maths — Average","गणित — औसत","The average of 11 numbers is 50. If the average of the first 6 is 49 and that of the last 6 is 52, the 6th number is:","11 संख्याओं का औसत 50 है। यदि पहली 6 का औसत 49 और अंतिम 6 का औसत 52 है, तो छठी संख्या है:",["50","52","56","60"],["50","52","56","60"],2,"Total of 11 = 550. First 6 = 294, last 6 = 312. The 6th number is counted twice: 294 + 312 − 550 = 56.","11 संख्याओं का योग = 550। पहली 6 का योग = 294, अंतिम 6 का = 312। छठी संख्या दो बार गिनी गई है: 294 + 312 − 550 = 56।"],
+["Reasoning","तर्क","Find the odd one out: 121, 144, 169, 196, 225, 256, 700","अलग संख्या चुनो: 121, 144, 169, 196, 225, 256, 700",["625","576","700","441"],["625","576","700","441"],2,"All others are perfect squares (11² to 25²). 700 is not a perfect square.","बाकी सभी पूर्ण वर्ग हैं (11² से 25² तक)। 700 पूर्ण वर्ग नहीं है।"],
+["Polity","राजव्यवस्था","Under which Article does the Governor appoint the Chief Minister of a State?","राज्यपाल किस अनुच्छेद के अंतर्गत राज्य के मुख्यमंत्री की नियुक्ति करता है?",["Article 153","Article 164","Article 170","Article 356"],["अनुच्छेद 153","अनुच्छेद 164","अनुच्छेद 170","अनुच्छेद 356"],1,"Article 164: the Chief Minister is appointed by the Governor, and other ministers on the CM's advice.","अनुच्छेद 164: मुख्यमंत्री की नियुक्ति राज्यपाल करता है, और अन्य मंत्री मुख्यमंत्री की सलाह पर नियुक्त होते हैं।"],
+["Hindi Grammar","हिंदी व्याकरण","'विद्यालय' शब्द में कौन-सी संधि है? (Which sandhi is in the word 'विद्यालय'?)","'विद्यालय' शब्द में कौन-सी संधि है?",["गुण संधि","दीर्घ संधि","वृद्धि संधि","यण संधि"],["गुण संधि","दीर्घ संधि","वृद्धि संधि","यण संधि"],1,"विद्या + आलय = विद्यालय. आ + आ = आ, so it is Dirgha (long vowel) sandhi.","विद्या + आलय = विद्यालय। आ + आ = आ होता है, इसलिए यह दीर्घ संधि है।"]]},
+{id:"upsc",en:"UPSC",hi:"यूपीएससी",fullEn:"UPSC Prelims GS pattern",fullHi:"यूपीएससी प्रारंभिक परीक्षा सामान्य अध्ययन पैटर्न",pos:2,neg:0.66,mins:10,track:"upsc",qs:[
+["Polity — Money Bill","राजव्यवस्था — धन विधेयक","With reference to a Money Bill, which statement is correct?","धन विधेयक के संदर्भ में कौन-सा कथन सही है?",["Rajya Sabha can amend it","Rajya Sabha must return it within 14 days and can only recommend changes","It can be introduced in either House","President can return it for reconsideration"],["राज्यसभा इसमें संशोधन कर सकती है","राज्यसभा को इसे 14 दिन में लौटाना होता है और वह केवल सुझाव दे सकती है","यह किसी भी सदन में पेश किया जा सकता है","राष्ट्रपति इसे पुनर्विचार के लिए लौटा सकते हैं"],1,"A Money Bill is introduced only in Lok Sabha. Rajya Sabha cannot amend or reject it; it must return it within 14 days with recommendations, which Lok Sabha may accept or reject.","धन विधेयक केवल लोकसभा में पेश होता है। राज्यसभा इसे संशोधित या अस्वीकार नहीं कर सकती; उसे 14 दिन में सुझावों सहित लौटाना होता है, जिन्हें लोकसभा मान या ठुकरा सकती है।"],
+["Polity — Writs","राजव्यवस्था — रिट","The writ jurisdiction of a High Court under Article 226 is wider than that of the Supreme Court under Article 32 because:","अनुच्छेद 226 के अंतर्गत उच्च न्यायालय का रिट क्षेत्राधिकार अनुच्छेद 32 के अंतर्गत सर्वोच्च न्यायालय से व्यापक है, क्योंकि:",["High Courts can issue writs for Fundamental Rights as well as for other legal rights","High Courts can issue writs against the President","Article 32 applies only to States","Supreme Court cannot issue habeas corpus"],["उच्च न्यायालय मौलिक अधिकारों के साथ-साथ अन्य कानूनी अधिकारों के लिए भी रिट जारी कर सकता है","उच्च न्यायालय राष्ट्रपति के विरुद्ध रिट जारी कर सकता है","अनुच्छेद 32 केवल राज्यों पर लागू होता है","सर्वोच्च न्यायालय बंदी प्रत्यक्षीकरण जारी नहीं कर सकता"],0,"Article 32 is only for Fundamental Rights. Article 226 covers Fundamental Rights and 'for any other purpose', i.e. ordinary legal rights too.","अनुच्छेद 32 केवल मौलिक अधिकारों के लिए है। अनुच्छेद 226 मौलिक अधिकारों और 'किसी अन्य प्रयोजन' अर्थात सामान्य कानूनी अधिकारों के लिए भी है।"],
+["Geography — Monsoon","भूगोल — मानसून","The Somali Jet is associated with which of the following?","सोमाली जेट निम्नलिखित में से किससे जुड़ा है?",["Winter rainfall in Tamil Nadu","Strengthening of the south-west monsoon flow towards India","Western disturbances","Retreating monsoon over the Bay of Bengal"],["तमिलनाडु में शीतकालीन वर्षा","भारत की ओर दक्षिण-पश्चिम मानसून प्रवाह को मज़बूत करना","पश्चिमी विक्षोभ","बंगाल की खाड़ी पर लौटता मानसून"],1,"The Somali Jet is a low-level jet over the Arabian Sea that carries moisture-laden air towards India during the south-west monsoon.","सोमाली जेट अरब सागर के ऊपर निम्न-स्तरीय धारा है जो दक्षिण-पश्चिम मानसून में नमी भरी हवा भारत की ओर लाती है।"],
+["Economy","अर्थव्यवस्था","If the RBI raises the repo rate, the most likely immediate effect is:","यदि भारतीय रिज़र्व बैंक रेपो दर बढ़ाए, तो सबसे संभावित तत्काल प्रभाव होगा:",["Bank loans become cheaper","Borrowing by banks from RBI becomes costlier, tending to raise lending rates","Money supply rises sharply","Rupee must depreciate"],["बैंक ऋण सस्ते हो जाएँगे","रिज़र्व बैंक से बैंकों का उधार महँगा होगा, जिससे ऋण दरें बढ़ने की प्रवृत्ति होगी","मुद्रा आपूर्ति तेज़ी से बढ़ेगी","रुपया अवश्य गिरेगा"],1,"Repo rate is the rate at which RBI lends to banks. Raising it makes bank borrowing costlier, which usually pushes lending rates up and cools demand/inflation.","रेपो दर वह दर है जिस पर रिज़र्व बैंक बैंकों को उधार देता है। इसे बढ़ाने से बैंकों का उधार महँगा होता है, जिससे ऋण दरें बढ़ती हैं और माँग/मुद्रास्फीति ठंडी पड़ती है।"],
+["Environment","पर्यावरण","A region qualifies as a biodiversity hotspot when it has at least:","कोई क्षेत्र जैव-विविधता हॉटस्पॉट तब कहलाता है जब उसमें कम से कम हो:",["500 endemic plant species and 50% habitat loss","1,500 endemic vascular plant species and at least 70% of original habitat lost","1,000 endemic animal species only","No human population"],["500 स्थानिक पौध प्रजातियाँ और 50% आवास हानि","1,500 स्थानिक संवहनी पौध प्रजातियाँ और मूल आवास का कम से कम 70% नष्ट","केवल 1,000 स्थानिक जंतु प्रजातियाँ","कोई मानव आबादी नहीं"],1,"The two criteria: at least 1,500 endemic vascular plant species, and at least 70% of the original natural habitat lost.","दो मानदंड हैं: कम से कम 1,500 स्थानिक संवहनी पौध प्रजातियाँ, और मूल प्राकृतिक आवास का कम से कम 70% नष्ट हो चुका हो।"],
+["Polity — DPSP","राजव्यवस्था — नीति निर्देशक तत्व","Which of the following is a Gandhian principle among the Directive Principles?","निम्नलिखित में से कौन-सा नीति निर्देशक तत्वों में गांधीवादी सिद्धांत है?",["Equal pay for equal work","Organisation of village panchayats (Article 40)","Separation of judiciary from executive","Uniform Civil Code"],["समान कार्य के लिए समान वेतन","ग्राम पंचायतों का संगठन (अनुच्छेद 40)","न्यायपालिका का कार्यपालिका से पृथक्करण","समान नागरिक संहिता"],1,"Village panchayats (Art. 40), cottage industries (43), weaker sections (46) and prohibition of intoxicants (47) reflect Gandhian ideas. Equal pay and UCC are liberal/socialist in flavour.","ग्राम पंचायत (अनुच्छेद 40), कुटीर उद्योग (43), कमज़ोर वर्ग (46) और नशीले पदार्थों पर रोक (47) गांधीवादी विचार हैं। समान वेतन और समान नागरिक संहिता उदार/समाजवादी भाव वाले हैं।"],
+["Geography — Climate","भूगोल — जलवायु","During an El Niño event, the Walker circulation over the Pacific generally:","एल नीनो घटना के दौरान प्रशांत महासागर के ऊपर वॉकर परिसंचरण सामान्यतः:",["Strengthens, bringing heavier monsoon to India","Weakens, often reducing Indian monsoon rainfall","Reverses the direction of Earth's rotation","Stops the trade winds permanently"],["मज़बूत होता है और भारत में भारी मानसून लाता है","कमज़ोर पड़ता है, जिससे अक्सर भारतीय मानसून वर्षा घटती है","पृथ्वी के घूर्णन की दिशा उलट देता है","व्यापारिक पवनों को स्थायी रूप से रोक देता है"],1,"El Niño weakens the Walker circulation and trade winds; it is often, though not always, linked with a weaker Indian monsoon.","एल नीनो वॉकर परिसंचरण और व्यापारिक पवनों को कमज़ोर करता है; यह अक्सर, यद्यपि हमेशा नहीं, कमज़ोर भारतीय मानसून से जुड़ा होता है।"],
+["Ancient History","प्राचीन इतिहास","The Great Bath and the dockyard are associated respectively with:","महान स्नानागार और गोदी क्रमशः किन स्थलों से जुड़े हैं?",["Lothal and Mohenjo-daro","Mohenjo-daro and Lothal","Harappa and Kalibangan","Dholavira and Lothal"],["लोथल और मोहनजो-दड़ो","मोहनजो-दड़ो और लोथल","हड़प्पा और कालीबंगन","धोलावीरा और लोथल"],1,"The Great Bath is at Mohenjo-daro; the dockyard is at Lothal in Gujarat.","महान स्नानागार मोहनजो-दड़ो में है; गोदी गुजरात के लोथल में है।"]]},
+{id:"neet",en:"NEET",hi:"नीट",fullEn:"NEET UG pattern (Physics, Chemistry, Biology)",fullHi:"नीट यूजी पैटर्न (भौतिकी, रसायन, जीव विज्ञान)",pos:4,neg:1,mins:10,track:"med",qs:[
+["Physics — Optics","भौतिकी — प्रकाशिकी","A convex lens of focal length 20 cm forms a real image at 30 cm from the lens. The object distance is:","20 सेमी फोकस दूरी वाला उत्तल लेंस लेंस से 30 सेमी पर वास्तविक प्रतिबिंब बनाता है। वस्तु की दूरी है:",["12 cm","50 cm","60 cm","10 cm"],["12 सेमी","50 सेमी","60 सेमी","10 सेमी"],2,"Lens formula: 1/f = 1/v − 1/u. 1/20 = 1/30 − 1/u gives 1/u = 1/30 − 1/20 = −1/60, so u = −60 cm. Object is 60 cm from the lens.","लेंस सूत्र: 1/f = 1/v − 1/u। 1/20 = 1/30 − 1/u से 1/u = 1/30 − 1/20 = −1/60, इसलिए u = −60 सेमी। वस्तु लेंस से 60 सेमी दूर है।"],
+["Chemistry — Equilibrium","रसायन — साम्य","The pH of a buffer containing equal concentrations of acetic acid (pKa = 4.74) and sodium acetate is approximately:","ऐसीटिक अम्ल (pKa = 4.74) और सोडियम ऐसीटेट की समान सांद्रता वाले बफ़र का pH लगभग होगा:",["2.37","4.74","7.00","9.26"],["2.37","4.74","7.00","9.26"],1,"Henderson–Hasselbalch: pH = pKa + log([salt]/[acid]). With equal concentrations the log term is zero, so pH = pKa = 4.74.","हेंडरसन–हैसल्बाल्क: pH = pKa + log([लवण]/[अम्ल])। समान सांद्रता पर log पद शून्य होता है, इसलिए pH = pKa = 4.74।"],
+["Biology — Genetics","जीव विज्ञान — आनुवंशिकी","In the lac operon of E. coli, the actual inducer that inactivates the repressor is:","ई. कोलाई के लैक ऑपेरॉन में दमनकर्ता को निष्क्रिय करने वाला वास्तविक प्रेरक है:",["Lactose itself","Allolactose","Glucose","Galactose"],["स्वयं लैक्टोज़","एलोलैक्टोज़","ग्लूकोज़","गैलेक्टोज़"],1,"Lactose is converted to allolactose, which binds the repressor and switches the operon on. This is a favourite NEET trap.","लैक्टोज़ एलोलैक्टोज़ में बदलता है, जो दमनकर्ता से जुड़कर ऑपेरॉन चालू करता है। यह नीट का पसंदीदा फँसाने वाला बिंदु है।"],
+["Biology — Genetics","जीव विज्ञान — आनुवंशिकी","A dihybrid test cross (AaBb × aabb) gives phenotypic ratio:","द्विसंकर परीक्षण संकरण (AaBb × aabb) का लक्षणप्ररूपी अनुपात है:",["9 : 3 : 3 : 1","3 : 1","1 : 1 : 1 : 1","1 : 2 : 1"],["9 : 3 : 3 : 1","3 : 1","1 : 1 : 1 : 1","1 : 2 : 1"],2,"The heterozygote makes four gamete types in equal proportion (AB, Ab, aB, ab), so the test cross gives 1:1:1:1. 9:3:3:1 is the F2 self-cross ratio.","विषमयुग्मजी चार प्रकार के युग्मक समान अनुपात में बनाता है (AB, Ab, aB, ab), इसलिए परीक्षण संकरण में 1:1:1:1 मिलता है। 9:3:3:1 स्व-संकरण की F2 पीढ़ी का अनुपात है।"],
+["Biology — Human Physiology","जीव विज्ञान — मानव शरीर क्रिया","In an ECG, the P-wave represents:","ईसीजी में P-तरंग दर्शाती है:",["Ventricular depolarisation","Atrial depolarisation","Ventricular repolarisation","Atrial repolarisation"],["निलय विध्रुवण","आलिंद विध्रुवण","निलय पुनर्ध्रुवण","आलिंद पुनर्ध्रुवण"],1,"P-wave = atrial depolarisation. QRS complex = ventricular depolarisation, T-wave = ventricular repolarisation.","P-तरंग = आलिंद विध्रुवण। QRS सम्मिश्र = निलय विध्रुवण, T-तरंग = निलय पुनर्ध्रुवण।"],
+["Chemistry — Organic","रसायन — कार्बनिक","Which carbocation is most stable?","कौन-सा कार्बधनायन सबसे स्थायी है?",["CH₃⁺","CH₃CH₂⁺","(CH₃)₂CH⁺","(CH₃)₃C⁺"],["CH₃⁺","CH₃CH₂⁺","(CH₃)₂CH⁺","(CH₃)₃C⁺"],3,"Stability increases with alkyl groups (+I effect and hyperconjugation): tertiary (CH₃)₃C⁺ > secondary > primary > methyl.","एल्किल समूहों से स्थायित्व बढ़ता है (+I प्रभाव और अतिसंयुग्मन): तृतीयक (CH₃)₃C⁺ > द्वितीयक > प्राथमिक > मेथिल।"],
+["Physics — Rotation","भौतिकी — घूर्णन","A ring and a disc of equal mass and radius roll down an incline without slipping. Which reaches the bottom first?","समान द्रव्यमान और त्रिज्या के एक वलय और एक चकती बिना फिसले ढलान से नीचे लुढ़कते हैं। कौन पहले नीचे पहुँचेगा?",["Ring","Disc","Both together","Depends on mass"],["वलय","चकती","दोनों साथ","द्रव्यमान पर निर्भर है"],1,"Disc has smaller moment of inertia (½MR²) than ring (MR²), so less energy goes into rotation and it accelerates faster.","चकती का जड़त्व आघूर्ण (½MR²) वलय (MR²) से कम है, इसलिए घूर्णन में कम ऊर्जा जाती है और वह तेज़ी से त्वरित होती है।"],
+["Biology — Plant Physiology","जीव विज्ञान — पादप शरीर क्रिया","In C4 plants, the Calvin cycle takes place in:","C4 पौधों में कैल्विन चक्र कहाँ होता है?",["Mesophyll cells","Bundle sheath cells","Guard cells","Epidermal cells"],["पर्णमध्योतक कोशिकाएँ","पूलीय आच्छद कोशिकाएँ","द्वार कोशिकाएँ","बाह्यत्वचा कोशिकाएँ"],1,"C4 plants show Kranz anatomy: initial CO₂ fixation in mesophyll, Calvin cycle in bundle sheath cells where CO₂ is released around RuBisCO.","C4 पौधों में क्रांज़ शारीरिकी होती है: प्रारंभिक CO₂ स्थिरीकरण पर्णमध्योतक में, कैल्विन चक्र पूलीय आच्छद कोशिकाओं में होता है जहाँ RuBisCO के आसपास CO₂ मुक्त होती है।"]]},
+{id:"jee",en:"JEE",hi:"जेईई",fullEn:"JEE Main pattern (Physics, Chemistry, Maths)",fullHi:"जेईई मेन पैटर्न (भौतिकी, रसायन, गणित)",pos:4,neg:1,mins:10,track:"eng",qs:[
+["Maths — Limits","गणित — सीमा","lim (x→0) (sin 3x)/(tan 2x) equals:","lim (x→0) (sin 3x)/(tan 2x) का मान है:",["3/2","2/3","1","3"],["3/2","2/3","1","3"],0,"Write as (sin3x/3x) × (2x/tan2x) × (3/2). As x→0 both brackets → 1, giving 3/2.","इसे (sin3x/3x) × (2x/tan2x) × (3/2) लिखो। x→0 पर दोनों कोष्ठक 1 की ओर जाते हैं, इसलिए मान 3/2 है।"],
+["Maths — Vectors","गणित — सदिश","If |a| = 3, |b| = 4 and the angle between a and b is 60°, then |a − b| is:","यदि |a| = 3, |b| = 4 और a तथा b के बीच कोण 60° है, तो |a − b| है:",["√13","√37","5","√25"],["√13","√37","5","√25"],0,"|a−b|² = |a|² + |b|² − 2|a||b|cos60° = 9 + 16 − 2×3×4×½ = 13. So |a−b| = √13.","|a−b|² = |a|² + |b|² − 2|a||b|cos60° = 9 + 16 − 2×3×4×½ = 13। इसलिए |a−b| = √13।"],
+["Chemistry — Equilibrium","रसायन — साम्य","For N₂ + 3H₂ ⇌ 2NH₃, the relation between Kp and Kc is:","N₂ + 3H₂ ⇌ 2NH₃ के लिए Kp और Kc का संबंध है:",["Kp = Kc(RT)²","Kp = Kc/(RT)²","Kp = Kc(RT)","Kp = Kc"],["Kp = Kc(RT)²","Kp = Kc/(RT)²","Kp = Kc(RT)","Kp = Kc"],1,"Kp = Kc(RT)^Δn, Δn = 2 − (1+3) = −2. So Kp = Kc(RT)⁻² = Kc/(RT)².","Kp = Kc(RT)^Δn, Δn = 2 − (1+3) = −2। इसलिए Kp = Kc(RT)⁻² = Kc/(RT)²।"],
+["Physics — SHM","भौतिकी — सरल आवर्त गति","A spring of spring constant k is cut into two equal halves. The spring constant of each half is:","k कमानी नियतांक वाली स्प्रिंग को दो बराबर भागों में काटा जाता है। प्रत्येक भाग का कमानी नियतांक है:",["k/2","k","2k","4k"],["k/2","k","2k","4k"],2,"Spring constant is inversely proportional to length. Half the length means double stiffness: 2k.","कमानी नियतांक लंबाई के व्युत्क्रमानुपाती होता है। आधी लंबाई का अर्थ है दुगुनी कठोरता: 2k।"],
+["Maths — Probability","गणित — प्रायिकता","Two dice are thrown. Given that the sum is 8, the probability that one die shows 3 is:","दो पासे फेंके जाते हैं। दिया है कि योग 8 है, तो एक पासे पर 3 आने की प्रायिकता है:",["2/5","1/5","2/36","5/36"],["2/5","1/5","2/36","5/36"],0,"Sum 8 outcomes: (2,6),(3,5),(4,4),(5,3),(6,2) — 5 outcomes. Of these, 2 contain a 3. Probability = 2/5.","योग 8 के परिणाम: (2,6),(3,5),(4,4),(5,3),(6,2) — कुल 5। इनमें 2 में 3 है। प्रायिकता = 2/5।"],
+["Maths — Complex Numbers","गणित — सम्मिश्र संख्याएँ","If z = 3 + 4i, then |z| + |z̄| equals (z̄ is conjugate):","यदि z = 3 + 4i है, तो |z| + |z̄| का मान है (z̄ संयुग्मी है):",["7","10","14","25"],["7","10","14","25"],1,"|z| = √(3²+4²) = 5. Conjugate has the same modulus, so total = 5 + 5 = 10.","|z| = √(3²+4²) = 5। संयुग्मी का मापांक भी उतना ही होता है, इसलिए कुल = 5 + 5 = 10।"],
+["Physics — Thermodynamics","भौतिकी — ऊष्मागतिकी","In a reversible adiabatic expansion of an ideal gas, which quantity remains constant?","आदर्श गैस के उत्क्रमणीय रुद्धोष्म प्रसार में कौन-सी राशि नियत रहती है?",["Temperature","Internal energy","Entropy","Pressure"],["ताप","आंतरिक ऊर्जा","एंट्रॉपी","दाब"],2,"Adiabatic means no heat exchange (dQ = 0), so for a reversible process entropy change dS = dQ/T = 0. Temperature falls during expansion.","रुद्धोष्म का अर्थ है ऊष्मा का आदान-प्रदान नहीं (dQ = 0), इसलिए उत्क्रमणीय प्रक्रिया में एंट्रॉपी परिवर्तन dS = dQ/T = 0। प्रसार में ताप घटता है।"],
+["Maths — Matrices","गणित — आव्यूह","If A is a 3×3 matrix with |A| = 2, then |2A| equals:","यदि A एक 3×3 आव्यूह है और |A| = 2 है, तो |2A| का मान है:",["4","8","16","6"],["4","8","16","6"],2,"|kA| = kⁿ|A| for n×n matrix. Here |2A| = 2³ × 2 = 16.","n×n आव्यूह के लिए |kA| = kⁿ|A|। यहाँ |2A| = 2³ × 2 = 16।"]]},
+{id:"cuet",en:"CUET",hi:"सीयूईटी",fullEn:"CUET UG pattern",fullHi:"सीयूईटी यूजी पैटर्न",pos:5,neg:1,mins:8,track:"university",qs:[
+["English — Grammar","अंग्रेज़ी — व्याकरण","Choose the correct sentence:","सही वाक्य चुनो:",["She has been working here since five years.","She has been working here for five years.","She is working here since five years.","She works here from five years."],["She has been working here since five years.","She has been working here for five years.","She is working here since five years.","She works here from five years."],1,"Use 'for' with a duration (five years) and 'since' with a point of time (since 2020). Present perfect continuous fits an action continuing till now.","अवधि के साथ 'for' (five years) और समय-बिंदु के साथ 'since' (since 2020) लगता है। अब तक जारी कार्य के लिए present perfect continuous सही है।"],
+["Maths — Functions","गणित — फलन","The domain of f(x) = √(x − 2) + 1/√(5 − x) is:","f(x) = √(x − 2) + 1/√(5 − x) का प्रांत है:",["[2, 5]","[2, 5)","(2, 5)","(2, 5]"],["[2, 5]","[2, 5)","(2, 5)","(2, 5]"],1,"Need x − 2 ≥ 0 (x ≥ 2) and 5 − x > 0 (x < 5, strict because it is in a denominator). Domain = [2, 5).","चाहिए x − 2 ≥ 0 (x ≥ 2) और 5 − x > 0 (x < 5, हर में होने से कठोर असमानता)। प्रांत = [2, 5)।"],
+["General Test — Reasoning","सामान्य परीक्षण — तर्क","If all roses are flowers and some flowers fade quickly, which conclusion is certain?","यदि सभी गुलाब फूल हैं और कुछ फूल जल्दी मुरझाते हैं, तो कौन-सा निष्कर्ष निश्चित है?",["All roses fade quickly","Some roses fade quickly","Some flowers are roses","No rose fades quickly"],["सभी गुलाब जल्दी मुरझाते हैं","कुछ गुलाब जल्दी मुरझाते हैं","कुछ फूल गुलाब हैं","कोई गुलाब जल्दी नहीं मुरझाता"],2,"All roses are flowers means some flowers are definitely roses. The quickly-fading flowers may or may not be roses.","सभी गुलाब फूल हैं, इसका अर्थ है कुछ फूल निश्चित रूप से गुलाब हैं। जल्दी मुरझाने वाले फूल गुलाब हों या न हों, यह निश्चित नहीं है।"],
+["Economics","अर्थशास्त्र","When price of a good rises and quantity demanded falls, other things equal, this shows:","जब किसी वस्तु की कीमत बढ़ती है और माँगी गई मात्रा घटती है, अन्य बातें समान रहते हुए, यह दर्शाता है:",["Law of supply","Law of demand","Giffen paradox in all goods","Shift of demand curve"],["पूर्ति का नियम","माँग का नियम","सभी वस्तुओं में गिफ़ेन विरोधाभास","माँग वक्र का खिसकना"],1,"The law of demand: price and quantity demanded move in opposite directions, ceteris paribus. This is movement along the curve, not a shift.","माँग का नियम: अन्य बातें समान रहने पर कीमत और माँगी गई मात्रा विपरीत दिशा में चलती हैं। यह वक्र पर गति है, वक्र का खिसकना नहीं।"],
+["GK","सामान्य ज्ञान","India held the G20 Presidency in which year, hosting the summit in New Delhi?","भारत ने किस वर्ष G20 अध्यक्षता संभाली और नई दिल्ली में शिखर सम्मेलन आयोजित किया?",["2021","2022","2023","2024"],["2021","2022","2023","2024"],2,"India's G20 Presidency was in 2023, with the Leaders' Summit in New Delhi in September 2023.","भारत की G20 अध्यक्षता 2023 में थी, नेताओं का शिखर सम्मेलन सितंबर 2023 में नई दिल्ली में हुआ।"],
+["English — Vocabulary","अंग्रेज़ी — शब्दावली","Choose the word closest in meaning to 'candid':","'candid' के अर्थ के सबसे निकट शब्द चुनो:",["Frank","Deceptive","Timid","Arrogant"],["Frank","Deceptive","Timid","Arrogant"],0,"Candid means frank and honest in expression. Deceptive is nearly its opposite.","Candid का अर्थ है स्पष्ट और ईमानदार। Deceptive लगभग इसका विपरीत है।"],
+["History","इतिहास","The Indian National Congress was founded in 1885 mainly through the efforts of:","भारतीय राष्ट्रीय कांग्रेस की स्थापना 1885 में मुख्यतः किसके प्रयासों से हुई?",["A. O. Hume","Bal Gangadhar Tilak","Gopal Krishna Gokhale","Dadabhai Naoroji"],["ए. ओ. ह्यूम","बाल गंगाधर तिलक","गोपाल कृष्ण गोखले","दादाभाई नौरोजी"],0,"Retired civil servant A. O. Hume played the key role in founding the Congress in 1885; W. C. Bonnerjee was its first president.","सेवानिवृत्त अधिकारी ए. ओ. ह्यूम ने 1885 में कांग्रेस स्थापना में मुख्य भूमिका निभाई; डब्ल्यू. सी. बनर्जी इसके पहले अध्यक्ष थे।"],
+["Maths — Percentages","गणित — प्रतिशत","A number is increased by 25% and then decreased by 20%. The net change is:","एक संख्या पहले 25% बढ़ाई जाती है, फिर 20% घटाई जाती है। कुल परिवर्तन है:",["5% increase","No change","5% decrease","1% increase"],["5% वृद्धि","कोई परिवर्तन नहीं","5% कमी","1% वृद्धि"],1,"100 → 125 after +25%. Then 125 × 0.8 = 100. Net change is zero — percentages act on different bases.","100 → +25% के बाद 125। फिर 125 × 0.8 = 100। कुल परिवर्तन शून्य है — प्रतिशत अलग-अलग आधार पर लगते हैं।"]]},
+{id:"gate",en:"GATE",hi:"गेट",fullEn:"GATE CS pattern (1-mark style)",fullHi:"गेट कंप्यूटर विज्ञान पैटर्न (1 अंक शैली)",pos:1,neg:0.33,mins:10,track:"gate",qs:[
+["DSA — Complexity","डेटा संरचना — जटिलता","The worst-case time complexity of binary search on a sorted array of n elements is:","n तत्वों की क्रमबद्ध सरणी पर द्विआधारी खोज की सबसे खराब समय जटिलता है:",["O(1)","O(log n)","O(n)","O(n log n)"],["O(1)","O(log n)","O(n)","O(n log n)"],1,"Each step halves the search space, giving at most log₂n comparisons: O(log n).","हर चरण खोज क्षेत्र को आधा कर देता है, इसलिए अधिकतम log₂n तुलनाएँ होती हैं: O(log n)।"],
+["OS — Page Replacement","ऑपरेटिंग सिस्टम — पृष्ठ प्रतिस्थापन","With 3 frames and FIFO, reference string 1,2,3,4,1,2,5 gives how many page faults? (Frames start empty)","3 फ़्रेम और FIFO के साथ, संदर्भ शृंखला 1,2,3,4,1,2,5 में कितने पृष्ठ दोष होंगे? (फ़्रेम शुरू में खाली हैं)",["5","6","7","4"],["5","6","7","4"],2,"1,2,3 fault (frames 1,2,3). 4 replaces 1, then 1 replaces 2, 2 replaces 3, 5 replaces 4 — every reference faults: 7 faults.","1,2,3 दोष (फ़्रेम 1,2,3)। 4, 1 की जगह; फिर 1, 2 की; 2, 3 की; 5, 4 की जगह आता है — हर संदर्भ दोष है: कुल 7 दोष।"],
+["DBMS — Normalisation","डेटाबेस — सामान्यीकरण","A relation is in BCNF if for every non-trivial functional dependency X → Y:","संबंध BCNF में होता है यदि हर गैर-तुच्छ फलनात्मक निर्भरता X → Y के लिए:",["Y is a superkey","X is a superkey","X is a prime attribute","Y is a prime attribute"],["Y सुपरकी है","X सुपरकी है","X अभाज्य गुण है","Y अभाज्य गुण है"],1,"BCNF: the left side (determinant) of every non-trivial FD must be a superkey. This is stricter than 3NF.","BCNF: हर गैर-तुच्छ फलनात्मक निर्भरता का बायाँ पक्ष (निर्धारक) सुपरकी होना चाहिए। यह 3NF से कठोर है।"],
+["Digital Logic","डिजिटल तर्क","The Boolean expression A + A·B simplifies to:","बूलियन व्यंजक A + A·B सरल होकर बनता है:",["A·B","A + B","A","B"],["A·B","A + B","A","B"],2,"Absorption law: A + A·B = A(1 + B) = A.","अवशोषण नियम: A + A·B = A(1 + B) = A।"],
+["Probability — Bayes","प्रायिकता — बेयज़","A bag has 3 red and 2 blue balls. Two balls are drawn without replacement. Probability both are red is:","थैले में 3 लाल और 2 नीली गेंदें हैं। बिना वापस रखे दो गेंदें निकाली जाती हैं। दोनों लाल होने की प्रायिकता है:",["3/10","9/25","6/25","2/5"],["3/10","9/25","6/25","2/5"],0,"P = (3/5) × (2/4) = 6/20 = 3/10. The second draw has fewer balls because there is no replacement.","प्रायिकता = (3/5) × (2/4) = 6/20 = 3/10। वापस न रखने से दूसरी बार गेंदें कम रह जाती हैं।"],
+["Linear Algebra","रैखिक बीजगणित","If a 3×3 matrix has rank 2, the dimension of its null space is:","यदि 3×3 आव्यूह की कोटि 2 है, तो उसके शून्य समष्टि की विमा है:",["0","1","2","3"],["0","1","2","3"],1,"Rank–nullity theorem: rank + nullity = number of columns = 3. Nullity = 3 − 2 = 1.","कोटि–शून्यता प्रमेय: कोटि + शून्यता = स्तंभों की संख्या = 3। शून्यता = 3 − 2 = 1।"],
+["Theory of Computation","गणना सिद्धांत","Which of the following languages over {a, b} is NOT regular?","{a, b} पर निम्नलिखित में से कौन-सी भाषा नियमित नहीं है?",["Strings with even number of a's","Strings ending with 'ab'","aⁿbⁿ for n ≥ 1","Strings of length at most 10"],["सम संख्या में a वाली शृंखलाएँ","'ab' पर समाप्त होने वाली शृंखलाएँ","aⁿbⁿ, जहाँ n ≥ 1","अधिकतम 10 लंबाई की शृंखलाएँ"],2,"aⁿbⁿ needs counting and matching, which a finite automaton cannot do. The others need only finite memory.","aⁿbⁿ में गिनती और मिलान चाहिए, जो परिमित ऑटोमेटन नहीं कर सकता। बाकी में केवल परिमित स्मृति चाहिए।"],
+["Computer Networks","कंप्यूटर नेटवर्क","A subnet with prefix /26 has how many usable host addresses?","/26 उपसर्ग वाले सबनेट में कितने उपयोग योग्य होस्ट पते होते हैं?",["64","62","30","126"],["64","62","30","126"],1,"Host bits = 32 − 26 = 6, total addresses 2⁶ = 64. Minus network and broadcast: 62 usable.","होस्ट बिट = 32 − 26 = 6, कुल पते 2⁶ = 64। नेटवर्क और ब्रॉडकास्ट घटाने पर 62 उपयोग योग्य।"]]},
+{id:"defence",en:"Defence",hi:"रक्षा",fullEn:"NDA / Agniveer pattern",fullHi:"एनडीए / अग्निवीर पैटर्न",pos:4,neg:1,mins:8,track:"defence",qs:[
+["Maths — Trigonometry","गणित — त्रिकोणमिति","If sin θ = 3/5 and θ is acute, then tan θ + sec θ equals:","यदि sin θ = 3/5 और θ न्यून कोण है, तो tan θ + sec θ का मान है:",["2","7/4","5/4","9/4"],["2","7/4","5/4","9/4"],0,"cos θ = 4/5. tan θ = 3/4, sec θ = 5/4. Sum = 8/4 = 2.","cos θ = 4/5। tan θ = 3/4, sec θ = 5/4। योग = 8/4 = 2।"],
+["Maths — Logarithm","गणित — लघुगणक","log₂ 32 + log₃ 27 − log₁₀ 1000 equals:","log₂ 32 + log₃ 27 − log₁₀ 1000 का मान है:",["4","5","6","11"],["4","5","6","11"],1,"log₂32 = 5, log₃27 = 3, log₁₀1000 = 3. Total = 5 + 3 − 3 = 5.","log₂32 = 5, log₃27 = 3, log₁₀1000 = 3। कुल = 5 + 3 − 3 = 5।"],
+["Physics","भौतिकी","A body is thrown vertically up with speed 20 m/s. Taking g = 10 m/s², the maximum height reached is:","वस्तु 20 मीटर/सेकंड की चाल से ऊर्ध्वाधर ऊपर फेंकी जाती है। g = 10 मीटर/सेकंड² लेने पर अधिकतम ऊँचाई है:",["10 m","20 m","40 m","5 m"],["10 मीटर","20 मीटर","40 मीटर","5 मीटर"],1,"h = u²/(2g) = 400/20 = 20 m.","ऊँचाई = u²/(2g) = 400/20 = 20 मीटर।"],
+["History","इतिहास","The Battle of Plassey (1757) was fought between the British East India Company and:","प्लासी का युद्ध (1757) ब्रिटिश ईस्ट इंडिया कंपनी और किसके बीच लड़ा गया था?",["Tipu Sultan","Siraj-ud-Daulah","Mir Qasim","Shuja-ud-Daulah"],["टीपू सुल्तान","सिराज-उद-दौला","मीर कासिम","शुजा-उद-दौला"],1,"At Plassey, Robert Clive defeated Siraj-ud-Daulah, the Nawab of Bengal, with the help of Mir Jafar's betrayal.","प्लासी में रॉबर्ट क्लाइव ने मीर जाफ़र के विश्वासघात की मदद से बंगाल के नवाब सिराज-उद-दौला को हराया।"],
+["Geography","भूगोल","The Tropic of Cancer does NOT pass through which Indian state?","कर्क रेखा किस भारतीय राज्य से नहीं गुजरती?",["Rajasthan","Madhya Pradesh","Odisha","West Bengal"],["राजस्थान","मध्य प्रदेश","ओडिशा","पश्चिम बंगाल"],2,"The Tropic of Cancer passes through Gujarat, Rajasthan, MP, Chhattisgarh, Jharkhand, West Bengal, Tripura and Mizoram — not Odisha.","कर्क रेखा गुजरात, राजस्थान, मध्य प्रदेश, छत्तीसगढ़, झारखंड, पश्चिम बंगाल, त्रिपुरा और मिज़ोरम से गुजरती है — ओडिशा से नहीं।"],
+["English","अंग्रेज़ी","Choose the correct passive form: 'The soldiers defended the fort.'","सही कर्मवाच्य चुनो: 'The soldiers defended the fort.'",["The fort was defended by the soldiers.","The fort is defended by the soldiers.","The fort had defended by the soldiers.","The fort defended by the soldiers."],["The fort was defended by the soldiers.","The fort is defended by the soldiers.","The fort had defended by the soldiers.","The fort defended by the soldiers."],0,"Past simple active (defended) becomes 'was + past participle' in passive: was defended.","Past simple कर्तृवाच्य (defended) कर्मवाच्य में 'was + past participle' बनता है: was defended।"],
+["Reasoning","तर्क","In a code, ARMY is written as ZINB. How is NAVY written in the same code?","किसी कूट में ARMY को ZINB लिखा जाता है। उसी कूट में NAVY कैसे लिखा जाएगा?",["MZUB","MZVB","OBWZ","MZUA"],["MZUB","MZVB","OBWZ","MZUA"],0,"Each letter is replaced by its opposite in the alphabet (A↔Z, R↔I, M↔N, Y↔B). So N→M, A→Z, V→U, Y→B: MZUB.","हर अक्षर वर्णमाला के विपरीत अक्षर से बदला गया है (A↔Z, R↔I, M↔N, Y↔B)। इसलिए N→M, A→Z, V→U, Y→B: MZUB।"],
+["General Science","सामान्य विज्ञान","Which vitamin is synthesised in human skin in sunlight, and its deficiency causes rickets in children?","कौन-सा विटामिन धूप में मानव त्वचा में बनता है, और उसकी कमी से बच्चों में रिकेट्स होता है?",["Vitamin A","Vitamin B12","Vitamin C","Vitamin D"],["विटामिन A","विटामिन B12","विटामिन C","विटामिन D"],3,"Vitamin D is made in skin under sunlight; deficiency weakens bones and causes rickets in children.","विटामिन D धूप में त्वचा में बनता है; इसकी कमी से हड्डियाँ कमज़ोर होती हैं और बच्चों में रिकेट्स होता है।"]]},
+{id:"board",en:"Board",hi:"बोर्ड",fullEn:"Board Class 10–12 pattern (application based)",fullHi:"बोर्ड कक्षा 10–12 पैटर्न (अनुप्रयोग आधारित)",pos:1,neg:0,mins:10,track:null,qs:[
+["Maths — Trigonometry","गणित — त्रिकोणमिति","From a point 30 m from the foot of a tower, the angle of elevation of the top is 60°. The height of the tower is:","मीनार के पाद से 30 मीटर दूर बिंदु से शिखर का उन्नयन कोण 60° है। मीनार की ऊँचाई है:",["30 m","30√3 m","10√3 m","60 m"],["30 मीटर","30√3 मीटर","10√3 मीटर","60 मीटर"],1,"tan 60° = height/30, so height = 30 × √3 = 30√3 m.","tan 60° = ऊँचाई/30, इसलिए ऊँचाई = 30 × √3 = 30√3 मीटर।"],
+["Maths — Quadratic","गणित — द्विघात समीकरण","For what value of k does x² + kx + 9 = 0 have equal roots?","k के किस मान के लिए x² + kx + 9 = 0 के मूल समान होंगे?",["k = 3","k = 6 only","k = ±6","k = ±3"],["k = 3","केवल k = 6","k = ±6","k = ±3"],2,"Equal roots need discriminant zero: k² − 36 = 0, so k = ±6. Both signs work.","समान मूलों के लिए विविक्तकर शून्य चाहिए: k² − 36 = 0, इसलिए k = ±6। दोनों चिह्न सही हैं।"],
+["Maths — AP","गणित — समांतर श्रेणी","The sum of the first 20 terms of AP 3, 7, 11, 15, ... is:","समांतर श्रेणी 3, 7, 11, 15, ... के पहले 20 पदों का योग है:",["760","820","840","800"],["760","820","840","800"],1,"S₂₀ = 20/2 × [2×3 + 19×4] = 10 × [6 + 76] = 820.","S₂₀ = 20/2 × [2×3 + 19×4] = 10 × [6 + 76] = 820।"],
+["Physics — Light","भौतिकी — प्रकाश","An object is placed 15 cm in front of a concave mirror of focal length 10 cm. The image is formed at:","वस्तु 10 सेमी फोकस दूरी वाले अवतल दर्पण के सामने 15 सेमी पर रखी है। प्रतिबिंब कहाँ बनेगा?",["30 cm in front of mirror","6 cm in front of mirror","30 cm behind mirror","10 cm in front of mirror"],["दर्पण के सामने 30 सेमी","दर्पण के सामने 6 सेमी","दर्पण के पीछे 30 सेमी","दर्पण के सामने 10 सेमी"],0,"Mirror formula: 1/f = 1/v + 1/u with f = −10, u = −15. 1/v = −1/10 + 1/15 = −1/30, so v = −30 cm: real image 30 cm in front.","दर्पण सूत्र: 1/f = 1/v + 1/u, जहाँ f = −10, u = −15। 1/v = −1/10 + 1/15 = −1/30, इसलिए v = −30 सेमी: सामने 30 सेमी पर वास्तविक प्रतिबिंब।"],
+["Chemistry","रसायन विज्ञान","How many moles of CO₂ are produced when 16 g of methane (CH₄) burns completely? (CH₄ + 2O₂ → CO₂ + 2H₂O)","16 ग्राम मीथेन (CH₄) के पूर्ण दहन से CO₂ के कितने मोल बनेंगे? (CH₄ + 2O₂ → CO₂ + 2H₂O)",["0.5 mol","1 mol","2 mol","4 mol"],["0.5 मोल","1 मोल","2 मोल","4 मोल"],1,"Molar mass of CH₄ = 16 g/mol, so 16 g = 1 mol. Equation shows 1 mol CH₄ gives 1 mol CO₂.","CH₄ का मोलर द्रव्यमान = 16 ग्राम/मोल, इसलिए 16 ग्राम = 1 मोल। समीकरण से 1 मोल CH₄ से 1 मोल CO₂ बनती है।"],
+["Biology","जीव विज्ञान","In a cross Tt × Tt (T = tall, dominant), the percentage of dwarf offspring expected is:","Tt × Tt संकरण में (T = लंबा, प्रभावी), बौनी संतानों का अपेक्षित प्रतिशत है:",["0%","25%","50%","75%"],["0%","25%","50%","75%"],1,"Genotypes: TT, Tt, Tt, tt in ratio 1:2:1. Only tt is dwarf: 1/4 = 25%.","जीनप्ररूप: TT, Tt, Tt, tt अनुपात 1:2:1 में। केवल tt बौना है: 1/4 = 25%।"],
+["Maths — Probability","गणित — प्रायिकता","A bag has 5 red and 3 black balls. One ball is drawn at random. Probability it is NOT red is:","थैले में 5 लाल और 3 काली गेंदें हैं। एक गेंद यादृच्छिक निकाली जाती है। उसके लाल न होने की प्रायिकता है:",["5/8","3/8","3/5","1/8"],["5/8","3/8","3/5","1/8"],1,"Not red means black: 3 black out of 8 total, probability 3/8.","लाल न होना अर्थात काली: कुल 8 में 3 काली, प्रायिकता 3/8।"],
+["Social Science","सामाजिक विज्ञान","Which of the following best explains why the Non-Cooperation Movement was withdrawn in 1922?","1922 में असहयोग आंदोलन वापस क्यों लिया गया, इसका सर्वोत्तम कारण कौन-सा है?",["Congress won elections","Chauri Chaura incident turned violent","British accepted all demands","Gandhi left India"],["कांग्रेस चुनाव जीत गई","चौरी चौरा घटना हिंसक हो गई","अंग्रेज़ों ने सभी माँगें मान लीं","गांधी जी भारत छोड़ गए"],1,"After the Chauri Chaura violence (Feb 1922), Gandhi withdrew the movement because he wanted it to remain non-violent.","चौरी चौरा हिंसा (फ़रवरी 1922) के बाद गांधी जी ने आंदोलन वापस लिया, क्योंकि वे इसे अहिंसक रखना चाहते थे।"]]}
+];
+
+/* ===== Competition Level practice =====
+   Students said questions were too basic. Basic practice stays for
+   beginners; this adds harder, exam-pattern sets per exam.
+   Original PYQ-style questions only — not verified PYQs. All FREE. */
+/* sahi jawab ki jagah ghumao taaki A/B/C/D barabar aaye */
+COMP_EXAMS.forEach(function(e,ei){e.qs.forEach(function(q,qi){
+ var target=(ei*8+qi)%4,shift=target-q[6];
+ if(shift){[4,5].forEach(function(k){var old=q[k].slice();q[k]=old.map(function(_,i){return old[(i-shift+4)%4]})});q[6]=target}
+})});
+var comp={exam:"ssc",mode:"practice",idx:0,ans:{},score:0,answered:false,left:0,timer:null,done:false};
+function compLang(){return (typeof state!=="undefined"&&state.lang==="hi")?"hi":"en"}
+function compExam(){for(var i=0;i<COMP_EXAMS.length;i++)if(COMP_EXAMS[i].id===comp.exam)return COMP_EXAMS[i];return COMP_EXAMS[0]}
+function compT(en,hi){return compLang()==="hi"?hi:en}
+function compEsc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+var COMP_TRACK_EXAM={ssc:"ssc",rail:"rail",apt:"bank",bihar:"state",states:"state",upsc:"upsc",med:"neet",eng:"jee",university:"cuet",cuet:"cuet",gate:"gate",defence:"defence",board:"board",csit:"gate"};
+function compExamForTrack(t){return COMP_TRACK_EXAM[t]||null}
+function openCompetition(id){
+ if(!id){try{var g=(typeof GOAL_KEY!=="undefined")?sessionStorage.getItem(GOAL_KEY):null;id=compExamForTrack(g)}catch(e){}}
+ if(!id){var pt=document.getElementById("pTrack");if(pt)id=compExamForTrack(pt.value)}
+ if(id)comp.exam=id;
+ compReset();
+ if(typeof go==="function")go("competition");
+}
+function compReset(){
+ clearInterval(comp.timer);comp.idx=0;comp.ans={};comp.score=0;comp.answered=false;comp.done=false;
+ var live=document.getElementById("compLive"),res=document.getElementById("compResult");
+ if(live)live.classList.add("hidden");if(res)res.classList.add("hidden");
+ compRenderSetup();
+}
+function compRenderSetup(){
+ var hi=compLang()==="hi",box=document.getElementById("compChips");if(!box)return;
+ box.innerHTML="";
+ COMP_EXAMS.forEach(function(e){
+  var b=document.createElement("button");b.type="button";
+  b.className="comp-chip"+(e.id===comp.exam?" on":"");
+  b.setAttribute("aria-pressed",e.id===comp.exam?"true":"false");
+  b.innerHTML="<b>"+compEsc(hi?e.hi:e.en)+"</b><small>"+e.qs.length+(hi?" सवाल":" questions")+"</small>";
+  b.onclick=function(){comp.exam=e.id;compReset()};
+  box.appendChild(b);
+ });
+ var e=compExam(),info=document.getElementById("compInfo");
+ if(info){
+  var mark=hi
+   ?("सही पर +"+e.pos+" अंक"+(e.neg>0?(", गलत पर −"+e.neg+" अंक"):", गलत पर कोई ऋणात्मक अंकन नहीं")+" • समय "+e.mins+" मिनट")
+   :("+"+e.pos+" for correct"+(e.neg>0?(", −"+e.neg+" for wrong"):", no negative marking")+" • "+e.mins+" minutes");
+  info.innerHTML="<strong>"+compEsc(hi?e.hi:e.en)+"</strong> — "+compEsc(hi?e.fullHi:e.fullEn)+"<br>"+mark
+   +"<br>"+(hi?"मूल प्रश्न, पुराने पेपर के पैटर्न पर आधारित — ये सत्यापित पुराने प्रश्न नहीं हैं। सब मुफ़्त है।"
+              :"Original questions in the old-paper pattern — these are not verified previous-year questions. Everything is free.");
+ }
+ var p=document.getElementById("compModePractice"),t=document.getElementById("compModeTimed");
+ if(p)p.classList.toggle("on",comp.mode==="practice");
+ if(t)t.classList.toggle("on",comp.mode==="timed");
+}
+function compSetMode(m){comp.mode=m;compReset()}
+function compStart(){
+ var e=compExam();
+ comp.idx=0;comp.ans={};comp.score=0;comp.answered=false;comp.done=false;
+ document.getElementById("compResult").classList.add("hidden");
+ document.getElementById("compLive").classList.remove("hidden");
+ clearInterval(comp.timer);
+ var timerEl=document.getElementById("compTimer");
+ if(comp.mode==="timed"){
+  comp.left=e.mins*60;timerEl.classList.remove("hidden");compTick();
+  comp.timer=setInterval(function(){comp.left--;compTick();if(comp.left<=0)compSubmit(true)},1000);
+ }else timerEl.classList.add("hidden");
+ compRenderQ();
+}
+function compTick(){
+ var el=document.getElementById("compTimer");if(!el)return;
+ var s=Math.max(0,comp.left),m=Math.floor(s/60),x=s%60;
+ el.textContent="⏱ "+m+":"+(x<10?"0":"")+x;
+ el.classList.toggle("comp-low",s<=60);
+}
+function compRenderQ(){
+ var e=compExam(),q=e.qs[comp.idx],hi=compLang()==="hi";
+ comp.answered=false;
+ document.getElementById("compCount").textContent=hi
+  ?("सवाल "+(comp.idx+1)+" / "+e.qs.length+" • "+q[1])
+  :("Question "+(comp.idx+1)+" of "+e.qs.length+" • "+q[0]);
+ document.getElementById("compLevel").textContent=hi?"प्रतियोगिता स्तर":"Competition Level";
+ var sc=document.getElementById("compScore");
+ if(comp.mode==="practice")sc.textContent=(hi?"स्कोर: ":"Score: ")+comp.score+" / "+comp.idx;
+ else sc.textContent=(hi?"जवाब दिए: ":"Answered: ")+Object.keys(comp.ans).length+" / "+e.qs.length;
+ document.getElementById("compBar").style.width=(comp.idx/e.qs.length*100)+"%";
+ document.getElementById("compQ").textContent=hi?q[3]:q[2];
+ var exp=document.getElementById("compExp");exp.className="explain";exp.innerHTML="";
+ document.getElementById("compNext").classList.add("hidden");
+ var prev=document.getElementById("compPrev");
+ prev.classList.toggle("hidden",comp.mode!=="timed"||comp.idx===0);
+ var submit=document.getElementById("compSubmit");
+ submit.classList.toggle("hidden",comp.mode!=="timed");
+ var box=document.getElementById("compOpts");box.innerHTML="";
+ (hi?q[5]:q[4]).forEach(function(op,i){
+  var b=document.createElement("button");b.type="button";b.className="opt";
+  if(comp.mode==="timed"&&comp.ans[comp.idx]===i)b.classList.add("comp-picked");
+  b.innerHTML='<span class="ltr">'+"ABCD"[i]+'</span><span>'+compEsc(op)+"</span>";
+  b.onclick=function(){compAnswer(i,b)};
+  box.appendChild(b);
+ });
+}
+function compAnswer(i,btn){
+ var e=compExam(),q=e.qs[comp.idx],hi=compLang()==="hi";
+ if(comp.mode==="timed"){
+  comp.ans[comp.idx]=i;
+  var opts=document.getElementById("compOpts").children;
+  for(var k=0;k<opts.length;k++)opts[k].classList.toggle("comp-picked",k===i);
+  document.getElementById("compScore").textContent=(hi?"जवाब दिए: ":"Answered: ")+Object.keys(comp.ans).length+" / "+e.qs.length;
+  document.getElementById("compNext").classList.remove("hidden");
+  document.getElementById("compNext").textContent=comp.idx>=e.qs.length-1
+   ?(hi?"जमा करो ✓":"Submit ✓"):(hi?"अगला सवाल →":"Next question →");
+  return;
+ }
+ if(comp.answered)return;comp.answered=true;
+ var ok=i===q[6];if(ok)comp.score++;
+ if(typeof record==="function"&&e.track)record(e.track,ok);
+ var opts2=document.getElementById("compOpts").children;
+ for(var j=0;j<opts2.length;j++){
+  opts2[j].disabled=true;
+  if(j===q[6])opts2[j].classList.add("correct");
+  else if(j===i)opts2[j].classList.add("wrong");
+ }
+ var exp=document.getElementById("compExp");
+ exp.className="explain show";
+ exp.innerHTML="<strong>"+(ok?(hi?"सही जवाब ✓":"Correct ✓"):(hi?"गलत — सही जवाब ऊपर हरा है।":"Wrong — the correct answer is green above."))
+  +"</strong><br>"+compEsc(hi?q[8]:q[7]);
+ document.getElementById("compScore").textContent=(hi?"स्कोर: ":"Score: ")+comp.score+" / "+(comp.idx+1);
+ var next=document.getElementById("compNext");
+ next.classList.remove("hidden");
+ next.textContent=comp.idx>=e.qs.length-1?(hi?"परिणाम देखो →":"See result →"):(hi?"अगला सवाल →":"Next question →");
+}
+function compNextQ(){
+ var e=compExam();
+ if(comp.idx>=e.qs.length-1){
+  if(comp.mode==="timed")compSubmit(false);else compFinishPractice();
+  return;
+ }
+ comp.idx++;compRenderQ();
+}
+function compPrevQ(){if(comp.idx>0){comp.idx--;compRenderQ()}}
+function compFinishPractice(){
+ var e=compExam(),hi=compLang()==="hi";
+ document.getElementById("compLive").classList.add("hidden");
+ var res=document.getElementById("compResult");res.classList.remove("hidden");
+ res.innerHTML="<h3>"+(hi?"प्रतियोगिता स्तर — परिणाम":"Competition Level — Result")+"</h3>"
+  +"<p class='comp-big'>"+comp.score+" / "+e.qs.length+"</p>"
+  +"<p>"+(hi?"ये असली परीक्षा के स्तर के सवाल थे। गलत हुए सवालों की व्याख्या फिर से पढ़ो, फिर समय वाला परीक्षण दो।"
+            :"These were real exam-level questions. Re-read the explanations of the ones you missed, then try the timed test.")+"</p>"
+  +"<div class='comp-actions'><button class='btn btn-primary' onclick=\"compSetMode('timed');compStart()\">"+(hi?"⏱ समय वाला परीक्षण दो":"⏱ Take the timed test")+"</button>"
+  +"<button class='btn btn-soft' onclick='compReset()'>"+(hi?"दूसरी परीक्षा चुनो":"Choose another exam")+"</button></div>";
+ res.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function compSubmit(auto){
+ if(comp.done)return;comp.done=true;clearInterval(comp.timer);
+ var e=compExam(),hi=compLang()==="hi",c=0,w=0,sk=0;
+ e.qs.forEach(function(q,i){
+  if(comp.ans[i]===undefined)sk++;
+  else if(comp.ans[i]===q[6]){c++;if(typeof record==="function"&&e.track)record(e.track,true)}
+  else{w++;if(typeof record==="function"&&e.track)record(e.track,false)}
+ });
+ var marks=Math.round((c*e.pos-w*e.neg)*100)/100;
+ var max=e.qs.length*e.pos;
+ document.getElementById("compLive").classList.add("hidden");
+ var res=document.getElementById("compResult");res.classList.remove("hidden");
+ var html="<h3>"+compEsc(hi?e.hi:e.en)+" — "+(hi?"प्रतियोगिता स्तर परिणाम":"Competition Level Result")+"</h3>"
+  +(auto?"<p class='notice'>"+(hi?"समय समाप्त — परीक्षण अपने आप जमा हो गया।":"Time over — the test was submitted automatically.")+"</p>":"")
+  +"<p class='comp-big'>"+marks+" / "+max+"</p>"
+  +"<p>"+(hi?("सही: "+c+" • गलत: "+w+" • छोड़े: "+sk+" • सही पर +"+e.pos+(e.neg>0?(", गलत पर −"+e.neg):", ऋणात्मक अंकन नहीं"))
+            :("Correct: "+c+" • Wrong: "+w+" • Skipped: "+sk+" • +"+e.pos+" per correct"+(e.neg>0?(", −"+e.neg+" per wrong"):", no negative marking")))+"</p>";
+ e.qs.forEach(function(q,i){
+  var mine=comp.ans[i],ok=mine===q[6];
+  html+="<div class='comp-review "+(mine===undefined?"skip":ok?"ok":"bad")+"'>"
+   +"<p><strong>Q"+(i+1)+".</strong> "+compEsc(hi?q[3]:q[2])+"</p>"
+   +"<p>"+(hi?"तुम्हारा जवाब: ":"Your answer: ")+"<strong>"+(mine===undefined?(hi?"छोड़ा":"Skipped"):compEsc((hi?q[5]:q[4])[mine]))+"</strong>"
+   +" • "+(hi?"सही जवाब: ":"Correct answer: ")+"<strong>"+compEsc((hi?q[5]:q[4])[q[6]])+"</strong></p>"
+   +"<p class='notice'>"+compEsc(hi?q[8]:q[7])+"</p></div>";
+ });
+ html+="<div class='comp-actions'><button class='btn btn-primary' onclick='compStart()'>"+(hi?"फिर से दो":"Try again")+"</button>"
+  +"<button class='btn btn-soft' onclick='compReset()'>"+(hi?"दूसरी परीक्षा चुनो":"Choose another exam")+"</button></div>";
+ res.innerHTML=html;
+ res.scrollIntoView({behavior:"smooth",block:"start"});
+}
+/* Daily Quiz mix: 6 basic/medium + 4 competition-level, rotating daily */
+var _compDailySet=(typeof dailySet==="function")?dailySet:null;
+dailySet=function(){
+ var all=[];
+ if(typeof TRACKS!=="undefined")TRACKS.forEach(function(t){
+  t.qs.forEach(function(q){if(!q.comp)all.push({q:q,track:t.name,tid:t.id})});
+ });
+ var day=Math.floor(Date.now()/86400000),out=[],used={};
+ for(var k=0;k<6&&all.length;k++){
+  var idx=(day*7+k*11)%all.length,guard=0;
+  while(used[idx]&&guard<200){idx=(idx+5)%all.length;guard++}
+  used[idx]=1;out.push(all[idx]);
+ }
+ var pool=[];
+ COMP_EXAMS.forEach(function(e){e.qs.forEach(function(q){pool.push({e:e,q:q})})});
+ var hi=compLang()==="hi",usedC={};
+ for(var j=0;j<4;j++){
+  var ci=(day*13+j*29)%pool.length,g2=0;
+  while(usedC[ci]&&g2<300){ci=(ci+7)%pool.length;g2++}
+  usedC[ci]=1;var item=pool[ci],q=item.q;
+  out.push({q:{q:hi?q[3]:q[2],o:hi?q[5]:q[4],a:q[6],
+    t:(hi?"प्रतियोगिता स्तर • ":"Competition • ")+(hi?q[1]:q[0]),
+    e:q[7],h:q[8]},
+   track:(hi?item.e.hi:item.e.en)+" • "+(hi?"प्रतियोगिता स्तर":"Competition"),tid:item.e.track||"ssc"});
+ }
+ /* interleave so hard ones are spread through the quiz */
+ var mixed=[out[0],out[6],out[1],out[2],out[7],out[3],out[8],out[4],out[5],out[9]];
+ return mixed.filter(Boolean);
+};
+/* Mock / topic practice mix: competition questions join their exam track,
+   after the basic ones, clearly labelled. Basic level stays first. */
+(function(){
+ if(typeof TRACKS==="undefined")return;
+ COMP_EXAMS.forEach(function(e){
+  if(!e.track)return;
+  var t=null;
+  TRACKS.forEach(function(x){if(x.id===e.track)t=x});
+  if(!t||t._compAdded)return;t._compAdded=true;
+  e.qs.forEach(function(q){
+   t.qs.push({q:q[2],o:q[4],a:q[6],t:"🏆 Competition • "+q[0],e:q[7],h:q[8],comp:true});
+  });
+ });
+})();
+/* language switch par competition UI bhi turant badle */
+["langEn","langHi"].forEach(function(id){
+ var b=document.getElementById(id);
+ if(b)b.addEventListener("click",function(){
+  setTimeout(function(){
+   compRenderSetup();
+   var live=document.getElementById("compLive");
+   if(live&&!live.classList.contains("hidden")&&!comp.done&&!comp.answered)compRenderQ();
+  },60);
+ });
+});
+compRenderSetup();
+if(typeof renderQ==="function")try{renderQ()}catch(e){}
+if(typeof mockInfo==="function")try{mockInfo()}catch(e){}
 </script>
 </body>
 
