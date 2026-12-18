@@ -2471,6 +2471,23 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 .comp-verdict{margin:12px 0;padding:13px 14px;border-radius:13px;border:1.5px solid var(--line);background:var(--surface2);line-height:1.65;font-size:14.5px}
 .comp-verdict.low{border-color:#e0655f;background:rgba(224,101,95,.09)}
 .comp-verdict.good{border-color:#35b26f;background:rgba(53,178,111,.09)}
+/* Mock level choice — Mixed / Intermediate / Advance */
+.mock-lvl-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 4px}
+@media(max-width:640px){.mock-lvl-btns{grid-template-columns:1fr}}
+.mock-lvl-btn{border:2px solid var(--line);border-radius:15px;padding:12px 13px;background:var(--surface);color:var(--ink);cursor:pointer;text-align:left;width:100%}
+.mock-lvl-btn b{font-size:15.5px;display:block}
+.mock-lvl-btn small{color:var(--muted);font-size:12.5px;line-height:1.5;display:block;margin-top:3px}
+.mock-lvl-btn.on-mixed{border-color:var(--blue);background:rgba(20,80,214,.08);box-shadow:inset 0 0 0 1px var(--blue)}
+.mock-lvl-btn.on-inter{border-color:#e07b1f;background:var(--peach-t,#fff3e4);box-shadow:inset 0 0 0 1px #e07b1f}
+.mock-lvl-btn.on-adv{border-color:#c0392b;background:rgba(192,57,43,.08);box-shadow:inset 0 0 0 1px #c0392b}
+.m-lvl-badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800;margin:10px 0 2px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)}
+.m-lvl-badge.lvl-basic{border-color:#35b26f;background:rgba(53,178,111,.12)}
+.m-lvl-badge.lvl-inter{border-color:#e07b1f;background:var(--peach-t,#fff3e4)}
+.m-lvl-badge.lvl-adv{border-color:#c0392b;background:rgba(192,57,43,.10)}
+.r-lvl-break{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:13px;padding:12px 14px;margin-top:12px;text-align:left}
+.r-lvl-break h4{margin:0 0 6px;font-size:15px}
+.r-lvl-row{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;padding:6px 0;border-top:1px solid rgba(255,255,255,.25);font-size:14px;line-height:1.55}
+.r-lvl-topics{margin-top:10px;font-size:14px;line-height:1.65}
 /* Previous Year Papers — official links */
 .pyq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 @media(max-width:640px){.pyq-grid{grid-template-columns:1fr}}
@@ -3352,12 +3369,18 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <div class="sec-head"><div><h2 data-en="Mock Test" data-hi="मॉक टेस्ट">Mock Test</h2><p data-en="Real-exam pressure — timer, question palette and negative marking with auto scoring." data-hi="असली परीक्षा जैसा दबाव — timer, सवाल palette और negative marking के साथ auto scoring।">Real-exam pressure — timer, question palette and negative marking with auto scoring.</p></div></div>
 <div class="card" id="mockSetup">
 <div class="freebanner" data-en="Everything is FREE right now — launch offer. All mock tests are open, there is no lock and no money is needed." data-hi="अभी सब कुछ मुफ़्त है — लॉन्च ऑफ़र। सारे मॉक test खुले हैं, कोई lock नहीं है और पैसा भी नहीं लगेगा।">Abhi sab kuch FREE hai — launch offer. Saare mock test khule hain, koi lock nahi hai aur paisa bhi nahi lagega.</div>
-<label class="lbl" for="mTrack">Exam track</label>
+<label class="lbl" for="mTrack" data-en="Exam track" data-hi="परीक्षा ट्रैक">Exam track</label>
 <select id="mTrack"></select>
+<label class="lbl" id="mockLvlLabel" data-en="Mock level — choose your challenge" data-hi="मॉक स्तर — अपनी चुनौती चुनो">Mock level — choose your challenge</label>
+<div class="mock-lvl-btns" role="group" aria-labelledby="mockLvlLabel">
+<button type="button" class="mock-lvl-btn on-mixed" id="mockLvlMixed" aria-pressed="true" onclick="mockSetLevel('mixed')"><b data-en="🎚️ Mixed" data-hi="🎚️ मिला-जुला">🎚️ Mixed</b><small data-en="Basic + Intermediate + Advance in one mock, rising like a real paper." data-hi="आधार + मध्यम + उन्नत एक ही मॉक में, असली पेपर जैसी चढ़ाई के साथ।">Basic + Intermediate + Advance in one mock, rising like a real paper.</small></button>
+<button type="button" class="mock-lvl-btn" id="mockLvlInter" aria-pressed="false" onclick="mockSetLevel('inter')"><b data-en="🔥 Intermediate" data-hi="🔥 मध्यम स्तर">🔥 Intermediate</b><small data-en="Tricky paper-pattern questions, close options and traps." data-hi="चालाक पेपर-पैटर्न सवाल, पास-पास के विकल्प और जाल।">Tricky paper-pattern questions, close options and traps.</small></button>
+<button type="button" class="mock-lvl-btn" id="mockLvlAdv" aria-pressed="false" onclick="mockSetLevel('adv')"><b data-en="🏆 Advance" data-hi="🏆 उन्नत स्तर">🏆 Advance</b><small data-en="Full advance — only the hardest exam-pattern questions." data-hi="पूरा उन्नत — केवल सबसे कठिन परीक्षा-पैटर्न सवाल।">Full advance — only the hardest exam-pattern questions.</small></button>
+</div>
 <p class="notice" id="mockInfo" style="margin-top:10px"></p>
 <div id="mockPattern" aria-label="Mock pattern aur instructions"></div>
-<button type="button" class="comp-banner" onclick="openCompetition(compExamForTrack(document.getElementById('mTrack').value))"><span class="ic" aria-hidden="true">🏆</span><span><b data-en="Mock now includes Intermediate and Advance questions" data-hi="मॉक में अब मध्यम और उन्नत सवाल भी हैं">Mock now includes Intermediate and Advance questions</b><small data-en="Your exam mock mixes Basic, Intermediate and Advance questions. For a pure level set, open Question Levels." data-hi="आपकी परीक्षा के मॉक में आधार, मध्यम और उन्नत सवाल मिले हुए हैं। केवल एक स्तर का सेट चाहिए तो सवाल स्तर खोलो।">Your exam mock mixes Basic, Intermediate and Advance questions.</small></span><span class="go" data-en="Open →" data-hi="खोलो →">Open →</span></button>
-<button class="btn btn-primary" onclick="startMock()" data-en="▶ Start Mock" data-hi="▶ मॉक शुरू करो">▶ Start Mock</button>
+<button type="button" class="comp-banner" onclick="openCompetition(compExamForTrack(document.getElementById('mTrack').value))"><span class="ic" aria-hidden="true">🏆</span><span><b data-en="Advance questions are now inside the mock too" data-hi="उन्नत सवाल अब मॉक के अंदर भी हैं">Advance questions are now inside the mock too</b><small data-en="Choose Mixed, Intermediate or Advance above. For level practice without a full mock, open Question Levels." data-hi="ऊपर मिला-जुला, मध्यम या उन्नत चुनो। पूरे मॉक के बिना स्तर अभ्यास चाहिए तो सवाल स्तर खोलो।">Choose Mixed, Intermediate or Advance above. For level practice without a full mock, open Question Levels.</small></span><span class="go" data-en="Open →" data-hi="खोलो →">Open →</span></button>
+<button class="btn btn-primary" id="mockStartBtn" onclick="startMock()">▶ Start Mock</button>
 </div>
 <div class="card hidden" id="mockLive">
 <div class="cbt-top"><h3 id="mTitle">Mock Test</h3><span class="cbt-lang" role="group" aria-label="Interface language"><button onclick="cbtLang('en')">EN</button><button onclick="cbtLang('hi')">हिंदी</button></span><span class="timer" id="mTimer">10:00</span></div>
@@ -3365,17 +3388,19 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <details class="palwrap" open><summary>Question Palette <span id="mPalCount"></span></summary>
 <div class="pm-legend cbt-legend" id="mLegend"></div>
 <div class="palette" id="mPal"></div></details>
+<div><span class="m-lvl-badge hidden" id="mLvlBadge"></span></div>
 <h3 id="mQ" style="font-size:17px;line-height:1.45;margin:8px 0"></h3>
 <div id="mOpts"></div>
 <div class="cbt-actions"><button class="btn btn-soft" data-cbt="clear" onclick="mockClear()">Clear Response</button><button class="btn btn-soft" data-cbt="mark" onclick="mockMarkNext()">Mark for Review &amp; Next</button><button class="btn btn-blue" data-cbt="save" onclick="mockSaveNext()">Save &amp; Next →</button><button class="btn btn-primary" data-cbt="submit" style="margin-left:auto" onclick="mockAskSubmit()">Submit Test</button></div>
 <div class="confirmbar hidden" id="mockConfirm"><span id="mockConfirmText"></span>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary" onclick="submitMock(false)">Haan, Submit Karo</button><button class="btn btn-soft" onclick="document.getElementById('mockConfirm').classList.add('hidden')">Nahi, Aur Sawal Karta Hoon</button></div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary" onclick="submitMock(false)" data-en="Yes, submit" data-hi="हाँ, जमा करो">Yes, submit</button><button class="btn btn-soft" onclick="document.getElementById('mockConfirm').classList.add('hidden')" data-en="No, I will attempt more" data-hi="नहीं, और सवाल करूँगा">No, I will attempt more</button></div></div>
 </div>
 <div class="card hidden" id="mockResult" style="background:var(--grad);color:var(--on-grad);border:0">
-<h3 style="font-size:22px">Mock Test Result</h3>
+<h3 style="font-size:22px" data-en="Mock Test Result" data-hi="मॉक टेस्ट परिणाम">Mock Test Result</h3>
 <p id="rText" style="font-size:16px;line-height:1.7;margin:10px 0"></p>
-<div id="rDetail" style="font-size:14.5px;line-height:1.7;opacity:.95"></div><div id="mockPredict"></div>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn btn-ghost" onclick="resetMock()">Try another mock</button><button class="btn wa" onclick="shareMockResult()">Result WhatsApp par Share Karo</button><button class="btn btn-ghost" onclick="copyResultText('mock')">Result Copy Karo</button></div>
+<div id="rDetail" style="font-size:14.5px;line-height:1.7;opacity:.95"></div>
+<div id="rLvlBreak"></div><div id="mockPredict"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn btn-ghost" onclick="resetMock()" data-en="Try another mock" data-hi="दूसरा मॉक दो">Try another mock</button><button class="btn wa" onclick="shareMockResult()" data-en="Share result on WhatsApp" data-hi="परिणाम WhatsApp पर भेजो">Share result on WhatsApp</button><button class="btn btn-ghost" onclick="copyResultText('mock')" data-en="Copy result" data-hi="परिणाम कॉपी करो">Copy result</button></div>
 </div>
 </section>
 
@@ -26542,6 +26567,283 @@ if(typeof setLang==="function"&&!setLang._fun){
   return r};
  setLang._fun=true;
 }
+})();
+</script>
+
+<script>
+/* ===== Mock level choice: Mixed / Intermediate / Advance =====
+   Advance mock seedha 🏆 Advance bank se aata hai (student ke exam ka),
+   timer aur negative marking exam pattern ke hisaab se.
+   Mixed me Basic -> Intermediate -> Advance ki chadhai hoti hai,
+   har sawal par level badge dikhta hai, result me level-wise hisaab
+   aur revise karne wale topics milte hain. Sab FREE hai. */
+(function(){
+ if(typeof COMP_EXAMS==="undefined"||typeof LEVEL_META==="undefined")return;
+ var choice="mixed";
+ function hi(){return typeof state!=="undefined"&&state.lang==="hi"}
+ function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+ function num(x){return Math.round(x*100)/100}
+ function examFor(trackId){
+  var id=(typeof compExamForTrack==="function")?compExamForTrack(trackId):null;
+  for(var i=0;i<COMP_EXAMS.length;i++)if(COMP_EXAMS[i].id===id)return COMP_EXAMS[i];
+  return null;
+ }
+ function conv(q,lvl){
+  return {t:q[0],tHi:q[1],q:q[2],qHi:q[3],o:q[4],oHi:q[5],a:q[6],e:q[7],h:q[8],lvl:lvl};
+ }
+ /* roz thoda ghumao, taaki Mixed mock har din ek jaisa na lage */
+ function pick(arr,n){
+  if(arr.length<=n)return arr.slice();
+  var seed=Math.floor(Date.now()/86400000),start=seed%arr.length,out=[];
+  for(var i=0;i<n;i++)out.push(arr[(start+i)%arr.length]);
+  return out;
+ }
+ function build(track){
+  var e=examFor(track.id),qs=[],counts={basic:0,inter:0,adv:0};
+  if(!e||!e.levels){
+   qs=track.qs.map(function(q){return {t:q.t,tHi:q.t,q:q.q,qHi:q.q,o:q.o,oHi:q.o,a:q.a,e:q.e,h:q.h,lvl:"basic"}});
+   counts.basic=qs.length;
+   var mk=(typeof mockMarking==="function")?mockMarking(track):[1,0.25];
+   return {exam:null,qs:qs,counts:counts,pos:mk[0],neg:mk[1],mins:10};
+  }
+  if(choice==="inter")qs=e.levels.inter.map(function(q){return conv(q,"inter")});
+  else if(choice==="adv")qs=e.levels.adv.map(function(q){return conv(q,"adv")});
+  else qs=pick(e.levels.basic,3).map(function(q){return conv(q,"basic")})
+        .concat(pick(e.levels.inter,6).map(function(q){return conv(q,"inter")}))
+        .concat(pick(e.levels.adv,6).map(function(q){return conv(q,"adv")}));
+  qs.forEach(function(q){counts[q.lvl]++});
+  var mins=(typeof compMins==="function")?compMins(e,qs.length):Math.max(4,Math.round(e.mins*qs.length/8));
+  return {exam:e,qs:qs,counts:counts,pos:e.pos,neg:e.neg,mins:mins};
+ }
+ function lvlName(lvl,isHi){var m=LEVEL_META[lvl];return m.icon+" "+(isHi?m.hi:m.en)}
+ function choiceName(isHi){
+  if(choice==="mixed")return isHi?"🎚️ मिला-जुला":"🎚️ Mixed";
+  return lvlName(choice,isHi);
+ }
+ function markText(pos,neg,isHi){
+  if(isHi)return "सही पर +"+pos+" अंक"+(neg>0?", गलत पर −"+neg+" अंक":", गलत पर कोई ऋणात्मक अंकन नहीं");
+  return "+"+pos+" for correct"+(neg>0?", −"+neg+" for wrong":", no negative marking");
+ }
+ function syncButtons(){
+  [["mixed","mockLvlMixed"],["inter","mockLvlInter"],["adv","mockLvlAdv"]].forEach(function(p){
+   var b=document.getElementById(p[1]);if(!b)return;
+   b.className="mock-lvl-btn"+(choice===p[0]?" on-"+p[0]:"");
+   b.setAttribute("aria-pressed",choice===p[0]?"true":"false");
+  });
+ }
+ window.mockSetLevel=function(l){
+  if(l!=="mixed"&&l!=="inter"&&l!=="adv")return;
+  choice=l;syncButtons();
+  if(typeof window.mockInfo==="function")window.mockInfo();
+ };
+
+ /* ----- setup: info + pattern table, level ke hisaab se ----- */
+ window.mockInfo=function(){
+  var sel=document.getElementById("mTrack");if(!sel||!sel.value)return;
+  var track=trackById(sel.value),b=build(track),isHi=hi();
+  var mix=[];
+  ["basic","inter","adv"].forEach(function(lv){if(b.counts[lv])mix.push(lvlName(lv,isHi)+" "+b.counts[lv])});
+  var examName=b.exam?(isHi?b.exam.hi:b.exam.en):track.name;
+  var info=document.getElementById("mockInfo");
+  if(info)info.textContent=isHi
+   ?examName+" मॉक • "+choiceName(true)+" • "+b.qs.length+" सवाल ("+mix.join(" + ")+") • "+b.mins+" मिनट • "+markText(b.pos,b.neg,true)+"। समय खत्म होते ही अपने आप जमा हो जाएगा। सब मुफ़्त है।"
+   :examName+" mock • "+choiceName(false)+" • "+b.qs.length+" questions ("+mix.join(" + ")+") • "+b.mins+" minutes • "+markText(b.pos,b.neg,false)+". Time up means auto-submit. Everything is free.";
+  var pat=document.getElementById("mockPattern");
+  if(pat){
+   var rows="";
+   ["basic","inter","adv"].forEach(function(lv){
+    if(!b.counts[lv])return;
+    rows+="<tr><td><strong>"+esc(lvlName(lv,isHi))+"</strong></td><td>"+b.counts[lv]+"</td><td>+"+num(b.counts[lv]*b.pos)+"</td><td>~"+Math.max(1,Math.round(b.mins*b.counts[lv]/b.qs.length))+(isHi?" मिनट":" min")+"</td></tr>";
+   });
+   rows+="<tr><td><strong>"+(isHi?"कुल":"Total")+"</strong></td><td>"+b.qs.length+"</td><td>"+num(b.qs.length*b.pos)+(isHi?" अंक":" marks")+"</td><td>"+b.mins+(isHi?" मिनट":" min")+"</td></tr>";
+   pat.innerHTML='<div class="pattern"><h4>'+(isHi?"पैटर्न और निर्देश — शुरू करने से पहले पढ़ो":"Pattern &amp; instructions — read before you start")+"</h4>"
+    +"<table><tr><th>"+(isHi?"स्तर":"Level")+"</th><th>"+(isHi?"सवाल":"Questions")+"</th><th>"+(isHi?"अंक":"Marks")+"</th><th>"+(isHi?"समय":"Time")+"</th></tr>"
+    +rows+'</table><div class="pnote">'
+    +(isHi
+      ?"अंकन: "+markText(b.pos,b.neg,true)+"। हर सवाल पर उसका स्तर बैज दिखेगा। उत्तर चुनकर <strong>Save &amp; Next</strong> दबाओ, शक हो तो <strong>Review</strong> के लिए चिह्नित करो। समय खत्म होते ही मॉक अपने आप जमा हो जाएगा।"
+      :"Marking: "+markText(b.pos,b.neg,false)+". Every question shows its level badge. Pick an answer and press <strong>Save &amp; Next</strong>, or mark it for <strong>Review</strong> if you are unsure. When time ends, the mock auto-submits.")
+    +"</div></div>";
+  }
+  var start=document.getElementById("mockStartBtn");
+  if(start)start.textContent=isHi
+   ?"▶ "+choiceName(true)+" मॉक शुरू करो ("+b.qs.length+" सवाल • "+b.mins+" मिनट)"
+   :"▶ Start "+choiceName(false)+" Mock ("+b.qs.length+" questions • "+b.mins+" min)";
+  syncButtons();
+ };
+
+ /* ----- mock shuru ----- */
+ function titleFor(mk){
+  var isHi=hi(),examName=mk.exam?(isHi?mk.exam.hi:mk.exam.en):mk.track.name;
+  var lvl=mk.lvlChoice==="mixed"?(isHi?"🎚️ मिला-जुला":"🎚️ Mixed"):lvlName(mk.lvlChoice,isHi);
+  return examName+" — "+lvl+(isHi?" मॉक टेस्ट":" Mock Test");
+ }
+ window.startMock=function(){
+  var sel=document.getElementById("mTrack");if(!sel)return;
+  var track=trackById(sel.value),b=build(track);
+  var synth={id:track.id,name:track.name,full:track.full,icon:track.icon,
+   mark:markText(b.pos,b.neg,false),qs:b.qs};
+  state.mock={track:synth,exam:b.exam,lvlChoice:choice,counts:b.counts,
+   pos:b.pos,neg:b.neg,mins:b.mins,idx:0,ans:{},left:b.mins*60};
+  if(typeof cbt!=="undefined")cbt.mock={visited:{0:1},marked:{}};
+  var cf=document.getElementById("mockConfirm");if(cf)cf.classList.add("hidden");
+  document.getElementById("mockSetup").classList.add("hidden");
+  document.getElementById("mockResult").classList.add("hidden");
+  document.getElementById("mockLive").classList.remove("hidden");
+  document.getElementById("mTitle").textContent=titleFor(state.mock);
+  document.getElementById("mTimer").textContent=b.mins+":00";
+  window.renderMock();
+  clearInterval(state.timerId);
+  state.timerId=setInterval(function(){
+   if(!state.mock){clearInterval(state.timerId);return}
+   state.mock.left--;
+   var m=Math.floor(Math.max(0,state.mock.left)/60),s=Math.max(0,state.mock.left)%60;
+   document.getElementById("mTimer").textContent=m+":"+(s<10?"0":"")+s;
+   if(state.mock.left<=0){clearInterval(state.timerId);window.submitMock(true)}
+  },1000);
+  if(typeof go==="function")go("mock");
+ };
+
+ /* ----- sawal dikhao: level badge + sahi bhasha ----- */
+ var prevRender=window.renderMock;
+ window.renderMock=function(){
+  if(typeof prevRender==="function")prevRender();
+  var mk=state.mock;if(!mk||!mk.track.qs[mk.idx])return;
+  var q=mk.track.qs[mk.idx];if(!q.lvl)return;
+  var isHi=hi();
+  var badge=document.getElementById("mLvlBadge");
+  if(badge){
+   badge.className="m-lvl-badge lvl-"+q.lvl;
+   badge.textContent=lvlName(q.lvl,isHi)+" • "+(isHi?q.tHi:q.t);
+  }
+  document.getElementById("mQ").textContent="Q"+(mk.idx+1)+". "+(isHi?q.qHi:q.q);
+  var box=document.getElementById("mOpts");
+  if(box)(isHi?q.oHi:q.o).forEach(function(op,i){
+   var btn=box.children[i];
+   if(btn&&btn.children[1])btn.children[1].textContent=op;
+  });
+  /* section tabs = level hisse, topic ki lambi list nahi */
+  if(typeof cbtSections==="function"){
+   var order=[],seen={};
+   mk.track.qs.forEach(function(x,i){
+    if(!seen[x.lvl]){seen[x.lvl]={name:lvlName(x.lvl,isHi),count:0,first:i};order.push(seen[x.lvl])}
+    seen[x.lvl].count++;
+   });
+   cbtSections("mSecTabs",order,lvlName(q.lvl,isHi),function(i){mk.idx=i;window.renderMock()});
+  }
+ };
+
+ /* ----- submit confirm ----- */
+ window.mockAskSubmit=function(){
+  var mk=state.mock;if(!mk)return;
+  var done=0,marked=0;
+  mk.track.qs.forEach(function(_,i){
+   if(mk.ans[i]!==undefined)done++;
+   if(typeof cbt!=="undefined"&&cbt.mock.marked[i])marked++;
+  });
+  var isHi=hi();
+  document.getElementById("mockConfirmText").textContent=isHi
+   ?"जमा करने जा रहे हो — जवाब दिए: "+done+" / "+mk.track.qs.length+" • बाकी: "+(mk.track.qs.length-done)+" • Review चिह्न: "+marked+"। अंकन: "+markText(mk.pos,mk.neg,true)+"। जमा करने के बाद जवाब नहीं बदल सकते।"
+   :"You are about to submit — answered: "+done+" / "+mk.track.qs.length+" • left: "+(mk.track.qs.length-done)+" • marked for review: "+marked+". Marking: "+markText(mk.pos,mk.neg,false)+". Answers cannot change after submit.";
+  var cf=document.getElementById("mockConfirm");
+  cf.classList.remove("hidden");
+  cf.scrollIntoView({behavior:"smooth",block:"nearest"});
+ };
+
+ /* ----- result: level-wise hisaab + revise topics ----- */
+ window.submitMock=function(auto){
+  var mk=state.mock;if(!mk)return;
+  clearInterval(state.timerId);
+  var isHi=hi(),c=0,w=0,sk=0;
+  var byLvl={basic:{c:0,w:0,sk:0},inter:{c:0,w:0,sk:0},adv:{c:0,w:0,sk:0}};
+  var revise=[];
+  var lvlEn=mk.lvlChoice==="mixed"?"Mixed":LEVEL_META[mk.lvlChoice].en;
+  mk.track.qs.forEach(function(q,i){
+   var d=byLvl[q.lvl]||byLvl.basic;
+   if(mk.ans[i]===undefined){sk++;d.sk++}
+   else if(mk.ans[i]===q.a){
+    c++;d.c++;record(mk.track.id,true);
+    if(typeof nbCapture==="function")nbCapture({source:"Mock Test",subject:mk.track.name+" "+lvlEn,topic:q.t,q:q.q,o:q.o,a:q.a,chosen:mk.ans[i],e:q.e,h:q.h,ok:true,trackId:mk.track.id});
+   }else{
+    w++;d.w++;record(mk.track.id,false);
+    if(typeof nbCapture==="function")nbCapture({source:"Mock Test",subject:mk.track.name+" "+lvlEn,topic:q.t,q:q.q,o:q.o,a:q.a,chosen:mk.ans[i],e:q.e,h:q.h,ok:false,trackId:mk.track.id});
+   }
+   if(mk.ans[i]!==q.a){
+    var topic=isHi?q.tHi:q.t;
+    if(topic&&revise.indexOf(topic)<0)revise.push(topic);
+   }
+  });
+  var score=num(c*mk.pos-w*mk.neg),maxS=num(mk.track.qs.length*mk.pos);
+  var pct=maxS?Math.round(score/maxS*100):0;
+  document.getElementById("mockLive").classList.add("hidden");
+  document.getElementById("mockResult").classList.remove("hidden");
+  var examName=mk.exam?(isHi?mk.exam.hi:mk.exam.en):mk.track.name;
+  var lvlLabel=mk.lvlChoice==="mixed"?(isHi?"🎚️ मिला-जुला":"🎚️ Mixed"):lvlName(mk.lvlChoice,isHi);
+  document.getElementById("rText").textContent=
+   (auto?(isHi?"समय खत्म! ":"Time up! "):"")
+   +examName+" "+lvlLabel+(isHi?" मॉक — तुम्हारा स्कोर: ":" mock — your score: ")
+   +score+" / "+maxS+" ("+pct+"%) • "
+   +(isHi?"सही: ":"Correct: ")+c+" • "+(isHi?"गलत: ":"Wrong: ")+w+" • "+(isHi?"छोड़े: ":"Skipped: ")+sk;
+  state.mockDone++;state.coins+=30;
+  var verdict;
+  if(pct>=70)verdict=isHi?"बहुत बढ़िया! 🏆 यही गति बनाए रखो — अब अगले स्तर का मॉक आज़माओ।":"Very good! 🏆 Keep this speed — now try the next level mock.";
+  else if(pct>=40)verdict=isHi?"अच्छा प्रयास! नीचे वाले विषय दोहराओ, फिर यही मॉक दोबारा दो।":"Good attempt! Revise the topics below, then take this mock again.";
+  else if(mk.lvlChoice==="adv")verdict=isHi?"कोई बात नहीं — उन्नत स्तर सबसे कठिन है। पहले 🔥 मध्यम स्तर पक्का करो, विषय पाँच बार दोहराओ, फिर उन्नत पर लौटो।":"No problem — Advance is the hardest level. First make 🔥 Intermediate solid, revise every topic five times, then come back to Advance.";
+  else verdict=isHi?"कोई बात नहीं — पहले विषय की नींव पक्की करो, फिर मॉक दोबारा दो। हार मानना विकल्प नहीं है!":"No problem — first make the topic foundation solid, then take the mock again. Giving up is not an option!";
+  document.getElementById("rDetail").innerHTML=
+   (isHi?"मॉक पूरा करने का बोनस: <strong>+30 coins</strong>!<br>अंकन: ":"Mock complete bonus: <strong>+30 coins</strong>!<br>Marking: ")
+   +esc(markText(mk.pos,mk.neg,isHi))+".<br>"+esc(verdict);
+  var rows="";
+  ["basic","inter","adv"].forEach(function(lv){
+   var d=byLvl[lv],tot=d.c+d.w+d.sk;
+   if(!tot)return;
+   rows+='<div class="r-lvl-row"><span><strong>'+esc(lvlName(lv,isHi))+"</strong> — "
+    +(isHi?"सही ":"correct ")+d.c+"/"+tot+" • "+(isHi?"गलत ":"wrong ")+d.w+" • "+(isHi?"छोड़े ":"skipped ")+d.sk
+    +"</span><span><strong>"+num(d.c*mk.pos-d.w*mk.neg)+"</strong> / "+num(tot*mk.pos)+(isHi?" अंक":" marks")+"</span></div>";
+  });
+  var topicsHtml=revise.length
+   ?"<strong>"+(isHi?"पहले ये विषय दोहराओ: ":"Revise these topics first: ")+"</strong>"+esc(revise.slice(0,6).join(" • "))
+     +(revise.length>6?(isHi?" और "+(revise.length-6)+" विषय गलतियों वाली कॉपी में हैं।":" and "+(revise.length-6)+" more topics are in your mistake notebook."):"")
+   :(isHi?"<strong>कोई कमज़ोर विषय नहीं मिला</strong> — सारे सवाल सही हुए। अब अगला स्तर आज़माओ!":"<strong>No weak topic found</strong> — every question was correct. Now try the next level!");
+  var breakEl=document.getElementById("rLvlBreak");
+  if(breakEl)breakEl.innerHTML='<div class="r-lvl-break"><h4>'
+   +(isHi?"स्तर के हिसाब से तुम्हारा हिसाब":"Your level-wise breakdown")+"</h4>"
+   +rows+'<div class="r-lvl-topics">'+topicsHtml+"</div></div>";
+  state.lastMock={score:score,max:maxS,c:c,total:mk.track.qs.length,name:mk.track.name+" "+lvlEn};
+  var trackId=mk.track.id;
+  state.mock=null;
+  if(typeof renderSmart==="function")renderSmart();
+  if(typeof showPredictInto==="function")showPredictInto("mockPredict",{
+   exam:{ssc:"ssc",rail:"rrb",med:"neet",eng:"jee",states:"psc",bihar:"psc",apt:"bank",csit:"bank"}[trackId]||"ssc",
+   score:score,max:maxS,c:c,w:w,neg:mk.neg,source:mk.track.name+" "+lvlEn+" Mock Test result"});
+  if(typeof go==="function")go("mock");
+ };
+
+ var prevReset=window.resetMock;
+ window.resetMock=function(){
+  if(typeof prevReset==="function")prevReset();
+  var cf=document.getElementById("mockConfirm");if(cf)cf.classList.add("hidden");
+ };
+
+ /* bhasha badle to mock bhi usi bhasha me */
+ if(typeof window.setLang==="function"&&!window.setLang._mockLvl){
+  var prevSetLang=window.setLang;
+  window.setLang=function(l){
+   var r=prevSetLang.apply(this,arguments);
+   try{
+    var setup=document.getElementById("mockSetup");
+    if(setup&&!setup.classList.contains("hidden"))window.mockInfo();
+    if(state.mock){
+     document.getElementById("mTitle").textContent=titleFor(state.mock);
+     window.renderMock();
+    }
+   }catch(e){}
+   return r;
+  };
+  window.setLang._mockLvl=true;
+ }
+
+ syncButtons();
+ try{window.mockInfo()}catch(e){}
 })();
 </script>
 
