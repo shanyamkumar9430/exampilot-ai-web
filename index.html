@@ -2495,6 +2495,16 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 .pyq-card b{font-size:15.5px;display:block}
 .pyq-card p{margin:5px 0 10px;color:var(--muted);font-size:13.5px;line-height:1.55}
 .pyq-card .btn{display:inline-flex;align-items:center;min-height:46px;text-decoration:none}
+/* Free Tools — form, PDF, resume wale chhote tools */
+a.ft-card{text-decoration:none;color:var(--ink)}
+a.ft-card:hover{border-color:var(--sky)}
+a.ft-card:active{transform:scale(.99)}
+.ft-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.ft-free{background:rgba(14,159,110,.13);color:#0a6e4c;border:1px solid rgba(14,159,110,.5);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:800;white-space:nowrap}
+html[data-theme="dark"] .ft-free{color:#5ee0ae}
+.ft-open{margin-top:auto;padding-top:14px;font-weight:800;font-size:14.5px;color:var(--blue)}
+html[data-theme="dark"] .ft-open{color:#8db4ff}
+.ft-note{margin-top:14px}
 </style>
 </head>
 <body>
@@ -2552,7 +2562,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <button type="button" class="home-exam-all hidden" id="homeExamAllBtn" aria-expanded="false"></button>
 </div>
 <details class="home-more">
-<summary><span data-en="More" data-hi="और देखो">More</span><small data-en="Interview, Doubt, Notes and more" data-hi="इंटरव्यू, डाउट, नोट्स और बाकी सब">Interview, Doubt, Notes and more</small></summary>
+<summary><span data-en="More" data-hi="और देखो">More</span><small data-en="Interview, Free Tools, Doubt, Notes and more" data-hi="इंटरव्यू, मुफ़्त टूल्स, डाउट, नोट्स और बाकी सब">Interview, Free Tools, Doubt, Notes and more</small></summary>
 <div class="home-more-in">
 <button class="iv-banner" onclick="go('interview')" aria-label="Mock Interview — start the short mock"><span class="mic" aria-hidden="true">🎤</span><span class="grow"><b data-en="Mock Interview" data-hi="मॉक इंटरव्यू">Mock Interview</b><small data-en="Practice and get your score too — a short 3-question mock and a full 8-question mock." data-hi="प्रैक्टिस करो, स्कोर भी मिलेगा — 3 सवाल का छोटा मॉक और 8 सवाल वाला पूरा मॉक।">Practice and get your score too — a short 3-question mock and a full 8-question mock.</small></span><span class="go" data-en="Start →" data-hi="शुरू करो →">Start →</span></button>
 <div class="home-more-links">
@@ -2563,6 +2573,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <button onclick="go('analytics')" data-en="My progress — weak topics" data-hi="मेरी प्रगति — कमज़ोर विषय">My progress — weak topics</button>
 <button onclick="go('noteslib')" data-en="Notes" data-hi="नोट्स">Notes</button>
 <button onclick="go('tools')" data-en="GD / JAM / Resume" data-hi="GD / JAM / रिज़्यूमे">GD / JAM / Resume</button>
+<button onclick="go('freetools')" data-en="🧰 Free Tools" data-hi="🧰 मुफ़्त टूल्स">🧰 Free Tools</button>
 <button onclick="go('categories')" data-en="Everything" data-hi="सारी सुविधाएँ">Everything</button>
 </div>
 </div>
@@ -2577,7 +2588,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <div class="catgrid">
 <div class="catcard" id="cat-practice"><h3 data-en="Practice" data-hi="प्रैक्टिस">Practice</h3><p data-en="Daily questions, at your level." data-hi="रोज़ के सवाल, तुम्हारे स्तर के अनुसार।">Daily questions, at your level.</p><div class="catlinks"><button onclick="go('tracks')" data-en="Exam tracks" data-hi="परीक्षा ट्रैक">Exam tracks</button><button onclick="go('practice')" data-en="Topic-wise questions" data-hi="विषय अनुसार सवाल">Topic-wise questions</button><button onclick="go('board')" data-en="Board Exam 8–12" data-hi="बोर्ड परीक्षा 8–12">Board Exam 8–12</button><button onclick="go('qbank')" data-en="Question Bank" data-hi="प्रश्न बैंक">Question Bank</button><button onclick="openCompetition()" data-en="🎚️ Basic • Intermediate • Advance" data-hi="🎚️ आधार • मध्यम • उन्नत">🎚️ Basic • Intermediate • Advance</button><button onclick="go('pyqbank')" data-en="PYQ-style practice" data-hi="पुराने पैटर्न की प्रैक्टिस">PYQ-style practice</button><button onclick="go('decoder')" data-en="🧩 Question Decoder — Sawal Todna Seekho" data-hi="🧩 सवाल तोड़ना सीखो">🧩 Question Decoder — Sawal Todna Seekho</button></div></div>
 <div class="catcard" id="cat-mock"><h3 data-en="Mock Tests" data-hi="मॉक टेस्ट">Mock Tests</h3><p data-en="With timer and negative marking, like the real exam." data-hi="टाइमर और ऋणात्मक अंकन के साथ, असली परीक्षा जैसा माहौल।">With timer and negative marking, like the real exam.</p><div class="catlinks"><button onclick="go('mock')" data-en="Mock Test" data-hi="मॉक टेस्ट">Mock Test</button><button onclick="go('pyqmock')" data-en="PYQ-pattern mock" data-hi="पुराने पैटर्न वाला मॉक">PYQ-pattern mock</button><button onclick="go('realtime')" data-en="Make a new paper" data-hi="नया पेपर बनाओ">Make a new paper</button><button onclick="openCompetition()" data-en="🎚️ Level timed test" data-hi="🎚️ स्तर समय परीक्षण">🎚️ Level timed test</button><button onclick="go('examhall')" data-en="Exam Hall Mock" data-hi="परीक्षा हॉल जैसा मॉक">Exam Hall Mock</button><button onclick="go('predictor')" data-en="Rank estimate" data-hi="रैंक का अंदाज़ा">Rank estimate</button></div></div>
-<div class="catcard" id="cat-study"><h3 data-en="Study tools" data-hi="पढ़ाई के उपकरण">Study tools</h3><p data-en="Notes, doubts and revision — your study material is here." data-hi="नोट्स, संदेह और रिवीज़न — पढ़ाई का सामान यहीं है।">Notes, doubts and revision — your study material is here.</p><div class="catlinks"><button onclick="go('aitools')" data-en="AI Notes, Flashcards & PDF" data-hi="AI नोट्स, फ़्लैशकार्ड और पीडीएफ़">AI Notes, Flashcards & PDF</button><button onclick="go('learn')" data-en="Learn — short lessons" data-hi="सीखो — छोटे पाठ">Learn — short lessons</button><button onclick="go('noteslib')" data-en="Notes" data-hi="नोट्स">Notes</button><button onclick="go('doubt')" data-en="Doubt Solver" data-hi="संदेह हल">Doubt Solver</button><button onclick="go('mistakes')" data-en="Mistake notebook" data-hi="गलतियों वाली कॉपी">Mistake notebook</button><button onclick="go('rescue')" data-en="🆘 Last-Day Rescue — Ek Din Bacha Hai" data-hi="🆘 आख़िरी दिन वाला प्लान">🆘 Last-Day Rescue — Ek Din Bacha Hai</button></div></div>
+<div class="catcard" id="cat-study"><h3 data-en="Study tools" data-hi="पढ़ाई के उपकरण">Study tools</h3><p data-en="Notes, doubts and revision — your study material is here." data-hi="नोट्स, संदेह और रिवीज़न — पढ़ाई का सामान यहीं है।">Notes, doubts and revision — your study material is here.</p><div class="catlinks"><button onclick="go('aitools')" data-en="AI Notes, Flashcards & PDF" data-hi="AI नोट्स, फ़्लैशकार्ड और पीडीएफ़">AI Notes, Flashcards & PDF</button><button onclick="go('learn')" data-en="Learn — short lessons" data-hi="सीखो — छोटे पाठ">Learn — short lessons</button><button onclick="go('noteslib')" data-en="Notes" data-hi="नोट्स">Notes</button><button onclick="go('doubt')" data-en="Doubt Solver" data-hi="संदेह हल">Doubt Solver</button><button onclick="go('mistakes')" data-en="Mistake notebook" data-hi="गलतियों वाली कॉपी">Mistake notebook</button><button onclick="go('rescue')" data-en="🆘 Last-Day Rescue — Ek Din Bacha Hai" data-hi="🆘 आख़िरी दिन वाला प्लान">🆘 Last-Day Rescue — Ek Din Bacha Hai</button><button onclick="go('freetools')" data-en="🧰 Free Tools — Form Photo, PDF, Resume" data-hi="🧰 मुफ़्त टूल्स — फ़ॉर्म फ़ोटो, पीडीएफ़, रिज़्यूमे">🧰 Free Tools — Form Photo, PDF, Resume</button></div></div>
 <div class="catcard" id="cat-daily"><h3 data-en="Daily habit" data-hi="रोज़ की आदत">Daily habit</h3><p data-en="Study a little every day, the habit will form itself." data-hi="रोज़ थोड़ा-थोड़ा पढ़ो, आदत खुद बन जाएगी।">Study a little every day, the habit will form itself.</p><div class="catlinks"><button onclick="go('daily')" data-en="Daily Quiz" data-hi="रोज़ का क्विज़">Daily Quiz</button><button onclick="go('vocab')" data-en="Daily 100 Vocabulary" data-hi="रोज़ के 100 शब्द">Daily 100 Vocabulary</button><button onclick="go('current')" data-en="Current Affairs" data-hi="करेंट अफेयर्स">Current Affairs</button><button onclick="go('challenge21')" data-en="21-Day Challenge" data-hi="21 दिन की चुनौती">21-Day Challenge</button><button onclick="go('start')" data-en="My plan" data-hi="मेरी योजना">My plan</button></div></div>
 <div class="catcard" id="cat-advanced"><h3 data-en="More" data-hi="कुछ और">More</h3><p data-en="Rank, coins and a report for your family." data-hi="रैंक, सिक्के और घर वालों के लिए रिपोर्ट।">Rank, coins and a report for your family.</p><div class="catlinks"><button onclick="go('analytics')" data-en="My progress" data-hi="मेरी प्रगति">My progress</button><button onclick="go('leaderboard')" data-en="Leaderboard" data-hi="रैंक सूची">Leaderboard</button><button onclick="go('rewards')" data-en="Coins and badges" data-hi="सिक्के और बैज">Coins and badges</button><button onclick="go('premium')" data-en="Premium — coming soon" data-hi="प्रीमियम — जल्द आ रहा है">Premium — coming soon</button><button onclick="go('install')" data-en="Install the app" data-hi="ऐप लगाओ">Install the app</button></div></div>
 </div></details>
@@ -3921,6 +3932,49 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 </div>
 </section>
 
+<section id="freetools" aria-label="Free Tools">
+<div class="sec-head"><div><h2 data-en="Free Tools — form, PDF, resume and more" data-hi="मुफ़्त टूल्स — फ़ॉर्म, पीडीएफ़, रिज़्यूमे और बहुत कुछ">Free Tools — form, PDF, resume and more</h2><p data-en="I made these small tools for the same student problems — form photo coming back, PDF work stuck, age-limit confusion. All free, no lock. Open one and use it." data-hi="ये छोटे टूल्स मैंने उन्हीं छात्र वाली परेशानियों के लिए बनाए हैं — फ़ॉर्म की फ़ोटो वापस आ जाना, पीडीएफ़ का काम अटकना, उम्र सीमा का भ्रम। सब मुफ़्त है, कोई लॉक नहीं। एक खोलो और इस्तेमाल करो।">I made these small tools for the same student problems — form photo coming back, PDF work stuck, age-limit confusion. All free, no lock. Open one and use it.</p></div><span class="pill" data-en="6 tools • All FREE" data-hi="6 टूल्स • सब मुफ़्त">6 tools • All FREE</span></div>
+<div class="tool-grid">
+<a class="tool-card ft-card" href="https://shanyamkumar9430.github.io/form-photo-resize/" target="_blank" rel="noopener noreferrer" aria-label="Form Photo Resize — open free tool in a new tab" data-en-aria="Form Photo Resize — open free tool in a new tab" data-hi-aria="फ़ॉर्म फ़ोटो का आकार — मुफ़्त टूल नए टैब में खोलो">
+<span class="ft-top"><span class="tic" style="background:linear-gradient(135deg,#a8d8f8,#b8e6f2)" aria-hidden="true">📷</span><span class="ft-free" data-en="FREE" data-hi="मुफ़्त">FREE</span></span>
+<h3 data-en="Form Photo Resize" data-hi="फ़ॉर्म फ़ोटो का आकार">Form Photo Resize</h3>
+<p class="sub" data-en="SSC, Railway, Bank form photo and signature — set the exact size and KB the form asks for, on your phone itself." data-hi="एसएससी, रेलवे, बैंक फ़ॉर्म की फ़ोटो और हस्ताक्षर — फ़ॉर्म में जितना आकार और केबी माँगा है, उतना ही फ़ोन पर बना लो।">SSC, Railway, Bank form photo and signature — set the exact size and KB the form asks for, on your phone itself.</p>
+<span class="ft-open" data-en="Open free ↗" data-hi="मुफ़्त खोलो ↗">Open free ↗</span>
+</a>
+<a class="tool-card ft-card" href="https://shanyamkumar9430.github.io/student-tools/pdf.html" target="_blank" rel="noopener noreferrer" aria-label="PDF Tool — open free tool in a new tab" data-en-aria="PDF Tool — open free tool in a new tab" data-hi-aria="पीडीएफ़ टूल — मुफ़्त टूल नए टैब में खोलो">
+<span class="ft-top"><span class="tic" style="background:linear-gradient(135deg,#f6c6c6,#fbd9a8)" aria-hidden="true">📄</span><span class="ft-free" data-en="FREE" data-hi="मुफ़्त">FREE</span></span>
+<h3 data-en="PDF Tool" data-hi="पीडीएफ़ टूल">PDF Tool</h3>
+<p class="sub" data-en="Notes, form and admit-card PDF work — one free tool made for students." data-hi="नोट्स, फ़ॉर्म और प्रवेश-पत्र का पीडीएफ़ काम — छात्रों के लिए बना एक मुफ़्त टूल।">Notes, form and admit-card PDF work — one free tool made for students.</p>
+<span class="ft-open" data-en="Open free ↗" data-hi="मुफ़्त खोलो ↗">Open free ↗</span>
+</a>
+<a class="tool-card ft-card" href="https://shanyamkumar9430.github.io/student-tools/age.html" target="_blank" rel="noopener noreferrer" aria-label="Age Calculator — open free tool in a new tab" data-en-aria="Age Calculator — open free tool in a new tab" data-hi-aria="उम्र कैलकुलेटर — मुफ़्त टूल नए टैब में खोलो">
+<span class="ft-top"><span class="tic" style="background:linear-gradient(135deg,#cdeac0,#b8e6f2)" aria-hidden="true">🎂</span><span class="ft-free" data-en="FREE" data-hi="मुफ़्त">FREE</span></span>
+<h3 data-en="Age Calculator" data-hi="उम्र कैलकुलेटर">Age Calculator</h3>
+<p class="sub" data-en="Check your exact age for a form — years, months and days — before you fill it." data-hi="फ़ॉर्म भरने से पहले अपनी ठीक-ठीक उम्र देख लो — साल, महीने और दिन में।">Check your exact age for a form — years, months and days — before you fill it.</p>
+<span class="ft-open" data-en="Open free ↗" data-hi="मुफ़्त खोलो ↗">Open free ↗</span>
+</a>
+<a class="tool-card ft-card" href="https://shanyamkumar9430.github.io/student-tools/qr.html" target="_blank" rel="noopener noreferrer" aria-label="QR Code Maker — open free tool in a new tab" data-en-aria="QR Code Maker — open free tool in a new tab" data-hi-aria="क्यूआर कोड बनाना — मुफ़्त टूल नए टैब में खोलो">
+<span class="ft-top"><span class="tic" style="background:linear-gradient(135deg,#d9c8fb,#f6c6dc)" aria-hidden="true">🔳</span><span class="ft-free" data-en="FREE" data-hi="मुफ़्त">FREE</span></span>
+<h3 data-en="QR Code Maker" data-hi="क्यूआर कोड बनाना">QR Code Maker</h3>
+<p class="sub" data-en="Make a QR code for your link or text in seconds — free, no sign-up." data-hi="अपने लिंक या लिखावट का क्यूआर कोड कुछ ही सेकंड में बनाओ — मुफ़्त, बिना साइन-अप।">Make a QR code for your link or text in seconds — free, no sign-up.</p>
+<span class="ft-open" data-en="Open free ↗" data-hi="मुफ़्त खोलो ↗">Open free ↗</span>
+</a>
+<a class="tool-card ft-card" href="https://shanyamkumar9430.github.io/hindi-application/" target="_blank" rel="noopener noreferrer" aria-label="Hindi Application — open free tool in a new tab" data-en-aria="Hindi Application — open free tool in a new tab" data-hi-aria="हिंदी आवेदन-पत्र — मुफ़्त टूल नए टैब में खोलो">
+<span class="ft-top"><span class="tic" style="background:linear-gradient(135deg,#fbd9a8,#f6c6dc)" aria-hidden="true">✍️</span><span class="ft-free" data-en="FREE" data-hi="मुफ़्त">FREE</span></span>
+<h3 data-en="Hindi Application" data-hi="हिंदी आवेदन-पत्र">Hindi Application</h3>
+<p class="sub" data-en="Ready Hindi applications for school, college and office — open, copy and use." data-hi="स्कूल, कॉलेज और कार्यालय के लिए तैयार हिंदी आवेदन-पत्र — खोलो, नकल करो और इस्तेमाल करो।">Ready Hindi applications for school, college and office — open, copy and use.</p>
+<span class="ft-open" data-en="Open free ↗" data-hi="मुफ़्त खोलो ↗">Open free ↗</span>
+</a>
+<a class="tool-card ft-card" href="https://shanyamkumar9430.github.io/ats-resume-checker/" target="_blank" rel="noopener noreferrer" aria-label="ATS Resume Checker — open free tool in a new tab" data-en-aria="ATS Resume Checker — open free tool in a new tab" data-hi-aria="एटीएस रिज़्यूमे जाँच — मुफ़्त टूल नए टैब में खोलो">
+<span class="ft-top"><span class="tic" style="background:linear-gradient(135deg,#b8e6f2,#cdeac0)" aria-hidden="true">📋</span><span class="ft-free" data-en="FREE" data-hi="मुफ़्त">FREE</span></span>
+<h3 data-en="ATS Resume Checker" data-hi="एटीएस रिज़्यूमे जाँच">ATS Resume Checker</h3>
+<p class="sub" data-en="Check your resume before you apply for a job — see what is missing and fix it first." data-hi="नौकरी के लिए आवेदन करने से पहले अपना रिज़्यूमे जाँच लो — क्या कमी है देखो और पहले उसे ठीक करो।">Check your resume before you apply for a job — see what is missing and fix it first.</p>
+<span class="ft-open" data-en="Open free ↗" data-hi="मुफ़्त खोलो ↗">Open free ↗</span>
+</a>
+</div>
+<p class="notice ft-note" data-en="These tools open in a new tab. Your ExamPilot study stays right here — come back and continue where you left off." data-hi="ये टूल्स नए टैब में खुलेंगे। तुम्हारी ExamPilot पढ़ाई यहीं रहेगी — वापस आकर वहीं से जारी रखो जहाँ छोड़ा था।">These tools open in a new tab. Your ExamPilot study stays right here — come back and continue where you left off.</p>
+</section>
+
 <section id="extras">
 <div class="sec-head"><div><h2>Exam wale din ki list aur 7 din ka plan</h2><p>Last moment ki ghabrahat khatm — documents ready rakho, pattern samjho, aur antim 7 din ka smart plan banao.</p></div></div>
 <div class="card">
@@ -4369,6 +4423,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <a href="#cat-study" data-en="Study tools" data-hi="पढ़ाई के उपकरण">Study tools</a>
 <a href="#cat-daily" data-en="Daily habit" data-hi="रोज़ की आदत">Daily habit</a>
 <a href="#cat-advanced" data-en="More" data-hi="कुछ और">More</a>
+<a href="#freetools" data-en="Free Tools" data-hi="मुफ़्त टूल्स">Free Tools</a>
 <a href="#premium" data-en="Premium — coming soon" data-hi="प्रीमियम — जल्द आ रहा है">Premium — coming soon</a>
 </div>
 <div>
@@ -10177,7 +10232,7 @@ var TABS={
  practice:["tracks","competition","pyqpapers","decoder","practice","board","cuet","chapterhub","qbank","interview","tools","adaptive","pyq","pyqbank","speed","writing","statepacks","categories"],
  mock:["mock","pyqmock","pyqpaper","realtime","examhall","predictor","cutoff"],
  daily:["daily","vocab","vocabbuilder","dailycard","current","challenge21","countdown","leaderboard","rewards"],
- study:["studyhub","aitools","learn","maths","start","planner","rescue","noteslib","doubt","tutor","voice","mistakes","sheet","analytics","alerts","extras","community","parentreport","lite","calm","tips"],
+ study:["studyhub","aitools","learn","maths","start","planner","rescue","noteslib","doubt","tutor","voice","mistakes","sheet","analytics","alerts","freetools","extras","community","parentreport","lite","calm","tips"],
  premium:["why","premium","referral","install"],
  legal:["trust","about","help","contact","privacy","security","terms"],
  landing:["landing"],
@@ -10191,7 +10246,7 @@ var HEADS={
  daily:["Daily","रोज़ का काम","Your daily quiz, vocab and streak.","रोज़ का क्विज़, शब्द और स्ट्रीक।",
   [["Daily Quiz","रोज़ का क्विज़","daily"],["Vocab 100","रोज़ के 100 शब्द","vocab"],["Current Affairs","करेंट अफेयर्स","current"],["21-Day Challenge","21 दिन की चुनौती","challenge21"],["Coins & Badges","सिक्के और बैज","rewards"]]],
  study:["Study","पढ़ाई","Notes, doubts and revision — open one thing at a time.","नोट्स, संदेह और रिवीज़न — एक बार में एक ही चीज़ खोलो।",
-  [["Study Tools","पढ़ाई के उपकरण","studyhub"],["AI Notes & PDF Quiz","AI नोट्स और पीडीएफ़ क्विज़","aitools"],["Ask the Tutor","शिक्षक से पूछो","tutor"],["Doubt Solver","संदेह हल","doubt"],["Learn Lessons","पाठ सीखो","learn"],["My Plan","मेरी योजना","start"],["🆘 Last-Day Rescue","🆘 आख़िरी दिन वाला प्लान","rescue"],["Mistake Notebook","गलतियों वाली कॉपी","mistakes"],["My Progress","मेरी प्रगति","analytics"]]],
+  [["Study Tools","पढ़ाई के उपकरण","studyhub"],["AI Notes & PDF Quiz","AI नोट्स और पीडीएफ़ क्विज़","aitools"],["Ask the Tutor","शिक्षक से पूछो","tutor"],["Doubt Solver","संदेह हल","doubt"],["Learn Lessons","पाठ सीखो","learn"],["My Plan","मेरी योजना","start"],["🆘 Last-Day Rescue","🆘 आख़िरी दिन वाला प्लान","rescue"],["Mistake Notebook","गलतियों वाली कॉपी","mistakes"],["🧰 Free Tools","🧰 मुफ़्त टूल्स","freetools"],["My Progress","मेरी प्रगति","analytics"]]],
  premium:["Premium Is Coming Soon","प्रीमियम जल्द आ रहा है","Everything is free right now. No payment is asked today.","अभी सब कुछ मुफ़्त है। आज कोई पैसा नहीं माँगा जा रहा।",
   [["Premium Coming Soon","प्रीमियम जल्द आ रहा है","premium"],["Invite Friends","दोस्तों को बुलाओ","referral"],["Install the App","ऐप लगाओ","install"]]],
  legal:["Information","जानकारी","About, Help Centre, Contact, Privacy and Terms.","परिचय, सहायता केंद्र, संपर्क, गोपनीयता और शर्तें।",
