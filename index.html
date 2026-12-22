@@ -29198,6 +29198,875 @@ if(typeof window.setLang==="function"&&!window.setLang._trustWrapped){
 }
 })();
 </script>
+<!-- ===== Spoken English Communication Course (naya hissa) ===== -->
+<style>
+/* Spoken English course — garam dark / halka cream, aankh ke liye naram */
+.se-home{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--mint-t);border:1.5px solid var(--line);border-radius:16px;padding:13px 14px;margin-top:12px;color:var(--ink);cursor:pointer}
+.se-home .se-ic{font-size:27px;flex:none;width:48px;height:48px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.se-home .se-grow{flex:1;min-width:0}
+.se-home b{font-size:16.5px;line-height:1.3;display:block}
+.se-home small{color:var(--muted);font-size:13px;line-height:1.45;display:block;margin-top:2px}
+.se-home .se-free{background:var(--mint-bg);color:var(--mint-ink);border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800;vertical-align:2px;margin-left:6px;white-space:nowrap}
+.se-home .se-go{flex:none;font-weight:800;color:var(--mint-d);font-size:14.5px}
+.se-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.se-stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.se-stat b{font-size:20px;display:block}
+.se-stat small{color:var(--muted);font-size:12.5px;font-weight:700}
+.se-bar{height:11px;background:var(--surface2);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.se-bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .4s}
+.se-h3{font-size:19px;margin:26px 0 4px}
+.se-note{color:var(--muted);font-size:14px;line-height:1.6;margin:4px 0 10px}
+.se-grid{display:grid;grid-template-columns:1fr;gap:11px;margin-top:12px}
+@media(min-width:720px){.se-grid{grid-template-columns:1fr 1fr}}
+.se-lesson{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:15px;color:var(--ink);cursor:pointer}
+.se-lesson .se-lic{font-size:24px;flex:none;width:46px;height:46px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:13px}
+.se-lesson b{font-size:16px;line-height:1.35;display:block}
+.se-lesson small{color:var(--muted);font-size:13px;line-height:1.5;display:block;margin-top:3px}
+.se-lesson .se-done{color:var(--mint-d);font-weight:800}
+.se-chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.se-chip{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.se-chip.ok{background:var(--mint-t);color:var(--mint-d)}
+.se-sent{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.se-sent:last-child{border-bottom:0}
+.se-sent .se-txt{flex:1;min-width:0}
+.se-sent .se-en{font-size:16px;font-weight:700;line-height:1.5}
+.se-sent .se-hi{color:var(--muted);font-size:14px;line-height:1.55;margin-top:2px}
+.se-listen{flex:none;min-height:44px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:12px;padding:8px 13px;font-weight:800;font-size:13.5px;cursor:pointer}
+.se-btn{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:12px;padding:12px 16px;font-weight:800;font-size:15px;min-height:48px;cursor:pointer}
+.se-btn.primary{background:#3d7a5c;border-color:#3d7a5c;color:#f6f1e2}
+html[data-theme="light"] .se-btn.primary{background:#2e8b62;border-color:#2e8b62;color:#fff}
+.se-btn[disabled]{opacity:.55;cursor:default}
+.se-actions{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 4px}
+.se-actions .se-btn{flex:1 1 150px}
+.se-day{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
+.se-day:last-child{border-bottom:0}
+.se-day .se-dn{flex:none;width:44px;height:44px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:14px}
+.se-day.done .se-dn{background:var(--mint-bg);color:var(--mint-ink);border-color:var(--mint-bg)}
+.se-day .se-dtxt{flex:1;min-width:0}
+.se-day b{font-size:15px;line-height:1.4;display:block}
+.se-day small{color:var(--muted);font-size:13px;line-height:1.5;display:block;margin-top:2px}
+.se-day .se-dbtns{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.se-day .se-dbtns button{min-height:40px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:7px 12px;font-weight:800;font-size:13px;cursor:pointer}
+.se-day .se-dbtns button.mark{background:var(--mint-t);color:var(--mint-d)}
+.se-q{padding:14px 0;border-bottom:1px solid var(--line)}
+.se-q:last-child{border-bottom:0}
+.se-q h4{margin:0 0 10px;font-size:15.5px;line-height:1.55}
+.se-opt{display:block;width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:13px;padding:12px 14px;margin:8px 0;font-weight:600;font-size:15px;color:var(--ink);cursor:pointer;min-height:48px}
+.se-opt.correct{border-color:var(--green);background:var(--mint-t)}
+.se-opt.wrong{border-color:var(--red);background:var(--rose-t)}
+.se-feed{font-size:14px;line-height:1.6;margin-top:6px;font-weight:700}
+.se-speak-box{background:var(--butter-t);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.se-speak-box .se-target{font-size:18px;font-weight:800;line-height:1.5;margin:6px 0 2px}
+.se-speak-box input{width:100%;box-sizing:border-box;margin-top:10px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:15px}
+.se-back{margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){.se-bar i{transition:none}}
+</style>
+<script>
+/* ===== Spoken English Communication Course =====
+   Professional course jaisa: 3 level, 12 lesson, 30-day plan,
+   roz ke 10 sentence, suno + bolo practice, mini quiz, coins.
+   Saara content original hai. Progress isi browser me save hota hai. */
+(function(){
+"use strict";
+if(document.getElementById("spoken"))return;
+function hi(){return (typeof state!=="undefined"&&state&&state.lang==="hi")}
+function L(en,hin){return hi()?hin:en}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function $(id){return document.getElementById(id)}
+var KEY="exampilot_spoken_v1";
+function load(){try{var p=JSON.parse(localStorage.getItem(KEY)||"{}");return{lessons:p.lessons||{},days:p.days||{},daily:p.daily||{}}}catch(e){return{lessons:{},days:{},daily:{}}}}
+var P=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+function coins(n,why){if(typeof addCoins==="function"){try{addCoins(n,why);return}catch(e){}}if(typeof toast==="function")toast("+"+n+" coins — "+why)}
+function todayStr(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+
+var LEVELS={
+ beg:["Beginner","शुरुआती स्तर"],
+ mid:["Intermediate","मध्यम स्तर"],
+ int:["Interview / Professional","इंटरव्यू / पेशेवर स्तर"]
+};
+var LESSONS=[
+{id:"intro",level:"beg",icon:"🙋",tEn:"Self Introduction",tHi:"अपना परिचय",
+ gEn:"Introduce yourself in 30 seconds, without fear.",gHi:"बिना डरे 30 सेकंड में अपना परिचय दो।",
+ s:[["Hello, my name is Aarav Kumar.","नमस्ते, मेरा नाम आरव कुमार है।"],
+["I am from Patna, Bihar.","मैं पटना, बिहार से हूँ।"],
+["I am a final-year B.Tech student.","मैं बी.टेक के अंतिम वर्ष का छात्र हूँ।"],
+["I am preparing for SSC and Railway exams.","मैं SSC और रेलवे परीक्षा की तैयारी कर रहा हूँ।"],
+["My hobby is reading books and playing cricket.","मेरा शौक किताबें पढ़ना और क्रिकेट खेलना है।"],
+["I want to become a government officer.","मैं सरकारी अधिकारी बनना चाहता हूँ।"],
+["I am hardworking and honest.","मैं मेहनती और ईमानदार हूँ।"],
+["Please give me a chance to prove myself.","कृपया मुझे खुद को साबित करने का एक मौका दीजिए।"],
+["Thank you for your time.","आपके समय के लिए धन्यवाद।"]]},
+{id:"routine",level:"beg",icon:"🌅",tEn:"Daily Routine",tHi:"रोज़ की दिनचर्या",
+ gEn:"Talk about your full day in simple English.",gHi:"अपने पूरे दिन की बात आसान अंग्रेज़ी में करो।",
+ s:[["I wake up at five in the morning.","मैं सुबह पाँच बजे उठता हूँ।"],
+["I brush my teeth and take a bath.","मैं दाँत साफ़ करता हूँ और नहाता हूँ।"],
+["I study for two hours before breakfast.","मैं नाश्ते से पहले दो घंटे पढ़ता हूँ।"],
+["I go to college by bus.","मैं बस से कॉलेज जाता हूँ।"],
+["I attend my classes carefully.","मैं अपनी कक्षाओं में ध्यान से बैठता हूँ।"],
+["I revise my notes in the evening.","मैं शाम को अपने नोट्स दोहराता हूँ।"],
+["I practice English speaking every day.","मैं रोज़ अंग्रेज़ी बोलने का अभ्यास करता हूँ।"],
+["I spend some time with my family.","मैं अपने परिवार के साथ कुछ समय बिताता हूँ।"],
+["I sleep at eleven at night.","मैं रात ग्यारह बजे सोता हूँ।"]]},
+{id:"family",level:"beg",icon:"🏠",tEn:"Family and Home",tHi:"परिवार और घर",
+ gEn:"Describe your family and home with confidence.",gHi:"अपने परिवार और घर के बारे में आत्मविश्वास से बताओ।",
+ s:[["There are five members in my family.","मेरे परिवार में पाँच सदस्य हैं।"],
+["My father is a farmer.","मेरे पिता किसान हैं।"],
+["My mother takes care of our home.","मेरी माँ हमारे घर की देखभाल करती हैं।"],
+["My elder sister is a teacher.","मेरी बड़ी बहन शिक्षिका हैं।"],
+["We live in a small house in our village.","हम अपने गाँव में एक छोटे घर में रहते हैं।"],
+["My parents always support my studies.","मेरे माता-पिता हमेशा मेरी पढ़ाई का साथ देते हैं।"],
+["We eat dinner together every night.","हम हर रात साथ में खाना खाते हैं।"],
+["I help my mother in the kitchen sometimes.","मैं कभी-कभी रसोई में माँ की मदद करता हूँ।"],
+["My family is my biggest strength.","मेरा परिवार मेरी सबसे बड़ी ताक़त है।"]]},
+{id:"college",level:"beg",icon:"🎓",tEn:"College and Study",tHi:"कॉलेज और पढ़ाई",
+ gEn:"Useful sentences for class, teachers and exams.",gHi:"कक्षा, शिक्षक और परीक्षा के लिए काम के वाक्य।",
+ s:[["My college is near my home.","मेरा कॉलेज मेरे घर के पास है।"],
+["I am studying computer science.","मैं कंप्यूटर साइंस पढ़ रहा हूँ।"],
+["Our teachers explain every topic clearly.","हमारे शिक्षक हर विषय साफ़ समझाते हैं।"],
+["I have a doubt in this chapter.","मुझे इस अध्याय में एक संदेह है।"],
+["Please explain this topic once again.","कृपया यह विषय एक बार फिर समझा दीजिए।"],
+["I missed yesterday's class due to fever.","बुखार की वजह से मैं कल की कक्षा में नहीं आ पाया।"],
+["May I submit my assignment tomorrow?","क्या मैं अपना असाइनमेंट कल जमा कर सकता हूँ?"],
+["We are preparing for our final exams.","हम अपनी अंतिम परीक्षा की तैयारी कर रहे हैं।"],
+["I want to improve my marks this semester.","मैं इस सेमेस्टर में अपने अंक सुधारना चाहता हूँ।"]]},
+{id:"polite",level:"beg",icon:"🙏",tEn:"Polite Requests",tHi:"विनम्र निवेदन",
+ gEn:"Ask for help politely — this wins respect everywhere.",gHi:"विनम्रता से मदद माँगो — इससे हर जगह सम्मान मिलता है।",
+ s:[["Could you please help me?","क्या आप कृपया मेरी मदद कर सकते हैं?"],
+["May I come in, sir?","क्या मैं अंदर आ सकता हूँ, सर?"],
+["Please speak a little slowly.","कृपया थोड़ा धीरे बोलिए।"],
+["Sorry, I did not understand.","माफ़ कीजिए, मैं समझ नहीं पाया।"],
+["Could you repeat that, please?","क्या आप कृपया वह फिर से कह सकते हैं?"],
+["Thank you so much for your help.","आपकी मदद के लिए बहुत-बहुत धन्यवाद।"],
+["Excuse me, is this seat taken?","माफ़ कीजिए, क्या यह सीट ली हुई है?"],
+["Please wait for two minutes.","कृपया दो मिनट प्रतीक्षा कीजिए।"],
+["I am really sorry for being late.","देर से आने के लिए मैं सच में माफ़ी चाहता हूँ।"]]},
+{id:"directions",level:"mid",icon:"🧭",tEn:"Asking Directions and Help",tHi:"रास्ता और मदद पूछना",
+ gEn:"Never feel lost in a new city again.",gHi:"नए शहर में फिर कभी खोया हुआ महसूस मत करो।",
+ s:[["Excuse me, where is the railway station?","माफ़ कीजिए, रेलवे स्टेशन कहाँ है?"],
+["How far is the bus stand from here?","यहाँ से बस स्टैंड कितनी दूर है?"],
+["Go straight and turn left at the signal.","सीधे जाइए और सिग्नल पर बाएँ मुड़िए।"],
+["Is there a bank near this place?","क्या इस जगह के पास कोई बैंक है?"],
+["Which bus goes to the university?","विश्वविद्यालय के लिए कौन-सी बस जाती है?"],
+["Please drop me near the main gate.","कृपया मुझे मुख्य द्वार के पास उतार दीजिए।"],
+["I have lost my way.","मैं रास्ता भटक गया हूँ।"],
+["Can you show me the way on the map?","क्या आप मुझे नक्शे पर रास्ता दिखा सकते हैं?"],
+["Thank you, you are very kind.","धन्यवाद, आप बहुत दयालु हैं।"]]},
+{id:"shopping",level:"mid",icon:"🛍️",tEn:"Shopping and Market",tHi:"ख़रीदारी और बाज़ार",
+ gEn:"Price, size, discount, bill — full market English.",gHi:"दाम, साइज़, छूट, बिल — पूरी बाज़ार वाली अंग्रेज़ी।",
+ s:[["How much does this shirt cost?","इस शर्ट की कीमत कितनी है?"],
+["This is too expensive for me.","यह मेरे लिए बहुत महँगा है।"],
+["Do you have a smaller size?","क्या आपके पास छोटा साइज़ है?"],
+["Please show me some other colours.","कृपया मुझे कुछ और रंग दिखाइए।"],
+["Can you give me a discount?","क्या आप मुझे कुछ छूट दे सकते हैं?"],
+["I will pay by UPI.","मैं UPI से भुगतान करूँगा।"],
+["Please give me the bill.","कृपया मुझे बिल दीजिए।"],
+["I want to return this item.","मैं यह सामान वापस करना चाहता हूँ।"],
+["The quality is not good.","गुणवत्ता अच्छी नहीं है।"]]},
+{id:"phone",level:"mid",icon:"📞",tEn:"Phone Call English",tHi:"फ़ोन पर बातचीत",
+ gEn:"Speak clearly on calls — home, college or office.",gHi:"फ़ोन पर साफ़ बोलो — घर, कॉलेज या दफ़्तर।",
+ s:[["Hello, who is speaking?","हैलो, कौन बोल रहा है?"],
+["May I speak to Rahul, please?","क्या मैं राहुल से बात कर सकता हूँ?"],
+["He is not at home right now.","वह अभी घर पर नहीं है।"],
+["Please call me after some time.","कृपया मुझे कुछ देर बाद फ़ोन कीजिए।"],
+["Your voice is not clear.","आपकी आवाज़ साफ़ नहीं आ रही है।"],
+["I will call you back in five minutes.","मैं पाँच मिनट में आपको वापस फ़ोन करूँगा।"],
+["Please save my number.","कृपया मेरा नंबर सहेज लीजिए।"],
+["The network is very weak here.","यहाँ नेटवर्क बहुत कमज़ोर है।"],
+["Thank you for calling.","फ़ोन करने के लिए धन्यवाद।"]]},
+{id:"tenses",level:"mid",icon:"⏰",tEn:"Past, Present, Future Speaking",tHi:"भूत, वर्तमान, भविष्य बोलना",
+ gEn:"One idea, three times — the heart of speaking.",gHi:"एक बात, तीन समय — बोलने का असली दिल।",
+ s:[["I studied English yesterday. (Past)","मैंने कल अंग्रेज़ी पढ़ी। (भूतकाल)"],
+["I am studying English now. (Present)","मैं अभी अंग्रेज़ी पढ़ रहा हूँ। (वर्तमान)"],
+["I will study English tomorrow. (Future)","मैं कल अंग्रेज़ी पढ़ूँगा। (भविष्य)"],
+["She went to the market in the morning.","वह सुबह बाज़ार गई थी।"],
+["We play cricket every Sunday.","हम हर रविवार क्रिकेट खेलते हैं।"],
+["They will come to our house next week.","वे अगले हफ़्ते हमारे घर आएँगे।"],
+["He has finished his homework.","उसने अपना गृहकार्य पूरा कर लिया है।"],
+["I was sleeping when you called.","जब तुमने फ़ोन किया, मैं सो रहा था।"],
+["We will have completed the course by March.","हम मार्च तक कोर्स पूरा कर चुके होंगे।"]]},
+{id:"mistakes",level:"mid",icon:"⚠️",tEn:"Common Mistakes Hindi Speakers Make",tHi:"हिंदी बोलने वालों की आम गलतियाँ",
+ gEn:"Correct form first, wrong form in brackets — fix them forever.",gHi:"पहले सही रूप, कोष्ठक में गलत रूप — हमेशा के लिए ठीक करो।",
+ s:[["I am going to school.","मैं स्कूल जा रहा हूँ। (गलत: I am go to school)"],
+["He does not like tea.","उसे चाय पसंद नहीं है। (गलत: He do not likes tea)"],
+["I have two brothers.","मेरे दो भाई हैं। (गलत: I have two brother)"],
+["She is more intelligent than me.","वह मुझसे ज़्यादा बुद्धिमान है। (गलत: She is intelligent than me)"],
+["I did not go yesterday.","मैं कल नहीं गया। (गलत: I did not went yesterday)"],
+["Please give me some water.","कृपया मुझे कुछ पानी दीजिए। (गलत: Give me a water)"],
+["I am good at English.","मैं अंग्रेज़ी में अच्छा हूँ। (गलत: I am good in English)"],
+["We discussed the plan.","हमने योजना पर चर्चा की। (गलत: We discussed about the plan)"],
+["I reached home at nine.","मैं नौ बजे घर पहुँचा। (गलत: I reached to home)"]]},
+{id:"interview",level:"int",icon:"💼",tEn:"Job Interview English",tHi:"नौकरी इंटरव्यू अंग्रेज़ी",
+ gEn:"Answer interview questions calmly and clearly.",gHi:"इंटरव्यू के सवालों के जवाब शांति और सफ़ाई से दो।",
+ s:[["Good morning, sir. Thank you for this opportunity.","सुप्रभात, सर। इस अवसर के लिए धन्यवाद।"],
+["I have completed my graduation this year.","मैंने इस साल स्नातक पूरा किया है।"],
+["My strength is that I learn quickly.","मेरी ताक़त है कि मैं जल्दी सीखता हूँ।"],
+["I am working on my English communication.","मैं अपने अंग्रेज़ी संवाद पर काम कर रहा हूँ।"],
+["I can work well in a team.","मैं टीम में अच्छे से काम कर सकता हूँ।"],
+["I want to grow with this organisation.","मैं इस संगठन के साथ आगे बढ़ना चाहता हूँ।"],
+["I am ready to join immediately.","मैं तुरंत जुड़ने के लिए तैयार हूँ।"],
+["I have no problem with the night shift.","मुझे रात की पाली से कोई समस्या नहीं है।"],
+["Please let me know the next step.","कृपया मुझे अगला कदम बता दीजिए।"]]},
+{id:"office",level:"int",icon:"🏢",tEn:"Office and Professional English",tHi:"दफ़्तर और पेशेवर अंग्रेज़ी",
+ gEn:"Meeting, report and email sentences for your first job.",gHi:"पहली नौकरी के लिए बैठक, रिपोर्ट और ईमेल के वाक्य।",
+ s:[["Good morning, everyone. Let us start the meeting.","सुप्रभात सभी को। चलिए बैठक शुरू करते हैं।"],
+["Please send me the report by evening.","कृपया शाम तक मुझे रिपोर्ट भेज दीजिए।"],
+["I have completed the task you gave me.","आपने जो काम दिया था, वह मैंने पूरा कर लिया है।"],
+["I need one more day to finish this work.","यह काम पूरा करने के लिए मुझे एक दिन और चाहिए।"],
+["Could we discuss this after lunch?","क्या हम इस पर दोपहर के भोजन के बाद चर्चा कर सकते हैं?"],
+["I will update you by tomorrow morning.","मैं कल सुबह तक आपको जानकारी दे दूँगा।"],
+["Please check your email once.","कृपया एक बार अपना ईमेल देख लीजिए।"],
+["I agree with your point.","मैं आपकी बात से सहमत हूँ।"],
+["Let me confirm and get back to you.","मुझे पुष्टि करके आपको वापस बताने दीजिए।"]]}
+];
+function lessonById(id){for(var i=0;i<LESSONS.length;i++)if(LESSONS[i].id===id)return LESSONS[i];return null}
+
+var DAYS=[
+["Self Introduction — first 5 sentences","अपना परिचय — पहले 5 वाक्य","Listen, then speak each sentence aloud 3 times.","सुनो, फिर हर वाक्य 3 बार ज़ोर से बोलो।","intro"],
+["Self Introduction — full + quiz","अपना परिचय — पूरा + क्विज़","Speak your full introduction in 30 seconds.","30 सेकंड में अपना पूरा परिचय बोलो।","intro"],
+["Daily Routine","रोज़ की दिनचर्या","Tell your full day in English, morning to night.","सुबह से रात तक अपना दिन अंग्रेज़ी में बताओ।","routine"],
+["Family and Home","परिवार और घर","Describe your family in 6–7 sentences.","6–7 वाक्यों में अपने परिवार के बारे में बताओ।","family"],
+["Polite Requests","विनम्र निवेदन","Practice asking help politely, like a real place.","असली जगह की तरह विनम्रता से मदद माँगने का अभ्यास करो।","polite"],
+["College and Study","कॉलेज और पढ़ाई","Speak the class and teacher sentences aloud.","कक्षा और शिक्षक वाले वाक्य ज़ोर से बोलो।","college"],
+["Week 1 Revision","पहले हफ़्ते का दोहराव","Revise all 5 lessons, speak for 2 minutes.","सारे 5 पाठ दोहराओ, 2 मिनट बोलो।","intro"],
+["Directions and Help","रास्ता और मदद","Ask the way to station, bank and college.","स्टेशन, बैंक और कॉलेज का रास्ता पूछो।","directions"],
+["Shopping and Market","ख़रीदारी और बाज़ार","Act like a customer — price, size, discount.","ग्राहक बनकर बोलो — दाम, साइज़, छूट।","shopping"],
+["Phone Call English","फ़ोन पर बातचीत","Practice a full phone call, both sides.","पूरी फ़ोन बातचीत का अभ्यास करो, दोनों तरफ़ से।","phone"],
+["Past Tense Speaking","भूतकाल बोलना","Tell what you did yesterday, 6 sentences.","कल क्या किया, 6 वाक्यों में बताओ।","tenses"],
+["Present and Future Speaking","वर्तमान और भविष्य बोलना","Tell today and tomorrow in English.","आज और कल की बात अंग्रेज़ी में बताओ।","tenses"],
+["Common Mistakes — part 1","आम गलतियाँ — भाग 1","Read correct form, hide wrong form, repeat.","सही रूप पढ़ो, गलत छिपाओ, दोहराओ।","mistakes"],
+["Revision + Beginner Quiz","दोहराव + शुरुआती क्विज़","Redo quiz of any 2 beginner lessons.","किसी 2 शुरुआती पाठ का क्विज़ फिर दो।","polite"],
+["Interview — Introduction Answer","इंटरव्यू — परिचय वाला जवाब","Answer 'Tell me about yourself' aloud.","'अपने बारे में बताइए' का जवाब ज़ोर से दो।","interview"],
+["Interview — Strength and Team","इंटरव्यू — ताक़त और टीम","Speak strength, team and joining answers.","ताक़त, टीम और जुड़ने वाले जवाब बोलो।","interview"],
+["Office — Greetings and Meeting","दफ़्तर — अभिवादन और बैठक","Start a meeting in English, like a professional.","पेशेवर की तरह अंग्रेज़ी में बैठक शुरू करो।","office"],
+["Office — Report and Email","दफ़्तर — रिपोर्ट और ईमेल","Speak report, task and update sentences.","रिपोर्ट, काम और जानकारी वाले वाक्य बोलो।","office"],
+["Professional Phone Call","पेशेवर फ़ोन बातचीत","Combine phone + office sentences in one call.","फ़ोन + दफ़्तर के वाक्य एक बातचीत में जोड़ो।","phone"],
+["Directions Roleplay","रास्ता पूछने का अभिनय","New city roleplay — ask 5 places.","नए शहर का अभिनय — 5 जगहों का रास्ता पूछो।","directions"],
+["Shopping Roleplay","ख़रीदारी का अभिनय","Buy a shirt fully in English.","पूरी तरह अंग्रेज़ी में एक शर्ट ख़रीदो।","shopping"],
+["Common Mistakes — full revision","आम गलतियाँ — पूरा दोहराव","Say all 9 correct sentences without seeing.","बिना देखे सारे 9 सही वाक्य बोलो।","mistakes"],
+["Full Interview Mock Speak","पूरा इंटरव्यू अभ्यास","All 9 interview sentences, one by one, aloud.","सारे 9 इंटरव्यू वाक्य, एक-एक करके, ज़ोर से।","interview"],
+["Routine in Past and Future","दिनचर्या भूत और भविष्य में","Yesterday and tomorrow — same routine, two times.","कल बीता और कल आने वाला — एक दिनचर्या, दो समय।","tenses"],
+["Polite Professional Requests","विनम्र पेशेवर निवेदन","Polite + office sentences together.","विनम्र + दफ़्तर के वाक्य साथ में बोलो।","office"],
+["College Presentation Lines","कॉलेज प्रस्तुति की पंक्तियाँ","Speak college sentences like a presentation.","कॉलेज के वाक्य प्रस्तुति की तरह बोलो।","college"],
+["Describe Family for 2 Minutes","परिवार पर 2 मिनट बोलो","Family + home, full 2 minutes speaking.","परिवार + घर, पूरे 2 मिनट बोलो।","family"],
+["Weak Lesson Repeat","कमज़ोर पाठ फिर से","Repeat your weakest lesson and its quiz.","अपना सबसे कमज़ोर पाठ और उसका क्विज़ फिर करो।","mistakes"],
+["Full Course Revision","पूरे कोर्स का दोहराव","One quiz from each level — beginner, middle, interview.","हर स्तर से एक क्विज़ — शुरुआती, मध्यम, इंटरव्यू।","interview"],
+["Final Day — 3 Minute Speak","आख़िरी दिन — 3 मिनट बोलो","Self intro + interview answers, 3 minutes non-stop.","अपना परिचय + इंटरव्यू जवाब, 3 मिनट बिना रुके।","interview"]
+];
+
+/* ---- roz ke 10 sentence: date se badalte hain ---- */
+var POOL=[];LESSONS.forEach(function(l){l.s.forEach(function(p){POOL.push(p)})});
+function daily10(){
+ var now=new Date();
+ var dayNum=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
+ var start=((dayNum*10)%POOL.length+POOL.length)%POOL.length;
+ var out=[];for(var i=0;i<10;i++)out.push(POOL[(start+i)%POOL.length]);
+ return out;
+}
+function streak(){
+ var dates={};
+ Object.keys(P.days).forEach(function(k){if(P.days[k])dates[P.days[k]]=1});
+ Object.keys(P.daily).forEach(function(k){dates[k]=1});
+ var d=new Date(),n=0;
+ if(!dates[todayStr(d)])d.setDate(d.getDate()-1);
+ while(dates[todayStr(d)]){n++;d.setDate(d.getDate()-1)}
+ return n;
+}
+function lessonsDone(){return LESSONS.filter(function(l){return P.lessons[l.id]&&P.lessons[l.id].done}).length}
+function daysDone(){return DAYS.filter(function(_,i){return P.days[i+1]}).length}
+
+/* ---- sunna (browser ki awaaz) ---- */
+function speak(text){
+ try{
+  if(!window.speechSynthesis){if(typeof toast==="function")toast(L("Listening is not available in this browser.","इस ब्राउज़र में सुनने की सुविधा नहीं है।"));return}
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(String(text).replace(/\s*\((Past|Present|Future)\)\s*/g,""));
+  u.lang="en-IN";u.rate=0.92;
+  var vs=speechSynthesis.getVoices()||[];
+  var v=vs.filter(function(x){return /^en[-_]IN/i.test(x.lang)})[0]||vs.filter(function(x){return /^en/i.test(x.lang)})[0];
+  if(v)u.voice=v;
+  speechSynthesis.speak(u);
+ }catch(e){}
+}
+function speakAll(list){
+ try{
+  if(!window.speechSynthesis){speak(list[0]);return}
+  speechSynthesis.cancel();
+  list.forEach(function(t){
+   var u=new SpeechSynthesisUtterance(String(t).replace(/\s*\((Past|Present|Future)\)\s*/g,""));
+   u.lang="en-IN";u.rate=0.92;speechSynthesis.speak(u);
+  });
+ }catch(e){}
+}
+var _seCss=document.createElement("style");_seCss.textContent=`
+/* English Dost chat partner */
+.se-chat-head{display:flex;gap:12px;align-items:center}
+.se-avatar{flex:none;width:56px;height:56px;border-radius:50%;background:var(--butter-t);border:2px solid var(--line);display:grid;place-items:center;font-size:30px}
+.se-chat-head b{font-size:17px;display:block}
+.se-chat-head small{color:var(--muted);font-size:13px;line-height:1.5;display:block;margin-top:2px}
+.se-scen{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.se-scen button{min-height:44px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:9px 15px;font-weight:800;font-size:13.5px;cursor:pointer}
+.se-scen button.on{background:var(--sel-bg);color:var(--sel-ink);border-color:var(--sel-bg)}
+.se-chatlog{display:flex;flex-direction:column;gap:10px;margin:14px 0;max-height:460px;overflow-y:auto;padding:4px 2px}
+.se-msg{display:flex;gap:8px;align-items:flex-end;max-width:92%}
+.se-msg.me{align-self:flex-end;flex-direction:row-reverse}
+.se-msg .se-face{flex:none;width:34px;height:34px;border-radius:50%;background:var(--butter-t);border:1.5px solid var(--line);display:grid;place-items:center;font-size:18px}
+.se-bubble{background:var(--surface2);border:1px solid var(--line);border-radius:16px 16px 16px 5px;padding:11px 13px;font-size:15px;line-height:1.6;min-width:0}
+.se-msg.me .se-bubble{background:var(--sel-bg);color:var(--sel-ink);border-radius:16px 16px 5px 16px}
+.se-bubble .se-bhi{color:var(--muted);font-size:13.5px;margin-top:3px}
+.se-msg.me .se-bubble .se-bhi{color:inherit;opacity:.85}
+.se-bubble .se-better{background:var(--mint-t);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14px}
+.se-msg.me .se-bubble .se-better{background:var(--surface);color:var(--ink)}
+.se-bubble .se-hear{margin-top:8px;min-height:38px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px 12px;font-weight:800;font-size:13px;cursor:pointer}
+.se-chat-in{display:flex;gap:8px;align-items:stretch}
+.se-chat-in input{flex:1;min-width:0;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:15px}
+.se-chat-in button{flex:none;min-height:48px;border-radius:12px;padding:10px 16px;font-weight:800;font-size:14.5px;cursor:pointer;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)}
+.se-chat-in button.send{background:#3d7a5c;border-color:#3d7a5c;color:#f6f1e2}
+html[data-theme="light"] .se-chat-in button.send{background:#2e8b62;border-color:#2e8b62;color:#fff}
+.se-chat-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.se-chat-tools button{min-height:40px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:7px 12px;font-weight:800;font-size:13px;cursor:pointer}
+.se-score{background:var(--mint-t);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:15px;line-height:1.65}
+`;document.head.appendChild(_seCss);
+
+/* ===== English Dost — Priya Ma'am (chat practice partner) =====
+   Imaandaari: ye browser ke andar ka practice partner hai, taiyaar
+   conversation flow se jawab deta hai — live AI nahi hai. Asli AI
+   voice chat backend aane par judega. */
+var SCEN=[
+{id:"intro",icon:"🙋",tEn:"Self Introduction Chat",tHi:"परिचय वाली बातचीत",q:[
+["Hello! I am Priya Ma'am, your English Dost. What is your name?","नमस्ते! मैं प्रिया मैम हूँ, तुम्हारी English दोस्त। तुम्हारा नाम क्या है?","My name is Aarav Kumar.",["name","my"]],
+["Nice to meet you! Where are you from?","तुमसे मिलकर अच्छा लगा! तुम कहाँ से हो?","I am from Patna, Bihar.",["from","i am"]],
+["Good. What do you study, or what exam are you preparing for?","अच्छा। तुम क्या पढ़ते हो, या किस परीक्षा की तैयारी कर रहे हो?","I am preparing for SSC and Railway exams.",["preparing","study","exam","student"]],
+["Very good! What is your hobby?","बहुत बढ़िया! तुम्हारा शौक क्या है?","My hobby is reading books and playing cricket.",["hobby","like","playing","reading"]],
+["Lovely. What do you want to become in life?","वाह। तुम जीवन में क्या बनना चाहते हो?","I want to become a government officer.",["want","become","officer","teacher","engineer"]],
+["Last question — why do you want to learn English?","आख़िरी सवाल — तुम अंग्रेज़ी क्यों सीखना चाहते हो?","I want to learn English for my job and confidence.",["learn","english","job","confidence","want"]]]},
+{id:"interview",icon:"💼",tEn:"Job Interview Chat",tHi:"नौकरी इंटरव्यू बातचीत",q:[
+["Good morning. Please sit down. Tell me about yourself.","सुप्रभात। कृपया बैठिए। अपने बारे में बताइए।","Good morning, sir. I have completed my graduation this year.",["morning","graduation","student","name","completed"]],
+["Why should we hire you?","हमें आपको क्यों रखना चाहिए?","I learn quickly and I work hard.",["learn","hard","work","quickly","honest"]],
+["What is your biggest strength?","आपकी सबसे बड़ी ताक़त क्या है?","My strength is that I learn quickly.",["strength","learn","hardworking","honest"]],
+["And what is your weakness?","और आपकी कमज़ोरी क्या है?","I am working on my English communication.",["working","english","communication","improving"]],
+["Can you work well in a team?","क्या आप टीम में अच्छे से काम कर सकते हैं?","Yes, I can work well in a team.",["yes","team","work"]],
+["When can you join us?","आप कब जुड़ सकते हैं?","I am ready to join immediately.",["ready","join","immediately","tomorrow"]]]},
+{id:"daily",icon:"🌅",tEn:"Daily Life Chat",tHi:"रोज़ की ज़िंदगी बातचीत",q:[
+["Hi! Let us talk about your day. What time do you wake up?","नमस्ते! तुम्हारे दिन की बात करते हैं। तुम कितने बजे उठते हो?","I wake up at five in the morning.",["wake","morning","five","six","seven"]],
+["Good habit! What did you eat today?","अच्छी आदत! आज तुमने क्या खाया?","I ate rice and dal today.",["ate","eat","rice","roti","today"]],
+["How do you go to college or work?","तुम कॉलेज या काम पर कैसे जाते हो?","I go to college by bus.",["bus","go","college","walk","bike"]],
+["What do you do in the evening?","शाम को तुम क्या करते हो?","I revise my notes in the evening.",["evening","study","revise","play","notes"]],
+["Who is there in your family?","तुम्हारे परिवार में कौन-कौन है?","There are five members in my family.",["family","members","father","mother"]],
+["What will you do tomorrow?","कल तुम क्या करोगे?","I will study English tomorrow.",["will","tomorrow","study","go"]]]},
+{id:"college",icon:"🎓",tEn:"College Chat",tHi:"कॉलेज बातचीत",q:[
+["Hello! Which college do you study in?","नमस्ते! तुम किस कॉलेज में पढ़ते हो?","I study in a college near my home.",["college","study"]],
+["Which subject is difficult for you?","कौन-सा विषय तुम्हारे लिए कठिन है?","English is difficult for me, but I am improving.",["difficult","subject","english","maths","improving"]],
+["Who is your favourite teacher?","तुम्हारे पसंदीदा शिक्षक कौन हैं?","My favourite teacher explains every topic clearly.",["teacher","favourite","explains"]],
+["Do you have any doubt in your studies?","क्या तुम्हें पढ़ाई में कोई संदेह है?","I have a doubt in this chapter.",["doubt","chapter","yes","no"]],
+["When are your exams?","तुम्हारी परीक्षा कब है?","My exams are next month.",["exam","month","next","week"]],
+["How do you prepare for exams?","तुम परीक्षा की तैयारी कैसे करते हो?","I revise my notes every evening.",["revise","notes","study","prepare","evening"]]]},
+{id:"office",icon:"🏢",tEn:"Office Chat",tHi:"दफ़्तर बातचीत",q:[
+["Good morning! How are you today?","सुप्रभात! आज आप कैसे हैं?","Good morning, ma'am. I am fine, thank you.",["morning","fine","thank"]],
+["Have you finished the report?","क्या आपने रिपोर्ट पूरी कर ली?","Yes, I have completed the report.",["completed","finished","report","yes"]],
+["Can you send me the email today?","क्या आप आज मुझे ईमेल भेज सकते हैं?","Yes, I will send the email by evening.",["send","email","evening","today","will"]],
+["When is our meeting?","हमारी बैठक कब है?","Our meeting is after lunch.",["meeting","lunch","tomorrow","today"]],
+["Do you need any help with this work?","क्या आपको इस काम में मदद चाहिए?","I need one more day to finish this work.",["need","day","help","finish"]],
+["What is your plan for tomorrow?","कल के लिए आपकी योजना क्या है?","I will update you by tomorrow morning.",["will","tomorrow","update","plan"]]]}
+];
+var PRAISE=[["Very good!","बहुत बढ़िया!"],["Nice try, keep going!","अच्छा प्रयास, जारी रखो!"],["Well done!","शाबाश!"],["Good, you are improving!","अच्छा, तुम सुधार रहे हो!"]];
+var FIXES=[
+[/\bi am go\b/i,"I am going",["'I am go' is wrong — after am, use going.","'I am go' गलत है — am के बाद going आता है।"]],
+[/\bi is\b/i,"I am",["'I is' is wrong — with I, use am.","'I is' गलत है — I के साथ am आता है।"]],
+[/\b(he|she) do not\b/i,"does not",["With he/she, use does, not do.","He/She के साथ does आता है, do नहीं।"]],
+[/\bdid not went\b/i,"did not go",["After did, use go, not went.","Did के बाद go आता है, went नहीं।"]],
+[/\bmore better\b/i,"better",["'More better' is wrong — just say better.","'More better' गलत है — सिर्फ़ better बोलो।"]],
+[/\bdiscussed about\b/i,"discussed",["About does not come after discussed.","Discussed के बाद about नहीं आता।"]],
+[/\bgood in english\b/i,"good at English",["With good, use at — good at English.","Good के साथ at आता है — good at English।"]],
+[/\breached to\b/i,"reached",["To does not come after reached.","Reached के बाद to नहीं आता।"]],
+[/\b(two|three|four|five) (brother|sister|book|friend)\b/i,"$1 $2s",["For more than one, add s — two brothers.","एक से ज़्यादा हो तो s लगता है — two brothers।"]],
+[/\bi have went\b/i,"I have gone",["After have, use gone, not went.","Have के बाद gone आता है, went नहीं।"]],
+[/\bpeoples\b/i,"people",["People is already plural; peoples is wrong.","People खुद बहुवचन है, peoples गलत है।"]],
+[/\bchildrens\b/i,"children",["Children is already plural.","Children खुद बहुवचन है।"]],
+[/\bi am agree\b/i,"I agree",["Agree is a verb — 'I am agree' is wrong, 'I agree' is right.","Agree क्रिया है — 'I am agree' गलत, 'I agree' सही।"]],
+[/\byesterday i go\b/i,"Yesterday I went",["With yesterday, use past tense — went.","Yesterday के साथ भूतकाल — went।"]],
+[/\btomorrow i went\b/i,"Tomorrow I will go",["With tomorrow, use will go.","Tomorrow के साथ will go आएगा।"]]
+];
+function chatFeedback(ans,q){
+ var low=" "+ans.toLowerCase()+" ";
+ var fix=null;
+ for(var i=0;i<FIXES.length;i++){if(FIXES[i][0].test(ans)){fix=FIXES[i];break}}
+ var words=ans.trim().split(/\s+/).filter(Boolean);
+ var hit=q[3].some(function(k){return low.indexOf(k)>-1});
+ var parts=[];
+ if(fix){
+  parts.push(L("Small correction: say “"+fix[1]+"”.","छोटा सुधार: “"+fix[1]+"” बोलो।"));
+  parts.push(hi()?fix[2][1]:fix[2][0]);
+ }else if(words.length<3){
+  parts.push(L("Good start! Try a full sentence — it builds confidence.","अच्छी शुरुआत! पूरा वाक्य बोलने की कोशिश करो — इससे आत्मविश्वास बनता है।"));
+ }else if(!hit){
+  parts.push(L("I understood you. Try to include words from the question in your answer.","मैं समझ गई। जवाब में सवाल के शब्द शामिल करने की कोशिश करो।"));
+ }else{
+  parts.push(L("That sounds natural. Keep this confidence!","यह स्वाभाविक लग रहा है। यही आत्मविश्वास रखो!"));
+ }
+ if(!/[.!?]$/.test(ans.trim())&&words.length>=3){
+  parts.push(L("Tip: end your sentence fully, like a full stop in speaking.","सलाह: वाक्य पूरा ख़त्म करो, बोलने में भी पूर्ण विराम जैसा।"));
+ }
+ return{fix:!!fix,short:words.length<3,hit:hit,text:parts.join(" ")};
+}
+
+P.chat=P.chat||{};
+var view="main",curLesson=null,quizAns={},speakIdx=0;
+var chat={scen:null,qi:0,log:[],points:0,voice:false,done:false};
+
+function trustChips(levelKey){
+ return '<div class="se-chips">'
+ +'<span class="se-chip">'+L("📄 Source: Original course sentences","📄 स्रोत: मूल कोर्स वाक्य")+'</span>'
+ +'<span class="se-chip">'+L("📊 Level: ","📊 स्तर: ")+esc(hi()?LEVELS[levelKey][1]:LEVELS[levelKey][0])+'</span>'
+ +'<span class="se-chip ok">'+L("✓ Answer checked","✓ जवाब जाँचा गया")+'</span>'
+ +'<span class="se-chip">'+L("🗓 Updated: 22 Dec 2026","🗓 अपडेट: 22 दिसंबर 2026")+'</span>'
+ +'<button type="button" class="se-chip" data-se-report style="cursor:pointer">'+L("⚠ Report an error","⚠ गलती बताओ")+'</button></div>';
+}
+function reportSe(){
+ var body=L("I found a possible error in the Spoken English course:\n\n","मुझे Spoken English कोर्स में गलती लगी:\n\n")+L("What looks wrong: ","क्या गलत लगा: ");
+ window.location.href="mailto:ssatyamkumar957@gmail.com?subject="+encodeURIComponent(L("ExamPilot AI — Spoken English error report","ExamPilot AI — Spoken English गलती रिपोर्ट"))+"&body="+encodeURIComponent(body);
+ if(typeof toast==="function")toast(L("Email opened — write the mistake and send.","ईमेल खुल गया — गलती लिखकर भेज दो।"));
+}
+function sentRows(list){
+ return list.map(function(p,i){
+  return '<div class="se-sent"><div class="se-txt"><div class="se-en" lang="en">'+esc(p[0])+'</div><div class="se-hi" lang="hi">'+esc(p[1])+'</div></div>'
+  +'<button type="button" class="se-listen" data-se-say="'+esc(p[0])+'" aria-label="'+esc(L("Listen: ","सुनो: ")+p[0])+'">🔊 '+L("Listen","सुनो")+'</button></div>';
+ }).join("");
+}
+
+function renderMain(){
+ var d10=daily10(),ld=lessonsDone(),dd=daysDone(),st=streak();
+ var dailyDoneToday=!!P.daily[todayStr()];
+ var h='';
+ h+='<div class="sec-head"><div><h2>'+L("🗣️ Spoken English Communication Course","🗣️ बोली जाने वाली अंग्रेज़ी संवाद कोर्स")+'</h2>'
+   +'<p>'+L("Speak English with confidence — for college, job interview and daily life. Completely free.","आत्मविश्वास से अंग्रेज़ी बोलो — कॉलेज, नौकरी इंटरव्यू और रोज़ की ज़िंदगी के लिए। पूरी तरह मुफ़्त।")+'</p></div></div>';
+ h+='<div class="se-chips"><span class="se-chip ok">'+L("FREE — no payment","मुफ़्त — कोई भुगतान नहीं")+'</span>'
+   +'<span class="se-chip">'+L("12 lessons • 3 levels","12 पाठ • 3 स्तर")+'</span>'
+   +'<span class="se-chip">'+L("30-day plan","30 दिन की योजना")+'</span>'
+   +'<span class="se-chip">'+L("Listen + Speak + Quiz","सुनो + बोलो + क्विज़")+'</span></div>';
+ h+='<div class="se-stats">'
+   +'<div class="se-stat"><b>'+ld+' / 12</b><small>'+L("Lessons done","पाठ पूरे")+'</small></div>'
+   +'<div class="se-stat"><b>'+dd+' / 30</b><small>'+L("Plan days done","योजना के दिन पूरे")+'</small></div>'
+   +'<div class="se-stat"><b>🔥 '+st+'</b><small>'+L(st===1?"Day streak":"Days streak","दिन की स्ट्रीक")+'</small></div></div>';
+ h+='<div class="se-bar" aria-hidden="true"><i style="width:'+Math.round((ld+dd)/42*100)+'%"></i></div>'
+   +'<p class="se-note">'+L("Your course progress: ","तुम्हारी कोर्स प्रगति: ")+Math.round((ld+dd)/42*100)+'%</p>';
+
+ /* Roz ke 10 */
+ h+='<h3 class="se-h3">'+L("📅 Today's 10 English Sentences","📅 आज के 10 अंग्रेज़ी वाक्य")+'</h3>'
+   +'<p class="se-note">'+L("New sentences every day. Listen first, then speak each one aloud.","रोज़ नए वाक्य। पहले सुनो, फिर हर वाक्य ज़ोर से बोलो।")+'</p>'
+   +'<div class="card">'+sentRows(d10)
+   +'<div class="se-actions"><button type="button" class="se-btn" id="seDailyListen">🔊 '+L("Listen all 10","सारे 10 सुनो")+'</button>'
+   +'<button type="button" class="se-btn primary" id="seDailyDone" '+(dailyDoneToday?"disabled":"")+'>'
+   +(dailyDoneToday?L("✓ Done today","✓ आज हो गया"):L("I spoke all 10 (+10 coins)","मैंने सारे 10 बोले (+10 सिक्के)"))+'</button></div></div>';
+
+ /* Chat partner */
+ h+='<h3 class="se-h3">'+L("💬 Talk with English Dost","💬 English दोस्त से बात करो")+'</h3>'
+   +'<p class="se-note">'+L("Chat like a real person — Priya Ma'am asks, you answer, she corrects gently.","असली इंसान की तरह बात करो — प्रिया मैम पूछेंगी, तुम जवाब दो, वह नरमी से सुधारेंगी।")+'</p>'
+   +'<div class="card" id="seChatCard">'+chatHtml()+'</div>';
+
+ /* Levels + lessons */
+ ["beg","mid","int"].forEach(function(lv){
+  h+='<h3 class="se-h3">'+esc(hi()?LEVELS[lv][1]:LEVELS[lv][0])+'</h3><div class="se-grid">';
+  LESSONS.filter(function(l){return l.level===lv}).forEach(function(l){
+   var p=P.lessons[l.id]||{};
+   h+='<button type="button" class="se-lesson" data-se-lesson="'+l.id+'"><span class="se-lic" aria-hidden="true">'+l.icon+'</span><span>'
+     +'<b>'+esc(hi()?l.tHi:l.tEn)+'</b><small>'+esc(hi()?l.gHi:l.gEn)+'</small>'
+     +'<small>'+l.s.length+' '+L("sentences","वाक्य")+' • '+L("5-question quiz","5 सवाल का क्विज़")
+     +(p.done?' • <span class="se-done">✓ '+L("Completed","पूरा हो गया")+'</span>':"")
+     +(typeof p.quizBest==="number"?' • '+L("Best quiz: ","सबसे अच्छा क्विज़: ")+p.quizBest+'/5':"")
+     +'</small></span></button>';
+  });
+  h+='</div>';
+ });
+
+ /* 30-day plan */
+ h+='<h3 class="se-h3">'+L("🗓️ 30-Day Spoken English Plan","🗓️ 30 दिन की बोली अंग्रेज़ी योजना")+'</h3>'
+   +'<p class="se-note">'+L("One small task a day. Mark the day complete and keep your streak alive.","रोज़ एक छोटा काम। दिन पूरा निशान लगाओ और स्ट्रीक बनाए रखो।")+'</p>'
+   +'<div class="se-bar" aria-hidden="true"><i style="width:'+Math.round(dd/30*100)+'%"></i></div>'
+   +'<p class="se-note">'+dd+' / 30 '+L("days complete","दिन पूरे")+'</p><div class="card">';
+ DAYS.forEach(function(d,i){
+  var n=i+1,done=!!P.days[n];
+  h+='<div class="se-day'+(done?" done":"")+'"><span class="se-dn">'+(done?"✓":n)+'</span><div class="se-dtxt">'
+    +'<b>'+L("Day ","दिन ")+n+' — '+esc(hi()?d[1]:d[0])+'</b><small>'+esc(hi()?d[3]:d[2])+'</small>'
+    +'<div class="se-dbtns"><button type="button" data-se-lesson="'+d[4]+'">'+L("Open lesson","पाठ खोलो")+'</button>'
+    +'<button type="button" class="mark" data-se-day="'+n+'">'+(done?L("✓ Completed (tap to undo)","✓ पूरा (वापस करने के लिए दबाओ)"):L("Mark complete (+10 coins)","पूरा निशान लगाओ (+10 सिक्के)"))+'</button></div>'
+    +'</div></div>';
+ });
+ h+='</div>';
+ h+='<p class="se-note" style="margin-top:16px">'+L("Progress is saved in this browser. Speak aloud daily — speaking comes from speaking, not only reading.","प्रगति इसी ब्राउज़र में सहेजी है। रोज़ ज़ोर से बोलो — बोलना बोलने से आता है, सिर्फ़ पढ़ने से नहीं।")+'</p>';
+ return h;
+}
+
+function chatHtml(){
+ var h='<div class="se-chat-head"><span class="se-avatar" aria-hidden="true">👩‍🏫</span><span>'
+  +'<b>'+L("English Dost — Priya Ma'am","English दोस्त — प्रिया मैम")+'</b>'
+  +'<small>'+L("Your friendly speaking partner. Choose a topic and start talking.","तुम्हारी दोस्ताना बोलने की साथी। विषय चुनो और बात शुरू करो।")+'</small></span></div>';
+ h+='<div class="se-scen" role="group" aria-label="'+esc(L("Choose conversation topic","बातचीत का विषय चुनो"))+'">';
+ SCEN.forEach(function(s){
+  h+='<button type="button" data-se-scen="'+s.id+'" class="'+(chat.scen===s.id?"on":"")+'">'+s.icon+' '+esc(hi()?s.tHi:s.tEn)+(P.chat[s.id]?" ✓":"")+'</button>';
+ });
+ h+='</div>';
+ if(!chat.scen){
+  h+='<p class="se-note">'+L("Tap a topic above. Priya Ma'am will ask one question at a time, like a real conversation.","ऊपर विषय दबाओ। प्रिया मैम एक-एक सवाल पूछेंगी, असली बातचीत की तरह।")+'</p>';
+ }else{
+  h+='<div class="se-chatlog" id="seChatLog" aria-live="polite">';
+  chat.log.forEach(function(m){
+   if(m.who==="bot"){
+    h+='<div class="se-msg"><span class="se-face" aria-hidden="true">👩‍🏫</span><div class="se-bubble">'
+      +'<div lang="en">'+esc(m.en)+'</div>'
+      +(m.hi?'<div class="se-bhi" lang="hi">'+esc(m.hi)+'</div>':"")
+      +(m.better?'<div class="se-better"><b>'+L("Better sentence:","बेहतर वाक्य:")+'</b> <span lang="en">'+esc(m.better)+'</span></div>':"")
+      +'<button type="button" class="se-hear" data-se-say="'+esc(m.say||m.en)+'">🔊 '+L("Listen","सुनो")+'</button>'
+      +'</div></div>';
+   }else{
+    h+='<div class="se-msg me"><span class="se-face" aria-hidden="true">🧑‍🎓</span><div class="se-bubble"><div lang="en">'+esc(m.en)+'</div></div></div>';
+   }
+  });
+  h+='</div>';
+  if(chat.done){
+   var pct=Math.round(chat.points/24*100);
+   h+='<div class="se-score"><b>'+L("Conversation complete! Score: ","बातचीत पूरी! अंक: ")+chat.points+' / 24 ('+pct+'%)</b><br>'
+     +L(pct>=75?"Excellent speaking! Try the next topic.":pct>=45?"Good speaking! Practice once more to become fluent.":"Good start! Repeat this topic tomorrow — you will speak better.",
+         pct>=75?"शानदार बोलना! अगला विषय आज़माओ।":pct>=45?"अच्छा बोलना! धाराप्रवाह होने के लिए एक बार फिर अभ्यास करो।":"अच्छी शुरुआत! कल यह विषय फिर दोहराओ — तुम बेहतर बोलोगे।")
+     +'</div><div class="se-actions"><button type="button" class="se-btn primary" id="seChatRestart">'+L("↻ Talk again","↻ फिर बात करो")+'</button></div>';
+  }else{
+   var hasMic=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+   h+='<div class="se-chat-in">'
+     +(hasMic?'<button type="button" id="seChatMic" aria-label="'+esc(L("Speak your answer","अपना जवाब बोलो"))+'">🎤</button>':"")
+     +'<input type="text" id="seChatInput" lang="en" autocomplete="off" placeholder="'+esc(L("Type your answer in English…","अपना जवाब अंग्रेज़ी में लिखो…"))+'" aria-label="'+esc(L("Type your answer in English","अपना जवाब अंग्रेज़ी में लिखो"))+'">'
+     +'<button type="button" class="send" id="seChatSend">'+L("Send","भेजो")+'</button></div>'
+     +'<div class="se-chat-tools"><button type="button" id="seChatVoice">'+(chat.voice?"🔊 ":"🔇 ")+L("Priya Ma'am voice: ","प्रिया मैम की आवाज़: ")+(chat.voice?L("ON","चालू"):L("OFF","बंद"))+'</button>'
+     +'<button type="button" id="seChatRestart">'+L("↻ Restart","↻ फिर शुरू करो")+'</button>'
+     +'<span class="se-note" style="margin:0">'+L("Question ","सवाल ")+(chat.qi+1)+' / 6</span></div>'
+     +(hasMic?"":'<p class="se-note">'+L("Mic is not available in this browser — typing works fully. For mic, try Chrome.","इस ब्राउज़र में माइक नहीं है — लिखना पूरी तरह काम करता है। माइक के लिए Chrome आज़माओ।")+'</p>');
+  }
+ }
+ h+='<p class="se-note" style="margin-top:12px">'+L("Honest note: Priya Ma'am is a practice partner inside your browser and replies from a fixed conversation flow — not live AI. Real AI voice chat will come later with the backend.","ईमानदार बात: प्रिया मैम तुम्हारे ब्राउज़र के अंदर की अभ्यास साथी हैं और तय बातचीत प्रवाह से जवाब देती हैं — लाइव AI नहीं हैं। असली AI आवाज़ बातचीत बाद में बैकएंड के साथ आएगी।")+'</p>';
+ return h;
+}
+
+function quizFor(l){
+ var li=LESSONS.indexOf(l),n=l.s.length;
+ function opts(correct,others,rot){
+  var arr=others.slice();arr.splice(rot%4,0,correct);return arr;
+ }
+ function pick(idx,field){return [l.s[(idx+2)%n][field],l.s[(idx+4)%n][field],l.s[(idx+6)%n][field]]}
+ var qs=[];
+ var a=li%n,b=(li+3)%n,c=(li+5)%n,d=(li+1)%n,e=(li+7)%n;
+ qs.push({q:L("What does this mean? “"+l.s[a][0]+"”","इसका अर्थ क्या है? “"+l.s[a][0]+"”"),o:opts(l.s[a][1],pick(a,1),li),a:l.s[a][1]});
+ qs.push({q:L("What does this mean? “"+l.s[b][0]+"”","इसका अर्थ क्या है? “"+l.s[b][0]+"”"),o:opts(l.s[b][1],pick(b,1),li+1),a:l.s[b][1]});
+ qs.push({q:L("Choose the correct English: “"+l.s[c][1]+"”","सही अंग्रेज़ी चुनो: “"+l.s[c][1]+"”"),o:opts(l.s[c][0],pick(c,0),li+2),a:l.s[c][0]});
+ /* khaali jagah bharo */
+ var sent=l.s[d][0],words=sent.replace(/[.?]/g,"").split(" ");
+ var wi=0;words.forEach(function(w,i){if(i>0&&w.length>words[wi].length)wi=i});
+ var blankWord=words[wi];
+ var blanked=words.map(function(w,i){return i===wi?"_____":w}).join(" ")+(/[?]$/.test(sent)?"?":".");
+ var others=[(d+2)%n,(d+4)%n,(d+6)%n].map(function(idx){
+  var ws=l.s[idx][0].replace(/[.?]/g,"").split(" "),best=ws[0];
+  ws.forEach(function(w){if(w.length>best.length)best=w});return best;
+ }).filter(function(w,i,arr){return w.toLowerCase()!==blankWord.toLowerCase()&&arr.indexOf(w)===i});
+ while(others.length<3)others.push(["quickly","always","together","carefully"][others.length]);
+ qs.push({q:L("Fill the blank: “"+blanked+"”","ख़ाली जगह भरो: “"+blanked+"”"),o:opts(blankWord,others.slice(0,3),li+3),a:blankWord});
+ qs.push({q:L("Listen and choose the sentence you hear.","सुनो और जो वाक्य सुनाई दे, वह चुनो।"),o:opts(l.s[e][0],pick(e,0),li),a:l.s[e][0],listen:l.s[e][0]});
+ return qs;
+}
+
+function renderLesson(){
+ var l=lessonById(curLesson);if(!l)return renderMain();
+ var p=P.lessons[l.id]||{};
+ var qs=quizFor(l);
+ var answered=Object.keys(quizAns).length;
+ var score=qs.filter(function(q,i){return quizAns[i]===q.a}).length;
+ var target=l.s[speakIdx%l.s.length];
+ var hasMic=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+ var h='<button type="button" class="se-btn se-back" id="seBack">← '+L("Back to course","कोर्स पर वापस")+'</button>';
+ h+='<div class="sec-head"><div><h2>'+l.icon+' '+esc(hi()?l.tHi:l.tEn)+'</h2><p>'+esc(hi()?l.gHi:l.gEn)+'</p></div></div>';
+ h+=trustChips(l.level);
+ h+='<h3 class="se-h3">'+L("Useful sentences — listen, then speak","काम के वाक्य — सुनो, फिर बोलो")+'</h3>'
+   +'<div class="card">'+sentRows(l.s)
+   +'<div class="se-actions"><button type="button" class="se-btn" id="seLessonListen">🔊 '+L("Listen all sentences","सारे वाक्य सुनो")+'</button></div></div>';
+ /* Bolo practice */
+ h+='<h3 class="se-h3">'+L("🎤 Speak practice","🎤 बोलने का अभ्यास")+'</h3>'
+   +'<div class="se-speak-box"><small style="font-weight:800;color:var(--muted)">'+L("SPEAK THIS SENTENCE","यह वाक्य बोलो")+'</small>'
+   +'<div class="se-target" lang="en">'+esc(target[0])+'</div><div class="se-hi" lang="hi" style="color:var(--muted)">'+esc(target[1])+'</div>'
+   +'<div class="se-actions"><button type="button" class="se-btn" data-se-say="'+esc(target[0])+'">🔊 '+L("Listen first","पहले सुनो")+'</button>'
+   +(hasMic?'<button type="button" class="se-btn primary" id="seMic">🎤 '+L("Speak now","अब बोलो")+'</button>':"")
+   +'<button type="button" class="se-btn" id="seNextSent">'+L("Next sentence →","अगला वाक्य →")+'</button></div>'
+   +'<input type="text" id="seTypeInput" lang="en" autocomplete="off" placeholder="'+esc(L("Or type the sentence here…","या वाक्य यहाँ लिखो…"))+'" aria-label="'+esc(L("Type the sentence","वाक्य लिखो"))+'">'
+   +'<div class="se-actions"><button type="button" class="se-btn" id="seTypeCheck">'+L("Check my sentence","मेरा वाक्य जाँचो")+'</button></div>'
+   +'<div class="se-feed" id="seSpeakFeed" aria-live="polite"></div>'
+   +'<p class="se-note">'+(hasMic
+      ?L("Mic works in this browser. Speak clearly, close to the phone.","इस ब्राउज़र में माइक काम करता है। फ़ोन के पास, साफ़ बोलो।")
+      :L("Mic is not available in this browser — type the sentence instead. For mic speaking, try Chrome.","इस ब्राउज़र में माइक नहीं है — इसके बजाय वाक्य लिखो। माइक से बोलने के लिए Chrome आज़माओ।"))
+   +'</p></div>';
+ /* Quiz */
+ h+='<h3 class="se-h3">'+L("✏️ Mini quiz — 5 questions","✏️ छोटा क्विज़ — 5 सवाल")+'</h3>'+trustChips(l.level)
+   +'<div class="card">';
+ qs.forEach(function(q,i){
+  h+='<div class="se-q"><h4>'+(i+1)+'. '+esc(q.q)+'</h4>';
+  if(q.listen)h+='<button type="button" class="se-listen" data-se-say="'+esc(q.listen)+'">🔊 '+L("Listen to the sentence","वाक्य सुनो")+'</button>';
+  q.o.forEach(function(opt){
+   var cls="se-opt";
+   if(quizAns[i]!==undefined){if(opt===q.a)cls+=" correct";else if(opt===quizAns[i])cls+=" wrong"}
+   h+='<button type="button" class="'+cls+'" data-se-quiz="'+i+'" data-se-opt="'+esc(opt)+'">'+esc(opt)+'</button>';
+  });
+  if(quizAns[i]!==undefined){
+   h+='<div class="se-feed">'+(quizAns[i]===q.a
+     ?"✓ "+L("Correct! Well done.","सही! शाबाश।")
+     :"✗ "+L("Not correct. Correct answer: ","सही नहीं। सही जवाब: ")+esc(q.a))+'</div>';
+  }
+  h+='</div>';
+ });
+ if(answered===5){
+  h+='<div class="se-score" style="margin-top:14px"><b>'+L("Quiz score: ","क्विज़ अंक: ")+score+' / 5</b><br>'
+    +L(score>=4?"Excellent! Now mark the lesson complete.":score>=3?"Good! Revise the sentences once, then mark complete.":"No problem — listen to the sentences again and retry the quiz.",
+       score>=4?"शानदार! अब पाठ पूरा निशान लगाओ।":score>=3?"अच्छा! वाक्य एक बार दोहराओ, फिर पूरा निशान लगाओ।":"कोई बात नहीं — वाक्य फिर सुनो और क्विज़ दोबारा दो।")
+    +'</div><div class="se-actions"><button type="button" class="se-btn" id="seQuizRetry">'+L("↻ Retry quiz","↻ क्विज़ फिर दो")+'</button></div>';
+ }
+ h+='</div>';
+ h+='<div class="se-actions"><button type="button" class="se-btn primary" id="seMarkLesson" '+(p.done?"disabled":"")+'>'
+   +(p.done?L("✓ Lesson completed","✓ पाठ पूरा हो गया"):L("✓ Mark lesson complete (+20 coins)","✓ पाठ पूरा निशान लगाओ (+20 सिक्के)"))
+   +'</button></div>';
+ return h;
+}
+
+function render(){
+ var sec=$("spoken");if(!sec)return;
+ sec.innerHTML=(view==="lesson"&&curLesson)?renderLesson():renderMain();
+ bind();
+ var log=$("seChatLog");if(log)log.scrollTop=log.scrollHeight;
+ renderHomeCard();
+}
+function openLesson(id){
+ curLesson=id;view="lesson";quizAns={};speakIdx=0;render();
+ var sec=$("spoken");if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function similarity(a,b){
+ function norm(s){return s.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(Boolean)}
+ var A=norm(a),B=norm(b);if(!B.length)return 0;
+ var hit=0;B.forEach(function(w){if(A.indexOf(w)>-1)hit++});
+ return Math.round(hit/B.length*100);
+}
+function speakFeedback(heard){
+ var l=lessonById(curLesson);if(!l)return;
+ var target=l.s[speakIdx%l.s.length][0];
+ var pct=similarity(heard,target);
+ var feed=$("seSpeakFeed");if(!feed)return;
+ feed.innerHTML=esc(L("You said: “","तुमने कहा: “")+heard+"”")+"<br>"
+  +(pct>=85?"🌟 "+L("Excellent! Almost perfect speaking.","शानदार! लगभग बिल्कुल सही बोलना।")
+    :pct>=60?"👍 "+L("Good! Listen once more and repeat.","अच्छा! एक बार फिर सुनो और दोहराओ।")
+    :"💪 "+L("Good try! Listen slowly, then speak word by word.","अच्छा प्रयास! धीरे सुनो, फिर शब्द-दर-शब्द बोलो।"))
+  +" ("+pct+"%)";
+}
+function listenMic(onText){
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR)return false;
+ try{
+  var r=new SR();r.lang="en-IN";r.interimResults=false;r.maxAlternatives=1;
+  r.onresult=function(e){var t=e.results[0][0].transcript;onText(t)};
+  r.onerror=function(){if(typeof toast==="function")toast(L("Mic could not hear. Please try again or type.","माइक सुन नहीं पाया। फिर कोशिश करो या लिखो।"))};
+  r.start();
+  if(typeof toast==="function")toast(L("Listening… speak now 🎤","सुन रहा हूँ… अब बोलो 🎤"));
+  return true;
+ }catch(e){return false}
+}
+
+/* ---- chat chalana ---- */
+function botSay(en,hin,better,sayText){
+ chat.log.push({who:"bot",en:en,hi:hin||"",better:better||"",say:sayText||en});
+ if(chat.voice)speak(sayText||en);
+}
+function startChat(scenId){
+ var s=SCEN.filter(function(x){return x.id===scenId})[0];if(!s)return;
+ chat={scen:scenId,qi:0,log:[],points:0,voice:chat.voice,done:false};
+ botSay(s.q[0][0],s.q[0][1]);
+ render();
+ var inp=$("seChatInput");if(inp)inp.focus();
+}
+function sendChat(){
+ var inp=$("seChatInput");if(!inp)return;
+ var ans=inp.value.trim();if(!ans)return;
+ var s=SCEN.filter(function(x){return x.id===chat.scen})[0];if(!s)return;
+ var q=s.q[chat.qi];
+ chat.log.push({who:"me",en:ans});
+ var fb=chatFeedback(ans,q);
+ var words=ans.split(/\s+/).filter(Boolean).length;
+ chat.points+=(fb.hit?2:0)+(words>=4?1:0)+(!fb.fix?1:0);
+ var praise=PRAISE[chat.qi%PRAISE.length];
+ var en=praise[0]+" "+(hi()?"":fb.text);
+ var hin=praise[1]+" "+(hi()?fb.text:"");
+ chat.qi++;
+ if(chat.qi>=s.q.length){
+  chat.done=true;
+  botSay(en+" That was our last question. You spoke really well today!",
+         hin+" यह हमारा आख़िरी सवाल था। आज तुमने सच में अच्छा बोला!",q[2],en+" That was our last question. You spoke really well today!");
+  if(!P.chat[s.id]){P.chat[s.id]=todayStr();save();coins(30,L("English Dost conversation complete","English दोस्त बातचीत पूरी"))}
+ }else{
+  var nq=s.q[chat.qi];
+  botSay(en+" "+nq[0],hin+" "+nq[1],q[2],nq[0]);
+ }
+ render();
+ var inp2=$("seChatInput");if(inp2)inp2.focus();
+}
+
+function bind(){
+ var sec=$("spoken");if(!sec)return;
+ sec.querySelectorAll("[data-se-say]").forEach(function(b){
+  b.onclick=function(){speak(b.getAttribute("data-se-say"))};
+ });
+ sec.querySelectorAll("[data-se-report]").forEach(function(b){b.onclick=reportSe});
+ sec.querySelectorAll("[data-se-lesson]").forEach(function(b){
+  b.onclick=function(){openLesson(b.getAttribute("data-se-lesson"))};
+ });
+ sec.querySelectorAll("[data-se-day]").forEach(function(b){
+  b.onclick=function(){
+   var n=b.getAttribute("data-se-day");
+   if(P.days[n]){delete P.days[n];save();render()}
+   else{P.days[n]=todayStr();save();coins(10,L("Day "+n+" of Spoken English plan complete","बोली अंग्रेज़ी योजना का दिन "+n+" पूरा"));render()}
+  };
+ });
+ sec.querySelectorAll("[data-se-scen]").forEach(function(b){
+  b.onclick=function(){startChat(b.getAttribute("data-se-scen"))};
+ });
+ var dl=$("seDailyListen");if(dl)dl.onclick=function(){speakAll(daily10().map(function(p){return p[0]}))};
+ var dd=$("seDailyDone");if(dd)dd.onclick=function(){
+  if(P.daily[todayStr()])return;
+  P.daily[todayStr()]=1;save();coins(10,L("Today's 10 English sentences spoken","आज के 10 अंग्रेज़ी वाक्य बोले"));render();
+ };
+ var back=$("seBack");if(back)back.onclick=function(){view="main";curLesson=null;render();var s2=$("spoken");if(s2)s2.scrollIntoView({behavior:"smooth",block:"start"})};
+ var ll=$("seLessonListen");if(ll)ll.onclick=function(){var l=lessonById(curLesson);if(l)speakAll(l.s.map(function(p){return p[0]}))};
+ var ns=$("seNextSent");if(ns)ns.onclick=function(){speakIdx++;render()};
+ var mic=$("seMic");if(mic)mic.onclick=function(){listenMic(function(t){var i=$("seTypeInput");if(i)i.value=t;speakFeedback(t)})};
+ var tc=$("seTypeCheck");if(tc)tc.onclick=function(){var i=$("seTypeInput");if(i&&i.value.trim())speakFeedback(i.value.trim())};
+ sec.querySelectorAll("[data-se-quiz]").forEach(function(b){
+  b.onclick=function(){
+   var i=+b.getAttribute("data-se-quiz");
+   if(quizAns[i]!==undefined)return;
+   quizAns[i]=b.getAttribute("data-se-opt");
+   var l=lessonById(curLesson),qs=quizFor(l);
+   if(Object.keys(quizAns).length===5&&l){
+    var score=qs.filter(function(q,j){return quizAns[j]===q.a}).length;
+    var p=P.lessons[l.id]=P.lessons[l.id]||{};
+    if(typeof p.quizBest!=="number"||score>p.quizBest)p.quizBest=score;
+    if(!p.quizCoins&&score>0){p.quizCoins=1;coins(score*5,L("Spoken English quiz","बोली अंग्रेज़ी क्विज़"))}
+    save();
+   }
+   render();
+  };
+ });
+ var qr=$("seQuizRetry");if(qr)qr.onclick=function(){quizAns={};render()};
+ var ml=$("seMarkLesson");if(ml)ml.onclick=function(){
+  var l=lessonById(curLesson);if(!l)return;
+  var p=P.lessons[l.id]=P.lessons[l.id]||{};
+  if(p.done)return;
+  p.done=1;save();coins(20,L("Lesson complete: "+l.tEn,"पाठ पूरा: "+l.tHi));render();
+ };
+ var cs=$("seChatSend");if(cs)cs.onclick=sendChat;
+ var ci=$("seChatInput");if(ci)ci.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();sendChat()}});
+ var cm=$("seChatMic");if(cm)cm.onclick=function(){listenMic(function(t){var i=$("seChatInput");if(i){i.value=t;i.focus()}})};
+ var cv=$("seChatVoice");if(cv)cv.onclick=function(){chat.voice=!chat.voice;if(!chat.voice&&window.speechSynthesis)speechSynthesis.cancel();render()};
+ var cr=$("seChatRestart");if(cr)cr.onclick=function(){if(chat.scen)startChat(chat.scen)};
+}
+
+/* ---- Home par compact card: site khulte hi dikhe ---- */
+function renderHomeCard(){
+ ["seHomeCard","seGateCard"].forEach(function(cid){renderOneCard($(cid))});
+}
+function renderOneCard(card){
+ if(!card)return;
+ var d10=daily10(),ld=lessonsDone(),st=streak();
+ card.innerHTML='<span class="se-ic" aria-hidden="true">🗣️</span><span class="se-grow">'
+  +'<b>'+L("Spoken English Course","बोली अंग्रेज़ी कोर्स")+'<span class="se-free">'+L("FREE","मुफ़्त")+'</span></b>'
+  +'<small>'+L("30-day plan • Talk with Priya Ma'am • ","30 दिन की योजना • प्रिया मैम से बात करो • ")
+  +ld+'/12 '+L("lessons","पाठ")+(st?' • 🔥 '+st+" "+L("day streak","दिन स्ट्रीक"):"")+'</small>'
+  +'<small lang="en">“'+esc(d10[0][0])+'”</small></span>'
+  +'<span class="se-go">'+L("Start →","शुरू करो →")+'</span>';
+ card.setAttribute("aria-label",L("Spoken English Course — free 30-day plan, start now","बोली अंग्रेज़ी कोर्स — मुफ़्त 30 दिन की योजना, अभी शुरू करो"));
+}
+function buildEntries(){
+ /* Home card: competition banner ke theek baad, pehli screen par */
+ var banner=document.querySelector(".comp-banner");
+ if(banner&&!$("seHomeCard")){
+  var card=document.createElement("button");
+  card.type="button";card.className="se-home";card.id="seHomeCard";
+  card.onclick=function(){if(typeof go==="function")go("spoken")};
+  banner.parentNode.insertBefore(card,banner.nextSibling);
+ }
+ /* Pehli screen (gate) par bhi card: site khulte hi dikhe */
+ var firstq=document.querySelector(".gate-firstq");
+ if(firstq&&!$("seGateCard")){
+  var gc=document.createElement("button");
+  gc.type="button";gc.className="se-home";gc.id="seGateCard";
+  gc.onclick=function(){if(typeof guestEnter==="function")guestEnter();if(typeof go==="function")go("spoken")};
+  firstq.parentNode.insertBefore(gc,firstq.nextSibling);
+ }
+ /* Side menu entry: Daily GK ke baad */
+ var nav=document.querySelector(".drawer-nav");
+ if(nav&&!$("seDrawerBtn")){
+  var db=document.createElement("button");
+  db.type="button";db.id="seDrawerBtn";
+  db.innerHTML='<span class="de">🗣️</span><span></span>';
+  db.onclick=function(){if(typeof drawerGo==="function")drawerGo("spoken");else if(typeof go==="function")go("spoken")};
+  var gkBtn=null;
+  nav.querySelectorAll("button").forEach(function(b){if((b.getAttribute("onclick")||"").indexOf("'gk'")>-1)gkBtn=b});
+  if(gkBtn&&gkBtn.nextSibling)nav.insertBefore(db,gkBtn.nextSibling);else nav.appendChild(db);
+ }
+ var dbSpan=document.querySelector("#seDrawerBtn span:last-child");
+ if(dbSpan)dbSpan.textContent=L("Spoken English Course","बोली अंग्रेज़ी कोर्स");
+ /* Study tab chip */
+ var head=document.querySelector(".tabhead.th-study .tabchips");
+ if(head&&!head.querySelector('[data-chip="spoken"]')){
+  var chip=document.createElement("button");
+  chip.type="button";chip.setAttribute("data-chip","spoken");
+  chip.onclick=function(){if(typeof go==="function")go("spoken")};
+  var all=head.querySelector('[data-chip="all"]');
+  if(all)head.insertBefore(chip,all);else head.appendChild(chip);
+ }
+ var chipEl=document.querySelector('.tabhead.th-study [data-chip="spoken"]');
+ if(chipEl)chipEl.textContent=L("🗣️ Spoken English","🗣️ बोली अंग्रेज़ी");
+ /* Learn section ke upar entry */
+ var learnCard=document.querySelector("#learn .card");
+ if(learnCard&&!$("seLearnBtn")){
+  var lb=document.createElement("button");
+  lb.type="button";lb.className="se-home";lb.id="seLearnBtn";lb.style.marginTop="0";lb.style.marginBottom="14px";
+  lb.onclick=function(){if(typeof go==="function")go("spoken")};
+  learnCard.insertBefore(lb,learnCard.firstChild);
+ }
+ var lbEl=$("seLearnBtn");
+ if(lbEl)lbEl.innerHTML='<span class="se-ic" aria-hidden="true">🗣️</span><span class="se-grow"><b>'
+  +L("Spoken English Course","बोली अंग्रेज़ी कोर्स")+'<span class="se-free">'+L("FREE","मुफ़्त")+'</span></b>'
+  +'<small>'+L("12 lessons, 30-day plan, talk with Priya Ma'am.","12 पाठ, 30 दिन की योजना, प्रिया मैम से बात करो।")+'</small></span>'
+  +'<span class="se-go">'+L("Start →","शुरू करो →")+'</span>';
+ renderHomeCard();
+}
+
+/* ---- section banana (Study tab me) ---- */
+function build(){
+ var wrap=document.querySelector(".wrap");if(!wrap)return;
+ var footer=wrap.querySelector("footer");
+ var sec=document.createElement("section");
+ sec.id="spoken";sec.className="tab-off";
+ sec.setAttribute("data-tab","study");
+ sec.setAttribute("aria-label","Spoken English Communication Course");
+ if(footer)wrap.insertBefore(sec,footer);else wrap.appendChild(sec);
+ buildEntries();
+ render();
+ if((location.hash||"")==="#spoken"&&typeof go==="function")setTimeout(function(){go("spoken")},60);
+}
+build();
+/* bhasha badle to course bhi usi bhasha me */
+if(typeof window.setLang==="function"&&!window.setLang._seWrapped){
+ var _prevSetLang=window.setLang;
+ window.setLang=function(l){
+  var r=_prevSetLang.apply(this,arguments);
+  setTimeout(function(){try{buildEntries();render()}catch(e){}},60);
+  return r;
+ };
+ window.setLang._seWrapped=true;
+}
+})();
+</script>
+
 </body>
 
 </html>
