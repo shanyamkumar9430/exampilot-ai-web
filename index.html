@@ -34404,6 +34404,523 @@ setInterval(function(){renderTodaySummary()},60000);
  #homedash .home-start{padding:14px 16px}
 }
 </style>
+<style>
+.ep7-note{background:rgba(37,99,235,.08);border:1px solid rgba(37,99,235,.25);border-radius:12px;padding:12px 14px;margin:12px 0;line-height:1.65;font-size:14.5px}
+.ep7-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.ep7-row .btn{min-height:44px}
+.ep7-chip{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(37,99,235,.12);font-size:13px;font-weight:600}
+.ep7-task{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:10px 0;border-bottom:1px solid rgba(127,127,127,.18)}
+.ep7-task .btn{min-height:44px}
+.ep7-review{margin-top:14px;text-align:left}
+.ep7-review details{border:1px solid rgba(127,127,127,.25);border-radius:10px;padding:10px 12px;margin:8px 0}
+.ep7-review summary{cursor:pointer;min-height:32px;line-height:1.5}
+</style>
+<script>
+/* ===== ExamPilot review fixes (22 Dec 2026 dost-review PDF) =====
+   1 streak/ledger 2 vocab size+spaced 3 mock lifecycle guards
+   4 planner+countdown single target 5 syllabus/revision persist
+   6 GK date/source/archive 7 board syllabus version            */
+(function(){
+"use strict";
+function $(id){return document.getElementById(id)}
+function esc7(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function L7(en,hi){return (typeof L==="function")?L(en,hi):en}
+function get7(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function set7(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function key7(off){var d=new Date();d.setDate(d.getDate()+(off||0));var m=d.getMonth()+1,day=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(day<10?"0":"")+day}
+function fmt7(k){var d=new Date(k+"T00:00:00");return isNaN(d.getTime())?k:d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
+
+/* ---------- 1. Central coin ledger + calendar streak ---------- */
+var LEDGER="exampilot_ledger_v1",DAILY_DATES="exampilot_daily_dates_v1";
+function ledger(){var l=get7(LEDGER,null);if(!l||!Array.isArray(l.entries))l={entries:[]};return l}
+function ledgerHas(key){return ledger().entries.some(function(e){return e.key===key})}
+function ledgerPush(key,amt,why){var l=ledger();l.entries.push({key:key,amt:amt,why:String(why||""),date:key7(0),at:Date.now()});if(l.entries.length>400)l.entries=l.entries.slice(-400);set7(LEDGER,l)}
+function award7(key,amt,why,once){
+ if(once&&ledgerHas(key))return false;
+ ledgerPush(key,amt,why);
+ if(typeof state!=="undefined"){state.coins=(state.coins||0)+amt;
+  if(typeof updateRewards==="function")updateRewards();
+  if(typeof saveProgress==="function")saveProgress();}
+ if(why&&typeof toast==="function")toast("+"+amt+" coins — "+why);
+ return true;
+}
+window.ep7Award=award7;
+var DAILY_WHY=/daily|current affairs capsule/i;
+if(typeof addCoins==="function"){
+ addCoins=function(n,why,key){
+  if(key)return award7(key,n,why,true);
+  if(why&&DAILY_WHY.test(why))return award7("daily:"+why+":"+key7(0),n,why,true);
+  return award7("c:"+Date.now()+":"+Math.random().toString(36).slice(2,8),n,why,false);
+ };
+}
+if(typeof addCoinsSilent==="function"){
+ addCoinsSilent=function(){award7("c:"+Date.now()+":"+Math.random().toString(36).slice(2,8),10,"",false)};
+}
+/* record() andar coins deta hai — ledger me entry bhi bane */
+if(typeof record==="function"&&!record._ep7){
+ var _record=record;
+ record=function(trackId,ok){var before=(typeof state!=="undefined")?state.coins:0;_record(trackId,ok);
+  var diff=((typeof state!=="undefined")?state.coins:0)-before;
+  if(diff>0)ledgerPush("ans:"+Date.now()+":"+Math.random().toString(36).slice(2,8),diff,"Correct answer");};
+ record._ep7=1;
+}
+function dailyDates(){var a=get7(DAILY_DATES,[]);return Array.isArray(a)?a:[]}
+function streakCalc(){
+ var set={};dailyDates().forEach(function(d){set[d]=1});
+ var start=set[key7(0)]?0:(set[key7(-1)]?-1:null);
+ if(start===null)return 0;
+ var n=0;for(var i=start;i>-366;i--){if(set[key7(i)])n++;else break}
+ return n;
+}
+function markDailyDate(){
+ var a=dailyDates();if(a.indexOf(key7(0))<0){a.push(key7(0));a.sort();set7(DAILY_DATES,a.slice(-400))}
+ if(typeof state!=="undefined")state.streak=streakCalc();
+}
+/* purana data migrate: aaj quiz ho chuka hai to aaj ki date streak me */
+if(typeof state!=="undefined"&&state.dailyDone)markDailyDate();
+else if(typeof state!=="undefined"&&dailyDates().length)state.streak=streakCalc();
+
+if(typeof finishDaily==="function"){
+ finishDaily=function(){
+  var live=$("dailyLive"),done=$("dailyDone");
+  if(live)live.classList.add("hidden");if(done)done.classList.remove("hidden");
+  var already=ledgerHas("daily-quiz:"+key7(0));
+  if(typeof state!=="undefined")state.dailyDone=true;
+  markDailyDate();
+  var got=award7("daily-quiz:"+key7(0),50,L7("Daily Quiz complete","रोज़ का क्विज़ पूरा"),true);
+  var score=(typeof daily!=="undefined"&&daily)?daily.score:0;
+  var total=(typeof daily!=="undefined"&&daily&&daily.list&&daily.list.length)?daily.list.length:10;
+  var t=$("dDoneText");
+  if(t)t.innerHTML=L7("Your score: <strong>"+score+" / "+total+"</strong> correct.<br>"+
+    (got?"Bonus: <strong>+50 coins</strong> for completing today's quiz.":"Today's +50 coin bonus was already given — refreshing or going back will not give it again.")+
+    "<br>Streak: <strong>"+streakCalc()+" day(s)</strong> in a row. Come back tomorrow to keep it going!",
+    "तुम्हारा स्कोर: <strong>"+score+" / "+total+"</strong> सही।<br>"+
+    (got?"बोनस: आज का क्विज़ पूरा करने पर <strong>+50 coins</strong>।":"आज का +50 coin बोनस पहले ही मिल चुका है — refresh या back करने से दोबारा नहीं मिलेगा।")+
+    "<br>स्ट्रीक: लगातार <strong>"+streakCalc()+" दिन</strong>। कल फिर आओ, स्ट्रीक बनी रहेगी!");
+  var ss=$("statStreak");if(ss)ss.textContent=" Day "+streakCalc();
+  if(typeof updateStats==="function")updateStats();
+  if(typeof updateRewards==="function")updateRewards();
+  if(typeof renderWeekDots==="function")renderWeekDots();
+  if(typeof renderLeaderboard==="function")renderLeaderboard();
+  if(typeof saveProgress==="function")saveProgress();
+  if(got&&typeof toast==="function")toast(L7("Daily Quiz complete! +50 coins","रोज़ का क्विज़ पूरा! +50 coins मिले"));
+  else if(already&&typeof toast==="function")toast(L7("Today's quiz reward already counted.","आज का क्विज़ इनाम पहले ही जुड़ चुका है।"));
+ };
+}
+/* week dots asli calendar dates se */
+if(typeof renderWeekDots==="function"){
+ renderWeekDots=function(){
+  var g=$("weekDots");if(!g)return;
+  var names=["Su","Mo","Tu","We","Th","Fr","Sa"],set={};
+  dailyDates().forEach(function(d){set[d]=1});
+  var today=new Date(),mondayOff=-((today.getDay()+6)%7);
+  g.innerHTML="";
+  for(var i=0;i<7;i++){
+   var off=mondayOff+i,d=new Date();d.setDate(d.getDate()+off);
+   var sp=document.createElement("span");sp.textContent=names[d.getDay()];
+   if(set[key7(off)])sp.className="done";
+   if(off===0)sp.classList.add("today");
+   sp.title=fmt7(key7(off))+(set[key7(off)]?" ✓":"");
+   g.appendChild(sp);
+  }
+ };
+}
+
+/* ---------- 2. Vocabulary: size 10/25/50/100 + learned persist + spaced revision ---------- */
+var VOCAB_KEY="exampilot_vocab_v2";
+function vocabStore(){var v=get7(VOCAB_KEY,null);if(!v||typeof v!=="object")v={size:25,learned:{}};if(!v.learned)v.learned={};if([10,25,50,100].indexOf(v.size)<0)v.size=25;return v}
+function vocabSave(v){set7(VOCAB_KEY,v)}
+function vocabSize(){return vocabStore().size}
+window.ep7VocabSize=function(n){
+ var v=vocabStore();v.size=+n;vocabSave(v);
+ if(typeof vocab!=="undefined")vocab.flashIdx=0;
+ if(typeof renderVocabList==="function")renderVocabList();
+ if(typeof renderFlash==="function")renderFlash();
+ if(typeof updateVocabLearnedUI==="function")updateVocabLearnedUI();
+ renderVocabPanel();
+};
+window.ep7VocabDue=function(word,remembered){
+ var v=vocabStore(),rec=v.learned[word];if(!rec)return;
+ if(remembered){rec.stage=(rec.stage||1)+1;rec.due=key7(rec.stage>=3?30:7)}
+ else{rec.stage=1;rec.due=key7(1)}
+ vocabSave(v);renderVocabPanel();
+ if(typeof toast==="function")toast(remembered?L7(word+" — next revision "+fmt7(rec.due),word+" — अगला दोहराव "+fmt7(rec.due)):L7(word+" — revise again tomorrow",word+" — कल फिर दोहराओ"));
+};
+function renderVocabPanel(){
+ var box=$("ep7VocabPanel");if(!box)return;
+ var v=vocabStore(),today=key7(0),tom=key7(1),week=key7(7);
+ var dueToday=[],dueTom=0,dueWeek=0;
+ Object.keys(v.learned).forEach(function(w){var r=v.learned[w]||{};
+  if(r.due&&r.due<=today)dueToday.push(w);
+  else if(r.due===tom)dueTom++;
+  else if(r.due&&r.due<=week)dueWeek++;});
+ var html='<div class="ep7-row"><strong>'+L7("Words per day:","रोज़ के शब्द:")+'</strong>'+
+  [10,25,50,100].map(function(n){return '<button type="button" class="btn '+(v.size===n?"btn-blue":"btn-soft")+'" onclick="ep7VocabSize('+n+')" aria-pressed="'+(v.size===n)+'">'+n+'</button>'}).join("")+"</div>"+
+  '<div class="ep7-row"><span class="ep7-chip">'+L7("Revision due today: ","आज दोहराव बाकी: ")+dueToday.length+"</span>"+
+  '<span class="ep7-chip">'+L7("Tomorrow: ","कल: ")+dueTom+"</span>"+
+  '<span class="ep7-chip">'+L7("Within 7 days: ","7 दिन के अंदर: ")+dueWeek+"</span></div>"+
+  '<p class="notice">'+L7("Learned words and their revision dates are saved in this browser (guest mode). A word you mark Learned comes back tomorrow, then after 7 days.",
+   "याद किए शब्द और उनके दोहराव की तारीख़ें इस ब्राउज़र में सहेजी रहती हैं (अतिथि मोड)। Learned किया शब्द कल, फिर 7 दिन बाद दोहराव के लिए आता है।")+"</p>";
+ if(dueToday.length){
+  html+='<div>'+dueToday.slice(0,10).map(function(w){
+   return '<div class="ep7-task"><strong>'+esc7(w)+'</strong><span>'+
+    '<button type="button" class="btn btn-blue" onclick="ep7VocabDue(\''+esc7(w).replace(/'/g,"\\'")+'\',true)">'+L7("Remembered","याद है")+'</button> '+
+    '<button type="button" class="btn btn-soft" onclick="ep7VocabDue(\''+esc7(w).replace(/'/g,"\\'")+'\',false)">'+L7("Revise again","फिर दोहराओ")+"</button></span></div>"}).join("")+"</div>";
+ }
+ box.innerHTML=html;
+}
+function mountVocabPanel(){
+ var host=$("vocabLearn");if(!host||$("ep7VocabPanel"))return;
+ var div=document.createElement("div");div.id="ep7VocabPanel";div.className="ep7-note";
+ var hint=$("vocabLearnHint");
+ if(hint&&hint.parentNode===host)host.insertBefore(div,hint.nextSibling);else host.appendChild(div);
+ renderVocabPanel();
+}
+if(typeof vocabFiltered==="function"){
+ var _vocabFiltered=vocabFiltered;
+ vocabFiltered=function(){
+  var list=_vocabFiltered();
+  if(typeof vocab!=="undefined"&&!vocab.wrongOnly&&!(vocab.search||"").trim())list=list.slice(0,vocabSize());
+  return list;
+ };
+}
+if(typeof vocabLearnedCount==="function"){
+ vocabLearnedCount=function(){
+  if(typeof vocab==="undefined"||!vocab.today)return 0;
+  var n=0;vocab.today.slice(0,vocabSize()).forEach(function(w){if(vocab.learned[w.w])n++});return n;
+ };
+}
+if(typeof updateVocabLearnedUI==="function"){
+ updateVocabLearnedUI=function(){
+  var n=(typeof vocabLearnedCount==="function")?vocabLearnedCount():0,size=vocabSize();
+  var host=$("vocabLearn");if(host){var h=host.querySelector("h3");if(h)h.textContent=L7("Step 1 — Learn today's "+size+" words","चरण 1 — आज के "+size+" शब्द सीखो")}
+  var c=$("vocabLearnedCount");if(c)c.textContent=L7("Learned: ","याद हुए: ")+n+" / "+size;
+  var bar=$("vocabLearnBar");if(bar)bar.style.width=Math.min(100,Math.round(n/size*100))+"%";
+  var hint=$("vocabLearnHint");
+  if(hint)hint.textContent=n===0?L7("Start small — learn today's "+size+" words with flashcards first. You can change the daily size below (10/25/50/100).",
+     "छोटी शुरुआत करो — पहले आज के "+size+" शब्द फ़्लैशकार्ड से याद करो। नीचे रोज़ का आकार बदल सकते हो (10/25/50/100)।"):
+    n<size?L7(n+" words learned — keep going, "+(size-n)+" left for today.",n+" शब्द याद हो गए — आगे बढ़ो, आज के "+(size-n)+" बाकी हैं।"):
+    L7("Today's "+size+" words are done! Revision will come tomorrow and after 7 days.","आज के "+size+" शब्द पूरे! दोहराव कल और 7 दिन बाद आएगा।");
+ };
+}
+if(typeof toggleLearned==="function"&&!toggleLearned._ep7){
+ var _toggleLearned=toggleLearned;
+ toggleLearned=function(word){
+  _toggleLearned(word);
+  var v=vocabStore();
+  if(typeof vocab!=="undefined"&&vocab.learned[word]){
+   if(!v.learned[word])v.learned[word]={learnedOn:key7(0),due:key7(1),stage:1};
+  }else delete v.learned[word];
+  vocabSave(v);renderVocabPanel();
+ };
+ toggleLearned._ep7=1;
+}
+function restoreVocabLearned(){
+ if(typeof vocab==="undefined")return;
+ var v=vocabStore();
+ Object.keys(v.learned).forEach(function(w){vocab.learned[w]=1});
+}
+if(typeof initVocab==="function"&&!initVocab._ep7){
+ var _initVocab=initVocab;
+ initVocab=function(){_initVocab();restoreVocabLearned();mountVocabPanel();
+  if(typeof renderVocabList==="function")renderVocabList();
+  if(typeof updateVocabLearnedUI==="function")updateVocabLearnedUI();};
+ initVocab._ep7=1;
+}
+restoreVocabLearned();mountVocabPanel();
+
+/* ---------- 3. Mock lifecycle: double-submit guard, counts, review, notes ---------- */
+function mockReviewHTML(qs,ans){
+ var weak={},rows="";
+ qs.forEach(function(q,i){
+  var chosen=ans[i],ok=chosen===q.a;
+  if(!ok)weak[q.t||q.topic||"General"]=(weak[q.t||q.topic||"General"]||0)+1;
+  var opts=q.o||[];
+  rows+="<details><summary>"+(ok?"✅":(chosen===undefined?"⏭️":"❌"))+" Q"+(i+1)+". "+esc7(q.q)+
+   ' <span class="ep7-chip">'+esc7(q.t||q.topic||"")+"</span></summary>"+
+   "<p>"+L7("Your answer: ","तुम्हारा जवाब: ")+"<strong>"+esc7(chosen===undefined?L7("Skipped","छोड़ा"):opts[chosen])+"</strong><br>"+
+   L7("Correct answer: ","सही जवाब: ")+"<strong>"+esc7(opts[q.a])+"</strong></p>"+
+   "<p>"+esc7((typeof hi==="function"&&hi()&&q.h)?q.h:(q.e||""))+"</p></details>";
+ });
+ var weakList=Object.keys(weak).sort(function(a,b){return weak[b]-weak[a]});
+ var head='<h3 style="margin:6px 0">'+L7("Answer review — explanation with every question","जवाब समीक्षा — हर सवाल के साथ समझाया गया")+"</h3>";
+ if(weakList.length)head+='<p class="notice">'+L7("Weak topics from this mock: ","इस मॉक से कमज़ोर विषय: ")+"<strong>"+esc7(weakList.join(", "))+"</strong>. "+
+  L7("Wrong answers are saved in your Mistake Notebook for revision.","गलत जवाब तुम्हारी गलती-नोटबुक में दोहराव के लिए सहेज लिए गए हैं।")+'</p>'+
+  '<div class="ep7-row"><button type="button" class="btn btn-blue" onclick="go(\'mistakes\')">'+L7("Revise wrong answers","गलत जवाब दोहराओ")+'</button>'+
+  '<button type="button" class="btn btn-soft" onclick="go(\'practice\')">'+L7("Practice weak topics","कमज़ोर विषयों का अभ्यास")+"</button></div>";
+ return head+rows;
+}
+function officialNoteHTML(){
+ return '<p class="notice" style="margin-top:10px">⚠️ '+L7("Negative marking above follows this exam's usual pattern. The final marking scheme is only in the <strong>official exam notification</strong> — always verify it there before your exam.",
+  "ऊपर की नेगेटिव मार्किंग इस परीक्षा के सामान्य पैटर्न पर है। अंतिम मार्किंग योजना सिर्फ़ <strong>आधिकारिक परीक्षा सूचना</strong> में होती है — परीक्षा से पहले वहाँ ज़रूर जाँचो।")+"</p>";
+}
+var mockSubmitting=false;
+if(typeof submitMock==="function"&&!submitMock._ep7){
+ var _submitMock=submitMock;
+ submitMock=function(auto){
+  if(mockSubmitting)return;
+  if(typeof state==="undefined"||!state.mock)return;
+  mockSubmitting=true;
+  var mk=state.mock,qs=mk.track.qs.slice(),ans=Object.assign({},mk.ans);
+  var before=state.coins;
+  try{_submitMock(auto)}finally{mockSubmitting=false}
+  var diff=state.coins-before;
+  if(diff>0)ledgerPush("mock:"+Date.now(),diff,"Mock Test complete");
+  var host=$("mockResult");
+  if(host){
+   var old=$("ep7MockReview");if(old)old.remove();
+   var div=document.createElement("div");div.id="ep7MockReview";div.className="ep7-review";
+   div.innerHTML=mockReviewHTML(qs,ans)+officialNoteHTML()+
+    '<p class="notice">'+L7("Rank shown above is an <strong>estimate only</strong>, based on this practice score — it is not an official rank and does not guarantee selection.",
+     "ऊपर दिखी रैंक सिर्फ़ <strong>अंदाज़ा</strong> है, इस अभ्यास स्कोर पर आधारित — यह आधिकारिक रैंक नहीं है और चयन की गारंटी नहीं देती।")+"</p>";
+   host.appendChild(div);
+  }
+ };
+ submitMock._ep7=1;
+}
+if(typeof startMock==="function"&&!startMock._ep7){
+ var _startMock7=startMock;
+ startMock=function(){mockSubmitting=false;_startMock7()};
+ startMock._ep7=1;
+}
+if(typeof renderMock==="function"&&!renderMock._ep7){
+ var _renderMock7=renderMock;
+ renderMock=function(){_renderMock7();
+  var mk=(typeof state!=="undefined")?state.mock:null;if(!mk)return;
+  var answered=0,marked=0;
+  mk.track.qs.forEach(function(_,i){if(mk.ans[i]!==undefined)answered++;
+   if(typeof cbt!=="undefined"&&cbt.mock&&cbt.mock.marked&&cbt.mock.marked[i])marked++});
+  var pc=$("mPalCount");
+  if(pc)pc.textContent="— "+L7("answered ","जवाब दिए ")+answered+" / "+mk.track.qs.length+
+   " • "+L7("unanswered ","बाकी ")+(mk.track.qs.length-answered)+
+   " • "+L7("marked for review ","दोहराव के लिए चिह्नित ")+marked;
+ };
+ renderMock._ep7=1;
+}
+if(typeof mockAskSubmit==="function"&&!mockAskSubmit._ep7){
+ var _mockAsk=mockAskSubmit;
+ mockAskSubmit=function(){_mockAsk();
+  var t=$("mockConfirmText");
+  if(t&&t.textContent.indexOf("official")<0&&t.textContent.indexOf("आधिकारिक")<0)
+   t.textContent+=" "+L7("Negative marking follows the usual exam pattern — verify the final scheme in the official notification.",
+    "नेगेटिव मार्किंग सामान्य परीक्षा पैटर्न पर है — अंतिम योजना आधिकारिक सूचना में जाँचो।");};
+ mockAskSubmit._ep7=1;
+}
+/* PYQ mock double-submit guard + ledger */
+var pmSubmitting=false,pmSubmitted=false;
+if(typeof startPyqMock==="function"&&!startPyqMock._ep7){
+ var _startPm7=startPyqMock;
+ startPyqMock=function(){pmSubmitting=false;pmSubmitted=false;_startPm7()};
+ startPyqMock._ep7=1;
+}
+if(typeof submitPyqMock==="function"&&!submitPyqMock._ep7){
+ var _submitPm=submitPyqMock;
+ submitPyqMock=function(auto){
+  if(pmSubmitting||pmSubmitted)return;
+  pmSubmitting=true;
+  var before=(typeof state!=="undefined")?state.coins:0;
+  try{_submitPm(auto)}finally{pmSubmitting=false;pmSubmitted=true}
+  var diff=((typeof state!=="undefined")?state.coins:0)-before;
+  if(diff>0)ledgerPush("pyqmock:"+Date.now(),diff,"PYQ-Based Mock complete");
+  var host=$("pmResultWrap");
+  if(host&&!$("ep7PmNote")){
+   var d=document.createElement("div");d.id="ep7PmNote";d.innerHTML=officialNoteHTML();
+   host.appendChild(d);
+  }
+ };
+ submitPyqMock._ep7=1;
+}
+
+/* ---------- 4. Planner + countdown: one saved exam/date, 7-day tasks ---------- */
+var TARGET_KEY="exampilot_target_v1",PLAN_TASKS="exampilot_plan_tasks_v1";
+var CD_TO_PL={"SSC CGL / CHSL":"ssc","RRB NTPC / Railways":"rail","State Govt Exam":"apt","NEET UG (Medical)":"neet","JEE / GATE (Engineering)":"jee","Bank / Aptitude":"apt"};
+var PL_TO_CD={ssc:"SSC CGL / CHSL",rail:"RRB NTPC / Railways",neet:"NEET UG (Medical)",jee:"JEE / GATE (Engineering)",apt:"Bank / Aptitude",board10:"State Govt Exam",board12:"State Govt Exam",upsc:"State Govt Exam"};
+function syncCountdownFromPlanner(p){
+ if(!p)return;
+ set7(TARGET_KEY,{exam:p.exam,date:p.date});
+ var cdE=$("cdExam"),cdD=$("cdDate");
+ if(cdE&&PL_TO_CD[p.exam])cdE.value=PL_TO_CD[p.exam];
+ if(cdD&&p.date)cdD.value=p.date;
+ if(typeof updateCountdown==="function")updateCountdown();
+}
+if(typeof plSave==="function"&&!plSave._ep7){
+ var _plSave=plSave;
+ plSave=function(p){_plSave(p);syncCountdownFromPlanner(p)};
+ plSave._ep7=1;
+}
+function syncPlannerFromCountdown(){
+ var cdE=$("cdExam"),cdD=$("cdDate");if(!cdD||!cdD.value)return;
+ var exam=(cdE&&CD_TO_PL[cdE.value])||"ssc";
+ set7(TARGET_KEY,{exam:exam,date:cdD.value});
+ if(typeof plState==="function"&&typeof plSave==="function"){
+  var p=plState();p.exam=exam;p.date=cdD.value;
+  /* plSave wrapper countdown bhi sync karega — loop nahi, value same hai */
+  plSave(p);
+  if(typeof renderPlanner==="function")renderPlanner();
+ }
+}
+["cdExam","cdDate"].forEach(function(id){var el=$(id);if(el)el.addEventListener("change",syncPlannerFromCountdown)});
+/* load par: saved target dono jagah */
+(function(){
+ var t=get7(TARGET_KEY,null);
+ if(t&&t.date){
+  var cdE=$("cdExam"),cdD=$("cdDate");
+  if(cdE&&PL_TO_CD[t.exam])cdE.value=PL_TO_CD[t.exam];
+  if(cdD)cdD.value=t.date;
+  if(typeof updateCountdown==="function")updateCountdown();
+ }else if(typeof plState==="function"){
+  syncCountdownFromPlanner(plState());
+ }
+})();
+
+function planTasks(){var t=get7(PLAN_TASKS,{});return (t&&typeof t==="object")?t:{}}
+window.ep7PlanTask=function(dateKey,action,subject){
+ var t=planTasks();
+ if(action==="done")t[dateKey]={status:"completed",subject:subject};
+ else if(action==="reschedule"){
+  var d=new Date(dateKey+"T00:00:00");d.setDate(d.getDate()+1);
+  var nk=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+  t[dateKey]={status:"rescheduled",subject:subject,to:nk};
+  if(!t[nk]||t[nk].status!=="completed")t[nk]={status:"pending",subject:subject+" ("+L7("rescheduled","आगे बढ़ाया गया")+")"};
+ }
+ set7(PLAN_TASKS,t);
+ if(typeof renderPlanner==="function")renderPlanner();
+};
+function renderPlanTasks(host){
+ if(!host||typeof plState!=="function"||typeof plWeek!=="function")return;
+ var old=$("ep7PlanTasks");if(old)old.remove();
+ var p=plState(),week=plWeek(p),tasks=planTasks(),today=key7(0),missed=[];
+ var rows=week.map(function(d){
+  var dk=d.date.getFullYear()+"-"+("0"+(d.date.getMonth()+1)).slice(-2)+"-"+("0"+d.date.getDate()).slice(-2);
+  var subj=(typeof hi==="function"&&hi())?d.mainSub[1]:d.mainSub[0];
+  var rec=tasks[dk],status=rec?rec.status:"pending";
+  if(status==="pending"&&dk<today)status="missed";
+  if(status==="missed")missed.push(subj+" ("+fmt7(dk)+")");
+  var label=status==="completed"?"✅ "+L7("Completed","पूरा हुआ"):
+    status==="rescheduled"?"↪️ "+L7("Rescheduled to ","आगे बढ़ाया: ")+fmt7(rec.to||dk):
+    status==="missed"?"⚠️ "+L7("Missed","छूट गया"):"⏳ "+L7("Pending","बाकी है");
+  var btns=status==="completed"||status==="rescheduled"?"":'<span>'+
+   '<button type="button" class="btn btn-blue" onclick="ep7PlanTask(\''+dk+'\',\'done\',\''+esc7(subj).replace(/'/g,"\\'")+'\')">'+L7("Mark completed","पूरा किया")+'</button> '+
+   '<button type="button" class="btn btn-soft" onclick="ep7PlanTask(\''+dk+'\',\'reschedule\',\''+esc7(subj).replace(/'/g,"\\'")+'\')">'+L7("Reschedule","आगे बढ़ाओ")+"</button></span>";
+  return '<div class="ep7-task"><span><strong>'+fmt7(dk)+"</strong> — "+esc7(subj)+"<br><small>"+label+"</small></span>"+btns+"</div>";
+ }).join("");
+ Object.keys(tasks).forEach(function(dk){var rec=tasks[dk];
+  if(dk<today&&rec&&rec.status==="pending")missed.push((rec.subject||L7("Planned task","योजना का काम"))+" ("+fmt7(dk)+")")});
+ var div=document.createElement("div");div.id="ep7PlanTasks";div.className="ep7-note";
+ div.innerHTML="<strong>"+L7("Your 7-day tasks — completed / pending / reschedule","तुम्हारे 7 दिन के काम — पूरे / बाकी / आगे बढ़ाओ")+"</strong>"+rows+
+  (missed.length?'<p class="notice" style="margin-top:10px">🔁 <strong>'+L7("Revised plan:","बदली हुई योजना:")+"</strong> "+
+   L7("missed task(s) — "+missed.join(", ")+" — do these first tomorrow, then continue the normal plan. Nothing is silently dropped.",
+      "छूटे काम — "+missed.join(", ")+" — कल पहले ये करो, फिर सामान्य योजना जारी रखो। कुछ भी चुपचाप नहीं हटाया जाता।")+"</p>":"")+
+  '<p class="notice">'+L7("One exam and one date are shared by your planner and countdown — change it in either place and both update. Always verify the exam date from the official notification.",
+   "एक परीक्षा और एक तारीख़ तुम्हारी योजना और उलटी गिनती दोनों में साझा है — कहीं भी बदलो, दोनों बदल जाएँगे। परीक्षा तारीख़ हमेशा आधिकारिक सूचना से जाँचो।")+"</p>";
+ host.appendChild(div);
+}
+if(typeof renderPlanner==="function"&&!renderPlanner._ep7){
+ var _renderPlanner=renderPlanner;
+ renderPlanner=function(){_renderPlanner();renderPlanTasks($("ep6Planner"))};
+ renderPlanner._ep7=1;
+}
+
+/* ---------- 5. Syllabus tracker persist + revision cards due persist ---------- */
+var SYL_KEY="exampilot_syllabus_v1",REV_KEY="exampilot_revcards_v1";
+if(typeof sylStatus!=="undefined"){
+ var savedSyl=get7(SYL_KEY,null);
+ if(savedSyl&&typeof savedSyl==="object")Object.keys(savedSyl).forEach(function(k){sylStatus[k]=savedSyl[k]});
+}
+if(typeof cycleSyl==="function"&&!cycleSyl._ep7){
+ var _cycleSyl=cycleSyl;
+ cycleSyl=function(i){_cycleSyl(i);if(typeof sylStatus!=="undefined")set7(SYL_KEY,sylStatus)};
+ cycleSyl._ep7=1;
+}
+if(typeof renderSyllabus==="function"&&!renderSyllabus._ep7){
+ var _renderSyl=renderSyllabus;
+ renderSyllabus=function(){_renderSyl();
+  var list=$("sylList");
+  if(list)list.querySelectorAll(".statusbtn").forEach(function(b){
+   b.textContent=b.classList.contains("done")?"✅ "+L7("Completed","पूरा हुआ"):
+    b.classList.contains("doing")?"🔄 "+L7("In progress","चल रहा है"):
+    "○ "+L7("Not started","शुरू नहीं हुआ");
+  });
+  var hint=$("sylHint");
+  if(hint&&hint.textContent.indexOf("browser")<0&&hint.textContent.indexOf("ब्राउज़र")<0)
+   hint.textContent+=" "+L7("(Saved in this browser for guests — it stays after refresh.)","(अतिथियों के लिए इस ब्राउज़र में सहेजा रहता है — refresh पर भी रहेगा।)");
+ };
+ renderSyllabus._ep7=1;
+ if(typeof renderSyllabus==="function"&&$("sylList"))renderSyllabus();
+}
+function revStore(){var r=get7(REV_KEY,{});return (r&&typeof r==="object")?r:{}}
+if(typeof revMarks!=="undefined"){
+ var rs=revStore();
+ Object.keys(rs).forEach(function(k){if(rs[k])revMarks[k]=!!rs[k].known});
+}
+if(typeof markRev==="function"&&!markRev._ep7){
+ var _markRev=markRev;
+ markRev=function(known){
+  var idx=(typeof revIdx!=="undefined")?revIdx:0;
+  var r=revStore();r[idx]={known:!!known,due:key7(known?7:1),markedOn:key7(0)};set7(REV_KEY,r);
+  _markRev(known);
+ };
+ markRev._ep7=1;
+}
+if(typeof renderRev==="function"&&!renderRev._ep7){
+ var _renderRev=renderRev;
+ renderRev=function(){_renderRev();
+  var host=$("revSchedule");if(!host)return;
+  var old=$("ep7RevDue");if(old)old.remove();
+  var r=revStore(),today=key7(0),due=[];
+  Object.keys(r).forEach(function(k){if(r[k]&&r[k].due&&r[k].due<=today)due.push(+k)});
+  var div=document.createElement("div");div.id="ep7RevDue";div.className="ep7-note";
+  div.innerHTML="<strong>"+L7("Revision cards due today: ","आज दोहराव वाले कार्ड: ")+due.length+"</strong> "+
+   (due.length?L7("— cards "+due.map(function(i){return i+1}).join(", ")+". Use Remembered / Revise again on each card; the next date is saved in this browser.",
+     "— कार्ड "+due.map(function(i){return i+1}).join(", ")+"। हर कार्ड पर याद है / फिर दोहराओ दबाओ; अगली तारीख़ इस ब्राउज़र में सहेजी रहती है।"):
+    L7("Nothing due today. Mark a card and its next revision date (tomorrow / 7 days) will be saved here.",
+     "आज कुछ बाकी नहीं। कार्ड चिह्नित करो, अगली दोहराव तारीख़ (कल / 7 दिन) यहाँ सहेजी रहेगी।"));
+  host.appendChild(div);
+ };
+ renderRev._ep7=1;
+}
+
+/* ---------- 6. GK / Current Affairs: date, source, archive note ---------- */
+function gkNoteHTML(){
+ var dates=[];for(var i=0;i<7;i++)dates.push(fmt7(key7(-i)));
+ return "<strong>📅 "+L7("Set date: ","सेट की तारीख़: ")+fmt7(key7(0))+"</strong> • "+
+  L7("<strong>Source:</strong> original ExamPilot practice written in our own words, based on exam pattern — <strong>not live news</strong> and not copied from any book. For today's news read a newspaper or PIB, and verify important news from official sources.",
+     "<strong>स्रोत:</strong> अपने शब्दों में लिखा मूल ExamPilot अभ्यास, परीक्षा पैटर्न पर आधारित — <strong>लाइव ख़बर नहीं</strong> और किसी किताब से कॉपी नहीं। आज की ख़बर के लिए अख़बार या PIB पढ़ो, ज़रूरी ख़बर आधिकारिक स्रोतों से जाँचो।")+
+  "<br><small>"+L7("Archive: daily sets are made from the date, so older sets ("+dates.slice(1).join(", ")+") are past practice — never treat an old set as today's current affairs.",
+   "पुराना संग्रह: रोज़ के सेट तारीख़ से बनते हैं, इसलिए पुराने सेट ("+dates.slice(1).join(", ")+") बीता अभ्यास हैं — पुराने सेट को आज की करंट अफेयर्स कभी मत समझो।")+"</small>";
+}
+(function(){
+ var gk=$("gk");
+ if(gk&&!$("ep7GkNote")){
+  var d=document.createElement("div");d.id="ep7GkNote";d.className="ep7-note";d.innerHTML=gkNoteHTML();
+  var panel=$("gkPanel");
+  if(panel&&panel.parentNode===gk)gk.insertBefore(d,panel);else gk.appendChild(d);
+ }
+ var ca=$("caTopics");
+ if(ca&&ca.parentNode&&!$("ep7CaNote")){
+  var d2=document.createElement("div");d2.id="ep7CaNote";d2.className="ep7-note";d2.innerHTML=gkNoteHTML();
+  ca.parentNode.insertBefore(d2,ca);
+ }
+})();
+
+/* ---------- 7. Board: syllabus version + Coming Soon honesty ---------- */
+(function(){
+ var html="<strong>📚 "+L7("Syllabus version:","पाठ्यक्रम संस्करण:")+"</strong> "+
+  L7("Board content follows the NCERT/CBSE chapter pattern for the <strong>2026-27 session</strong>. State boards differ — always confirm your chapter list from your own board's official syllabus. Subjects or chapters that are not ready yet are marked <strong>Coming Soon</strong> — we do not claim complete state-board coverage.",
+   "बोर्ड सामग्री <strong>2026-27 सत्र</strong> के NCERT/CBSE अध्याय पैटर्न पर है। राज्य बोर्ड अलग होते हैं — अपनी अध्याय सूची अपने बोर्ड के आधिकारिक पाठ्यक्रम से ज़रूर जाँचो। जो विषय या अध्याय अभी तैयार नहीं हैं, वहाँ <strong>जल्द आ रहा है (Coming Soon)</strong> लिखा होगा — हम पूरे राज्य-बोर्ड कवरेज का दावा नहीं करते।");
+ ["board","class10school"].forEach(function(id){
+  var host=$(id);if(!host||$("ep7BoardNote-"+id))return;
+  var d=document.createElement("div");d.id="ep7BoardNote-"+id;d.className="ep7-note";d.innerHTML=html;
+  host.insertBefore(d,host.firstChild);
+ });
+})();
+
+/* streak display refresh */
+if(typeof updateRewards==="function")updateRewards();
+if(typeof renderWeekDots==="function")renderWeekDots();
+})();
+</script>
+
 </body>
 
 </html>
