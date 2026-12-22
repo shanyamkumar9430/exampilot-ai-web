@@ -30162,6 +30162,1232 @@ document.addEventListener("submit",function(e){
 })();
 </script>
 
+<style>
+/* ===== 6 identity features: Tutor / Dashboard / Planner / Scan / Weekly / Offline ===== */
+.ep6-strip{margin-top:16px}
+.ep6-strip h3{font-size:16.5px;margin:0 0 4px}
+.ep6-strip p{color:var(--muted);font-size:13px;margin:0 0 10px;line-height:1.5}
+.ep6-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(min-width:720px){.ep6-grid{grid-template-columns:1fr 1fr 1fr}}
+.ep6-card{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:15px;padding:12px;color:var(--ink);cursor:pointer;min-height:74px}
+.ep6-card .ic{font-size:21px;flex:none;width:40px;height:40px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:12px}
+.ep6-card b{font-size:14.5px;line-height:1.3;display:block}
+.ep6-card small{color:var(--muted);font-size:12px;line-height:1.45;display:block;margin-top:2px}
+.ep6-free{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.04em;background:var(--mint-t,#173f33);color:var(--mint-d,#7fe3bb);border:1px solid var(--line);border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+.ep6-chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.ep6-up{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.ep6-up h4{margin:0 0 4px;font-size:15.5px}
+.ep6-file{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.ep6-file input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+.ep6-status{font-size:13.5px;line-height:1.55;color:var(--muted);margin-top:9px}
+.ep6-status.err{color:var(--red)}
+.ep6-prev{max-width:100%;max-height:300px;border-radius:14px;border:1.5px solid var(--line);margin-top:12px;display:block}
+.ep6-steps{margin:8px 0;padding-left:22px;line-height:1.75}
+.ep6-ans{margin-top:12px}
+.ep6 details.fold{margin-top:12px}
+.ep6-statgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+@media(min-width:720px){.ep6-statgrid{grid-template-columns:repeat(4,1fr)}}
+.ep6-stat{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.ep6-stat b{font-size:22px;display:block;line-height:1.15}
+.ep6-stat span{color:var(--muted);font-size:12.5px;line-height:1.4;display:block;margin-top:2px}
+.ep6-cols{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+@media(min-width:720px){.ep6-cols{grid-template-columns:1fr 1fr}}
+.ep6-list{list-style:none;margin:8px 0 0;padding:0}
+.ep6-list li{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.45}
+.ep6-list li:last-child{border-bottom:none}
+.ep6-bar{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:5px}
+.ep6-bar i{display:block;height:100%;background:var(--green);border-radius:99px}
+.ep6-chart{width:100%;height:auto;display:block}
+.ep6-form{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+@media(max-width:560px){.ep6-form{grid-template-columns:1fr}}
+.ep6-day{display:flex;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.55}
+.ep6-day:last-child{border-bottom:none}
+.ep6-day .d{flex:none;width:86px;font-weight:800}
+.ep6-day .d small{display:block;color:var(--muted);font-weight:600;font-size:12px}
+.ep6-cycle{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.ep6-cycle span{border:1.5px solid var(--line);background:var(--surface2);border-radius:12px;padding:7px 10px;font-size:12.5px;line-height:1.45;text-align:center}
+.ep6-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ep6-badge{border:1.5px solid var(--line);background:var(--surface2);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700}
+.ep6-badge.off{opacity:.45;font-weight:600}
+.ep6-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;background:var(--surface2);border:1px dashed var(--line);border-radius:12px;padding:11px 12px;margin-top:10px;line-height:1.6}
+.ep6-rank1{font-weight:800}
+.ep6-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.ep6-note{color:var(--muted);font-size:13px;line-height:1.6;margin-top:10px}
+.ep6 h3.ep6-h{font-size:17px;margin:18px 0 2px}
+</style>
+<script>
+/* ===== 6 identity features (purani cheezein upgrade, kuch hataya nahi) =====
+   1 AI Study Tutor (tutor section upgrade: type / PDF / photo / text upload)
+   2 Smart Performance Dashboard (analytics section upgrade)
+   3 AI Study Planner (smartplan upgrade: 7-day timetable + revision + reminder)
+   4 Scan & Solve (camera photo, browser text-pehchan agar phone me hai)
+   5 Weekly Challenge (hafte ka set, doston ke saath code se muqabla)
+   6 Offline Study Mode (download pack + browser me saved sawal)
+   Sach saaf likha hai: ye browser practice tutor hai, live AI backend baad me. */
+(function(){
+"use strict";
+if(window.__ep6)return;window.__ep6=true;
+function $(id){return document.getElementById(id)}
+function hi(){return (typeof state!=="undefined"&&state.lang==="hi")}
+function L(en,hn){return hi()?hn:en}
+function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function ga(name,params){try{if(typeof window.gtag==="function")window.gtag("event",name,params||{})}catch(e){}}
+function toastMsg(m){if(typeof toast==="function")toast(m)}
+function fmtDate(dt){try{return dt.toLocaleDateString(hi()?"hi-IN":"en-IN",{day:"numeric",month:"short",year:"numeric"})}catch(e){return dt.toDateString()}}
+function dayKey(d){d=d||new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function seedRand(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return function(){h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+function shuffled(arr,seed){var a=arr.slice(),r=seedRand(seed);for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function copyText(text,okMsg){
+ function done(){toastMsg(okMsg)}
+ function fb(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){}ta.remove()}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,fb);else fb();
+}
+var lastQText="";
+window.ep6Report=function(){if(typeof reportError==="function")reportError(lastQText);else copyText(lastQText,L("Question copied — tell us the error on WhatsApp/email.","सवाल कॉपी हो गया — गलती हमें बता दो।"))};
+function trustChips(sourceEn,sourceHi){
+ return '<div class="ep6-chips"><span class="srcchip orig">'+esc(L(sourceEn,sourceHi))+'</span>'
+  +'<span class="srcchip">'+esc(L("FREE","मुफ़्त"))+'</span>'
+  +'<span class="srcchip">'+esc(L("Updated: Dec 2026","अपडेट: दिसंबर 2026"))+'</span>'
+  +'<button type="button" class="srcchip" style="cursor:pointer" onclick="ep6Report()">'+esc(L("⚠ Report an error","⚠ गलती बताओ"))+'</button></div>';
+}
+function honestTutorChip(){
+ return '<span class="srcchip aigen">'+esc(L("Browser practice tutor — not live AI yet","ब्राउज़र अभ्यास शिक्षक — अभी लाइव AI नहीं"))+'</span>';
+}
+
+/* ---------- hisaab wala solver: aam sawal, formula se step-by-step ---------- */
+function num(x){var n=parseFloat(String(x).replace(/,/g,""));return isNaN(n)?null:n}
+function trimN(n){return Math.round(n*100)/100}
+function solveNumeric(raw){
+ var t=" "+String(raw||"").replace(/₹/g," Rs ").replace(/\s+/g," ")+" ";
+ var low=t.toLowerCase(),m;
+ /* X ka Y% */
+ m=low.match(/(\d[\d,]*(?:\.\d+)?)\s*(?:ka|of)\s*(\d+(?:\.\d+)?)\s*%/)||low.match(/(\d+(?:\.\d+)?)\s*%\s*(?:of|ka)\s*(\d[\d,]*(?:\.\d+)?)/);
+ if(m){
+  var pct,base;
+  if(/%\s*(?:of|ka)/.test(m[0])){pct=num(m[1]);base=num(m[2])}else{base=num(m[1]);pct=num(m[2])}
+  if(pct!=null&&base!=null){
+   var ans=trimN(base*pct/100);
+   return{title:L("Percentage","प्रतिशत"),answer:ans,
+    steps:[L("Formula: Percentage = (Value ÷ Total) × 100. Here we need "+pct+"% of "+base+".","सूत्र: प्रतिशत = (मान ÷ कुल) × 100। यहाँ हमें "+base+" का "+pct+"% चाहिए।"),
+     L("So: "+base+" × "+pct+" ÷ 100","तो: "+base+" × "+pct+" ÷ 100"),
+     L("= "+ans,"= "+ans)]};
+  }
+ }
+ /* simple interest */
+ if(/simple interest|sadharan byaj|साधारण ब्याज/.test(low)){
+  var p=(low.match(/(?:principal|mool|मूलधन|p)\D{0,14}?(\d[\d,]*(?:\.\d+)?)/)||[])[1];
+  var r=(low.match(/(?:rate|dar|दर|ब्याज दर)\D{0,14}?(\d+(?:\.\d+)?)\s*%?/)||low.match(/(\d+(?:\.\d+)?)\s*%\s*(?:per|prati|salana|वार्षिक)/)||[])[1];
+  var y=(low.match(/(?:time|samay|समय|years?|saal|साल|वर्ष)\D{0,14}?(\d+(?:\.\d+)?)/)||[])[1];
+  if(p&&r&&y){
+   var si=trimN(num(p)*num(r)*num(y)/100);
+   return{title:L("Simple Interest","साधारण ब्याज"),answer:"₹"+si,
+    steps:[L("Formula: SI = (P × R × T) ÷ 100","सूत्र: साधारण ब्याज = (मूलधन × दर × समय) ÷ 100"),
+     L("P = ₹"+p+", R = "+r+"% per year, T = "+y+" year(s)","मूलधन = ₹"+p+", दर = "+r+"% सालाना, समय = "+y+" साल"),
+     L("SI = ("+p+" × "+r+" × "+y+") ÷ 100 = ₹"+si,"ब्याज = ("+p+" × "+r+" × "+y+") ÷ 100 = ₹"+si),
+     L("Total amount = ₹"+trimN(num(p)+si),"कुल राशि = ₹"+trimN(num(p)+si))]};
+  }
+ }
+ /* average */
+ if(/average|ausat|औसत|mean\b/.test(low)){
+  var nums=(low.match(/\d+(?:\.\d+)?/g)||[]).map(num).filter(function(x){return x!=null});
+  if(nums.length>=3&&nums.length<=20){
+   var sum=nums.reduce(function(a,b){return a+b},0),avg=trimN(sum/nums.length);
+   return{title:L("Average","औसत"),answer:avg,
+    steps:[L("Formula: Average = Sum ÷ How many numbers","सूत्र: औसत = योग ÷ कितनी संख्याएँ"),
+     L("Sum = "+nums.join(" + ")+" = "+trimN(sum),"योग = "+nums.join(" + ")+" = "+trimN(sum)),
+     L("Average = "+trimN(sum)+" ÷ "+nums.length+" = "+avg,"औसत = "+trimN(sum)+" ÷ "+nums.length+" = "+avg)]};
+  }
+ }
+ /* train / speed m/s */
+ m=low.match(/(\d+(?:\.\d+)?)\s*(?:m|metre|meter|मीटर)\b[^.]{0,60}?(\d+(?:\.\d+)?)\s*(?:s|sec|seconds?|सेकंड)/);
+ if(m&&/train|pole|platform|speed|chaal|चाल|गति/.test(low)){
+  var ms=trimN(num(m[1])/num(m[2])),kmh=trimN(ms*18/5);
+  return{title:L("Speed (train)","चाल (ट्रेन)"),answer:kmh+" km/h",
+   steps:[L("Speed = Distance ÷ Time","चाल = दूरी ÷ समय"),
+    L("= "+m[1]+" m ÷ "+m[2]+" s = "+ms+" m/s","= "+m[1]+" मीटर ÷ "+m[2]+" सेकंड = "+ms+" मीटर/सेकंड"),
+    L("Convert to km/h: × 18/5 → "+ms+" × 18/5 = "+kmh+" km/h","किमी/घंटा में बदलो: × 18/5 → "+ms+" × 18/5 = "+kmh+" किमी/घंटा")]};
+ }
+ /* speed km/h */
+ m=low.match(/(\d+(?:\.\d+)?)\s*(?:km|kilometre|kilometer|किमी|किलोमीटर)\b[^.]{0,60}?(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|ghante|घंटे|घंटा)/);
+ if(m&&/speed|chaal|चाल|गति|distance|doori|दूरी/.test(low)){
+  var sp=trimN(num(m[1])/num(m[2]));
+  return{title:L("Speed","चाल"),answer:sp+" km/h",
+   steps:[L("Formula: Speed = Distance ÷ Time","सूत्र: चाल = दूरी ÷ समय"),
+    L("= "+m[1]+" km ÷ "+m[2]+" hours = "+sp+" km/h","= "+m[1]+" किमी ÷ "+m[2]+" घंटे = "+sp+" किमी/घंटा")]};
+ }
+ /* profit / loss % */
+ if(/profit|loss|laabh|haani|लाभ|हानि/.test(low)){
+  var cp=(low.match(/(?:cp|cost|kharid|क्रय|खरीद)\D{0,16}?(\d[\d,]*(?:\.\d+)?)/)||[])[1];
+  var spp=(low.match(/(?:sp|sell|sold|bech|विक्रय|बेचा|बेची)\D{0,16}?(\d[\d,]*(?:\.\d+)?)/)||[])[1];
+  if(cp&&spp){
+   var diff=trimN(num(spp)-num(cp)),pc=trimN(Math.abs(diff)/num(cp)*100);
+   var gain=diff>=0;
+   return{title:L(gain?"Profit %":"Loss %",gain?"लाभ %":"हानि %"),answer:pc+"%",
+    steps:[L((gain?"Profit":"Loss")+" = ₹"+Math.abs(diff)+" (SP ₹"+spp+" − CP ₹"+cp+")",(gain?"लाभ":"हानि")+" = ₹"+Math.abs(diff)+" (विक्रय ₹"+spp+" − क्रय ₹"+cp+")"),
+     L("Formula: "+(gain?"Profit":"Loss")+" % = ("+(gain?"Profit":"Loss")+" ÷ CP) × 100 — always on cost price.","सूत्र: "+(gain?"लाभ":"हानि")+" % = ("+(gain?"लाभ":"हानि")+" ÷ क्रय मूल्य) × 100 — हमेशा क्रय मूल्य पर।"),
+     L("= ("+Math.abs(diff)+" ÷ "+cp+") × 100 = "+pc+"%","= ("+Math.abs(diff)+" ÷ "+cp+") × 100 = "+pc+"%")]};
+  }
+ }
+ /* ratio share */
+ m=low.match(/ratio|anupaat|अनुपात/);
+ if(m){
+  var rm=low.match(/(\d+(?:\.\d+)?)\s*:\s*(\d+(?:\.\d+)?)/);
+  var tot=(low.match(/(?:total|kul|कुल|share|baanto|बाँटो|divide)\D{0,16}?(\d[\d,]*(?:\.\d+)?)/)||[])[1];
+  if(rm&&tot){
+   var a=num(rm[1]),b=num(rm[2]),one=trimN(num(tot)/(a+b));
+   return{title:L("Ratio share","अनुपात में बँटवारा"),answer:trimN(one*a)+" : "+trimN(one*b),
+    steps:[L("Total parts = "+a+" + "+b+" = "+(a+b),"कुल हिस्से = "+a+" + "+b+" = "+(a+b)),
+     L("One part = "+tot+" ÷ "+(a+b)+" = "+one,"एक हिस्सा = "+tot+" ÷ "+(a+b)+" = "+one),
+     L("Shares: "+a+" × "+one+" = "+trimN(one*a)+" and "+b+" × "+one+" = "+trimN(one*b),"हिस्से: "+a+" × "+one+" = "+trimN(one*a)+" और "+b+" × "+one+" = "+trimN(one*b))]};
+  }
+ }
+ /* square / cube / root */
+ m=low.match(/(?:square of|varg|वर्ग)\D{0,10}?(\d+(?:\.\d+)?)/);
+ if(m)return{title:L("Square","वर्ग"),answer:trimN(num(m[1])*num(m[1])),
+  steps:[L("Square means the number multiplied by itself.","वर्ग मतलब संख्या को खुद से गुणा करना।"),m[1]+" × "+m[1]+" = "+trimN(num(m[1])*num(m[1]))]};
+ m=low.match(/(?:cube of|ghan|घन)\D{0,10}?(\d+(?:\.\d+)?)/);
+ if(m)return{title:L("Cube","घन"),answer:trimN(Math.pow(num(m[1]),3)),
+  steps:[L("Cube means the number multiplied by itself three times.","घन मतलब संख्या को खुद से तीन बार गुणा करना।"),m[1]+" × "+m[1]+" × "+m[1]+" = "+trimN(Math.pow(num(m[1]),3))]};
+ m=low.match(/(?:square root of|vargmool|वर्गमूल|√)\s*(\d+(?:\.\d+)?)/);
+ if(m)return{title:L("Square root","वर्गमूल"),answer:trimN(Math.sqrt(num(m[1]))),
+  steps:[L("Which number, multiplied by itself, gives "+m[1]+"?","कौन-सी संख्या खुद से गुणा होकर "+m[1]+" देती है?"),"√"+m[1]+" = "+trimN(Math.sqrt(num(m[1])))]};
+ return null;
+}
+
+/* ---------- taiyaar notes se milaan (DOUBT_KB + NOTES_LIB) ---------- */
+function matchKnowledge(text){
+ var q=" "+String(text||"").toLowerCase()+" ",kb=null,bs=0;
+ if(typeof DOUBT_KB!=="undefined"){
+  DOUBT_KB.forEach(function(item){
+   var sc=0;String(item.k||"").split(" ").forEach(function(w){if(w.length>2&&q.indexOf(w)>-1)sc+=w.length});
+   if(sc>bs){bs=sc;kb=item}
+  });
+  if(bs<4)kb=null;
+ }
+ var note=null,ns=0;
+ if(typeof NOTES_LIB!=="undefined"){
+  NOTES_LIB.forEach(function(n){
+   var sc=0;
+   (n.t+" "+n.s).toLowerCase().split(/[^a-z0-9]+/).forEach(function(w){if(w.length>3&&q.indexOf(w)>-1)sc+=3});
+   if(sc>ns){ns=sc;note=n}
+  });
+  if(ns<6)note=null;
+ }
+ return{kb:kb,note:note};
+}
+var EP6={practice:null,tutorText:"",scanText:"",wcName:"",wcCode:""};
+window.ep6Practice=function(btn,i){
+ var p=EP6.practice;if(!p||p.done)return;p.done=true;
+ var box=btn.parentNode;
+ box.querySelectorAll(".opt").forEach(function(b,j){b.disabled=true;if(j===p.a)b.classList.add("correct");else if(j===i)b.classList.add("wrong")});
+ var ex=box.parentNode.querySelector(".ep6-practice-exp");
+ if(ex){ex.className="explain show ep6-practice-exp";
+  ex.innerHTML=(i===p.a?"<strong>"+L("Correct!","सही जवाब!")+"</strong> ":"<strong>"+L("Correct answer: ","सही जवाब: ")+esc(p.o[p.a])+"</strong> ")+esc(p.e||"")}
+ if(i===p.a&&typeof addCoins==="function")addCoins(10,L("Tutor practice correct","शिक्षक अभ्यास सही"));
+};
+window.ep6Topic=function(key){if(typeof go==="function")go("tutor");setTimeout(function(){if(typeof askTutor==="function")askTutor(key)},120)};
+function renderSolution(out,text){
+ if(!out)return;
+ lastQText=String(text||"").slice(0,600);
+ var solver=solveNumeric(text),mk=matchKnowledge(text),kb=mk.kb,note=mk.note;
+ var h='<div class="ep6-chips">'+honestTutorChip()+'</div>';
+ h+=trustChips(solver?"Checked by formula":"Fixed note",solver?"सूत्र से जाँचा":"तैयार नोट");
+ if(solver){
+  h+="<strong>"+esc(solver.title)+"</strong>";
+  h+="<h4 style=\"margin:12px 0 4px\">"+L("Step by step","चरण दर चरण")+"</h4><ol class=\"ep6-steps\">"
+   +solver.steps.map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+"</ol>";
+  h+='<div class="infobox ep6-ans"><strong>'+L("Answer: ","जवाब: ")+esc(solver.answer)+"</strong></div>";
+ }
+ if(kb){
+  var open=solver?"":" open";
+  h+='<details class="fold"'+open+'><summary>'+esc(L("Understand the concept — ","अवधारणा समझो — ")+kb.t)+"</summary>"
+   +"<ol class=\"ep6-steps\">"+(kb.s||[]).map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+"</ol>"
+   +(kb.ex?'<div class="infobox" style="margin-top:10px">'+esc(kb.ex)+"</div>":"")
+   +"</details>";
+  if(kb.q&&kb.o){
+   EP6.practice={o:kb.o,a:kb.a,e:kb.e||"",done:false};
+   h+="<h4 style=\"margin:14px 0 4px\">"+L("Now you try — practice question","अब तुम लगाओ — अभ्यास सवाल")+"</h4>"
+    +"<p><strong>"+esc(kb.q)+"</strong></p><div>"
+    +kb.o.map(function(op,i){return '<button type="button" class="opt" onclick="ep6Practice(this,'+i+')"><span class="ltr">'+"ABCD"[i]+"</span><span>"+esc(op)+"</span></button>"}).join("")
+    +'</div><div class="explain ep6-practice-exp"></div>';
+  }
+ }else if(note&&!solver){
+  var plain=String(note.b||"").replace(/<[^>]+>/g,"").slice(0,700);
+  h+="<strong>"+esc(note.t)+"</strong>";
+  h+='<details class="fold" open><summary>'+L("From your notes","तुम्हारे नोट्स से")+"</summary><p style=\"white-space:pre-line;line-height:1.7\">"+esc(plain)+"</p></details>";
+ }
+ if(!solver&&!kb&&!note){
+  h+="<p>"+L("I do not have a ready note on this yet, so I will not make up an answer. Check the text once — one topic word helps a lot (Percentage, Photosynthesis, Ratio). Or try Doubt Solver and Notes.",
+             "इस पर मेरे पास अभी तैयार नोट नहीं है, इसलिए मैं जवाब नहीं बनाऊँगा। पाठ एक बार जाँच लो — एक विषय शब्द बहुत मदद करता है (प्रतिशत, प्रकाश संश्लेषण, अनुपात)। या संदेह हल और नोट्स देखो।")+"</p>";
+  h+='<div class="ep6-chips">'
+   +[["percentage",L("Percentage","प्रतिशत")],["photosynthesis",L("Photosynthesis","प्रकाश संश्लेषण")],["ratio",L("Ratio","अनुपात")],["time and work",L("Time & Work","समय और काम")],["constitution",L("Fundamental Rights","मौलिक अधिकार")]]
+     .map(function(c){return '<button type="button" class="btn btn-soft" onclick="ep6Topic(\''+c[0]+'\')">'+esc(c[1])+"</button>"}).join("")
+   +"</div>";
+ }
+ h+='<div class="ep6-actions"><button type="button" class="btn btn-soft" onclick="go(\'practice\')">'+L("More practice","और प्रैक्टिस")+'</button>'
+  +'<button type="button" class="btn btn-soft" onclick="go(\'doubt\')">'+L("Doubt Solver","संदेह हल")+"</button></div>";
+ out.innerHTML=h;
+}
+
+/* ---------- photo se text: phone ki apni pehchan, warna saaf mana ---------- */
+function tryReadPhoto(file){
+ if(!("TextDetector" in window)||typeof createImageBitmap!=="function")return Promise.resolve("");
+ var det;try{det=new window.TextDetector()}catch(e){return Promise.resolve("")}
+ return createImageBitmap(file).then(function(bmp){
+  return det.detect(bmp).then(function(blocks){
+   var txt=(blocks||[]).map(function(b){return b.rawValue||""}).join("\n");
+   if(bmp.close)bmp.close();
+   return txt.replace(/[ \t]+/g," ").trim();
+  });
+ }).catch(function(){return ""});
+}
+function handleUpload(file,statusEl,textEl,outEl,gaName){
+ if(!file)return;
+ if(file.size>15*1024*1024){statusEl.className="ep6-status err";statusEl.textContent=L("File is too big (over 15 MB). Choose a smaller file.","फ़ाइल बहुत बड़ी है (15 MB से ज़्यादा)। छोटी फ़ाइल चुनो।");return}
+ ga(gaName,{method:"upload"});
+ statusEl.className="ep6-status";
+ var name=(file.name||"").toLowerCase();
+ function gotText(txt,howEn,howHi){
+  txt=String(txt||"").trim();
+  if(txt.length<8){
+   statusEl.className="ep6-status err";
+   statusEl.textContent=L("No clear text found. Type or paste the question in the box below — copying with Google Lens is the surest way.",
+                          "साफ़ पाठ नहीं मिला। सवाल नीचे वाले बॉक्स में लिखो या चिपकाओ — गूगल लेंस से कॉपी करके चिपकाना सबसे पक्का तरीका है।");
+   textEl.focus();return;
+  }
+  textEl.value=txt.slice(0,6000);
+  textEl.dispatchEvent(new Event("input"));
+  statusEl.textContent=L(howEn,howHi);
+  renderSolution(outEl,textEl.value);
+ }
+ if(/\.pdf$/.test(name)||file.type==="application/pdf"){
+  statusEl.textContent=L("Reading your PDF on this phone — it is not uploaded anywhere…","तुम्हारी पीडीएफ़ इसी फ़ोन पर पढ़ रहा हूँ — कहीं अपलोड नहीं होती…");
+  file.arrayBuffer().then(function(buf){
+   if(!(window.ExamPilotPdf&&ExamPilotPdf.extract))throw new Error("no-pdf");
+   return ExamPilotPdf.extract(buf);
+  }).then(function(txt){
+   gotText(txt,"PDF read. Check the question below, fix anything wrong, then the solution is ready.",
+               "पीडीएफ़ पढ़ ली। नीचे सवाल जाँच लो, ग़लती हो तो ठीक करो — हल तैयार है।");
+  }).catch(function(){
+   statusEl.className="ep6-status err";
+   statusEl.textContent=L("This PDF could not be read (scanned/photo PDF has no text inside). Copy the question text and paste it below.",
+                          "यह पीडीएफ़ नहीं पढ़ी जा सकी (स्कैन/फ़ोटो पीडीएफ़ के अंदर पाठ नहीं होता)। सवाल का पाठ कॉपी करके नीचे चिपका दो।");
+   textEl.focus();
+  });
+ }else if(/^image\//.test(file.type)||/\.(png|jpe?g|webp|gif|bmp)$/.test(name)){
+  statusEl.textContent=L("Trying to read the photo on this phone…","फ़ोटो इसी फ़ोन पर पढ़ने की कोशिश कर रहा हूँ…");
+  tryReadPhoto(file).then(function(txt){
+   if(txt&&txt.trim().length>=8)gotText(txt,"Text found in the photo. Read it once and fix mistakes — then see the solution.",
+                                             "फ़ोटो से पाठ मिल गया। एक बार पढ़कर ग़लतियाँ ठीक कर लो — फिर हल देखो।");
+   else{
+    statusEl.className="ep6-status err";
+    statusEl.textContent=L("This phone could not read the photo text. Open Google Lens, copy the question, and paste it below — that works on every phone.",
+                           "यह फ़ोन फ़ोटो का पाठ नहीं पढ़ सका। गूगल लेंस खोलो, सवाल कॉपी करो और नीचे चिपका दो — यह हर फ़ोन पर चलता है।");
+    textEl.focus();
+   }
+  });
+ }else{
+  file.text().then(function(txt){
+   gotText(txt,"File read. Check the question below — solution is ready.","फ़ाइल पढ़ ली। नीचे सवाल जाँच लो — हल तैयार है।");
+  }).catch(function(){
+   statusEl.className="ep6-status err";
+   statusEl.textContent=L("That file could not be read. Paste the question text below.","वह फ़ाइल नहीं पढ़ी जा सकी। सवाल का पाठ नीचे चिपका दो।");
+  });
+ }
+}
+
+/* ================= 1) AI Study Tutor upgrade ================= */
+function buildTutorUp(){
+ var sec=$("tutor");if(!sec||$("ep6TutorUp"))return;
+ var card=sec.querySelector(".card");if(!card)return;
+ var div=document.createElement("div");div.className="ep6-up ep6";div.id="ep6TutorUp";
+ card.appendChild(div);
+ renderTutorUp();
+}
+function renderTutorUp(){
+ var div=$("ep6TutorUp");if(!div)return;
+ div.innerHTML="<h4>"+L("📤 Or upload your question","📤 या अपना सवाल अपलोड करो")+"</h4>"
+  +'<p class="ep6-note" style="margin-top:2px">'+L("PDF, photo or text file — read on your phone, nothing is uploaded. Then step-by-step solution, example and practice.",
+                                                     "पीडीएफ़, फ़ोटो या पाठ फ़ाइल — तुम्हारे फ़ोन पर ही पढ़ी जाती है, कुछ अपलोड नहीं होता। फिर चरण दर चरण हल, उदाहरण और अभ्यास।")+"</p>"
+  +'<div class="ep6-actions"><label class="btn btn-blue ep6-file">'+L("Choose PDF / photo / text","पीडीएफ़ / फ़ोटो / पाठ चुनो")
+  +'<input type="file" id="ep6TutorFile" accept=".pdf,image/*,.txt,text/plain,application/pdf"></label>'
+  +'<button type="button" class="btn btn-soft" id="ep6ScanGo">'+L("📷 Scan with camera","📷 कैमरे से स्कैन करो")+"</button></div>"
+  +'<p class="ep6-status" id="ep6TutorStatus" role="status"></p>'
+  +'<label class="lbl" for="ep6TutorText">'+L("Your question text (you can fix it)","तुम्हारे सवाल का पाठ (ठीक कर सकते हो)")+"</label>"
+  +'<textarea id="ep6TutorText" rows="3" maxlength="6000" placeholder="'+esc(L("Uploaded text will come here — or paste your question","अपलोड का पाठ यहाँ आएगा — या अपना सवाल चिपका दो"))+'">'+esc(EP6.tutorText)+"</textarea>"
+  +'<div class="ep6-actions"><button type="button" class="btn btn-primary" id="ep6TutorSolve">'+L("Solve step by step","चरण दर चरण हल करो")+"</button></div>";
+ $("ep6TutorText").addEventListener("input",function(){EP6.tutorText=this.value});
+ $("ep6TutorFile").addEventListener("change",function(){
+  handleUpload(this.files&&this.files[0],$("ep6TutorStatus"),$("ep6TutorText"),$("tOut"),"tutor_start");this.value="";
+ });
+ $("ep6TutorSolve").onclick=function(){
+  var txt=$("ep6TutorText").value.trim();
+  if(!txt){$("ep6TutorText").focus();return}
+  ga("tutor_start",{method:"upload_text"});
+  renderSolution($("tOut"),txt);
+  $("tOut").scrollIntoView({behavior:"smooth",block:"start"});
+ };
+ $("ep6ScanGo").onclick=function(){if(typeof go==="function")go("scansolve")};
+}
+
+/* ================= 2) Smart Performance Dashboard ================= */
+function topicStats(){
+ var w=lsGet("exampilot_weekly_v1",null),map={};
+ if(w&&w.days)Object.keys(w.days).forEach(function(k){
+  var topics=(w.days[k]||{}).topics||{};
+  Object.keys(topics).forEach(function(name){
+   var t=topics[name];if(!map[name])map[name]={name:name,topic:t.topic||name,subject:t.subject||"",a:0,c:0};
+   map[name].a+=t.a||0;map[name].c+=t.c||0;
+  });
+ });
+ return Object.keys(map).map(function(k){var t=map[k];t.acc=t.a?Math.round(t.c/t.a*100):0;return t});
+}
+function dailyAccuracy(){
+ var w=lsGet("exampilot_weekly_v1",null),out=[];
+ if(w&&w.days)Object.keys(w.days).sort().forEach(function(k){
+  var d=w.days[k];if(d&&d.att>0)out.push({d:k,pct:Math.round(d.cor/d.att*100),att:d.att});
+ });
+ return out.slice(-14);
+}
+function buildDashboard(){
+ var card=$("anaCard");if(!card||$("ep6Dash"))return;
+ var div=document.createElement("div");div.id="ep6Dash";div.className="ep6";
+ var bar=card.querySelector(".sharebar");
+ if(bar)card.insertBefore(div,bar);else card.appendChild(div);
+ renderDashboard();
+}
+function renderDashboard(){
+ var div=$("ep6Dash");if(!div)return;
+ var att=(typeof state!=="undefined")?state.attempted||0:0;
+ var cor=(typeof state!=="undefined")?state.correct||0:0;
+ var acc=att?Math.round(cor/att*100):0;
+ var scores=lsGet("exampilot_mockscores_v1",[]);if(!Array.isArray(scores))scores=[];
+ var topics=topicStats().filter(function(t){return t.a>=3});
+ var weak=topics.slice().sort(function(a,b){return a.acc-b.acc||b.a-a.a}).slice(0,3);
+ var strong=topics.slice().sort(function(a,b){return b.acc-a.acc||b.a-a.a}).slice(0,3);
+ var daily=dailyAccuracy();
+ if(!att&&!scores.length&&!daily.length){
+  div.innerHTML='<div class="ep6-chips"><span class="srcchip orig">'+L("Your real browser data only","सिर्फ़ तुम्हारा असली ब्राउज़र डेटा")+"</span>"
+   +'<span class="srcchip">'+L("FREE","मुफ़्त")+"</span></div>"
+   +"<p><strong>"+L("No test yet — your dashboard is honestly empty.","अभी कोई परीक्षण नहीं — तुम्हारा डैशबोर्ड ईमानदारी से खाली है।")+"</strong></p>"
+   +'<p class="ep6-note">'+L("Give one practice set or mock. Accuracy, weak topics, improvement graph and test history will appear here — only your own real numbers.",
+                              "एक प्रैक्टिस या मॉक दो। सटीकता, कमज़ोर विषय, सुधार ग्राफ़ और परीक्षण इतिहास यहाँ आएगा — सिर्फ़ तुम्हारे अपने असली अंक।")+"</p>"
+   +'<div class="ep6-actions"><button type="button" class="btn btn-blue" onclick="go(\'practice\')">'+L("Start practice","प्रैक्टिस शुरू करो")+'</button>'
+   +'<button type="button" class="btn btn-soft" onclick="go(\'mock\')">'+L("Give a mock","मॉक दो")+"</button></div>";
+  return;
+ }
+ var streak=(typeof state!=="undefined")?state.streak||0:0;
+ var h='<div class="ep6-chips"><span class="srcchip orig">'+L("Your real browser data only","सिर्फ़ तुम्हारा असली ब्राउज़र डेटा")+"</span>"
+  +'<span class="srcchip">'+L("FREE","मुफ़्त")+"</span></div>";
+ h+='<div class="ep6-statgrid">'
+  +'<div class="ep6-stat"><b>'+(att?acc+"%":"—")+"</b><span>"+L("Accuracy","सटीकता")+" ("+cor+"/"+att+")</span></div>"
+  +'<div class="ep6-stat"><b>'+att+"</b><span>"+L("Questions attempted","लगाए गए सवाल")+"</span></div>"
+  +'<div class="ep6-stat"><b>'+scores.length+"</b><span>"+L("Mocks saved","सहेजे गए मॉक")+"</span></div>"
+  +'<div class="ep6-stat"><b>'+streak+"</b><span>"+L("Day streak","दिन की स्ट्रीक")+"</span></div></div>";
+ /* improvement graph: mock % + roz ki quiz accuracy */
+ var mockPts=scores.slice(-12).map(function(e){return e.pct});
+ if(mockPts.length||daily.length){
+  var W=320,H=150,padL=30,padR=12,padT=16,padB=24,iw=W-padL-padR,ih=H-padT-padB;
+  function X(i,n){return n===1?padL+iw/2:padL+iw*i/(n-1)}
+  function Y(p){return padT+ih*(1-Math.max(0,Math.min(100,p))/100)}
+  var grid=[0,50,100].map(function(g){
+   return '<line x1="'+padL+'" y1="'+Y(g)+'" x2="'+(W-padR)+'" y2="'+Y(g)+'" stroke="var(--line)"/>'
+    +'<text x="'+(padL-5)+'" y="'+(Y(g)+4)+'" text-anchor="end" font-size="10" fill="var(--muted)">'+g+"%</text>";
+  }).join("");
+  var line="";
+  if(mockPts.length>1)line+='<polyline points="'+mockPts.map(function(p,i){return X(i,mockPts.length).toFixed(1)+","+Y(p).toFixed(1)}).join(" ")+'" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  line+=mockPts.map(function(p,i){return '<circle cx="'+X(i,mockPts.length).toFixed(1)+'" cy="'+Y(p).toFixed(1)+'" r="4" fill="var(--green)"/><text x="'+X(i,mockPts.length).toFixed(1)+'" y="'+(Y(p)-9).toFixed(1)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">'+p+"%</text>"}).join("");
+  if(daily.length>1)line+='<polyline points="'+daily.map(function(d,i){return X(i,daily.length).toFixed(1)+","+Y(d.pct).toFixed(1)}).join(" ")+'" fill="none" stroke="var(--sky)" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>';
+  line+=daily.map(function(d,i){return '<circle cx="'+X(i,daily.length).toFixed(1)+'" cy="'+Y(d.pct).toFixed(1)+'" r="3.5" fill="var(--sky)"/>'}).join("");
+  h+="<h3 class=\"ep6-h\">"+L("Improvement graph","सुधार ग्राफ़")+"</h3>"
+   +'<svg class="ep6-chart" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="'+esc(L("Graph of your mock and daily accuracy","तुम्हारे मॉक और रोज़ की सटीकता का ग्राफ़"))+'">'+grid+line+"</svg>"
+   +'<p class="ep6-note" style="margin-top:2px">'+L("Green line: mock scores. Blue dashed: daily quiz accuracy.","हरी रेखा: मॉक स्कोर। नीली टूटी रेखा: रोज़ के क्विज़ की सटीकता।")+"</p>";
+ }
+ function topicList(list,emptyEn,emptyHi){
+  if(!list.length)return '<p class="ep6-note">'+L(emptyEn,emptyHi)+"</p>";
+  return '<ul class="ep6-list">'+list.map(function(t){
+   return "<li><span>"+esc(t.name)+'<span class="ep6-bar"><i style="width:'+t.acc+'%"></i></span></span><strong>'+t.acc+"% ("+t.c+"/"+t.a+")</strong></li>";
+  }).join("")+"</ul>";
+ }
+ h+='<div class="ep6-cols"><div><h3 class="ep6-h">🎯 '+L("Weak topics — fix these first","कमज़ोर विषय — पहले ये ठीक करो")+"</h3>"
+  +topicList(weak,"More practice needed — after 3+ questions in a topic, weak topics show here.","और प्रैक्टिस चाहिए — किसी विषय में 3+ सवाल के बाद कमज़ोर विषय यहाँ दिखेंगे।")
+  +'</div><div><h3 class="ep6-h">💪 '+L("Strong topics","मज़बूत विषय")+"</h3>"
+  +topicList(strong,"Your strong topics will show here after a little practice.","थोड़ी प्रैक्टिस के बाद तुम्हारे मज़बूत विषय यहाँ दिखेंगे।")
+  +"</div></div>";
+ if(weak.length){
+  h+='<div class="ep6-actions"><button type="button" class="btn btn-primary" onclick="go(\'practice\')">'
+   +esc(L("Suggested next practice: ","अगली सुझाई प्रैक्टिस: ")+weak[0].topic)+" →</button>"
+   +'<button type="button" class="btn btn-soft" onclick="go(\'mistakes\')">'+L("Revise mistakes","गलतियाँ दोहराओ")+"</button></div>";
+ }
+ if(scores.length){
+  h+="<h3 class=\"ep6-h\">"+L("Test history","परीक्षण इतिहास")+"</h3>"
+   +'<ul class="ep6-list">'+scores.slice(-6).reverse().map(function(e){
+     var d=new Date(e.d);
+     return "<li><span>"+esc(isNaN(d.getTime())?"":fmtDate(d))+" • "+esc(hi()&&e.nameHi?e.nameHi:e.name||"Mock")+"</span><strong>"+e.c+"/"+e.total+" • "+e.pct+"%</strong></li>";
+    }).join("")+"</ul>";
+ }else{
+  h+='<p class="ep6-note">'+L("No mock saved yet — give one mock and test history starts here.","अभी कोई मॉक सहेजा नहीं — एक मॉक दो, परीक्षण इतिहास यहीं से शुरू होगा।")+"</p>";
+ }
+ div.innerHTML=h;
+}
+
+/* ================= 3) AI Study Planner upgrade ================= */
+var PL_EXAMS=[
+ {id:"ssc",en:"SSC",hi:"एसएससी",subs:[["Maths / Quant","गणित"],["Reasoning","तर्क शक्ति"],["English","अंग्रेज़ी"],["General Knowledge","सामान्य ज्ञान"]]},
+ {id:"rail",en:"Railways",hi:"रेलवे",subs:[["Maths / Quant","गणित"],["Reasoning","तर्क शक्ति"],["General Science","सामान्य विज्ञान"],["General Knowledge","सामान्य ज्ञान"]]},
+ {id:"board10",en:"Board Class 10",hi:"बोर्ड कक्षा 10",subs:[["Maths","गणित"],["Science","विज्ञान"],["Social Science","सामाजिक विज्ञान"],["English / Hindi","अंग्रेज़ी / हिंदी"]]},
+ {id:"board12",en:"Board Class 12",hi:"बोर्ड कक्षा 12",subs:[["Main Subject 1","मुख्य विषय 1"],["Main Subject 2","मुख्य विषय 2"],["English / Hindi","अंग्रेज़ी / हिंदी"],["Revision + Sample Paper","रिवीज़न + नमूना पेपर"]]},
+ {id:"apt",en:"Banking / Aptitude",hi:"बैंकिंग / एप्टीट्यूड",subs:[["Maths / Quant","गणित"],["Reasoning","तर्क शक्ति"],["English","अंग्रेज़ी"],["General Knowledge","सामान्य ज्ञान"]]},
+ {id:"upsc",en:"UPSC",hi:"यूपीएससी",subs:[["History","इतिहास"],["Geography","भूगोल"],["Polity","राजव्यवस्था"],["Economy + Current Affairs","अर्थव्यवस्था + समसामयिकी"]]},
+ {id:"neet",en:"NEET",hi:"नीट",subs:[["Biology","जीव विज्ञान"],["Chemistry","रसायन विज्ञान"],["Physics","भौतिकी"]]},
+ {id:"jee",en:"JEE",hi:"जे ई ई",subs:[["Maths","गणित"],["Physics","भौतिकी"],["Chemistry","रसायन विज्ञान"]]}
+];
+function plExam(id){for(var i=0;i<PL_EXAMS.length;i++)if(PL_EXAMS[i].id===id)return PL_EXAMS[i];return PL_EXAMS[0]}
+function plState(){
+ var saved=lsGet("exampilot_planner7_v1",null);
+ if(saved&&saved.exam)return saved;
+ var sp=lsGet("exampilot_smartplan_v1",{});
+ var map={ssc:"ssc",rail:"rail",apt:"apt",upsc:"upsc",med:"neet",eng:"jee"};
+ var d=new Date();d.setDate(d.getDate()+60);
+ return{exam:map[sp.exam]||"ssc",date:sp.date||d.toISOString().slice(0,10),hours:+sp.hours||3,weak:"",remTime:"07:00",remOn:false,remShown:""};
+}
+function plSave(p){lsSet("exampilot_planner7_v1",p)}
+function plWeek(p){
+ var ex=plExam(p.exam),subs=ex.subs,total=p.hours*60;
+ var mainMin=Math.max(20,Math.round(total*0.45/5)*5),secMin=Math.max(15,Math.round(total*0.35/5)*5);
+ var revMin=Math.max(10,total-mainMin-secMin);
+ var days=[],today=new Date();today.setHours(0,0,0,0);
+ var weakIdx=-1;subs.forEach(function(s,i){if(s[0]===p.weak)weakIdx=i});
+ for(var i=0;i<7;i++){
+  var d=new Date(today.getTime()+i*86400000);
+  var main=(weakIdx>-1&&i%2===0)?weakIdx:(Math.floor(Date.now()/86400000)+i)%subs.length;
+  var second=(main+1)%subs.length;
+  var revSub=i===0?subs[(main+subs.length-1)%subs.length]:days[i-1].mainSub;
+  days.push({date:d,mainSub:subs[main],secondSub:subs[second],revSub:revSub,
+   mainMin:mainMin,secMin:secMin,revMin:revMin,weakDay:weakIdx>-1&&i%2===0});
+ }
+ return days;
+}
+function buildPlannerCard(){
+ var sec=$("smartplan");if(!sec||$("ep6Planner"))return;
+ var div=document.createElement("div");div.id="ep6Planner";div.className="card ep6";div.style.marginTop="14px";
+ var planCard=$("spPlanCard");
+ if(planCard&&planCard.nextSibling)sec.insertBefore(div,planCard.nextSibling);else sec.appendChild(div);
+ renderPlanner();
+}
+function renderPlanner(){
+ var div=$("ep6Planner");if(!div)return;
+ var p=plState(),ex=plExam(p.exam),week=plWeek(p);
+ var examDate=new Date(p.date+"T00:00:00"),today=new Date();today.setHours(0,0,0,0);
+ var daysLeft=isNaN(examDate.getTime())?60:Math.max(0,Math.round((examDate-today)/86400000));
+ var examOpts=PL_EXAMS.map(function(e){return '<option value="'+e.id+'"'+(e.id===p.exam?" selected":"")+">"+esc(hi()?e.hi:e.en)+"</option>"}).join("");
+ var hourOpts=[1,2,3,4,5,6,8].map(function(hh){return '<option value="'+hh+'"'+(hh===p.hours?" selected":"")+">"+hh+" "+L(hh===1?"hour":"hours","घंटे")+"</option>"}).join("");
+ var weakOpts='<option value="">'+L("Not sure yet","अभी पता नहीं")+"</option>"+ex.subs.map(function(s){
+  return '<option value="'+esc(s[0])+'"'+(s[0]===p.weak?" selected":"")+">"+esc(hi()?s[1]:s[0])+"</option>"}).join("");
+ var dayNames=L(["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"]);
+ var rows=week.map(function(d,i){
+  return '<div class="ep6-day"><span class="d">'+(i===0?L("Today","आज"):dayNames[d.date.getDay()])+"<small>"+esc(fmtDate(d.date))+"</small></span><span>"
+   +"<strong>"+esc(hi()?d.mainSub[1]:d.mainSub[0])+"</strong> ("+d.mainMin+" "+L("min","मिनट")+")"
+   +(d.weakDay?" • "+L("weak subject first","कमज़ोर विषय पहले"):"")+"<br>"
+   +esc(hi()?d.secondSub[1]:d.secondSub[0])+" ("+d.secMin+" "+L("min","मिनट")+") • "
+   +L("Revision: ","रिवीज़न: ")+esc(hi()?d.revSub[1]:d.revSub[0])+" ("+d.revMin+" "+L("min","मिनट")+")"
+   +"</span></div>";
+ }).join("");
+ var cycle=[1,3,7,15,30].map(function(n){
+  var d=new Date();d.setDate(d.getDate()+n);
+  return "<span>"+L("After ","")+n+L(n===1?" day":" days"," दिन बाद")+"<br>"+esc(fmtDate(d))+"</span>";
+ }).join("");
+ var notifState=("Notification" in window)?Notification.permission:"unsupported";
+ div.innerHTML="<h3 class=\"ep6-h\" style=\"margin-top:0\">📅 "+L("AI Study Planner — next 7 days","AI पढ़ाई योजना — अगले 7 दिन")+"</h3>"
+  +'<div class="ep6-chips"><span class="srcchip orig">'+L("Made from your exam date + hours","तुम्हारी परीक्षा तारीख़ + घंटों से बना")+'</span><span class="srcchip">'+L("FREE","मुफ़्त")+"</span></div>"
+  +'<div class="ep6-form">'
+  +'<div><label class="lbl" for="ep6PlExam">'+L("Your exam","तुम्हारी परीक्षा")+'</label><select id="ep6PlExam">'+examOpts+"</select></div>"
+  +'<div><label class="lbl" for="ep6PlDate">'+L("Exam date","परीक्षा की तारीख़")+'</label><input type="date" id="ep6PlDate" value="'+esc(p.date)+'"></div>'
+  +'<div><label class="lbl" for="ep6PlHours">'+L("Study hours every day","रोज़ पढ़ाई के घंटे")+'</label><select id="ep6PlHours">'+hourOpts+"</select></div>"
+  +'<div><label class="lbl" for="ep6PlWeak">'+L("Weak subject","कमज़ोर विषय")+'</label><select id="ep6PlWeak">'+weakOpts+"</select></div></div>"
+  +'<p class="ep6-note"><strong>'+daysLeft+" "+L(daysLeft===1?"day left":"days left","दिन बचे हैं")+"</strong> • "+esc(hi()?ex.hi:ex.en)+" • "+p.hours+" "+L("hours a day","घंटे रोज़")+"</p>"
+  +rows
+  +"<h4 style=\"margin:16px 0 2px\">"+L("Automatic revision dates for today's chapter","आज के अध्याय की अपने-आप रिवीज़न तारीख़ें")+"</h4>"
+  +'<div class="ep6-cycle">'+cycle+"</div>"
+  +"<h4 style=\"margin:18px 0 2px\">⏰ "+L("Daily reminder","रोज़ का रिमाइंडर")+"</h4>"
+  +'<div class="ep6-form"><div><label class="lbl" for="ep6RemTime">'+L("Reminder time","रिमाइंडर का समय")+'</label><input type="time" id="ep6RemTime" value="'+esc(p.remTime||"07:00")+'"></div>'
+  +'<div style="align-self:end"><button type="button" class="btn '+(p.remOn?"btn-soft":"btn-blue")+'" id="ep6RemBtn">'
+  +(p.remOn?L("Reminder ON — tap to turn off","रिमाइंडर चालू — बंद करने के लिए दबाओ"):L("Turn on reminder","रिमाइंडर चालू करो"))+"</button></div></div>"
+  +'<p class="ep6-note">'+L("Honest note: the reminder works when your browser allows notifications and ExamPilot is opened that day. It is not a phone alarm — keep your own alarm too.",
+                            "सच्ची बात: रिमाइंडर तब काम करता है जब ब्राउज़र सूचना की अनुमति दे और उस दिन ExamPilot खुले। यह फ़ोन का अलार्म नहीं है — अपना अलार्म भी रखो।")
+  +(notifState==="denied"?" "+L("Notifications are blocked in this browser right now — allow them in browser settings.","इस ब्राउज़र में सूचनाएँ अभी बंद हैं — ब्राउज़र सेटिंग में अनुमति दो।"):"")+"</p>"
+  +'<div class="ep6-actions"><button type="button" class="btn btn-primary" id="ep6PlCopy">'+L("Copy my 7-day plan","मेरी 7 दिन की योजना कॉपी करो")+"</button>"
+  +'<button type="button" class="btn btn-soft" onclick="go(\'practice\')">'+L("Start today's practice","आज की प्रैक्टिस शुरू करो")+"</button></div>";
+ function upd(fn){var q=plState();fn(q);plSave(q);renderPlanner()}
+ $("ep6PlExam").addEventListener("change",function(){upd(function(q){q.exam=this.value;q.weak=""}.bind(this))});
+ $("ep6PlDate").addEventListener("change",function(){var v=this.value;if(v)upd(function(q){q.date=v})});
+ $("ep6PlHours").addEventListener("change",function(){var v=+this.value;upd(function(q){q.hours=v})});
+ $("ep6PlWeak").addEventListener("change",function(){var v=this.value;upd(function(q){q.weak=v})});
+ $("ep6RemTime").addEventListener("change",function(){var v=this.value;if(v)upd(function(q){q.remTime=v;q.remShown=""})});
+ $("ep6RemBtn").onclick=function(){
+  var q=plState();
+  if(q.remOn){q.remOn=false;plSave(q);renderPlanner();toastMsg(L("Reminder turned off.","रिमाइंडर बंद हो गया।"));return}
+  q.remTime=$("ep6RemTime").value||"07:00";
+  function on(){q.remOn=true;q.remShown="";plSave(q);renderPlanner();
+   toastMsg(L("Reminder on for ","रिमाइंडर चालू: ")+q.remTime+L(" every day."," रोज़।"))}
+  if(!("Notification" in window)){on();toastMsg(L("This browser has no notifications — reminder will show inside ExamPilot.","इस ब्राउज़र में सूचनाएँ नहीं हैं — रिमाइंडर ExamPilot के अंदर दिखेगा।"));return}
+  if(Notification.permission==="granted"){on();return}
+  Notification.requestPermission().then(function(perm){
+   on();
+   if(perm!=="granted")toastMsg(L("Notification permission not given — reminder will show inside ExamPilot when you open it.","सूचना की अनुमति नहीं मिली — ExamPilot खोलने पर रिमाइंडर अंदर दिखेगा।"));
+  }).catch(function(){on()});
+ };
+ $("ep6PlCopy").onclick=function(){
+  var q=plState(),e2=plExam(q.exam),w2=plWeek(q);
+  var lines=[L("My 7-day study plan — ","मेरी 7 दिन की पढ़ाई योजना — ")+(hi()?e2.hi:e2.en),
+   L("Exam in ","परीक्षा में ")+daysLeft+L(" days • "," दिन बचे • ")+q.hours+L(" hours a day"," घंटे रोज़"),""];
+  w2.forEach(function(d){
+   lines.push(fmtDate(d.date)+": "+(hi()?d.mainSub[1]:d.mainSub[0])+" ("+d.mainMin+"m) + "
+    +(hi()?d.secondSub[1]:d.secondSub[0])+" ("+d.secMin+"m) + "+L("Revision ","रिवीज़न ")+(hi()?d.revSub[1]:d.revSub[0])+" ("+d.revMin+"m)");
+  });
+  lines.push("",L("Revision cycle: after 1, 3, 7, 15 and 30 days.","रिवीज़न चक्र: 1, 3, 7, 15 और 30 दिन बाद।"));
+  if(q.remOn)lines.push(L("Daily reminder: ","रोज़ का रिमाइंडर: ")+q.remTime);
+  lines.push(L("Made free on ExamPilot AI: https://exampilotai.in/","ExamPilot AI पर मुफ़्त बनाया: https://exampilotai.in/"));
+  copyText(lines.join("\n"),L("Plan copied — paste it anywhere.","योजना कॉपी हो गई — कहीं भी चिपका दो।"));
+ };
+}
+function reminderCheck(){
+ try{
+  var p=plState();if(!p.remOn||!p.remTime)return;
+  var now=new Date(),hhmm=("0"+now.getHours()).slice(-2)+":"+("0"+now.getMinutes()).slice(-2);
+  if(hhmm!==p.remTime||p.remShown===dayKey())return;
+  p.remShown=dayKey();plSave(p);
+  var msg=L("Time to study! Open your 7-day plan and start today's first subject.","पढ़ाई का समय! अपनी 7 दिन की योजना खोलो और आज का पहला विषय शुरू करो।");
+  if("Notification" in window&&Notification.permission==="granted"){
+   try{new Notification("ExamPilot AI",{body:msg})}catch(e){toastMsg(msg)}
+  }else toastMsg(msg);
+ }catch(e){}
+}
+
+/* ================= 4) Scan & Solve ================= */
+function buildScan(){
+ if($("scansolve"))return;
+ var wrap=document.querySelector(".wrap");if(!wrap)return;
+ var footer=wrap.querySelector("footer");
+ var sec=document.createElement("section");
+ sec.id="scansolve";sec.className="tab-off ep6";sec.setAttribute("data-tab","study");
+ sec.setAttribute("aria-label","Scan and Solve");
+ sec.innerHTML='<div class="sec-head"><div><h2 id="ep6ScanH"></h2><p id="ep6ScanSub"></p></div></div><div class="card" id="ep6ScanCard"></div>';
+ if(footer)wrap.insertBefore(sec,footer);else wrap.appendChild(sec);
+ renderScan();
+}
+function renderScan(){
+ var h=$("ep6ScanH"),sub=$("ep6ScanSub"),card=$("ep6ScanCard");if(!card)return;
+ if(h)h.textContent=L("📷 Scan & Solve","📷 स्कैन करो, हल पाओ");
+ if(sub)sub.textContent=L("Take a photo of your question. Step-by-step solution in easy Hindi/English.","अपने सवाल की फ़ोटो लो। आसान हिंदी/अंग्रेज़ी में चरण दर चरण हल।");
+ card.innerHTML='<div class="ep6-chips">'+honestTutorChip()+'<span class="srcchip">'+L("FREE","मुफ़्त")+"</span></div>"
+  +'<div class="ep6-actions" style="margin-top:4px">'
+  +'<label class="btn btn-primary ep6-file">'+L("📷 Take photo with camera","📷 कैमरे से फ़ोटो लो")
+  +'<input type="file" id="ep6ScanCam" accept="image/*" capture="environment"></label>'
+  +'<label class="btn btn-soft ep6-file">'+L("🖼️ Photo from gallery","🖼️ गैलरी से फ़ोटो")
+  +'<input type="file" id="ep6ScanGal" accept="image/*"></label></div>'
+  +'<img class="ep6-prev hidden" id="ep6ScanPrev" alt="'+esc(L("Your question photo","तुम्हारे सवाल की फ़ोटो"))+'">'
+  +'<p class="ep6-status" id="ep6ScanStatus" role="status"></p>'
+  +'<label class="lbl" for="ep6ScanText">'+L("Question text — check and fix it","सवाल का पाठ — जाँचो और ठीक करो")+"</label>"
+  +'<textarea id="ep6ScanText" rows="3" maxlength="6000" placeholder="'+esc(L("Photo text will come here — or copy with Google Lens and paste","फ़ोटो का पाठ यहाँ आएगा — या गूगल लेंस से कॉपी करके चिपका दो"))+'">'+esc(EP6.scanText)+"</textarea>"
+  +'<p class="ep6-note">'+L("Photo reading depends on your phone — clear printed text works best. If it fails, copy-paste with Google Lens always works. We never fake a scan result.",
+                            "फ़ोटो पढ़ना तुम्हारे फ़ोन पर निर्भर करता है — साफ़ छपा पाठ सबसे अच्छा चलता है। न चले तो गूगल लेंस से कॉपी-पेस्ट हमेशा चलता है। हम स्कैन का झूठा परिणाम कभी नहीं दिखाते।")+"</p>"
+  +'<div class="ep6-actions"><button type="button" class="btn btn-blue" id="ep6ScanSolve">'+L("Solve step by step","चरण दर चरण हल करो")+"</button></div>"
+  +'<div class="chat" id="ep6ScanOut" style="margin-top:14px">'+L("Your solution will come here — steps, example and one practice question.","तुम्हारा हल यहाँ आएगा — चरण, उदाहरण और एक अभ्यास सवाल।")+"</div>";
+ function onFile(input){
+  var file=input.files&&input.files[0];input.value="";if(!file)return;
+  ga("scan_start",{method:"photo"});
+  var prev=$("ep6ScanPrev");
+  try{prev.src=URL.createObjectURL(file);prev.classList.remove("hidden")}catch(e){}
+  handleUpload(file,$("ep6ScanStatus"),$("ep6ScanText"),$("ep6ScanOut"),"scan_start");
+ }
+ $("ep6ScanCam").addEventListener("change",function(){onFile(this)});
+ $("ep6ScanGal").addEventListener("change",function(){onFile(this)});
+ $("ep6ScanText").addEventListener("input",function(){EP6.scanText=this.value});
+ $("ep6ScanSolve").onclick=function(){
+  var txt=$("ep6ScanText").value.trim();
+  if(!txt){$("ep6ScanText").focus();return}
+  ga("scan_start",{method:"paste"});
+  renderSolution($("ep6ScanOut"),txt);
+ };
+}
+
+/* ================= 5) Weekly Challenge ================= */
+function weekInfo(d){
+ d=d||new Date();var t=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+ var day=(t.getDay()+6)%7; /* Mon=0 */
+ var mon=new Date(t.getTime()-day*86400000);
+ var sun=new Date(mon.getTime()+6*86400000);
+ var thu=new Date(mon.getTime()+3*86400000);
+ var yearStart=new Date(thu.getFullYear(),0,1);
+ var week=Math.ceil((((thu-yearStart)/86400000)+1)/7);
+ return{key:thu.getFullYear()+"-W"+("0"+week).slice(-2),mon:mon,sun:sun,week:week};
+}
+function weeklySet(){
+ var wk=weekInfo().key,pool=[];
+ if(typeof TRACKS!=="undefined"){
+  ["ssc","rail"].forEach(function(id){
+   var tr=null;TRACKS.forEach(function(x){if(x.id===id&&!tr)tr=x});
+   if(tr)(tr.qs||[]).forEach(function(q){
+    pool.push({q:q.q,qHi:"",o:q.o,oHi:null,a:q.a,e:q.e||"",eHi:q.h||"",topic:q.t||"General",
+     src:id==="ssc"?"SSC":"Railway",trackId:id});
+   });
+  });
+ }
+ var trackQs=shuffled(pool,wk+"-tracks").slice(0,10);
+ var gkQs=[];
+ if(typeof GK_BANK!=="undefined"){
+  var gkPool=GK_BANK.filter(function(g){return Array.isArray(g)&&g.length>=9&&/(SSC|Railway)/.test(g[1]||"")});
+  gkQs=shuffled(gkPool,wk+"-gk").slice(0,5).map(function(g){
+   return{q:g[2],qHi:g[3],o:g[4],oHi:g[5],a:g[6],e:g[7]||"",eHi:g[8]||"",topic:"GK",src:"GK",trackId:"ssc"};
+  });
+ }
+ var out=[],ti=0,gi=0;
+ while(out.length<15&&(ti<trackQs.length||gi<gkQs.length)){
+  if(ti<trackQs.length)out.push(trackQs[ti++]);
+  if(ti<trackQs.length&&out.length<15)out.push(trackQs[ti++]);
+  if(gi<gkQs.length&&out.length<15)out.push(gkQs[gi++]);
+ }
+ return out;
+}
+function wcData(){var d=lsGet("exampilot_weeklychallenge_v1",null);
+ if(!d||typeof d!=="object")d={history:{},friends:[]};
+ if(!d.history)d.history={};if(!Array.isArray(d.friends))d.friends=[];return d}
+function wcSave(d){lsSet("exampilot_weeklychallenge_v1",d)}
+function wcStreak(d){
+ var streak=0,cur=weekInfo();
+ for(var i=0;i<52;i++){
+  var w=weekInfo(new Date(cur.mon.getTime()-i*7*86400000));
+  if(d.history[w.key])streak++;
+  else if(i===0)continue;
+  else break;
+ }
+ return streak;
+}
+function wcBadges(d){
+ var wk=weekInfo().key,mine=d.history[wk],streak=wcStreak(d);
+ var board=wcBoard(d),rank1=board.length>1&&board[0].me;
+ return[
+  {icon:"🏁",en:"First Challenge",hi:"पहली चुनौती",on:Object.keys(d.history).length>=1},
+  {icon:"🎯",en:"Sharp — 80%+",hi:"तेज़ — 80%+",on:!!(mine&&mine.total&&mine.score/mine.total>=0.8)},
+  {icon:"💯",en:"Perfect Score",hi:"पूरे अंक",on:!!(mine&&mine.total&&mine.score===mine.total)},
+  {icon:"🔥",en:"2-Week Streak",hi:"2 हफ़्ते की स्ट्रीक",on:streak>=2},
+  {icon:"👑",en:"4-Week Streak",hi:"4 हफ़्ते की स्ट्रीक",on:streak>=4},
+  {icon:"🏆",en:"Friend Champion",hi:"दोस्तों में चैंपियन",on:rank1}
+ ];
+}
+function wcBoard(d){
+ var wk=weekInfo().key,mine=d.history[wk],rows=[];
+ if(mine)rows.push({name:L("You","तुम"),score:mine.score,total:mine.total,me:true});
+ d.friends.filter(function(f){return f.week===wk}).forEach(function(f){
+  rows.push({name:f.name,score:f.score,total:f.total,me:false});
+ });
+ rows.sort(function(a,b){return b.score-a.score});
+ return rows;
+}
+function wcCode(name,score,total,week){
+ var payload=JSON.stringify({n:String(name||"Student").slice(0,30),s:score,t:total,w:week});
+ var b64=btoa(unescape(encodeURIComponent(payload))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+ var sum=0;for(var i=0;i<b64.length;i++)sum=(sum+b64.charCodeAt(i)*7)%997;
+ return "EPW1."+b64+"."+sum;
+}
+function wcDecode(code){
+ try{
+  var parts=String(code||"").trim().split(".");
+  if(parts.length!==3||parts[0]!=="EPW1")return null;
+  var sum=0;for(var i=0;i<parts[1].length;i++)sum=(sum+parts[1].charCodeAt(i)*7)%997;
+  if(String(sum)!==parts[2])return null;
+  var obj=JSON.parse(decodeURIComponent(escape(atob(parts[1].replace(/-/g,"+").replace(/_/g,"/")))));
+  if(!obj||typeof obj.s!=="number"||typeof obj.t!=="number"||obj.t<1||obj.t>50||obj.s<0||obj.s>obj.t)return null;
+  if(!/^\d{4}-W\d{2}$/.test(obj.w||""))return null;
+  return{name:String(obj.n||"Friend").slice(0,30),score:obj.s,total:obj.t,week:obj.w};
+ }catch(e){return null}
+}
+var WC={qs:[],idx:0,score:0,started:false,done:false,practiceOnly:false};
+function buildWeekly(){
+ if($("weeklychallenge"))return;
+ var wrap=document.querySelector(".wrap");if(!wrap)return;
+ var footer=wrap.querySelector("footer");
+ var sec=document.createElement("section");
+ sec.id="weeklychallenge";sec.className="tab-off ep6";sec.setAttribute("data-tab","daily");
+ sec.setAttribute("aria-label","Weekly Challenge");
+ sec.innerHTML='<div class="sec-head"><div><h2 id="ep6WcH"></h2><p id="ep6WcSub"></p></div></div><div class="card" id="ep6WcCard"></div>';
+ if(footer)wrap.insertBefore(sec,footer);else wrap.appendChild(sec);
+ renderWeekly();
+}
+function renderWeekly(){
+ var h=$("ep6WcH"),sub=$("ep6WcSub"),card=$("ep6WcCard");if(!card)return;
+ var info=weekInfo(),d=wcData(),mine=d.history[info.key];
+ if(h)h.textContent=L("🏆 Weekly Challenge","🏆 साप्ताहिक चुनौती");
+ if(sub)sub.textContent=L("This week's 15 questions — SSC, Railway, Board maths/English and GK. Same set for every friend.",
+                          "इस हफ़्ते के 15 सवाल — एसएससी, रेलवे, बोर्ड गणित/अंग्रेज़ी और जीके। हर दोस्त के लिए एक ही सेट।");
+ var head='<div class="ep6-chips"><span class="srcchip orig">'+L("Week ","हफ़्ता ")+info.week+" • "+esc(fmtDate(info.mon))+" – "+esc(fmtDate(info.sun))+"</span>"
+  +'<span class="srcchip">'+L("FREE","मुफ़्त")+'</span><span class="srcchip">'+L("Personal + friend board — no fake global rank","अपना + दोस्तों का बोर्ड — कोई नकली वैश्विक रैंक नहीं")+"</span></div>";
+ var body="";
+ if(WC.started&&!WC.done){
+  var q=WC.qs[WC.idx];
+  body='<p class="ep6-note" style="margin-top:0">'+L("Question ","सवाल ")+(WC.idx+1)+" / "+WC.qs.length+" • "+esc(q.src)+" • "+esc(q.topic)
+   +" • "+L("Score ","स्कोर ")+WC.score+"</p>"
+   +'<div class="ep6-bar"><i style="width:'+Math.round(WC.idx/WC.qs.length*100)+'%"></i></div>'
+   +"<h3 style=\"font-size:17.5px;line-height:1.5;margin:14px 0 6px\">"+esc(hi()&&q.qHi?q.qHi:q.q)+"</h3><div id=\"ep6WcOpts\">"
+   +((hi()&&q.oHi)?q.oHi:q.o).map(function(op,i){
+     return '<button type="button" class="opt" data-wc-opt="'+i+'"><span class="ltr">'+"ABCD"[i]+"</span><span>"+esc(op)+"</span></button>";
+    }).join("")+'</div><div class="explain" id="ep6WcExp"></div>'
+   +'<div class="ep6-actions"><button type="button" class="btn btn-blue hidden" id="ep6WcNext">'
+   +(WC.idx+1<WC.qs.length?L("Next question →","अगला सवाल →"):L("See result ✓","परिणाम देखो ✓"))+"</button></div>";
+ }else if(WC.done||mine){
+  var score=mine?mine.score:WC.score,total=mine?mine.total:WC.qs.length||15;
+  body="<p style=\"font-size:17px\"><strong>"+L("Your score this week: ","इस हफ़्ते तुम्हारा स्कोर: ")+score+" / "+total+"</strong> ("+Math.round(score/total*100)+"%)</p>"
+   +(WC.practiceOnly?'<p class="ep6-note">'+L("Practice run — your first score of the week stays on the board.","अभ्यास दौर — हफ़्ते का पहला स्कोर ही बोर्ड पर रहेगा।")+"</p>":"")
+   +'<label class="lbl" for="ep6WcName">'+L("Your name for the challenge code","चुनौती कोड के लिए तुम्हारा नाम")+"</label>"
+   +'<input type="text" id="ep6WcName" maxlength="30" value="'+esc(EP6.wcName||((typeof currentUser!=="undefined"&&currentUser&&currentUser.name)||""))+'" placeholder="'+esc(L("e.g. Shanyam","जैसे शन्यम"))+'">'
+   +'<div class="ep6-code" id="ep6WcCodeBox"></div>'
+   +'<div class="ep6-actions"><button type="button" class="btn btn-primary" id="ep6WcWa">'+L("💬 Challenge on WhatsApp","💬 व्हाट्सएप पर चुनौती भेजो")+"</button>"
+   +'<button type="button" class="btn btn-soft" id="ep6WcCopy">'+L("Copy code","कोड कॉपी करो")+"</button>"
+   +'<button type="button" class="btn btn-soft" id="ep6WcAgain">'+L("Practice again","फिर अभ्यास करो")+"</button></div>";
+ }else{
+  body="<p><strong>"+L("15 questions. One week. Beat your friends.","15 सवाल। एक हफ़्ता। दोस्तों को हराओ।")+"</strong></p>"
+   +'<p class="ep6-note">'+L("Finish the set, get your challenge code, and send it on WhatsApp. Friends paste your code here and the friend board fills up — only real scores, no fake leaderboard.",
+                              "सेट पूरा करो, अपना चुनौती कोड पाओ और व्हाट्सएप पर भेजो। दोस्त तुम्हारा कोड यहाँ चिपकाएँगे और दोस्तों का बोर्ड भर जाएगा — सिर्फ़ असली स्कोर, कोई नकली लीडरबोर्ड नहीं।")+"</p>"
+   +'<div class="ep6-actions"><button type="button" class="btn btn-primary" id="ep6WcStart">'+L("Start this week's challenge →","इस हफ़्ते की चुनौती शुरू करो →")+"</button></div>";
+ }
+ var board=wcBoard(d);
+ var boardHtml="<h3 class=\"ep6-h\">"+L("👥 Friend board — this week","👥 दोस्तों का बोर्ड — इस हफ़्ते")+"</h3>";
+ if(board.length){
+  boardHtml+='<ul class="ep6-list">'+board.map(function(r,i){
+   return '<li><span class="'+(i===0?"ep6-rank1":"")+'">'+(i+1)+". "+esc(r.name)+(i===0?" 👑":"")+"</span><strong>"+r.score+" / "+r.total+"</strong></li>";
+  }).join("")+"</ul>";
+ }else{
+  boardHtml+='<p class="ep6-note">'+L("Empty for now. Finish the challenge and add a friend's code below.","अभी खाली है। चुनौती पूरी करो और नीचे दोस्त का कोड जोड़ो।")+"</p>";
+ }
+ boardHtml+='<label class="lbl" for="ep6WcFriend">'+L("Add a friend's challenge code","दोस्त का चुनौती कोड जोड़ो")+"</label>"
+  +'<div style="display:flex;gap:9px;flex-wrap:wrap"><input type="text" id="ep6WcFriend" style="flex:1;min-width:200px" value="'+esc(EP6.wcCode)+'" placeholder="EPW1.…">'
+  +'<button type="button" class="btn btn-blue" id="ep6WcAdd">'+L("Add friend","दोस्त जोड़ो")+"</button></div>"
+  +'<p class="ep6-status" id="ep6WcStatus" role="status"></p>';
+ var badges=wcBadges(d);
+ var badgeHtml="<h3 class=\"ep6-h\">"+L("🎖️ Weekly badges","🎖️ साप्ताहिक बैज")+'</h3><div class="ep6-badges">'
+  +badges.map(function(b){return '<span class="ep6-badge'+(b.on?"":" off")+'">'+b.icon+" "+esc(hi()?b.hi:b.en)+"</span>"}).join("")+"</div>"
+  +'<p class="ep6-note">'+L("Streak: ","स्ट्रीक: ")+wcStreak(d)+" "+L("week(s) • New set every Monday.","हफ़्ते • हर सोमवार नया सेट।")+"</p>";
+ card.innerHTML=head+body+boardHtml+badgeHtml;
+ /* events */
+ var startBtn=$("ep6WcStart");
+ if(startBtn)startBtn.onclick=function(){wcStart(false)};
+ var againBtn=$("ep6WcAgain");
+ if(againBtn)againBtn.onclick=function(){wcStart(true)};
+ var opts=$("ep6WcOpts");
+ if(opts)opts.querySelectorAll("[data-wc-opt]").forEach(function(btn){
+  btn.onclick=function(){
+   var q=WC.qs[WC.idx],i=+btn.getAttribute("data-wc-opt"),ok=i===q.a;
+   opts.querySelectorAll(".opt").forEach(function(b,j){b.disabled=true;if(j===q.a)b.classList.add("correct");else if(j===i)b.classList.add("wrong")});
+   if(ok)WC.score++;
+   var exp=$("ep6WcExp");
+   if(exp){exp.className="explain show";exp.innerHTML=(ok?"<strong>"+L("Correct!","सही जवाब!")+"</strong> ":"<strong>"+L("Correct answer: ","सही जवाब: ")+esc(((hi()&&q.oHi)?q.oHi:q.o)[q.a])+"</strong> ")+esc(hi()&&q.eHi?q.eHi:q.e||"")}
+   if(typeof record==="function")record(q.trackId||"ssc",ok);
+   if(typeof nbCapture==="function")nbCapture({q:q.q,o:q.o,a:q.a,chosen:i,ok:ok,subject:q.src,topic:q.topic,source:"Weekly Challenge",e:q.e||"",h:q.eHi||"",trackId:q.trackId||"ssc"});
+   var nb=$("ep6WcNext");if(nb)nb.classList.remove("hidden");
+  };
+ });
+ var nextBtn=$("ep6WcNext");
+ if(nextBtn)nextBtn.onclick=function(){
+  if(WC.idx+1<WC.qs.length){WC.idx++;renderWeekly()}
+  else{
+   WC.done=true;WC.started=false;
+   var d2=wcData(),wk=weekInfo().key;
+   if(!d2.history[wk]){d2.history[wk]={score:WC.score,total:WC.qs.length,date:dayKey()};wcSave(d2)}
+   else WC.practiceOnly=true;
+   renderWeekly();renderDashboard();
+  }
+ };
+ var nameInp=$("ep6WcName"),codeBox=$("ep6WcCodeBox");
+ function myCode(){
+  var d3=wcData(),m3=d3.history[weekInfo().key];
+  var nm=nameInp?nameInp.value.trim():"";
+  EP6.wcName=nm;
+  return wcCode(nm||L("Student","विद्यार्थी"),m3?m3.score:WC.score,m3?m3.total:(WC.qs.length||15),weekInfo().key);
+ }
+ if(codeBox){
+  codeBox.textContent=myCode();
+  if(nameInp)nameInp.addEventListener("input",function(){codeBox.textContent=myCode()});
+ }
+ var waBtn=$("ep6WcWa");
+ if(waBtn)waBtn.onclick=function(){
+  var code=myCode(),d4=wcData(),m4=d4.history[weekInfo().key];
+  var text=L("🏆 ExamPilot Weekly Challenge! I scored ","🏆 ExamPilot साप्ताहिक चुनौती! मेरा स्कोर ")
+   +(m4?m4.score:WC.score)+"/"+(m4?m4.total:15)
+   +L(". Same 15 questions — can you beat me? Open: ","। वही 15 सवाल — मुझे हरा सकते हो? खोलो: ")
+   +"https://exampilotai.in/?wc="+encodeURIComponent(code)+"#weeklychallenge"
+   +L("\nMy code: ","\nमेरा कोड: ")+code;
+  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener,noreferrer");
+ };
+ var copyBtn=$("ep6WcCopy");
+ if(copyBtn)copyBtn.onclick=function(){copyText(myCode(),L("Challenge code copied.","चुनौती कोड कॉपी हो गया।"))};
+ var friendInp=$("ep6WcFriend");
+ if(friendInp)friendInp.addEventListener("input",function(){EP6.wcCode=this.value});
+ var addBtn=$("ep6WcAdd");
+ if(addBtn)addBtn.onclick=function(){
+  var st=$("ep6WcStatus"),dec=wcDecode(friendInp?friendInp.value:"");
+  if(!dec){st.className="ep6-status err";st.textContent=L("That code does not look right. Copy the full EPW1.… code from your friend.","वह कोड सही नहीं लग रहा। दोस्त से पूरा EPW1.… कोड कॉपी करो।");return}
+  var d5=wcData();
+  var dup=d5.friends.some(function(f){return f.name===dec.name&&f.week===dec.week&&f.score===dec.score});
+  if(dup){st.className="ep6-status";st.textContent=L("This friend is already on the board.","यह दोस्त पहले से बोर्ड पर है।");return}
+  d5.friends.push(dec);wcSave(d5);EP6.wcCode="";
+  renderWeekly();
+  toastMsg(L("Friend added to the board: ","दोस्त बोर्ड पर जुड़ गया: ")+dec.name+" ("+dec.score+"/"+dec.total+")");
+ };
+}
+function wcStart(practiceOnly){
+ WC.qs=weeklySet();WC.idx=0;WC.score=0;WC.started=true;WC.done=false;WC.practiceOnly=!!practiceOnly;
+ ga("weekly_challenge_start",{week:weekInfo().key});
+ renderWeekly();
+ var sec=$("weeklychallenge");if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ================= 6) Offline Study Mode ================= */
+function packData(){
+ var today=dayKey();
+ var notes=(typeof NOTES_LIB!=="undefined")?NOTES_LIB:[];
+ var rev=(typeof REV!=="undefined")?REV:[];
+ var vocab=(typeof VOCAB!=="undefined")?shuffled(VOCAB,today+"-vocab").slice(0,60):[];
+ var gk=[];
+ if(typeof GK_BANK!=="undefined"){
+  gk=shuffled(GK_BANK.filter(function(g){return Array.isArray(g)&&g.length>=9}),today+"-gk").slice(0,40);
+ }
+ var bookmarks=[];
+ if(typeof state!=="undefined"&&Array.isArray(state.bookmarks)&&typeof TRACKS!=="undefined"){
+  state.bookmarks.forEach(function(k){
+   var p=String(k).split(":"),tr=null;
+   TRACKS.forEach(function(x){if(x.id===p[0]&&!tr)tr=x});
+   if(tr&&tr.qs[+p[1]])bookmarks.push({track:tr.name,q:tr.qs[+p[1]]});
+  });
+ }
+ var mistakes=lsGet("exampilot_mistakes_v1",[]);if(!Array.isArray(mistakes))mistakes=[];
+ var savedNotes=lsGet("exampilot_savednotes_v1",[]);if(!Array.isArray(savedNotes))savedNotes=[];
+ return{notes:notes,rev:rev,vocab:vocab,gk:gk,bookmarks:bookmarks,mistakes:mistakes.slice(0,50),savedNotes:savedNotes.slice(0,10),date:today};
+}
+function buildOffline(){
+ if($("offlinepack"))return;
+ var wrap=document.querySelector(".wrap");if(!wrap)return;
+ var footer=wrap.querySelector("footer");
+ var sec=document.createElement("section");
+ sec.id="offlinepack";sec.className="tab-off ep6";sec.setAttribute("data-tab","study");
+ sec.setAttribute("aria-label","Offline Study Mode");
+ sec.innerHTML='<div class="sec-head"><div><h2 id="ep6OffH"></h2><p id="ep6OffSub"></p></div></div><div class="card" id="ep6OffCard"></div>';
+ if(footer)wrap.insertBefore(sec,footer);else wrap.appendChild(sec);
+ renderOffline();
+}
+function renderOffline(){
+ var h=$("ep6OffH"),sub=$("ep6OffSub"),card=$("ep6OffCard");if(!card)return;
+ var pack=packData(),meta=lsGet("exampilot_offlinepack_v1",null);
+ if(h)h.textContent=L("📥 Offline Study Mode","📥 ऑफ़लाइन पढ़ाई");
+ if(sub)sub.textContent=L("Download today's study pack once — then revise without internet.","आज का पढ़ाई पैक एक बार डाउनलोड करो — फिर बिना इंटरनेट दोहराओ।");
+ var counts=[
+  [pack.notes.length,L("one-page notes","एक-पेज नोट्स")],
+  [pack.rev.length,L("revision cards","रिवीज़न कार्ड")],
+  [pack.vocab.length,L("vocab words","शब्द")],
+  [pack.gk.length,L("GK questions","जीके सवाल")],
+  [pack.bookmarks.length,L("your bookmarked questions","तुम्हारे सहेजे सवाल")],
+  [pack.mistakes.length,L("your mistake questions","तुम्हारी गलतियों के सवाल")]
+ ];
+ var savedList="";
+ if(pack.bookmarks.length||pack.mistakes.length){
+  savedList="<h3 class=\"ep6-h\">"+L("⭐ Your saved questions (in this browser)","⭐ तुम्हारे सहेजे सवाल (इस ब्राउज़र में)")+"</h3>"
+   +'<details class="fold"><summary>'+L("Show saved questions — works offline after first load","सहेजे सवाल दिखाओ — पहली बार खुलने के बाद ऑफ़लाइन भी चलते हैं")+"</summary>"
+   +'<ul class="ep6-list">'
+   +pack.bookmarks.map(function(b){return "<li><span>⭐ ["+esc(b.track)+"] "+esc(b.q.q)+"</span><strong>"+esc(b.q.o[b.q.a])+"</strong></li>"}).join("")
+   +pack.mistakes.map(function(mk){return "<li><span>✏️ "+esc(mk.q)+"</span><strong>"+esc((mk.o||[])[mk.a]||"")+"</strong></li>"}).join("")
+   +"</ul></details>";
+ }else{
+  savedList='<p class="ep6-note">'+L("No bookmarked or mistake questions yet. Bookmark questions in Practice (☆) — they will come into your pack automatically.",
+                                     "अभी कोई सहेजा या गलती वाला सवाल नहीं है। प्रैक्टिस में सवाल सहेजो (☆) — वे अपने आप तुम्हारे पैक में आ जाएँगे।")+"</p>";
+ }
+ card.innerHTML='<div class="ep6-chips"><span class="srcchip orig">'+L("Pack of ","पैक: ")+esc(fmtDate(new Date()))+'</span><span class="srcchip">'+L("FREE","मुफ़्त")+"</span>"
+  +(meta&&meta.date?'<span class="srcchip">'+L("Last downloaded: ","आख़िरी डाउनलोड: ")+esc(meta.date)+"</span>":"")+"</div>"
+  +'<div class="ep6-statgrid">'+counts.map(function(c){
+     return '<div class="ep6-stat"><b>'+c[0]+"</b><span>"+esc(c[1])+"</span></div>";
+    }).join("")+"</div>"
+  +'<div class="ep6-actions"><button type="button" class="btn btn-primary" id="ep6OffDl">'+L("📥 Download offline pack (printable file)","📥 ऑफ़लाइन पैक डाउनलोड करो (प्रिंट फ़ाइल)")+"</button>"
+  +'<button type="button" class="btn btn-soft" id="ep6OffInstall">'+L("Install the app","ऐप लगाओ")+"</button></div>"
+  +"<h3 class=\"ep6-h\">"+L("How offline works — honestly","ऑफ़लाइन कैसे चलता है — सच में")+"</h3>"
+  +'<ol class="ep6-steps">'
+  +"<li>"+L("Open ExamPilot once with internet and download the pack.","इंटरनेट के साथ ExamPilot एक बार खोलो और पैक डाउनलोड करो।")+"</li>"
+  +"<li>"+L("The pack file opens anytime without internet — notes, cards, vocab, GK and your saved questions, with answers hidden until you tap.",
+             "पैक फ़ाइल बिना इंटरनेट कभी भी खुलती है — नोट्स, कार्ड, शब्द, जीके और तुम्हारे सहेजे सवाल, जवाब दबाने पर दिखते हैं।")+"</li>"
+  +"<li>"+L("Install the app (button above) so ExamPilot stays on your home screen. Your saved questions above also work offline after the first load, in this browser.",
+             "ऐप लगाओ (ऊपर वाला बटन) ताकि ExamPilot होम स्क्रीन पर रहे। ऊपर वाले सहेजे सवाल भी पहली बार खुलने के बाद इस ब्राउज़र में ऑफ़लाइन चलते हैं।")+"</li>"
+  +"<li>"+L("New pack every day — download again when you get internet.","रोज़ नया पैक — इंटरनेट मिले तो फिर डाउनलोड कर लो।")+"</li></ol>"
+  +savedList;
+ $("ep6OffDl").onclick=function(){downloadPack(pack)};
+ $("ep6OffInstall").onclick=function(){if(typeof installApp==="function")installApp();else toastMsg(L("Choose “Add to Home Screen” from the browser menu.","ब्राउज़र मेनू से “होम स्क्रीन पर जोड़ो” चुनो।"))};
+}
+function downloadPack(pack){
+ var h=hi();
+ function secT(en,hn){return "<h2>"+esc(h?hn:en)+"</h2>"}
+ var doc="<!doctype html><html lang=\""+(h?"hi":"en")+"\"><head><meta charset=\"utf-8\">"
+  +"<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
+  +"<title>ExamPilot AI — "+esc(h?"ऑफ़लाइन पढ़ाई पैक":"Offline Study Pack")+" "+pack.date+"</title>"
+  +"<style>body{font-family:system-ui,sans-serif;color:#1c2733;background:#fdfdf8;margin:24px auto;max-width:760px;padding:0 18px;line-height:1.65}"
+  +"h1{font-size:25px}h2{font-size:20px;margin-top:34px;border-bottom:2px solid #d8e2d0;padding-bottom:6px}h3{font-size:16.5px;margin:18px 0 4px}"
+  +".card{border:1px solid #d8e2d0;border-radius:12px;padding:13px 15px;margin:10px 0;background:#fff;white-space:pre-line}"
+  +"details{margin:6px 0 14px}summary{cursor:pointer;font-weight:700;color:#256b3a}ol{padding-left:22px}.muted{color:#5a6b5a;font-size:13.5px}"
+  +"@media print{body{background:#fff}details{display:block}}</style></head><body>"
+  +"<h1>📚 ExamPilot AI — "+esc(h?"ऑफ़लाइन पढ़ाई पैक":"Offline Study Pack")+"</h1>"
+  +"<p class=\"muted\">"+esc(pack.date)+" • "+esc(h?"बिना इंटरनेट पढ़ो। जवाब देखने के लिए दबाओ। मुफ़्त — exampilotai.in":"Study without internet. Tap to see answers. Free — exampilotai.in")+"</p>";
+ if(pack.bookmarks.length||pack.mistakes.length){
+  doc+=secT("⭐ My saved questions","⭐ मेरे सहेजे सवाल");
+  pack.bookmarks.forEach(function(b){
+   doc+="<div class=\"card\"><strong>["+esc(b.track)+"] "+esc(b.q.q)+"</strong><details><summary>"+esc(h?"जवाब देखो":"See answer")+"</summary>"
+    +esc(b.q.o[b.q.a])+"<br>"+esc(b.q.e||"")+"</details></div>";
+  });
+  pack.mistakes.forEach(function(mk){
+   doc+="<div class=\"card\"><strong>"+esc(mk.q)+"</strong><details><summary>"+esc(h?"जवाब देखो":"See answer")+"</summary>"
+    +esc((mk.o||[])[mk.a]||"")+"<br>"+esc(mk.e||"")+"</details></div>";
+  });
+ }
+ doc+=secT("📝 One-page notes","📝 एक-पेज नोट्स");
+ pack.notes.forEach(function(n){
+  doc+="<h3>"+esc(n.s)+" — "+esc(n.t)+"</h3><div class=\"card\">"+esc(String(n.b||"").replace(/<[^>]+>/g,""))+"</div>";
+ });
+ if(pack.savedNotes.length){
+  doc+=secT("🗒️ My saved notes","🗒️ मेरे सहेजे नोट्स");
+  pack.savedNotes.forEach(function(n){
+   var text="";
+   try{
+    if(Array.isArray(n.blocks))text=n.blocks.map(function(b){
+     if(typeof b==="string")return b;
+     return [b.title||b.h||"",].concat(b.items||b.lines||[]).join("\n");
+    }).join("\n");
+    else if(n.text)text=n.text;
+   }catch(e){}
+   doc+="<h3>"+esc(n.title||"Note")+"</h3><div class=\"card\">"+esc(text.slice(0,3000))+"</div>";
+  });
+ }
+ doc+=secT("🃏 Revision cards","🃏 रिवीज़न कार्ड");
+ pack.rev.forEach(function(c){
+  doc+="<div class=\"card\"><strong>["+esc(c[0])+"] "+esc(c[1])+"</strong><details><summary>"+esc(h?"जवाब देखो":"See answer")+"</summary>"+esc(c[2])+"</details></div>";
+ });
+ doc+=secT("🔤 Vocab words","🔤 शब्द भंडार");
+ doc+="<ol>"+pack.vocab.map(function(v){
+  return "<li><strong>"+esc(v.w)+"</strong> ("+esc(v.pos)+") — "+esc(h?v.hi:v.en)+" • "+esc(v.ex||"")+"</li>";
+ }).join("")+"</ol>";
+ doc+=secT("🌏 GK questions","🌏 जीके सवाल");
+ pack.gk.forEach(function(g,i){
+  var q=h?g[3]:g[2],opts=(h?g[5]:g[4])||[],exp=h?g[8]:g[7];
+  doc+="<div class=\"card\"><strong>"+(i+1)+". "+esc(q)+"</strong><br>"
+   +opts.map(function(o,j){return "ABCD"[j]+". "+esc(o)}).join("<br>")
+   +"<details><summary>"+esc(h?"जवाब देखो":"See answer")+"</summary>"+esc(opts[g[6]]||"")+"<br>"+esc(exp||"")+"</details></div>";
+ });
+ doc+="<p class=\"muted\">"+esc(h?"ExamPilot AI — मुफ़्त पढ़ाई, हर विद्यार्थी के लिए। https://exampilotai.in/":"ExamPilot AI — free study for every student. https://exampilotai.in/")+"</p></body></html>";
+ try{
+  var blob=new Blob([doc],{type:"text/html;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="ExamPilot-Offline-Pack-"+pack.date+".html";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){try{URL.revokeObjectURL(a.href)}catch(e){}},4000);
+  lsSet("exampilot_offlinepack_v1",{date:pack.date,notes:pack.notes.length,gk:pack.gk.length,vocab:pack.vocab.length});
+  ga("offline_pack_download",{});
+  toastMsg(L("Offline pack downloaded — open it anytime, no internet needed.","ऑफ़लाइन पैक डाउनलोड हो गया — कभी भी खोलो, इंटरनेट नहीं चाहिए।"));
+  renderOffline();
+ }catch(e){
+  toastMsg(L("Download could not start in this browser. Try Chrome.","इस ब्राउज़र में डाउनलोड शुरू नहीं हुआ। क्रोम में कोशिश करो।"));
+ }
+}
+
+/* ================= Home strip + drawer + chips + naam badlo ================= */
+var FEATURES=[
+ ["🎓","AI Study Tutor","AI अध्ययन शिक्षक","Type or upload — step-by-step","लिखो या अपलोड करो — चरण दर चरण","tutor"],
+ ["📊","Performance Dashboard","प्रदर्शन डैशबोर्ड","Accuracy, weak topics, graph","सटीकता, कमज़ोर विषय, ग्राफ़","analytics"],
+ ["📅","AI Study Planner","AI पढ़ाई योजना","7-day plan + reminder","7 दिन की योजना + रिमाइंडर","smartplan"],
+ ["📷","Scan & Solve","स्कैन करो, हल पाओ","Photo of question → solution","सवाल की फ़ोटो → हल","scansolve"],
+ ["🏆","Weekly Challenge","साप्ताहिक चुनौती","15 questions, beat friends","15 सवाल, दोस्तों को हराओ","weeklychallenge"],
+ ["📥","Offline Study","ऑफ़लाइन पढ़ाई","Download pack, no internet","पैक डाउनलोड, बिना इंटरनेट","offlinepack"]
+];
+function buildHomeStrip(){
+ if($("ep6Strip"))return;
+ var anchor=$("seHomeCard")||document.querySelector(".comp-banner");
+ if(!anchor)return;
+ var div=document.createElement("div");div.id="ep6Strip";div.className="ep6-strip ep6";
+ anchor.parentNode.insertBefore(div,anchor.nextSibling);
+ renderHomeStrip();
+}
+function renderHomeStrip(){
+ var div=$("ep6Strip");if(!div)return;
+ div.innerHTML="<h3>"+L("Your 6 power features","तुम्हारी 6 ताक़तवर सुविधाएँ")+'<span class="ep6-free">'+L("FREE","मुफ़्त")+"</span></h3>"
+  +"<p>"+L("Tutor, dashboard, planner, scan, weekly challenge and offline pack — all free, SSC • Railway • Board first.",
+            "शिक्षक, डैशबोर्ड, योजना, स्कैन, साप्ताहिक चुनौती और ऑफ़लाइन पैक — सब मुफ़्त, एसएससी • रेलवे • बोर्ड पहले।")+"</p>"
+  +'<div class="ep6-grid">'+FEATURES.map(function(f){
+     return '<button type="button" class="ep6-card" data-ep6-go="'+f[5]+'"><span class="ic" aria-hidden="true">'+f[0]+'</span><span><b>'
+      +esc(hi()?f[2]:f[1])+"</b><small>"+esc(hi()?f[4]:f[3])+"</small></span></button>";
+    }).join("")+"</div>";
+ div.querySelectorAll("[data-ep6-go]").forEach(function(b){
+  b.onclick=function(){if(typeof go==="function")go(b.getAttribute("data-ep6-go"))};
+ });
+}
+function buildDrawerEntries(){
+ var nav=document.querySelector(".drawer-nav");if(!nav||$("ep6DrawerTutor"))return;
+ var items=[
+  ["ep6DrawerTutor","🎓","AI Study Tutor","AI अध्ययन शिक्षक","tutor"],
+  ["ep6DrawerDash","📊","Performance Dashboard","प्रदर्शन डैशबोर्ड","analytics"],
+  ["ep6DrawerScan","📷","Scan & Solve","स्कैन करो, हल पाओ","scansolve"],
+  ["ep6DrawerWeekly","🏆","Weekly Challenge","साप्ताहिक चुनौती","weeklychallenge"],
+  ["ep6DrawerOffline","📥","Offline Study","ऑफ़लाइन पढ़ाई","offlinepack"]
+ ];
+ var ref=nav.querySelector("button[onclick*=\"smartplan\"]");
+ items.forEach(function(it){
+  var b=document.createElement("button");b.type="button";b.id=it[0];
+  b.innerHTML='<span class="de">'+it[1]+'</span><span data-en="'+esc(it[2])+'" data-hi="'+esc(it[3])+'">'+esc(hi()?it[3]:it[2])+"</span>";
+  b.onclick=function(){if(typeof drawerGo==="function")drawerGo(it[4]);else if(typeof go==="function")go(it[4])};
+  if(ref&&ref.nextSibling)nav.insertBefore(b,ref.nextSibling),ref=b;
+  else if(ref)nav.appendChild(b),ref=b;
+  else nav.appendChild(b);
+ });
+}
+function buildChips(){
+ function addChip(tab,id,en,hn){
+  var head=document.querySelector(".tabhead.th-"+tab+" .tabchips");
+  if(!head||head.querySelector('[data-chip="'+id+'"]'))return;
+  var chip=document.createElement("button");
+  chip.type="button";chip.setAttribute("data-chip",id);
+  chip.textContent=hi()?hn:en;
+  chip.onclick=function(){if(typeof go==="function")go(id)};
+  var all=head.querySelector('[data-chip="all"]');
+  if(all)head.insertBefore(chip,all);else head.appendChild(chip);
+ }
+ addChip("study","scansolve","📷 Scan & Solve","📷 स्कैन करो, हल पाओ");
+ addChip("study","offlinepack","📥 Offline Study","📥 ऑफ़लाइन पढ़ाई");
+ addChip("daily","weeklychallenge","🏆 Weekly Challenge","🏆 साप्ताहिक चुनौती");
+}
+function renameHeads(){
+ /* Tutor */
+ var th=document.querySelector("#tutor .sec-head h2");
+ if(th){th.setAttribute("data-en","🎓 AI Study Tutor — step by step");th.setAttribute("data-hi","🎓 AI अध्ययन शिक्षक — चरण दर चरण");
+  th.textContent=L("🎓 AI Study Tutor — step by step","🎓 AI अध्ययन शिक्षक — चरण दर चरण")}
+ var tp=document.querySelector("#tutor .sec-head p");
+ if(tp){var en="Type your question or upload PDF/photo. Easy Hindi/English solution, example, then practice.";
+  var hn="अपना सवाल लिखो या पीडीएफ़/फ़ोटो अपलोड करो। आसान हिंदी/अंग्रेज़ी हल, उदाहरण, फिर अभ्यास।";
+  tp.setAttribute("data-en",en);tp.setAttribute("data-hi",hn);tp.textContent=L(en,hn)}
+ /* Dashboard */
+ var ah=document.querySelector("#analytics .sec-head h2");
+ if(ah){ah.setAttribute("data-en","📊 Smart Performance Dashboard");ah.setAttribute("data-hi","📊 स्मार्ट प्रदर्शन डैशबोर्ड");
+  ah.textContent=L("📊 Smart Performance Dashboard","📊 स्मार्ट प्रदर्शन डैशबोर्ड")}
+ var ap=document.querySelector("#analytics .sec-head p");
+ if(ap){var en2="Accuracy, weak topics, improvement graph and test history — from your real practice.";
+  var hn2="सटीकता, कमज़ोर विषय, सुधार ग्राफ़ और परीक्षण इतिहास — तुम्हारी असली प्रैक्टिस से।";
+  ap.setAttribute("data-en",en2);ap.setAttribute("data-hi",hn2);ap.textContent=L(en2,hn2)}
+ /* Planner */
+ var spH=$("spH");
+ if(spH)spH.textContent=L("📅 AI Study Planner","📅 AI पढ़ाई योजना");
+ var spSub=$("spSub");
+ if(spSub)spSub.textContent=L("Exam date + your hours = daily timetable, revision dates and reminder. Everything free.",
+                              "परीक्षा तारीख़ + तुम्हारे घंटे = रोज़ की समय-सारणी, रिवीज़न तारीख़ें और रिमाइंडर। सब मुफ़्त।");
+ /* chips ke naam */
+ var chipNames={tutor:["🎓 AI Tutor","🎓 AI शिक्षक"],analytics:["📊 Dashboard","📊 डैशबोर्ड"],
+  smartplan:["📅 AI Planner","📅 AI योजना"],scansolve:["📷 Scan & Solve","📷 स्कैन करो, हल पाओ"],
+  offlinepack:["📥 Offline Study","📥 ऑफ़लाइन पढ़ाई"],weeklychallenge:["🏆 Weekly Challenge","🏆 साप्ताहिक चुनौती"]};
+ Object.keys(chipNames).forEach(function(id){
+  document.querySelectorAll('[data-chip="'+id+'"]').forEach(function(c){
+   c.textContent=hi()?chipNames[id][1]:chipNames[id][0];
+  });
+ });
+ /* drawer smartplan label */
+ var nav=document.querySelector(".drawer-nav");
+ if(nav){
+  var spBtn=nav.querySelector("button[onclick*=\"smartplan\"] span[data-en]");
+  if(spBtn){spBtn.setAttribute("data-en","AI Study Planner");spBtn.setAttribute("data-hi","AI पढ़ाई योजना");
+   spBtn.textContent=L("AI Study Planner","AI पढ़ाई योजना")}
+  [["ep6DrawerTutor","AI Study Tutor","AI अध्ययन शिक्षक"],["ep6DrawerDash","Performance Dashboard","प्रदर्शन डैशबोर्ड"],
+   ["ep6DrawerScan","Scan & Solve","स्कैन करो, हल पाओ"],["ep6DrawerWeekly","Weekly Challenge","साप्ताहिक चुनौती"],
+   ["ep6DrawerOffline","Offline Study","ऑफ़लाइन पढ़ाई"]].forEach(function(it){
+   var b=$(it[0]);if(!b)return;
+   var sp=b.querySelector("span[data-en]");
+   if(sp){sp.setAttribute("data-en",it[1]);sp.setAttribute("data-hi",it[2]);sp.textContent=L(it[1],it[2])}
+  });
+ }
+}
+function renderAll(){
+ renameHeads();renderHomeStrip();renderTutorUp();renderDashboard();renderPlanner();renderScan();renderWeekly();renderOffline();
+}
+
+/* ---------- build + hooks ---------- */
+buildScan();buildWeekly();buildOffline();
+buildTutorUp();buildDashboard();buildPlannerCard();
+buildHomeStrip();buildDrawerEntries();buildChips();
+renderAll();
+
+/* GA + fresh data jab section khule */
+if(typeof window.go==="function"&&!window.go._ep6Wrapped){
+ var prevGo=window.go;
+ window.go=function(id,tabOverride){
+  var r=prevGo.apply(this,arguments);
+  try{
+   if(id==="tutor")ga("tutor_start",{method:"open"});
+   else if(id==="analytics"){ga("dashboard_start",{});renderDashboard()}
+   else if(id==="smartplan"){ga("planner_start",{});renderPlanner();renameHeads()}
+   else if(id==="scansolve")ga("scan_start",{method:"open"});
+   else if(id==="weeklychallenge")renderWeekly();
+   else if(id==="offlinepack")renderOffline();
+  }catch(e){}
+  return r;
+ };
+ window.go._ep6Wrapped=true;
+}
+/* typed numeric sawal: formula solver pehle, warna purana tutor */
+if(typeof window.askTutor==="function"&&!window.askTutor._ep6Wrapped){
+ var prevAsk=window.askTutor;
+ window.askTutor=function(key){
+  try{
+   if(!key){
+    var inp=$("tInput"),txt=inp?inp.value.trim():"";
+    if(txt&&solveNumeric(txt)){
+     ga("tutor_start",{method:"type"});
+     renderSolution($("tOut"),txt);
+     if(inp)inp.value="";
+     return;
+    }
+    if(txt)ga("tutor_start",{method:"type"});
+   }
+  }catch(e){}
+  return prevAsk.apply(this,arguments);
+ };
+ window.askTutor._ep6Wrapped=true;
+}
+if(typeof window.setLang==="function"&&!window.setLang._ep6Wrapped){
+ var prevLang=window.setLang;
+ window.setLang=function(l){
+  var r=prevLang.apply(this,arguments);
+  setTimeout(function(){try{renderAll()}catch(e){}},40);
+  return r;
+ };
+ window.setLang._ep6Wrapped=true;
+}
+reminderCheck();
+setInterval(reminderCheck,30000);
+
+/* dost ke challenge link se aaye to code apne aap jud jaye */
+try{
+ var wcParam=new URLSearchParams(location.search).get("wc");
+ var hash=(location.hash||"").slice(1);
+ if(wcParam){
+  var dec=wcDecode(wcParam);
+  if(dec){
+   var d6=wcData();
+   var dup=d6.friends.some(function(f){return f.name===dec.name&&f.week===dec.week&&f.score===dec.score});
+   if(!dup){d6.friends.push(dec);wcSave(d6)}
+   EP6.wcCode=wcParam;
+   setTimeout(function(){
+    if(typeof go==="function")go("weeklychallenge");
+    toastMsg(L("Friend's score added: ","दोस्त का स्कोर जुड़ गया: ")+dec.name+" "+dec.score+"/"+dec.total+L(". Now beat it!","। अब इसे हराओ!"));
+   },350);
+  }
+ }else if(["scansolve","weeklychallenge","offlinepack"].indexOf(hash)>-1){
+  setTimeout(function(){if(typeof go==="function")go(hash)},250);
+ }
+}catch(e){}
+})();
+</script>
+
 </body>
 
 </html>
