@@ -2783,7 +2783,7 @@ img,svg,video{max-width:100%}
 <div class="drawer-back" id="drawerBack" onclick="closeDrawer()"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
 <div class="drawer-head"><b>ExamPilot <span>AI</span></b><button type="button" class="drawer-x" id="drawerX" onclick="closeDrawer()" aria-label="Close menu" data-en-aria="Close menu" data-hi-aria="मेनू बंद करो">✕</button></div>
-<nav class="drawer-nav" aria-label="Sections"><button type="button" onclick="drawerGo('home')"><span class="de">🏠</span><span data-en="Home" data-hi="होम">Home</span></button><button type="button" onclick="drawerGo('practice')"><span class="de">✏️</span><span data-en="Practice" data-hi="प्रैक्टिस">Practice</span></button><button type="button" onclick="drawerGo('class10school');c10Ga('drawer')"><span class="de">🎓</span><span data-en="Class 10 Online School — Free" data-hi="कक्षा 10 ऑनलाइन स्कूल — मुफ़्त">Class 10 Online School — Free</span></button><button type="button" onclick="drawerGo('mock')"><span class="de">🗂️</span><span data-en="Mock Tests" data-hi="मॉक टेस्ट">Mock Tests</span></button><button type="button" onclick="drawerGo('gk')"><span class="de">🌏</span><span data-en="Daily GK" data-hi="रोज़ का जीके">Daily GK</span></button><button type="button" onclick="drawerGo('smartplan')"><span class="de">📅</span><span data-en="Study — Smart Plan" data-hi="पढ़ाई — स्मार्ट योजना">Study — Smart Plan</span></button><button type="button" onclick="drawerGo('learn')"><span class="de">📖</span><span data-en="Learn / Guides" data-hi="सीखो / गाइड">Learn / Guides</span></button><button type="button" onclick="drawerGo('about')"><span class="de">ℹ️</span><span data-en="About" data-hi="हमारे बारे में">About</span></button><button type="button" onclick="drawerGo('help')"><span class="de">🆘</span><span data-en="Help" data-hi="सहायता">Help</span></button><button type="button" onclick="drawerGo('privacy')"><span class="de">🔒</span><span data-en="Privacy" data-hi="गोपनीयता">Privacy</span></button></nav>
+<nav class="drawer-nav" aria-label="Sections"><button type="button" onclick="drawerGo('home')"><span class="de">🏠</span><span data-en="Home" data-hi="होम">Home</span></button><button type="button" onclick="drawerGo('practice')"><span class="de">✏️</span><span data-en="Practice" data-hi="प्रैक्टिस">Practice</span></button><button type="button" onclick="drawerGo('class10school');c10Ga('drawer')"><span class="de">🎓</span><span data-en="Class 10 Online School — Free" data-hi="कक्षा 10 ऑनलाइन स्कूल — मुफ़्त">Class 10 Online School — Free</span></button><button type="button" onclick="drawerGo('class10school');setTimeout(function(){aiTeacherOpen('drawer')},350)"><span class="de">🧑‍🏫</span><span data-en="AI Teacher — Class 10" data-hi="AI शिक्षक — कक्षा 10">AI Teacher — Class 10</span></button><button type="button" onclick="drawerGo('mock')"><span class="de">🗂️</span><span data-en="Mock Tests" data-hi="मॉक टेस्ट">Mock Tests</span></button><button type="button" onclick="drawerGo('gk')"><span class="de">🌏</span><span data-en="Daily GK" data-hi="रोज़ का जीके">Daily GK</span></button><button type="button" onclick="drawerGo('smartplan')"><span class="de">📅</span><span data-en="Study — Smart Plan" data-hi="पढ़ाई — स्मार्ट योजना">Study — Smart Plan</span></button><button type="button" onclick="drawerGo('learn')"><span class="de">📖</span><span data-en="Learn / Guides" data-hi="सीखो / गाइड">Learn / Guides</span></button><button type="button" onclick="drawerGo('about')"><span class="de">ℹ️</span><span data-en="About" data-hi="हमारे बारे में">About</span></button><button type="button" onclick="drawerGo('help')"><span class="de">🆘</span><span data-en="Help" data-hi="सहायता">Help</span></button><button type="button" onclick="drawerGo('privacy')"><span class="de">🔒</span><span data-en="Privacy" data-hi="गोपनीयता">Privacy</span></button></nav>
 <div class="drawer-foot">
 <button type="button" class="drawer-start" onclick="drawerGo('practice')" data-en="▶ Start Free" data-hi="▶ मुफ़्त शुरू करो">▶ Start Free</button>
 <button type="button" class="drawer-signin" onclick="drawerSignIn()" data-en="Sign In / Join free" data-hi="साइन इन / मुफ़्त जुड़ो">Sign In / Join free</button>
@@ -2938,7 +2938,7 @@ img,svg,video{max-width:100%}
 <button class="btn btn-primary" onclick="makePersonalPlan(true)" data-en="Make my plan for today" data-hi="मेरी आज की योजना बनाओ">Make my plan for today</button>
 <button class="btn btn-soft" onclick="go('studyhub')" data-en="Open study tools" data-hi="पढ़ाई के उपकरण खोलो">Open study tools</button>
 </div>
-<p class="notice" style="margin-top:10px" data-en="Your progress is saved in this browser on this phone. It will not open on another phone yet — a real account and database will come later with the backend. Always confirm your exam date from the official notification." data-hi="तुम्हारी प्रगति इसी फ़ोन के इसी ब्राउज़र में सहेजी रहती है। दूसरे फ़ोन पर अभी नहीं खुलेगी — असली खाता और डेटाबेस बाद में बैकएंड के साथ आएगा। परीक्षा की तारीख़ हमेशा आधिकारिक सूचना से जाँचो।">Your progress is saved in this browser on this phone. It will not open on another phone yet — a real account and database will come later with the backend. Always confirm your exam date from the official notification.</p>
+<p class="notice" style="margin-top:10px" data-en="Guest progress stays in this browser on this phone. With a cloud account (Firebase), your progress syncs and opens on every phone after login. Always confirm your exam date from the official notification." data-hi="अतिथि प्रगति इसी फ़ोन के इसी ब्राउज़र में रहती है। क्लाउड खाते (Firebase) से प्रगति sync होती है और लॉगिन के बाद हर फ़ोन पर खुलती है। परीक्षा की तारीख़ हमेशा आधिकारिक सूचना से जाँचो।">Guest progress stays in this browser on this phone. With a cloud account (Firebase), your progress syncs and opens on every phone after login. Always confirm your exam date from the official notification.</p>
 <div id="personalOut"></div>
 <div class="smartbox" id="smartBox" aria-live="polite"></div>
 </div>
@@ -3560,6 +3560,13 @@ img,svg,video{max-width:100%}
 </div><span class="pill" data-en="Free early access" data-hi="मुफ़्त शुरुआती प्रवेश">Free early access</span></div>
 
 <div class="infobox" style="margin-top:0" data-en-html="<strong>Honest note:</strong> right now this is <strong>free early access</strong> — chapter study, timetable and tests on this website. <strong>Live classes are not running yet</strong>; they will come soon, and no teacher is being claimed today. Later, when live classes start, fees will be kept <strong>low</strong> so every family can afford them — no price is fixed today and <strong>no payment is asked now</strong>. Anyone asking for money in our name today is fake." data-hi-html="<strong>ईमानदार बात:</strong> अभी यह <strong>मुफ़्त शुरुआती प्रवेश</strong> है — इस वेबसाइट पर अध्याय अनुसार पढ़ाई, समय-सारणी और टेस्ट। <strong>लाइव क्लास अभी नहीं चल रही हैं</strong>; वे जल्द आएँगी, और आज किसी शिक्षक का दावा नहीं किया जा रहा। बाद में जब लाइव क्लास शुरू होंगी, फ़ीस <strong>कम</strong> रखी जाएगी ताकि हर परिवार दे सके — आज कोई कीमत तय नहीं है और <strong>अभी कोई भुगतान नहीं माँगा जा रहा</strong>। आज हमारे नाम पर पैसे माँगने वाला कोई भी नकली है।"><strong>Honest note:</strong> right now this is <strong>free early access</strong> — chapter study, timetable and tests on this website. <strong>Live classes are not running yet</strong>; they will come soon, and no teacher is being claimed today. Later, when live classes start, fees will be kept <strong>low</strong> so every family can afford them — no price is fixed today and <strong>no payment is asked now</strong>. Anyone asking for money in our name today is fake.</div>
+
+<button type="button" class="ait-entry" id="aitEntry" onclick="aiTeacherOpen('class10')">
+<span class="ait-entry-ic" aria-hidden="true">🧑‍🏫</span>
+<span class="ait-entry-txt"><b data-en="AI Teacher — learn with Sir / Ma'am" data-hi="AI शिक्षक — सर / मैम के साथ पढ़ो">AI Teacher — learn with Sir / Ma'am</b><small><span data-en="Maths, Science, English, Hindi, Social Science — chapter lesson with voice, captions and 3-question check. " data-hi="गणित, विज्ञान, अंग्रेज़ी, हिंदी, सामाजिक विज्ञान — आवाज़, कैप्शन और 3 सवालों की जाँच के साथ अध्याय पाठ। ">Maths, Science, English, Hindi, Social Science — chapter lesson with voice, captions and 3-question check. </span><span id="aitEntryProgress"></span></small></span>
+<span class="ait-entry-go" data-en="Start →" data-hi="शुरू करो →">Start →</span>
+</button>
+<div id="aiTeacherPanel" class="hidden" aria-label="AI Teacher"></div>
 
 <h3 style="font-size:18px;margin:20px 0 4px" data-en="Subjects — tap a chapter and start studying" data-hi="विषय — अध्याय दबाओ और पढ़ाई शुरू करो">Subjects — tap a chapter and start studying</h3>
 <p class="notice" data-en="Every chapter opens the Board Class 10 study for that chapter — notes, important questions and practice with answers explained." data-hi="हर अध्याय उस अध्याय की बोर्ड कक्षा 10 पढ़ाई खोलता है — नोट्स, महत्त्वपूर्ण सवाल और जवाब की व्याख्या के साथ अभ्यास।">Every chapter opens the Board Class 10 study for that chapter — notes, important questions and practice with answers explained.</p>
@@ -4551,7 +4558,7 @@ img,svg,video{max-width:100%}
 <div class="card">
 <details class="faq"><summary data-en="Where do I start?" data-hi="शुरुआत कहाँ से करूँ?">Where do I start?</summary><p data-en="Tap your exam on Home. After that, Home shows only your exam. Start with the daily quiz, then topic-wise practice, and one mock when you feel ready." data-hi="होम पर अपनी परीक्षा दबाओ। उसके बाद होम पर सिर्फ़ तुम्हारी परीक्षा दिखेगी। रोज़ के क्विज़ से शुरू करो, फिर विषय अनुसार प्रैक्टिस, और तैयार लगने पर एक मॉक।">Tap your exam on Home. After that, Home shows only your exam. Start with the daily quiz, then topic-wise practice, and one mock when you feel ready.</p></details>
 <details class="faq"><summary data-en="How do I change language?" data-hi="भाषा कैसे बदलूँ?">How do I change language?</summary><p data-en="Tap EN for English or हिंदी for Hindi at the top. English mode is fully English and Hindi mode is fully Hindi." data-hi="ऊपर EN दबाओ अंग्रेज़ी के लिए या हिंदी दबाओ हिंदी के लिए। अंग्रेज़ी मोड पूरी तरह अंग्रेज़ी है और हिंदी मोड पूरी तरह हिंदी।">Tap EN for English or हिंदी for Hindi at the top. English mode is fully English and Hindi mode is fully Hindi.</p></details>
-<details class="faq"><summary data-en="Do I need an account? I forgot my password." data-hi="क्या खाता ज़रूरी है? पासवर्ड भूल गया।">Do I need an account? I forgot my password.</summary><p data-en="No account is needed — continue as guest and everything is free. If you made an account, it lives only in this browser, so there is no email password reset yet. Keep your password noted safely, and never use your bank or email password here." data-hi="खाता ज़रूरी नहीं है — अतिथि बनकर आगे बढ़ो, सब मुफ़्त है। अगर खाता बनाया है, तो वह सिर्फ़ इसी ब्राउज़र में रहता है, इसलिए ईमेल से पासवर्ड बदलने की सुविधा अभी नहीं है। पासवर्ड सुरक्षित जगह लिखकर रखो, और बैंक या ईमेल वाला पासवर्ड यहाँ कभी मत रखो।">No account is needed — continue as guest and everything is free. If you made an account, it lives only in this browser, so there is no email password reset yet. Keep your password noted safely, and never use your bank or email password here.</p></details>
+<details class="faq"><summary data-en="Do I need an account? I forgot my password." data-hi="क्या खाता ज़रूरी है? पासवर्ड भूल गया।">Do I need an account? I forgot my password.</summary><p data-en="No account is needed — continue as guest and everything is free; guest progress stays on this phone only. If you made a cloud account, it opens on every phone after login, and password reset works by email. Never use your bank or email password here." data-hi="खाता ज़रूरी नहीं है — अतिथि बनकर आगे बढ़ो, सब मुफ़्त है। अगर क्लाउड खाता बनाया है, तो वह लॉगिन के बाद हर फ़ोन पर खुलता है और पासवर्ड ईमेल से बदला जा सकता है। अतिथि प्रगति सिर्फ़ इसी फ़ोन पर रहती है —  रहता है, इसलिए ईमेल से पासवर्ड बदलने की सुविधा अभी नहीं है। पासवर्ड सुरक्षित जगह लिखकर रखो, और बैंक या ईमेल वाला पासवर्ड यहाँ कभी मत रखो।">No account is needed — continue as guest and everything is free; guest progress stays on this phone only. If you made a cloud account, it opens on every phone after login, and password reset works by email. Never use your bank or email password here.</p></details>
 <details class="faq"><summary data-en="How does a mock test work on mobile?" data-hi="मोबाइल पर मॉक टेस्ट कैसे चलता है?">How does a mock test work on mobile?</summary><p data-en="Tap an option to answer. Use Save and Next to move on, Mark for Review for a doubtful question, and the number palette to jump to any question. The timer is at the top, and the test submits itself when time ends." data-hi="जवाब के लिए विकल्प दबाओ। आगे बढ़ने के लिए सहेजो और आगे दबाओ, संदेह वाले सवाल के लिए समीक्षा के लिए चिह्नित करो, और किसी भी सवाल पर जाने के लिए संख्या पट्टी इस्तेमाल करो। टाइमर ऊपर है, और समय खत्म होने पर टेस्ट खुद जमा हो जाता है।">Tap an option to answer. Use Save and Next to move on, Mark for Review for a doubtful question, and the number palette to jump to any question. The timer is at the top, and the test submits itself when time ends.</p></details>
 <details class="faq"><summary data-en="My PDF did not work. Why?" data-hi="मेरी पीडीएफ़ नहीं चली। क्यों?">My PDF did not work. Why?</summary><p data-en="Only text PDFs work right now. A scanned or photo PDF has no text inside, so the browser cannot read it. Paste the text instead, or read the photo with Google Lens and paste that text." data-hi="अभी सिर्फ़ पाठ वाली पीडीएफ़ चलती है। स्कैन या फ़ोटो वाली पीडीएफ़ में अंदर पाठ नहीं होता, इसलिए ब्राउज़र उसे पढ़ नहीं पाता। उसकी जगह पाठ चिपकाओ, या फ़ोटो को Google Lens से पढ़कर वह पाठ चिपकाओ।">Only text PDFs work right now. A scanned or photo PDF has no text inside, so the browser cannot read it. Paste the text instead, or read the photo with Google Lens and paste that text.</p></details>
 <details class="faq"><summary data-en="I found a wrong answer. What should I do?" data-hi="मुझे गलत जवाब मिला। क्या करूँ?">I found a wrong answer. What should I do?</summary><p data-en="Please email me the exam, topic and question. Zero wrong answers is the first rule here, and your report helps every student after you." data-hi="कृपया परीक्षा, विषय और सवाल मुझे ईमेल करो। कोई गलत जवाब न हो, यह यहाँ का पहला नियम है, और तुम्हारी सूचना तुम्हारे बाद के हर छात्र की मदद करेगी।">Please email me the exam, topic and question. Zero wrong answers is the first rule here, and your report helps every student after you.</p></details>
@@ -4599,7 +4606,7 @@ img,svg,video{max-width:100%}
 </div>
 </section>
 
-<section id="privacy" class="legal" aria-label="Privacy Policy"><div class="sec-head"><div><h2  data-en="Privacy Policy" data-hi="गोपनीयता नीति">Privacy Policy</h2><p  data-en="Your data is yours — straight talk." data-hi="तुम्हारा डेटा तुम्हारा है — सीधी बात।">Your data is yours — straight talk.</p></div></div><div class="card"><p  data-en="ExamPilot AI — made by Shanyam Kumar. Contact: ssatyamkumar957@gmail.com. Last updated: 22 December 2026." data-hi="ExamPilot AI — शान्यम कुमार ने बनाया। संपर्क: ssatyamkumar957@gmail.com। अंतिम बदलाव: 22 दिसंबर 2026।">ExamPilot AI — made by Shanyam Kumar. Contact: ssatyamkumar957@gmail.com. Last updated: 22 December 2026.</p><p  data-en="Straight summary: your account and progress stay in your own browser on this phone and are not sent to our server, because this version has no server account system. Only anonymous visitor counting through Google Analytics is sent to Google (see the Google Analytics section below). We do not sell your data." data-hi="सीधा सार: तुम्हारा खाता और प्रगति इसी फ़ोन के तुम्हारे ब्राउज़र में रहते हैं और हमारे सर्वर पर नहीं भेजे जाते, क्योंकि इस संस्करण में सर्वर खाता प्रणाली नहीं है। सिर्फ़ Google Analytics से बिना नाम वाली आगंतुक गिनती Google को जाती है (नीचे Google Analytics वाला हिस्सा देखो)। हम तुम्हारा डेटा नहीं बेचते।">Straight summary: your account and progress stay in your own browser on this phone and are not sent to our server, because this version has no server account system. Only anonymous visitor counting through Google Analytics is sent to Google (see the Google Analytics section below). We do not sell your data.</p><h3  data-en="Information collected" data-hi="कौन-सी जानकारी ली जाती है">Information collected</h3><ul><li  data-en="If you register: your full name, email, chosen exam, preferred language, daily target and a salted strong hash of your password (PBKDF2) — never your real password. This is saved only in this browser." data-hi="अगर तुम रजिस्टर करते हो: तुम्हारा पूरा नाम, ईमेल, चुनी परीक्षा, पसंदीदा भाषा, रोज़ का लक्ष्य और तुम्हारे पासवर्ड का नमक सहित मज़बूत हैश (PBKDF2) — तुम्हारा असली पासवर्ड कभी नहीं। यह सिर्फ़ इसी ब्राउज़र में सहेजा जाता है।">If you register: your full name, email, chosen exam, preferred language, daily target and a salted strong hash of your password (PBKDF2) — never your real password. This is saved only in this browser.</li><li  data-en="If you add a profile photo, a small copy is saved only in this browser. It is not uploaded anywhere." data-hi="अगर तुम प्रोफ़ाइल फ़ोटो जोड़ते हो, तो उसकी छोटी प्रति सिर्फ़ इसी ब्राउज़र में सहेजी जाती है। वह कहीं अपलोड नहीं होती।">If you add a profile photo, a small copy is saved only in this browser. It is not uploaded anywhere.</li><li  data-en="Your practice data — attempted questions, accuracy, streak, bookmarks, saved notes, flashcards, difficult words and study time — is kept in this browser so your dashboard shows your real progress." data-hi="तुम्हारा प्रैक्टिस डेटा — लगाए सवाल, सटीकता, स्ट्रीक, बुकमार्क, सहेजे नोट्स, फ़्लैशकार्ड, कठिन शब्द और पढ़ाई का समय — इसी ब्राउज़र में रखा जाता है ताकि तुम्हारा डैशबोर्ड तुम्हारी असली प्रगति दिखाए।">Your practice data — attempted questions, accuracy, streak, bookmarks, saved notes, flashcards, difficult words and study time — is kept in this browser so your dashboard shows your real progress.</li><li  data-en="We do not ask for your phone number, address, Aadhaar, bank details or OTP. Anyone asking for these in our name is fake." data-hi="हम तुम्हारा फ़ोन नंबर, पता, आधार, बैंक जानकारी या OTP नहीं माँगते। हमारे नाम पर ये माँगने वाला कोई भी नकली है।">We do not ask for your phone number, address, Aadhaar, bank details or OTP. Anyone asking for these in our name is fake.</li></ul><h3  data-en="How data is used" data-hi="डेटा का उपयोग कैसे होता है">How data is used</h3><ul><li  data-en="Only to run the site for you: show your exam on Home, remember your language and target, and show your own progress, weak subjects and achievements." data-hi="सिर्फ़ तुम्हारे लिए साइट चलाने में: होम पर तुम्हारी परीक्षा दिखाना, तुम्हारी भाषा और लक्ष्य याद रखना, और तुम्हारी अपनी प्रगति, कमज़ोर विषय व उपलब्धियाँ दिखाना।">Only to run the site for you: show your exam on Home, remember your language and target, and show your own progress, weak subjects and achievements.</li><li  data-en="No advertising profile is made from your data in this version, and your data is not shared with other students. There is no public ranking of real students." data-hi="इस संस्करण में तुम्हारे डेटा से कोई विज्ञापन प्रोफ़ाइल नहीं बनती, और तुम्हारा डेटा दूसरे छात्रों के साथ साझा नहीं होता। असली छात्रों की कोई सार्वजनिक रैंकिंग नहीं है।">No advertising profile is made from your data in this version, and your data is not shared with other students. There is no public ranking of real students.</li></ul><h3  data-en="Google Analytics — visitor counting" data-hi="Google Analytics — आगंतुकों की गिनती">Google Analytics — visitor counting</h3><p  data-en="From 22 December 2026 this site uses Google Analytics 4 (a Google service) only to count visitors and understand which sections students use — for example how many people open the site, which exam or section is popular, whether they use a phone or computer, and their approximate city or region. This helps me improve the site for students." data-hi="22 दिसंबर 2026 से यह साइट सिर्फ़ आगंतुक गिनने और यह समझने के लिए Google Analytics 4 (Google की सेवा) इस्तेमाल करती है कि छात्र कौन-से हिस्से इस्तेमाल करते हैं — जैसे कितने लोग साइट खोलते हैं, कौन-सी परीक्षा या हिस्सा लोकप्रिय है, फ़ोन है या कंप्यूटर, और लगभग कौन-सा शहर या क्षेत्र है। इससे मुझे साइट छात्रों के लिए बेहतर बनाने में मदद मिलती है।">From 22 December 2026 this site uses Google Analytics 4 (a Google service) only to count visitors and understand which sections students use — for example how many people open the site, which exam or section is popular, whether they use a phone or computer, and their approximate city or region. This helps me improve the site for students.</p><ul><li  data-en="Google Analytics sets cookies in your browser (such as _ga) to recognise repeat visits. This usage data goes to Google, and I see it only as totals and charts — not as a list of named students." data-hi="Google Analytics तुम्हारे ब्राउज़र में कुकीज़ रखता है (जैसे _ga) ताकि दोबारा आने वाले आगंतुक पहचाने जा सकें। यह उपयोग डेटा Google को जाता है, और मुझे यह सिर्फ़ कुल संख्या और चार्ट के रूप में दिखता है — नाम वाले छात्रों की सूची के रूप में नहीं।">Google Analytics sets cookies in your browser (such as _ga) to recognise repeat visits. This usage data goes to Google, and I see it only as totals and charts — not as a list of named students.</li><li  data-en="We never send your name, email, password, answers, notes, photo or chat text to Google Analytics. Button clicks such as login, register, guest start, exam choice, Daily Quiz, GK, Mock, Spoken English, Priya Ma'am chat and share are counted only as events, without personal details." data-hi="हम तुम्हारा नाम, ईमेल, पासवर्ड, जवाब, नोट्स, फ़ोटो या चैट का पाठ Google Analytics को कभी नहीं भेजते। लॉगिन, रजिस्टर, अतिथि शुरुआत, परीक्षा चुनाव, रोज़ क्विज़, GK, मॉक, बोली अंग्रेज़ी, प्रिया मैम चैट और शेयर जैसे बटन दबाना सिर्फ़ घटना (event) के रूप में गिना जाता है, बिना निजी जानकारी के।">We never send your name, email, password, answers, notes, photo or chat text to Google Analytics. Button clicks such as login, register, guest start, exam choice, Daily Quiz, GK, Mock, Spoken English, Priya Ma'am chat and share are counted only as events, without personal details.</li><li  data-en="Your account and progress still stay only in this browser. They are not uploaded to our server or to Google Analytics, and we do not sell your data or use analytics for advertising profiles." data-hi="तुम्हारा खाता और प्रगति अब भी सिर्फ़ इसी ब्राउज़र में रहते हैं। वे हमारे सर्वर या Google Analytics पर अपलोड नहीं होते, और हम तुम्हारा डेटा नहीं बेचते, न ही analytics का उपयोग विज्ञापन प्रोफ़ाइल के लिए करते हैं।">Your account and progress still stay only in this browser. They are not uploaded to our server or to Google Analytics, and we do not sell your data or use analytics for advertising profiles.</li><li  data-en="You can block or delete cookies in your browser settings, or use Google's Analytics opt-out browser add-on. The site and your study progress will still work." data-hi="तुम अपने ब्राउज़र की सेटिंग में कुकीज़ रोक या हटा सकते हो, या Google का Analytics opt-out ब्राउज़र add-on इस्तेमाल कर सकते हो। साइट और तुम्हारी पढ़ाई की प्रगति फिर भी काम करेगी।">You can block or delete cookies in your browser settings, or use Google's Analytics opt-out browser add-on. The site and your study progress will still work.</li></ul><h3  data-en="AI disclosure" data-hi="AI के बारे में साफ़ बात">AI disclosure</h3><p  data-en="ExamPilot Dost, AI Notes, the flashcard generator and Ask Your PDF work inside your browser from the site’s own notes and the text you give. Your chapter text and questions are not sent to an outside AI company in this version. Answers can still be wrong, so verify important topics from your book and official syllabus." data-hi="ExamPilot दोस्त, AI नोट्स, फ़्लैशकार्ड बनाने वाला और पीडीएफ़ से पूछो — ये तुम्हारे ब्राउज़र के अंदर, साइट के अपने नोट्स और तुम्हारे दिए पाठ से काम करते हैं। इस संस्करण में तुम्हारे अध्याय का पाठ और सवाल किसी बाहरी AI कंपनी को नहीं भेजे जाते। जवाब फिर भी गलत हो सकते हैं, इसलिए ज़रूरी विषय अपनी किताब और आधिकारिक पाठ्यक्रम से जाँचो।">ExamPilot Dost, AI Notes, the flashcard generator and Ask Your PDF work inside your browser from the site’s own notes and the text you give. Your chapter text and questions are not sent to an outside AI company in this version. Answers can still be wrong, so verify important topics from your book and official syllabus.</p><h3  data-en="PDF and file storage" data-hi="पीडीएफ़ और फ़ाइल का रखरखाव">PDF and file storage</h3><p  data-en="A PDF you add is read on your phone itself to take out its text. The PDF file is not uploaded and not stored by us. Saved notes and saved answers you choose to keep stay in this browser until you delete them or clear browser data. Scanned or photo PDFs may not be readable in the browser; the site will say so honestly." data-hi="तुम्हारी जोड़ी पीडीएफ़ तुम्हारे फ़ोन पर ही पढ़ी जाती है ताकि उसका पाठ निकल सके। पीडीएफ़ फ़ाइल अपलोड नहीं होती और हम उसे नहीं रखते। जो नोट्स और जवाब तुम रखना चुनते हो, वे इसी ब्राउज़र में रहते हैं, जब तक तुम उन्हें हटाओ या ब्राउज़र डेटा साफ़ करो। स्कैन की हुई या फ़ोटो वाली पीडीएफ़ ब्राउज़र में पढ़ी नहीं जा सकती; साइट यह ईमानदारी से कह देगी।">A PDF you add is read on your phone itself to take out its text. The PDF file is not uploaded and not stored by us. Saved notes and saved answers you choose to keep stay in this browser until you delete them or clear browser data. Scanned or photo PDFs may not be readable in the browser; the site will say so honestly.</p><h3  data-en="Account deletion and data deletion requests" data-hi="खाता हटाना और डेटा हटाने का अनुरोध">Account deletion and data deletion requests</h3><ul><li  data-en="Delete your account any time from Profile → Delete Account. That removes your account record from this browser." data-hi="प्रोफ़ाइल → खाता हटाओ से कभी भी अपना खाता हटाओ। इससे तुम्हारा खाता रिकॉर्ड इस ब्राउज़र से हट जाता है।">Delete your account any time from Profile → Delete Account. That removes your account record from this browser.</li><li  data-en="To remove everything, clear this site’s data in your browser settings. Since we hold no copy on a server, there is nothing left with us to delete." data-hi="सब कुछ हटाने के लिए अपने ब्राउज़र सेटिंग में इस साइट का डेटा साफ़ करो। चूँकि हमारे पास सर्वर पर कोई प्रति नहीं है, हमारे पास हटाने को कुछ बचा ही नहीं।">To remove everything, clear this site’s data in your browser settings. Since we hold no copy on a server, there is nothing left with us to delete.</li><li  data-en="Still worried? Email ssatyamkumar957@gmail.com and I will guide you step by step. Never send your password in email." data-hi="फिर भी चिंता है? ssatyamkumar957@gmail.com पर ईमेल करो, मैं कदम-दर-कदम बता दूँगा। ईमेल में अपना पासवर्ड कभी मत भेजो।">Still worried? Email ssatyamkumar957@gmail.com and I will guide you step by step. Never send your password in email.</li></ul><h3  data-en="Security" data-hi="सुरक्षा">Security</h3><ul><li  data-en="The site runs on HTTPS and a strict browser security policy (Content-Security-Policy). Text you type is escaped before showing, so scripts cannot be slipped in." data-hi="साइट HTTPS और सख़्त ब्राउज़र सुरक्षा नीति (Content-Security-Policy) पर चलती है। तुम्हारा लिखा पाठ दिखाने से पहले सुरक्षित किया जाता है, ताकि स्क्रिप्ट न घुस सके।">The site runs on HTTPS and a strict browser security policy (Content-Security-Policy). Text you type is escaped before showing, so scripts cannot be slipped in.</li><li  data-en="Passwords are stored only as salted hashes, password boxes clear themselves, and repeated wrong logins are slowed down. Still, use a separate password here — never your bank or email password." data-hi="पासवर्ड सिर्फ़ नमक सहित हैश के रूप में रखे जाते हैं, पासवर्ड वाले खाने खुद साफ़ हो जाते हैं, और बार-बार गलत लॉगिन धीमा कर दिया जाता है। फिर भी यहाँ अलग पासवर्ड रखो — बैंक या ईमेल वाला कभी नहीं।">Passwords are stored only as salted hashes, password boxes clear themselves, and repeated wrong logins are slowed down. Still, use a separate password here — never your bank or email password.</li><li  data-en="No website is 100% unhackable, so we do not claim that. On a shared phone, log out after studying." data-hi="कोई वेबसाइट 100% अटूट नहीं होती, इसलिए हम ऐसा दावा नहीं करते। साझा फ़ोन पर पढ़ाई के बाद लॉगआउट कर दो।">No website is 100% unhackable, so we do not claim that. On a shared phone, log out after studying.</li></ul><h3  data-en="Student privacy" data-hi="छात्रों की गोपनीयता">Student privacy</h3><p  data-en="Many users are school students, so we keep it minimal: no public profile, no chat with strangers, no GPS or precise location (Google Analytics may show only an approximate city or region), no contact access. A parent or teacher can read this page without logging in." data-hi="कई उपयोगकर्ता स्कूल के छात्र हैं, इसलिए हम न्यूनतम रखते हैं: कोई सार्वजनिक प्रोफ़ाइल नहीं, अजनबियों से बात नहीं, GPS या सटीक स्थान नहीं (Google Analytics सिर्फ़ लगभग शहर या क्षेत्र दिखा सकता है), संपर्कों तक पहुँच नहीं। माता-पिता या शिक्षक बिना लॉगिन किए यह पेज पढ़ सकते हैं।">Many users are school students, so we keep it minimal: no public profile, no chat with strangers, no GPS or precise location (Google Analytics may show only an approximate city or region), no contact access. A parent or teacher can read this page without logging in.</p><h3  data-en="If this changes" data-hi="अगर यह बदले तो">If this changes</h3><p  data-en="When a backend, account sync or paid Premium comes, this policy will be updated before launch and will say clearly what is collected, why, and how to delete it. No hidden collection." data-hi="जब बैकएंड, खाता सिंक या पैसे वाला प्रीमियम आएगा, तो लॉन्च से पहले यह नीति बदली जाएगी और साफ़ बताया जाएगा कि क्या लिया जाता है, क्यों, और कैसे हटाएँ। कोई छिपा संग्रह नहीं।">When a backend, account sync or paid Premium comes, this policy will be updated before launch and will say clearly what is collected, why, and how to delete it. No hidden collection.</p></div></section>
+<section id="privacy" class="legal" aria-label="Privacy Policy"><div class="sec-head"><div><h2  data-en="Privacy Policy" data-hi="गोपनीयता नीति">Privacy Policy</h2><p  data-en="Your data is yours — straight talk." data-hi="तुम्हारा डेटा तुम्हारा है — सीधी बात।">Your data is yours — straight talk.</p></div></div><div class="card"><p  data-en="ExamPilot AI — made by Shanyam Kumar. Contact: ssatyamkumar957@gmail.com. Last updated: 22 December 2026." data-hi="ExamPilot AI — शान्यम कुमार ने बनाया। संपर्क: ssatyamkumar957@gmail.com। अंतिम बदलाव: 22 दिसंबर 2026।">ExamPilot AI — made by Shanyam Kumar. Contact: ssatyamkumar957@gmail.com. Last updated: 22 December 2026.</p><p  data-en="Straight summary: your account and progress stay in your own browser on this phone and are not sent to our server, because this version has no server account system. Only anonymous visitor counting through Google Analytics is sent to Google (see the Google Analytics section below). We do not sell your data." data-hi="सीधा सार: तुम्हारा खाता और प्रगति इसी फ़ोन के तुम्हारे ब्राउज़र में रहते हैं और हमारे सर्वर पर नहीं भेजे जाते, क्योंकि इस संस्करण में सर्वर खाता प्रणाली नहीं है। सिर्फ़ Google Analytics से बिना नाम वाली आगंतुक गिनती Google को जाती है (नीचे Google Analytics वाला हिस्सा देखो)। हम तुम्हारा डेटा नहीं बेचते।">Straight summary: your account and progress stay in your own browser on this phone and are not sent to our server, because this version has no server account system. Only anonymous visitor counting through Google Analytics is sent to Google (see the Google Analytics section below). We do not sell your data.</p><h3  data-en="Information collected" data-hi="कौन-सी जानकारी ली जाती है">Information collected</h3><ul><li  data-en="If you create a cloud account: your full name, email, chosen exam, preferred language and daily target are saved in Firebase (Google) under your own login, and your study progress syncs there. Your password is handled by Firebase Authentication — we never see it. Guest study stays only in this browser." data-hi="अगर तुम क्लाउड खाता बनाते हो: तुम्हारा पूरा नाम, ईमेल, चुनी परीक्षा, पसंदीदा भाषा और रोज़ का लक्ष्य Firebase (Google) में तुम्हारे अपने लॉगिन के अंदर सहेजे जाते हैं, और पढ़ाई प्रगति वहाँ sync होती है। पासवर्ड Firebase Authentication संभालता है — हमें कभी नहीं दिखता। अतिथि पढ़ाई सिर्फ़ इसी ब्राउज़र में रहती है।">If you create a cloud account: your full name, email, chosen exam, preferred language and daily target are saved in Firebase (Google) under your own login, and your study progress syncs there. Your password is handled by Firebase Authentication — we never see it. Guest study stays only in this browser.</li><li  data-en="If you add a profile photo, a small copy is saved only in this browser. It is not uploaded anywhere." data-hi="अगर तुम प्रोफ़ाइल फ़ोटो जोड़ते हो, तो उसकी छोटी प्रति सिर्फ़ इसी ब्राउज़र में सहेजी जाती है। वह कहीं अपलोड नहीं होती।">If you add a profile photo, a small copy is saved only in this browser. It is not uploaded anywhere.</li><li  data-en="Your practice data — attempted questions, accuracy, streak, bookmarks, saved notes, flashcards, difficult words and study time — is kept in this browser so your dashboard shows your real progress." data-hi="तुम्हारा प्रैक्टिस डेटा — लगाए सवाल, सटीकता, स्ट्रीक, बुकमार्क, सहेजे नोट्स, फ़्लैशकार्ड, कठिन शब्द और पढ़ाई का समय — इसी ब्राउज़र में रखा जाता है ताकि तुम्हारा डैशबोर्ड तुम्हारी असली प्रगति दिखाए।">Your practice data — attempted questions, accuracy, streak, bookmarks, saved notes, flashcards, difficult words and study time — is kept in this browser so your dashboard shows your real progress.</li><li  data-en="We do not ask for your phone number, address, Aadhaar, bank details or OTP. Anyone asking for these in our name is fake." data-hi="हम तुम्हारा फ़ोन नंबर, पता, आधार, बैंक जानकारी या OTP नहीं माँगते। हमारे नाम पर ये माँगने वाला कोई भी नकली है।">We do not ask for your phone number, address, Aadhaar, bank details or OTP. Anyone asking for these in our name is fake.</li></ul><h3  data-en="How data is used" data-hi="डेटा का उपयोग कैसे होता है">How data is used</h3><ul><li  data-en="Only to run the site for you: show your exam on Home, remember your language and target, and show your own progress, weak subjects and achievements." data-hi="सिर्फ़ तुम्हारे लिए साइट चलाने में: होम पर तुम्हारी परीक्षा दिखाना, तुम्हारी भाषा और लक्ष्य याद रखना, और तुम्हारी अपनी प्रगति, कमज़ोर विषय व उपलब्धियाँ दिखाना।">Only to run the site for you: show your exam on Home, remember your language and target, and show your own progress, weak subjects and achievements.</li><li  data-en="No advertising profile is made from your data in this version, and your data is not shared with other students. There is no public ranking of real students." data-hi="इस संस्करण में तुम्हारे डेटा से कोई विज्ञापन प्रोफ़ाइल नहीं बनती, और तुम्हारा डेटा दूसरे छात्रों के साथ साझा नहीं होता। असली छात्रों की कोई सार्वजनिक रैंकिंग नहीं है।">No advertising profile is made from your data in this version, and your data is not shared with other students. There is no public ranking of real students.</li></ul><h3  data-en="Google Analytics — visitor counting" data-hi="Google Analytics — आगंतुकों की गिनती">Google Analytics — visitor counting</h3><p  data-en="From 22 December 2026 this site uses Google Analytics 4 (a Google service) only to count visitors and understand which sections students use — for example how many people open the site, which exam or section is popular, whether they use a phone or computer, and their approximate city or region. This helps me improve the site for students." data-hi="22 दिसंबर 2026 से यह साइट सिर्फ़ आगंतुक गिनने और यह समझने के लिए Google Analytics 4 (Google की सेवा) इस्तेमाल करती है कि छात्र कौन-से हिस्से इस्तेमाल करते हैं — जैसे कितने लोग साइट खोलते हैं, कौन-सी परीक्षा या हिस्सा लोकप्रिय है, फ़ोन है या कंप्यूटर, और लगभग कौन-सा शहर या क्षेत्र है। इससे मुझे साइट छात्रों के लिए बेहतर बनाने में मदद मिलती है।">From 22 December 2026 this site uses Google Analytics 4 (a Google service) only to count visitors and understand which sections students use — for example how many people open the site, which exam or section is popular, whether they use a phone or computer, and their approximate city or region. This helps me improve the site for students.</p><ul><li  data-en="Google Analytics sets cookies in your browser (such as _ga) to recognise repeat visits. This usage data goes to Google, and I see it only as totals and charts — not as a list of named students." data-hi="Google Analytics तुम्हारे ब्राउज़र में कुकीज़ रखता है (जैसे _ga) ताकि दोबारा आने वाले आगंतुक पहचाने जा सकें। यह उपयोग डेटा Google को जाता है, और मुझे यह सिर्फ़ कुल संख्या और चार्ट के रूप में दिखता है — नाम वाले छात्रों की सूची के रूप में नहीं।">Google Analytics sets cookies in your browser (such as _ga) to recognise repeat visits. This usage data goes to Google, and I see it only as totals and charts — not as a list of named students.</li><li  data-en="We never send your name, email, password, answers, notes, photo or chat text to Google Analytics. Button clicks such as login, register, guest start, exam choice, Daily Quiz, GK, Mock, Spoken English, Priya Ma'am chat and share are counted only as events, without personal details." data-hi="हम तुम्हारा नाम, ईमेल, पासवर्ड, जवाब, नोट्स, फ़ोटो या चैट का पाठ Google Analytics को कभी नहीं भेजते। लॉगिन, रजिस्टर, अतिथि शुरुआत, परीक्षा चुनाव, रोज़ क्विज़, GK, मॉक, बोली अंग्रेज़ी, प्रिया मैम चैट और शेयर जैसे बटन दबाना सिर्फ़ घटना (event) के रूप में गिना जाता है, बिना निजी जानकारी के।">We never send your name, email, password, answers, notes, photo or chat text to Google Analytics. Button clicks such as login, register, guest start, exam choice, Daily Quiz, GK, Mock, Spoken English, Priya Ma'am chat and share are counted only as events, without personal details.</li><li  data-en="Your cloud account and synced progress stay in Firebase under your own login; guest progress stays only in this browser. Google Analytics never receives your name, email, password or answers, and we do not sell your data or use analytics for advertising profiles." data-hi="तुम्हारा खाता और प्रगति अब भी सिर्फ़ इसी ब्राउज़र में रहते हैं। वे हमारे सर्वर या Google Analytics पर अपलोड नहीं होते, और हम तुम्हारा डेटा नहीं बेचते, न ही analytics का उपयोग विज्ञापन प्रोफ़ाइल के लिए करते हैं।">Your cloud account and synced progress stay in Firebase under your own login; guest progress stays only in this browser. Google Analytics never receives your name, email, password or answers, and we do not sell your data or use analytics for advertising profiles.</li><li  data-en="You can block or delete cookies in your browser settings, or use Google's Analytics opt-out browser add-on. The site and your study progress will still work." data-hi="तुम अपने ब्राउज़र की सेटिंग में कुकीज़ रोक या हटा सकते हो, या Google का Analytics opt-out ब्राउज़र add-on इस्तेमाल कर सकते हो। साइट और तुम्हारी पढ़ाई की प्रगति फिर भी काम करेगी।">You can block or delete cookies in your browser settings, or use Google's Analytics opt-out browser add-on. The site and your study progress will still work.</li></ul><h3  data-en="AI disclosure" data-hi="AI के बारे में साफ़ बात">AI disclosure</h3><p  data-en="ExamPilot Dost, AI Notes, the flashcard generator and Ask Your PDF work inside your browser from the site’s own notes and the text you give. Your chapter text and questions are not sent to an outside AI company in this version. Answers can still be wrong, so verify important topics from your book and official syllabus." data-hi="ExamPilot दोस्त, AI नोट्स, फ़्लैशकार्ड बनाने वाला और पीडीएफ़ से पूछो — ये तुम्हारे ब्राउज़र के अंदर, साइट के अपने नोट्स और तुम्हारे दिए पाठ से काम करते हैं। इस संस्करण में तुम्हारे अध्याय का पाठ और सवाल किसी बाहरी AI कंपनी को नहीं भेजे जाते। जवाब फिर भी गलत हो सकते हैं, इसलिए ज़रूरी विषय अपनी किताब और आधिकारिक पाठ्यक्रम से जाँचो।">ExamPilot Dost, AI Notes, the flashcard generator and Ask Your PDF work inside your browser from the site’s own notes and the text you give. Your chapter text and questions are not sent to an outside AI company in this version. Answers can still be wrong, so verify important topics from your book and official syllabus.</p><h3  data-en="PDF and file storage" data-hi="पीडीएफ़ और फ़ाइल का रखरखाव">PDF and file storage</h3><p  data-en="A PDF you add is read on your phone itself to take out its text. The PDF file is not uploaded and not stored by us. Saved notes and saved answers you choose to keep stay in this browser until you delete them or clear browser data. Scanned or photo PDFs may not be readable in the browser; the site will say so honestly." data-hi="तुम्हारी जोड़ी पीडीएफ़ तुम्हारे फ़ोन पर ही पढ़ी जाती है ताकि उसका पाठ निकल सके। पीडीएफ़ फ़ाइल अपलोड नहीं होती और हम उसे नहीं रखते। जो नोट्स और जवाब तुम रखना चुनते हो, वे इसी ब्राउज़र में रहते हैं, जब तक तुम उन्हें हटाओ या ब्राउज़र डेटा साफ़ करो। स्कैन की हुई या फ़ोटो वाली पीडीएफ़ ब्राउज़र में पढ़ी नहीं जा सकती; साइट यह ईमानदारी से कह देगी।">A PDF you add is read on your phone itself to take out its text. The PDF file is not uploaded and not stored by us. Saved notes and saved answers you choose to keep stay in this browser until you delete them or clear browser data. Scanned or photo PDFs may not be readable in the browser; the site will say so honestly.</p><h3  data-en="Account deletion and data deletion requests" data-hi="खाता हटाना और डेटा हटाने का अनुरोध">Account deletion and data deletion requests</h3><ul><li  data-en="Delete your account any time from Profile → Delete Account. That removes your account record from this browser." data-hi="प्रोफ़ाइल → खाता हटाओ से कभी भी अपना खाता हटाओ। इससे तुम्हारा खाता रिकॉर्ड इस ब्राउज़र से हट जाता है।">Delete your account any time from Profile → Delete Account. That removes your account record from this browser.</li><li  data-en="To remove everything, clear this site’s data in your browser settings. Since we hold no copy on a server, there is nothing left with us to delete." data-hi="सब कुछ हटाने के लिए अपने ब्राउज़र सेटिंग में इस साइट का डेटा साफ़ करो। चूँकि हमारे पास सर्वर पर कोई प्रति नहीं है, हमारे पास हटाने को कुछ बचा ही नहीं।">To remove everything, clear this site’s data in your browser settings. Since we hold no copy on a server, there is nothing left with us to delete.</li><li  data-en="Still worried? Email ssatyamkumar957@gmail.com and I will guide you step by step. Never send your password in email." data-hi="फिर भी चिंता है? ssatyamkumar957@gmail.com पर ईमेल करो, मैं कदम-दर-कदम बता दूँगा। ईमेल में अपना पासवर्ड कभी मत भेजो।">Still worried? Email ssatyamkumar957@gmail.com and I will guide you step by step. Never send your password in email.</li></ul><h3  data-en="Security" data-hi="सुरक्षा">Security</h3><ul><li  data-en="The site runs on HTTPS and a strict browser security policy (Content-Security-Policy). Text you type is escaped before showing, so scripts cannot be slipped in." data-hi="साइट HTTPS और सख़्त ब्राउज़र सुरक्षा नीति (Content-Security-Policy) पर चलती है। तुम्हारा लिखा पाठ दिखाने से पहले सुरक्षित किया जाता है, ताकि स्क्रिप्ट न घुस सके।">The site runs on HTTPS and a strict browser security policy (Content-Security-Policy). Text you type is escaped before showing, so scripts cannot be slipped in.</li><li  data-en="Passwords are stored only as salted hashes, password boxes clear themselves, and repeated wrong logins are slowed down. Still, use a separate password here — never your bank or email password." data-hi="पासवर्ड सिर्फ़ नमक सहित हैश के रूप में रखे जाते हैं, पासवर्ड वाले खाने खुद साफ़ हो जाते हैं, और बार-बार गलत लॉगिन धीमा कर दिया जाता है। फिर भी यहाँ अलग पासवर्ड रखो — बैंक या ईमेल वाला कभी नहीं।">Passwords are stored only as salted hashes, password boxes clear themselves, and repeated wrong logins are slowed down. Still, use a separate password here — never your bank or email password.</li><li  data-en="No website is 100% unhackable, so we do not claim that. On a shared phone, log out after studying." data-hi="कोई वेबसाइट 100% अटूट नहीं होती, इसलिए हम ऐसा दावा नहीं करते। साझा फ़ोन पर पढ़ाई के बाद लॉगआउट कर दो।">No website is 100% unhackable, so we do not claim that. On a shared phone, log out after studying.</li></ul><h3  data-en="Student privacy" data-hi="छात्रों की गोपनीयता">Student privacy</h3><p  data-en="Many users are school students, so we keep it minimal: no public profile, no chat with strangers, no GPS or precise location (Google Analytics may show only an approximate city or region), no contact access. A parent or teacher can read this page without logging in." data-hi="कई उपयोगकर्ता स्कूल के छात्र हैं, इसलिए हम न्यूनतम रखते हैं: कोई सार्वजनिक प्रोफ़ाइल नहीं, अजनबियों से बात नहीं, GPS या सटीक स्थान नहीं (Google Analytics सिर्फ़ लगभग शहर या क्षेत्र दिखा सकता है), संपर्कों तक पहुँच नहीं। माता-पिता या शिक्षक बिना लॉगिन किए यह पेज पढ़ सकते हैं।">Many users are school students, so we keep it minimal: no public profile, no chat with strangers, no GPS or precise location (Google Analytics may show only an approximate city or region), no contact access. A parent or teacher can read this page without logging in.</p><h3  data-en="If this changes" data-hi="अगर यह बदले तो">If this changes</h3><p  data-en="When a backend, account sync or paid Premium comes, this policy will be updated before launch and will say clearly what is collected, why, and how to delete it. No hidden collection." data-hi="जब बैकएंड, खाता सिंक या पैसे वाला प्रीमियम आएगा, तो लॉन्च से पहले यह नीति बदली जाएगी और साफ़ बताया जाएगा कि क्या लिया जाता है, क्यों, और कैसे हटाएँ। कोई छिपा संग्रह नहीं।">When a backend, account sync or paid Premium comes, this policy will be updated before launch and will say clearly what is collected, why, and how to delete it. No hidden collection.</p></div></section>
 
 <section id="security" class="legal" aria-label="Security and Privacy">
 <div class="sec-head"><div><h2>Security aur Privacy</h2><p>Suraksha ka dhyaan rakh kar banayi gayi website — saaf baat, koi jhootha daava nahi.</p></div></div>
@@ -4610,13 +4617,13 @@ img,svg,video{max-width:100%}
 <li><strong>HTTPS:</strong> Site surakshit HTTPS connection par chalti hai — tumhare phone aur website ke beech ki baat beech me koi padh nahi sakta.</li>
 <li><strong>Browser ki suraksha deewaar (Content-Security-Policy):</strong> Sirf zaroori cheezein allowed hain — visitor ginne ke liye sirf Google Analytics ki official script allowed hai. Uske alawa anjaan bahari script, nakli frame/object aur website se bahar data bhejna — ye sab browser khud rok deta hai.</li>
 <li><strong>Tumhara likha text surakshit hai:</strong> Naam, doubt, writing, community post aur exam dates — page par dikhane se pehle har input escape/sanitise hota hai, taaki koi usme script ghusa kar chala na sake.</li>
-<li><strong>Code me koi secret nahi:</strong> Website ke code me koi secret key, API key ya token nahi hai. Aage bhi payment ya AI ki asli chaabi kabhi website me nahi rakhi jayegi — wo hamesha server ke peeche surakshit rahegi.</li>
+<li><strong>Code me koi secret nahi:</strong> Website ke code me koi secret key ya token nahi hai. Firebase ki public config (project pehchan) code me hoti hai — ye chaabi nahi hai; asli suraksha Firebase ke security rules se hoti hai, jisse har student sirf apna data dekh sakta hai. Payment ya AI ki asli chaabi kabhi website me nahi rakhi jayegi.</li>
 <li><strong>Bahari link surakshit:</strong> WhatsApp jaise bahari link surakshit tareeke se khulte hain aur tumhari jaankari unke saath nahi jati.</li>
 </ul>
 <h3>Tumhara account aur password</h3>
 <ul>
-<li><strong>Account sirf isi browser me save hota hai</strong> — humare server par kuch nahi bheja jata. Isi liye dusre phone par wahi account abhi nahi khulta.</li>
-<li><strong>Password asli roop me kahin save nahi hota.</strong> Password ko salt ke saath mazboot hash (PBKDF2) me badal kar sirf wahi hash browser me rakha jata hai, aur password kahin bheja bhi nahi jata.</li>
+<li><strong>Cloud account Firebase (Google) me save hota hai</strong> — login ke baad wahi account aur progress har phone par khulta hai. <strong>Guest mode alag hai</strong> — guest progress sirf isi browser me rehti hai.</li>
+<li><strong>Password hum kabhi nahi dekhte.</strong> Cloud account ka password Firebase Authentication surakshit rakhta hai; password bhool jao to email se reset ho jata hai.</li>
 <li>Phir bhi <strong>bank ya email wala important password yahan mat use karo</strong> — sirf ExamPilot ke liye alag, lamba password banao (akshar + number + nishan).</li>
 <li>Login/Register ke baad password wala box khud saaf ho jata hai, aur baar-baar galat password dalne par kuch der ke liye login ruk jata hai.</li>
 <li>Kisi aur ke ya shared phone par padhai ki ho to kaam ke baad <strong>Logout</strong> zaroor karo.</li>
@@ -4700,7 +4707,7 @@ img,svg,video{max-width:100%}
 <div class="land-sec faq">
 <h2 data-en="Common questions" data-hi="आम सवाल">Common questions</h2>
 <p class="sub" data-en="Straight answers, no roundabout talk." data-hi="सीधे जवाब, घुमा-फिराकर बात नहीं।">Straight answers, no roundabout talk.</p>
-<details><summary data-en="Is ExamPilot AI really free?" data-hi="क्या ExamPilot AI सच में मुफ़्त है?">Is ExamPilot AI really free?</summary><p data-en="Yes. Right now everything is free — practice, mocks, notes, vocab, all of it. If a Premium plan comes later, we will say clearly what stays free before asking for any payment." data-hi="हाँ। अभी सब कुछ मुफ़्त है — प्रैक्टिस, मॉक, नोट्स, शब्द, सब। अगर बाद में प्रीमियम योजना आएगी, तो कोई भुगतान माँगने से पहले हम साफ़ बताएँगे कि क्या मुफ़्त रहेगा।">Yes. Right now everything is free — practice, mocks, notes, vocab, all of it. If a Premium plan comes later, we will say clearly what stays free before asking for any payment.</p></details><details><summary data-en="Is an account compulsory?" data-hi="क्या खाता बनाना ज़रूरी है?">Is an account compulsory?</summary><p data-en="No. You can start as a guest. An account (saved only in this browser) just remembers your exam, language and daily target on this phone." data-hi="नहीं। तुम अतिथि बनकर शुरू कर सकते हो। खाता (सिर्फ़ इसी ब्राउज़र में सहेजा गया) बस तुम्हारी परीक्षा, भाषा और रोज़ का लक्ष्य इसी फ़ोन पर याद रखता है।">No. You can start as a guest. An account (saved only in this browser) just remembers your exam, language and daily target on this phone.</p></details><details><summary data-en="Is Hindi really available?" data-hi="क्या हिंदी सच में उपलब्ध है?">Is Hindi really available?</summary><p data-en="Yes. Tap the Hindi button and the site shows full Devanagari Hindi. Tap EN for full English." data-hi="हाँ। हिंदी बटन दबाओ और साइट पूरी देवनागरी हिंदी में दिखेगी। पूरी अंग्रेज़ी के लिए EN दबाओ।">Yes. Tap the Hindi button and the site shows full Devanagari Hindi. Tap EN for full English.</p></details><details><summary data-en="Which exams are covered?" data-hi="कौन-सी परीक्षाएँ शामिल हैं?">Which exams are covered?</summary><p data-en="UPSC, SSC, Railway, Banking, State Government, Bihar Government, NEET, JEE, CUET, GATE, Defence, School Boards (Class 8–12) and University Exams." data-hi="UPSC, SSC, रेलवे, बैंकिंग, राज्य सरकार, बिहार सरकार, NEET, JEE, CUET, GATE, रक्षा, स्कूल बोर्ड (कक्षा 8–12) और विश्वविद्यालय परीक्षाएँ।">UPSC, SSC, Railway, Banking, State Government, Bihar Government, NEET, JEE, CUET, GATE, Defence, School Boards (Class 8–12) and University Exams.</p></details><details><summary data-en="Will it work on a slow phone?" data-hi="क्या यह धीमे फ़ोन पर चलेगा?">Will it work on a slow phone?</summary><p data-en="Yes, that is the point. Pages are light, and there is a Lite mode for slow phones and weak network." data-hi="हाँ, यही मकसद है। पेज हल्के हैं, और धीमे फ़ोन व कमज़ोर नेटवर्क के लिए लाइट मोड है।">Yes, that is the point. Pages are light, and there is a Lite mode for slow phones and weak network.</p></details><details><summary data-en="Are the PYQ questions real papers?" data-hi="क्या PYQ सवाल असली पेपर से हैं?">Are the PYQ questions real papers?</summary><p data-en="No. They are original questions written in the previous-year pattern, and they are labelled that way. We do not copy real papers. Always check the official syllabus and dates from your exam body." data-hi="नहीं। ये पुराने साल के पैटर्न में लिखे मूल सवाल हैं, और उन पर वैसा ही लिखा भी है। हम असली पेपर कॉपी नहीं करते। पाठ्यक्रम और तारीख़ें हमेशा अपने परीक्षा बोर्ड की आधिकारिक जानकारी से जाँचो।">No. They are original questions written in the previous-year pattern, and they are labelled that way. We do not copy real papers. Always check the official syllabus and dates from your exam body.</p></details>
+<details><summary data-en="Is ExamPilot AI really free?" data-hi="क्या ExamPilot AI सच में मुफ़्त है?">Is ExamPilot AI really free?</summary><p data-en="Yes. Right now everything is free — practice, mocks, notes, vocab, all of it. If a Premium plan comes later, we will say clearly what stays free before asking for any payment." data-hi="हाँ। अभी सब कुछ मुफ़्त है — प्रैक्टिस, मॉक, नोट्स, शब्द, सब। अगर बाद में प्रीमियम योजना आएगी, तो कोई भुगतान माँगने से पहले हम साफ़ बताएँगे कि क्या मुफ़्त रहेगा।">Yes. Right now everything is free — practice, mocks, notes, vocab, all of it. If a Premium plan comes later, we will say clearly what stays free before asking for any payment.</p></details><details><summary data-en="Is an account compulsory?" data-hi="क्या खाता बनाना ज़रूरी है?">Is an account compulsory?</summary><p data-en="No. You can start as a guest (this phone only). A cloud account remembers your exam, language, target and progress on every phone after login." data-hi="नहीं। तुम अतिथि बनकर शुरू कर सकते हो। खाता (सिर्फ़ इसी ब्राउज़र में सहेजा गया) बस तुम्हारी परीक्षा, भाषा और रोज़ का लक्ष्य इसी फ़ोन पर याद रखता है।">No. You can start as a guest (this phone only). A cloud account remembers your exam, language, target and progress on every phone after login.</p></details><details><summary data-en="Is Hindi really available?" data-hi="क्या हिंदी सच में उपलब्ध है?">Is Hindi really available?</summary><p data-en="Yes. Tap the Hindi button and the site shows full Devanagari Hindi. Tap EN for full English." data-hi="हाँ। हिंदी बटन दबाओ और साइट पूरी देवनागरी हिंदी में दिखेगी। पूरी अंग्रेज़ी के लिए EN दबाओ।">Yes. Tap the Hindi button and the site shows full Devanagari Hindi. Tap EN for full English.</p></details><details><summary data-en="Which exams are covered?" data-hi="कौन-सी परीक्षाएँ शामिल हैं?">Which exams are covered?</summary><p data-en="UPSC, SSC, Railway, Banking, State Government, Bihar Government, NEET, JEE, CUET, GATE, Defence, School Boards (Class 8–12) and University Exams." data-hi="UPSC, SSC, रेलवे, बैंकिंग, राज्य सरकार, बिहार सरकार, NEET, JEE, CUET, GATE, रक्षा, स्कूल बोर्ड (कक्षा 8–12) और विश्वविद्यालय परीक्षाएँ।">UPSC, SSC, Railway, Banking, State Government, Bihar Government, NEET, JEE, CUET, GATE, Defence, School Boards (Class 8–12) and University Exams.</p></details><details><summary data-en="Will it work on a slow phone?" data-hi="क्या यह धीमे फ़ोन पर चलेगा?">Will it work on a slow phone?</summary><p data-en="Yes, that is the point. Pages are light, and there is a Lite mode for slow phones and weak network." data-hi="हाँ, यही मकसद है। पेज हल्के हैं, और धीमे फ़ोन व कमज़ोर नेटवर्क के लिए लाइट मोड है।">Yes, that is the point. Pages are light, and there is a Lite mode for slow phones and weak network.</p></details><details><summary data-en="Are the PYQ questions real papers?" data-hi="क्या PYQ सवाल असली पेपर से हैं?">Are the PYQ questions real papers?</summary><p data-en="No. They are original questions written in the previous-year pattern, and they are labelled that way. We do not copy real papers. Always check the official syllabus and dates from your exam body." data-hi="नहीं। ये पुराने साल के पैटर्न में लिखे मूल सवाल हैं, और उन पर वैसा ही लिखा भी है। हम असली पेपर कॉपी नहीं करते। पाठ्यक्रम और तारीख़ें हमेशा अपने परीक्षा बोर्ड की आधिकारिक जानकारी से जाँचो।">No. They are original questions written in the previous-year pattern, and they are labelled that way. We do not copy real papers. Always check the official syllabus and dates from your exam body.</p></details>
 </div>
 
 <div class="land-foot">
@@ -4838,7 +4845,7 @@ img,svg,video{max-width:100%}
 <button class="prem-close" onclick="closeAuth()" aria-label="Close login screen" data-en-aria="Close login screen" data-hi-aria="लॉगिन स्क्रीन बंद करो">✕</button>
 <span class="prem-badge" data-en="Free account" data-hi="मुफ़्त खाता">Free account</span>
 <h2 id="authTitle">Log In</h2>
-<p data-en="Create an account and your name, exam and progress will be remembered in this browser. A real account that opens on every phone will come later with the backend — for now this stays on this phone only." data-hi="खाता बना लो तो तुम्हारा नाम, परीक्षा और प्रगति इसी ब्राउज़र में याद रहेगी। हर फ़ोन पर खुलने वाला असली खाता बाद में बैकएंड के साथ आएगा — अभी यह सिर्फ़ इसी फ़ोन पर रहता है।">Create an account and your name, exam and progress will be remembered in this browser. A real account that opens on every phone will come later with the backend — for now this stays on this phone only.</p>
+<p id="authSub" data-en="☁️ Cloud account (Firebase): log in on any phone and your name, exam and progress come with you. Guest mode is separate — it stays only on this phone." data-hi="☁️ क्लाउड खाता (Firebase): किसी भी फ़ोन पर लॉगिन करो, तुम्हारा नाम, परीक्षा और प्रगति साथ आएँगे। अतिथि मोड अलग है — वह सिर्फ़ इसी फ़ोन पर रहता है।">☁️ Cloud account (Firebase): log in on any phone and your name, exam and progress come with you. Guest mode is separate — it stays only on this phone.</p>
 </div>
 <div class="prem-mbody">
 <div class="auth-tabs" role="group" aria-label="Choose Login or Register" data-en-aria="Choose Login or Register" data-hi-aria="लॉगिन या रजिस्टर चुनो">
@@ -4854,18 +4861,18 @@ img,svg,video{max-width:100%}
 <label class="lbl" for="liPass" data-en="Password" data-hi="पासवर्ड">Password</label>
 <div class="pwrow"><input type="password" id="liPass" autocomplete="current-password" maxlength="256" placeholder="Enter your password" data-en-ph="Enter your password" data-hi-ph="अपना पासवर्ड लिखो"><button type="button" onclick="togglePw('liPass',this)" aria-label="Show or hide password" data-en-aria="Show or hide password" data-hi-aria="पासवर्ड दिखाओ या छिपाओ"><span data-en="Show" data-hi="दिखाओ">Show</span></button></div>
 <p style="text-align:right;margin:8px 0 0"><button type="button" class="linklike" onclick="authTab('forgot')" data-en="Forgot password?" data-hi="पासवर्ड भूल गए?">Forgot password?</button></p>
-<div class="prem-actions"><button class="btn btn-primary" type="submit" data-en="Log in" data-hi="लॉगिन करो">Log in</button><button class="btn btn-soft" type="button" onclick="authTab('register')" data-en="No account yet? Create account" data-hi="खाता नहीं है? खाता बनाओ">No account yet? Create account</button></div>
+<div class="prem-actions"><button class="btn btn-primary" type="submit" id="liSubmit" data-en="☁️ Cloud Log in" data-hi="☁️ क्लाउड लॉगिन">☁️ Cloud Log in</button><button class="btn btn-soft" type="button" onclick="authTab('register')" data-en="No account yet? Create account" data-hi="खाता नहीं है? खाता बनाओ">No account yet? Create account</button></div>
 </form>
 
 <form id="forgotForm" class="hidden" onsubmit="return forgotUser(event)" novalidate>
-<p class="notice" data-en="Honest note: your account is saved only in this browser, so no reset email can be sent. If the account was made in this browser, set a new password here. Anyone using this phone/browser could do this — keep your phone safe." data-hi="ईमानदार बात: तुम्हारा खाता सिर्फ़ इस ब्राउज़र में है, इसलिए रीसेट ईमेल नहीं भेजा जा सकता। खाता इसी ब्राउज़र में बना था तो यहाँ नया पासवर्ड रख लो। इस फ़ोन/ब्राउज़र को इस्तेमाल करने वाला कोई भी यह कर सकता है — फ़ोन सुरक्षित रखो।">Honest note: your account is saved only in this browser, so no reset email can be sent. If the account was made in this browser, set a new password here.</p>
+<p class="notice" id="fgNote" data-en="Write your cloud account email. We will send a password-reset email from Firebase — open it, set a new password, then log in." data-hi="अपने क्लाउड खाते का ईमेल लिखो। Firebase से पासवर्ड बदलने का ईमेल भेजा जाएगा — उसे खोलो, नया पासवर्ड रखो, फिर लॉगिन करो।">Write your cloud account email. We will send a password-reset email from Firebase — open it, set a new password, then log in.</p>
 <label class="lbl" for="fgEmail" data-en="Email" data-hi="ईमेल">Email</label>
 <input type="email" id="fgEmail" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="e.g. komal@gmail.com" data-en-ph="e.g. komal@gmail.com" data-hi-ph="जैसे komal@gmail.com">
 <label class="lbl" for="fgPass" data-en="New password (at least 8 characters, letters + numbers)" data-hi="नया पासवर्ड (कम से कम 8 अक्षर, अक्षर + नंबर)">New password (at least 8 characters, letters + numbers)</label>
 <div class="pwrow"><input type="password" id="fgPass" autocomplete="new-password" maxlength="128" placeholder="Create a new password" data-en-ph="Create a new password" data-hi-ph="नया पासवर्ड बनाओ"><button type="button" onclick="togglePw('fgPass',this)" aria-label="Show or hide password"><span data-en="Show" data-hi="दिखाओ">Show</span></button></div>
 <label class="lbl" for="fgPass2" data-en="Confirm new password" data-hi="नया पासवर्ड फिर लिखो">Confirm new password</label>
 <div class="pwrow"><input type="password" id="fgPass2" autocomplete="new-password" maxlength="128" placeholder="Write the new password again" data-en-ph="Write the new password again" data-hi-ph="नया पासवर्ड फिर से लिखो"><button type="button" onclick="togglePw('fgPass2',this)" aria-label="Show or hide password"><span data-en="Show" data-hi="दिखाओ">Show</span></button></div>
-<div class="prem-actions"><button class="btn btn-primary" type="submit" data-en="Set new password" data-hi="नया पासवर्ड रखो">Set new password</button><button class="btn btn-soft" type="button" onclick="authTab('login')" data-en="Back to Login" data-hi="लॉगिन पर वापस">Back to Login</button></div>
+<div class="prem-actions"><button class="btn btn-primary" type="submit" id="fgSubmit" data-en="Send password-reset email" data-hi="पासवर्ड बदलने का ईमेल भेजो">Send password-reset email</button><button class="btn btn-soft" type="button" onclick="authTab('login')" data-en="Back to Login" data-hi="लॉगिन पर वापस">Back to Login</button></div>
 </form>
 
 <form id="registerForm" class="hidden" onsubmit="return registerUser(event)" novalidate>
@@ -4903,14 +4910,14 @@ img,svg,video{max-width:100%}
 </select>
 <div id="rgBoardPick" class="bp-wrap" data-no-lang hidden></div>
 <div id="rgDetailPick" class="bp-wrap" data-no-lang hidden></div>
-<div class="prem-actions"><button class="btn btn-primary" type="submit" data-en="Join for free — create my account" data-hi="मुफ़्त जुड़ो — मेरा खाता बनाओ">Join for free — create my account</button><button class="btn btn-soft" type="button" onclick="authTab('login')" data-en="Already have an account? Log in" data-hi="खाता है? लॉगिन करो">Already have an account? Log in</button></div>
+<div class="prem-actions"><button class="btn btn-primary" type="submit" data-en="☁️ Create cloud account — free" data-hi="☁️ क्लाउड खाता बनाओ — मुफ़्त">☁️ Create cloud account — free</button><button class="btn btn-soft" type="button" onclick="authTab('login')" data-en="Already have an account? Log in" data-hi="खाता है? लॉगिन करो">Already have an account? Log in</button></div>
 </form>
 
 <div class="guest-or" data-en="or" data-hi="या">or</div>
-<button class="guest-btn" type="button" onclick="guestEnter()" data-en="Start without an account" data-hi="बिना खाते शुरू करो">Start without an account</button>
-<p class="notice" style="margin-top:12px" data-en="Forgot your password? On this website your account is only in this browser, so password reset is not possible here — please create a new account." data-hi="पासवर्ड भूल गए? इस वेबसाइट पर खाता सिर्फ़ इसी ब्राउज़र में है, इसलिए पासवर्ड दोबारा बनाना यहाँ संभव नहीं है — नया खाता बना लो।">Forgot your password? On this website your account is only in this browser, so password reset is not possible here — please create a new account.</p>
+<button class="guest-btn" type="button" onclick="guestEnter()" data-en="Start as guest — this phone only, no account" data-hi="अतिथि बनकर शुरू करो — सिर्फ़ यह फ़ोन, कोई खाता नहीं">Start as guest — this phone only, no account</button>
+<p class="notice" style="margin-top:12px" data-en="Forgot your cloud password? Tap “Forgot password?” above — a reset email will be sent to your email. Guest progress stays on this phone only." data-hi="क्लाउड पासवर्ड भूल गए? ऊपर “पासवर्ड भूल गए?” दबाओ — तुम्हारे ईमेल पर बदलने का ईमेल भेजा जाएगा। अतिथि प्रगति सिर्फ़ इसी फ़ोन पर रहती है।">Forgot your cloud password? Tap “Forgot password?” above — a reset email will be sent to your email. Guest progress stays on this phone only.</p>
 
-<div class="auth-note" data-en-html="<b>One honest thing — where is your account saved?</b><br>On this website your account is saved <strong>only in this browser</strong> — your password is never stored in plain form, only as a strong salted hash (PBKDF2), and nothing is sent to our server. That is why you stay logged in after refreshing, but the same account will not open on another phone/device yet. <strong>The same account will not open on another phone yet.</strong> Do <strong>not</strong> use an important password (bank or email) here — make a separate password only for ExamPilot." data-hi-html="<b>एक सच बात — खाता कहाँ सेव होता है?</b><br>इस वेबसाइट पर तुम्हारा खाता <strong>सिर्फ़ इसी ब्राउज़र में</strong> सेव होता है — पासवर्ड असली रूप में कहीं नहीं रखा जाता, सिर्फ़ मज़बूत हैश बनकर रहता है, और हमारे सर्वर पर कुछ नहीं भेजा जाता। इसीलिए पेज दोबारा खोलने पर लॉगिन बना रहता है, लेकिन दूसरे फ़ोन पर वही खाता अभी नहीं खुलेगा। अपना कोई महत्त्वपूर्ण पासवर्ड (बैंक या ईमेल वाला) यहाँ <strong>मत</strong> इस्तेमाल करो — सिर्फ़ ExamPilot के लिए अलग पासवर्ड बनाओ।"><b>One honest thing — where is your account saved?</b><br>On this website your account is saved <strong>only in this browser</strong> — your password is never stored in plain form, only as a strong salted hash (PBKDF2), and nothing is sent to our server. That is why you stay logged in after refreshing, but the same account will not open on another phone/device yet. <strong>The same account will not open on another phone yet.</strong> Do <strong>not</strong> use an important password (bank or email) here — make a separate password only for ExamPilot.</div>
+<div class="auth-note" data-en-html="<b>☁️ Where is your account saved?</b><br>Your <strong>cloud account</strong> is saved in <strong>Firebase (Google)</strong>: Firebase Authentication keeps your email and password safely (we never see your password), and your profile and study progress sync to your account so they open on <strong>every phone</strong> after login. <strong>Guest mode is separate</strong> — guest progress stays only in this browser. Do <strong>not</strong> use an important bank/email password here — make a separate password only for ExamPilot." data-hi-html="<b>☁️ खाता कहाँ सेव होता है?</b><br>तुम्हारा <strong>क्लाउड खाता</strong> <strong>Firebase (Google)</strong> में सेव होता है: Firebase Authentication तुम्हारा ईमेल और पासवर्ड सुरक्षित रखता है (पासवर्ड हमें कभी नहीं दिखता), और तुम्हारी प्रोफ़ाइल व पढ़ाई प्रगति खाते में sync होती है ताकि लॉगिन के बाद <strong>हर फ़ोन</strong> पर खुले। <strong>अतिथि मोड अलग है</strong> — अतिथि प्रगति सिर्फ़ इसी ब्राउज़र में रहती है। बैंक/ईमेल वाला महत्त्वपूर्ण पासवर्ड यहाँ <strong>मत</strong> इस्तेमाल करो — सिर्फ़ ExamPilot के लिए अलग पासवर्ड बनाओ।"><b>☁️ Where is your account saved?</b><br>Your <strong>cloud account</strong> is saved in <strong>Firebase (Google)</strong>: Firebase Authentication keeps your email and password safely (we never see your password), and your profile and study progress sync to your account so they open on <strong>every phone</strong> after login. <strong>Guest mode is separate</strong> — guest progress stays only in this browser. Do <strong>not</strong> use an important bank/email password here — make a separate password only for ExamPilot.</div>
 <p class="gate-disc" style="margin-bottom:6px"><a href="#privacy" style="color:var(--blue);font-weight:800" data-en="Privacy Policy" data-hi="गोपनीयता नीति">Privacy Policy</a> &nbsp;•&nbsp; <a href="#terms" style="color:var(--blue);font-weight:800" data-en="Terms of Use" data-hi="उपयोग की शर्तें">Terms of Use</a> &nbsp;•&nbsp; <a href="#contact" style="color:var(--blue);font-weight:800" data-en="Contact" data-hi="संपर्क">Contact</a></p>
 <p class="gate-disc" data-en="ExamPilot AI is not connected with any government body or exam board, and it does not guarantee selection. The questions are made by me." data-hi="ExamPilot AI किसी सरकारी संस्था या परीक्षा निकाय से जुड़ा नहीं है, और चयन की कोई गारंटी नहीं देता। सारे सवाल मेरे खुद के बनाए हुए हैं।">ExamPilot AI is not connected with any government body or exam board, and it does not guarantee selection. The questions are made by me.</p>
 </div>
@@ -8913,7 +8920,7 @@ function logoutUser(){
   try{sessionStorage.removeItem(AUTH_GUEST_KEY);sessionStorage.removeItem("exampilot_goal_v1")}catch(e){}
   applyAuthUI();
   showGate();
-  toast(authL("Logged out"+(name?", "+name:"")+" — your account is safe in this browser; log in again anytime.","लॉगआउट हो गया"+(name?", "+name:"")+" — खाता इस browser में सुरक्षित है, कभी भी दोबारा लॉगिन करो।"));
+  toast(authL("Logged out"+(name?", "+name:"")+" — cloud progress stays saved in your cloud account; guest progress stays on this phone.","लॉगआउट हो गया"+(name?", "+name:"")+" — क्लाउड प्रगति तुम्हारे क्लाउड खाते में सुरक्षित है; अतिथि प्रगति इस फ़ोन पर रहती है।"));
 }
 function applyAuthUI(){
   var btn=$("authBtn"),lo=$("logoutBtn"),hb=$("heroAuthBtn"),greet=$("heroGreet");
@@ -31645,9 +31652,9 @@ function buildDemo(){
 /* ---------- Cloud / backup section (Account tab) ---------- */
 function cloudHTML(){
  return '<div class="sec-head"><div><h2>'+esc(L("☁️ Cloud Account & Progress Backup","☁️ क्लाउड खाता और प्रगति बैकअप"))+'</h2>'
-  +'<p>'+esc(L("Move your progress to another phone today. Real cloud login will come after the Firebase project is created.",
-               "आज ही अपनी प्रगति दूसरे फ़ोन पर ले जाओ। असली क्लाउड लॉगिन Firebase प्रोजेक्ट बनने के बाद आएगा।"))+'</p></div></div>'
-  +'<div class="card"><h3 style="font-size:18px">'+esc(L("Today: backup code (works now)","आज: बैकअप कोड (अभी काम करता है)"))+'</h3>'
+  +'<p>'+esc(L("Log in to the cloud account and your progress comes on every phone. Backup code is extra safety.",
+               "क्लाउड खाते में लॉगिन करो, प्रगति हर फ़ोन पर आएगी। बैकअप कोड अतिरिक्त सुरक्षा है।"))+'</p></div></div>'
+  +'<div class="card"><h3 style="font-size:18px">'+esc(L("Backup code (extra safety)","बैकअप कोड (अतिरिक्त सुरक्षा)"))+'</h3>'
   +'<p class="notice" style="margin-top:6px">'+esc(L(
      "Your account and progress are saved in this browser right now, so another phone does not see them automatically. Download a backup file or copy the backup code here, then import it on the other phone. Your password is never included in the backup.",
      "तुम्हारा खाता और प्रगति अभी इसी ब्राउज़र में सहेजे हैं, इसलिए दूसरा फ़ोन उन्हें अपने आप नहीं देखता। यहाँ बैकअप फ़ाइल डाउनलोड करो या बैकअप कोड कॉपी करो, फिर दूसरे फ़ोन पर उसे डाल दो। तुम्हारा पासवर्ड बैकअप में कभी शामिल नहीं होता।"))+'</p>'
@@ -31662,7 +31669,7 @@ function cloudHTML(){
   +'<label class="btn btn-soft" style="text-align:center;cursor:pointer">'+esc(L("Restore from backup file","बैकअप फ़ाइल से वापस लाओ"))
   +'<input type="file" accept=".json,application/json" style="display:none" onchange="epImportBackupFile(this)"></label>'
   +'</div></div>'
-  +'<div class="card" style="margin-top:14px"><h3 style="font-size:18px">'+esc(L("Coming: real cloud login","आ रहा है: असली क्लाउड लॉगिन"))+'</h3>'
+  +'<div class="card" style="margin-top:14px"><h3 style="font-size:18px">'+esc(L("☁️ Cloud account (Firebase) — live","☁️ क्लाउड खाता (Firebase) — चालू"))+'</h3>'
   +badgeHTML("backend")
   +'<p class="notice" style="margin-top:6px">'+esc(L(
      "The site is ready for Firebase: the config place and the progress format are prepared in the code. Cloud login and automatic sync on every phone will start after the Firebase project is created with the owner's Google account. Until then, please use the backup code above — I will not claim cloud sync before it truly works.",
@@ -32360,6 +32367,15 @@ function mergeProgress(localData,cloudData){
     b.forEach(function(x){if(!seen[x.q]){a.push(x);changed=true}});
     out[k]=JSON.stringify(a.slice(0,100));return;
    }
+   if(k==="exampilot_aiteacher_v1"&&a&&b){
+    a.done=a.done||{};b.done=b.done||{};
+    Object.keys(b.done).forEach(function(lesson){
+     if(!a.done[lesson]||((b.done[lesson].score||0)>(a.done[lesson].score||0))){a.done[lesson]=b.done[lesson];changed=true}
+    });
+    if(!a.teacher&&b.teacher)a.teacher=b.teacher;
+    if(!a.last&&b.last)a.last=b.last;
+    out[k]=JSON.stringify(a);return;
+   }
    if(k==="exampilot_weekly_v1"&&a&&b&&a.days&&b.days){
     Object.keys(b.days).forEach(function(day){
      if(!a.days[day]){a.days[day]=b.days[day];changed=true}
@@ -32416,13 +32432,18 @@ function cloudSectionHTML(){
   +'<div class="card"><h3 style="font-size:18px">'+esc(L("Cloud account (Firebase)","क्लाउड खाता (Firebase)"))+'</h3>'
   +'<span class="ep-ai-badge">☁️ '+esc(fbReady?L("Real cloud login — live","असली क्लाउड लॉगिन — चालू"):L("Cloud login — loading / check internet","क्लाउड लॉगिन — खुल रहा है / इंटरनेट जाँचो"))+'</span>'
   +'<p class="notice" style="margin-top:8px">'+status+'</p>'
+  +'<p class="notice" id="epSyncStatus" style="margin-top:4px;font-weight:700">'+esc(cloudUser
+     ?(syncing?L("☁️ Sync status: saving to cloud…","☁️ Sync स्थिति: क्लाउड में सहेजा जा रहा है…")
+              :(lastSyncAt?L("☁️ Sync status: saved to cloud at ","☁️ Sync स्थिति: क्लाउड में सहेजा गया ")+lastSyncAt.toLocaleTimeString()
+                          :L("☁️ Sync status: logged in — progress will save to cloud automatically.","☁️ Sync स्थिति: लॉगिन है — प्रगति अपने आप क्लाउड में सहेजेगी।")))
+     :L("Sync status: not logged in to cloud — guest progress stays on this phone only.","Sync स्थिति: क्लाउड में लॉगिन नहीं — अतिथि प्रगति सिर्फ़ इस फ़ोन पर रहती है।"))+'</p>'
   +'<div class="ep-backup-actions">'
   +(cloudUser
     ?'<button type="button" class="btn btn-primary" onclick="epCloudSync(false)">☁️ '+esc(L("Save progress to cloud now","प्रगति अभी क्लाउड में सहेजो"))+'</button>'
      +'<button type="button" class="btn btn-soft" onclick="epCloudLogout()">'+esc(L("Log out","लॉगआउट"))+'</button>'
-    :'<button type="button" class="btn btn-primary" onclick="openAuth(\'login\')">'+esc(L("Cloud Log in","क्लाउड लॉगिन"))+'</button>'
-     +'<button type="button" class="btn btn-soft" onclick="openAuth(\'register\')">'+esc(L("Create cloud account — free","क्लाउड खाता बनाओ — मुफ़्त"))+'</button>'
-     +'<button type="button" class="btn btn-soft" onclick="openAuth(\'forgot\')">'+esc(L("Forgot password","पासवर्ड भूल गए"))+'</button>')
+    :'<button type="button" class="btn btn-primary" onclick="epOpenCloudAuth(\'login\')">'+esc(L("Cloud Log in","क्लाउड लॉगिन"))+'</button>'
+     +'<button type="button" class="btn btn-soft" onclick="epOpenCloudAuth(\'register\')">'+esc(L("Create cloud account — free","क्लाउड खाता बनाओ — मुफ़्त"))+'</button>'
+     +'<button type="button" class="btn btn-soft" onclick="epOpenCloudAuth(\'forgot\')">'+esc(L("Forgot password","पासवर्ड भूल गए"))+'</button>')
   +'</div>'
   +'<p class="ep-ai-note">'+esc(L(
      "Guest mode stays free without any account. With a cloud account, your profile and study progress are saved in Firebase (Google) under your own login. Your password is handled by Firebase and is never shown to us.",
@@ -32448,7 +32469,7 @@ function renderCloudSection(){
 }
 window.epRenderCloudSection=renderCloudSection;
 window.epCloudLogout=function(){
- var done=function(){if(typeof logoutUser==="function"&&!logoutUser._epCloudWrapped)logoutUser()};
+ var done=function(){if(typeof origLogout==="function")origLogout();else if(typeof logoutUser==="function")logoutUser()};
  if(fbReady&&cloudUser){
   epCloudSync(true).then(function(){return fbAuth.signOut()})
    .then(function(){cloudUser=null;gaEv("cloud_logout");renderCloudSection();done()})
@@ -32490,7 +32511,7 @@ var origRegister=window.registerUser,origLogin=window.loginUser,
 if(typeof origRegister==="function"&&!origRegister._epCloudWrapped){
  window.registerUser=function(ev){
   if(ev&&ev.preventDefault)ev.preventDefault();
-  if(!fbReady)return origRegister(ev);
+  if(!fbReady){if(typeof authErr==="function")authErr(L("Cloud could not load — check your internet and try again. You can start as guest meanwhile; guest progress stays on this phone only.","क्लाउड नहीं खुला — इंटरनेट जाँचकर दोबारा कोशिश करो। तब तक अतिथि बनकर शुरू कर सकते हो; अतिथि प्रगति सिर्फ़ इस फ़ोन पर रहती है।"));return false}
   var name=($("rgName")||{}).value||"",email=(($("rgEmail")||{}).value||"").trim().toLowerCase(),
       pass=($("rgPass")||{}).value||"",pass2=($("rgPass2")||{}).value||"",
       exam=($("rgExam")||{}).value||"ssc",lang=($("rgLang")||{}).value||"en";
@@ -32512,9 +32533,9 @@ if(typeof origRegister==="function"&&!origRegister._epCloudWrapped){
    })
    .catch(function(err){
     if(isNetworkErr(err)){
-     toastMsg(L("Cloud could not connect, so the account is being made in this browser only for now.",
-                "क्लाउड नहीं जुड़ पाया, इसलिए खाता अभी सिर्फ़ इस ब्राउज़र में बन रहा है।"));
-     origRegister(ev);return;
+     if(typeof authClearPw==="function")authClearPw();
+     if(typeof authErr==="function")authErr(L("Cloud could not connect, so no account was made. Check your internet and try again — or start as guest (this phone only).","क्लाउड नहीं जुड़ पाया, इसलिए कोई खाता नहीं बना। इंटरनेट जाँचकर दोबारा कोशिश करो — या अतिथि बनकर शुरू करो (सिर्फ़ यह फ़ोन)।"));
+     return;
     }
     if(typeof authClearPw==="function")authClearPw();
     if(typeof authErr==="function")authErr(errText(err));
@@ -32529,7 +32550,7 @@ if(typeof origRegister==="function"&&!origRegister._epCloudWrapped){
 if(typeof origLogin==="function"&&!origLogin._epCloudWrapped){
  window.loginUser=function(ev){
   if(ev&&ev.preventDefault)ev.preventDefault();
-  if(!fbReady)return origLogin(ev);
+  if(!fbReady){if(typeof authErr==="function")authErr(L("Cloud could not load — check your internet and try again. You can start as guest meanwhile; guest progress stays on this phone only.","क्लाउड नहीं खुला — इंटरनेट जाँचकर दोबारा कोशिश करो। तब तक अतिथि बनकर शुरू कर सकते हो; अतिथि प्रगति सिर्फ़ इस फ़ोन पर रहती है।"));return false}
   var email=(($("liEmail")||{}).value||"").trim().toLowerCase(),
       pass=($("liPass")||{}).value||"";
   if(typeof validEmail==="function"&&!validEmail(email)){if(typeof authErr==="function")authErr(L("Please enter a correct email.","सही ईमेल लिखो।"));return false}
@@ -32551,9 +32572,9 @@ if(typeof origLogin==="function"&&!origLogin._epCloudWrapped){
    })
    .catch(function(err){
     if(isNetworkErr(err)){
-     toastMsg(L("Cloud could not connect — trying the account saved in this browser.",
-                "क्लाउड नहीं जुड़ पाया — इस ब्राउज़र में सहेजा खाता आज़मा रहे हैं।"));
-     origLogin(ev);return;
+     if(typeof authClearPw==="function")authClearPw();
+     if(typeof authErr==="function")authErr(errText(err));
+     return;
     }
     /* purana browser-only account hai to wahi login, phir cloud par le jao */
     var users=(typeof authLoadUsers==="function")?authLoadUsers():{};
@@ -32582,7 +32603,7 @@ if(typeof origLogin==="function"&&!origLogin._epCloudWrapped){
 if(typeof origForgot==="function"&&!origForgot._epCloudWrapped){
  window.forgotUser=function(ev){
   if(ev&&ev.preventDefault)ev.preventDefault();
-  if(!fbReady)return origForgot(ev);
+  if(!fbReady){if(typeof authErr==="function")authErr(L("Cloud could not load — check your internet and try again. Password-reset email needs the cloud connection.","क्लाउड नहीं खुला — इंटरनेट जाँचकर दोबारा कोशिश करो। पासवर्ड बदलने के ईमेल के लिए क्लाउड कनेक्शन चाहिए।"));return false}
   var email=(($("fgEmail")||{}).value||"").trim().toLowerCase();
   if(typeof validEmail==="function"&&!validEmail(email)){if(typeof authErr==="function")authErr(L("Please enter a correct email.","सही ईमेल लिखो।"));return false}
   fbAuth.sendPasswordResetEmail(email)
@@ -32595,7 +32616,7 @@ if(typeof origForgot==="function"&&!origForgot._epCloudWrapped){
     if(typeof authTab==="function"){/* message dikhta rahe, tab mat badlo */}
    })
    .catch(function(err){
-    if(isNetworkErr(err)){origForgot(ev);return}
+    if(isNetworkErr(err)){if(typeof authErr==="function")authErr(errText(err));return}
     if(typeof authErr==="function")authErr(errText(err));
    });
   return false;
@@ -32612,6 +32633,64 @@ if(typeof origLogout==="function"&&!origLogout._epCloudWrapped){
  };
  window.logoutUser._epCloudWrapped=true;
 }
+
+/* ---------- Cloud dialog: hamesha Firebase wording + forgot fields chhupao ----------
+   Cloud buttons seedha yahi dialog kholte hain; submit par upar wale
+   hooks Firebase Auth ko call karte hain (createUser / signIn /
+   sendPasswordResetEmail). Guest alag hai — sirf is phone par. */
+function renderAuthWording(tab){
+ var title=$("authTitle");
+ if(title)title.textContent=tab==="register"?L("Create cloud account — free","क्लाउड खाता बनाओ — मुफ़्त")
+  :tab==="forgot"?L("Forgot cloud password","क्लाउड पासवर्ड भूल गए")
+  :L("☁️ Cloud Log in","☁️ क्लाउड लॉगिन");
+ /* Forgot form: cloud par sirf email chahiye, reset email jayega.
+    Naya password wale khane purane local flow ke the — chhupa do. */
+ ["fgPass","fgPass2"].forEach(function(id){
+  var input=$(id);if(!input)return;
+  var label=document.querySelector('label[for="'+id+'"]');
+  if(label)label.style.display="none";
+  var row=input.closest?input.closest(".pwrow"):input.parentNode;
+  if(row)row.style.display="none";
+ });
+ var fgBtn=$("fgSubmit");
+ if(fgBtn)fgBtn.textContent=L("Send password-reset email","पासवर्ड बदलने का ईमेल भेजो");
+ var liBtn=$("liSubmit");
+ if(liBtn)liBtn.textContent=L("☁️ Cloud Log in","☁️ क्लाउड लॉगिन");
+}
+window.epOpenCloudAuth=function(tab){
+ tab=tab||"login";
+ if(cloudUser){
+  toastMsg(L("You are already logged in to the cloud: ","तुम पहले से क्लाउड में लॉगिन हो: ")+(cloudUser.email||"")
+   +(lastSyncAt?L(" • progress last saved "," • प्रगति आख़िरी बार सहेजी ")+lastSyncAt.toLocaleTimeString():""));
+  renderCloudSection();
+  return;
+ }
+ if(typeof authTab==="function")authTab(tab);
+ if(typeof authClearMsg==="function")authClearMsg();
+ if(typeof authClearPw==="function")authClearPw();
+ renderAuthWording(tab);
+ var ov=$("authOverlay");
+ if(ov){ov.classList.remove("gate");ov.classList.add("open")}
+ document.body.style.overflow="hidden";
+ var f=$(tab==="register"?"rgName":tab==="forgot"?"fgEmail":"liEmail");
+ if(f)setTimeout(function(){f.focus()},60);
+};
+/* Purane openAuth entry points (drawer/gate) bhi cloud dialog hi kholein,
+   aur local/guest session hone par bhi cloud login rukna nahi chahiye. */
+if(typeof window.openAuth==="function"&&!window.openAuth._epCloudWrapped){
+ window.openAuth=function(tab){window.epOpenCloudAuth(tab||"login")};
+ window.openAuth._epCloudWrapped=true;
+}
+if(typeof window.authTab==="function"&&!window.authTab._epCloudWrapped){
+ var origAuthTab=window.authTab;
+ window.authTab=function(tab){
+  var r=origAuthTab.apply(this,arguments);
+  renderAuthWording(tab);
+  return r;
+ };
+ window.authTab._epCloudWrapped=true;
+}
+renderAuthWording("login");
 
 /* ---------- Session restore + auto sync ---------- */
 if(fbReady){
@@ -32650,7 +32729,7 @@ if(typeof window.setLang==="function"&&!window.setLang._epCloudWrapped){
  var prevLang=window.setLang;
  window.setLang=function(l){
   var r=prevLang.apply(this,arguments);
-  setTimeout(function(){try{renderAll()}catch(e){}},350);
+  setTimeout(function(){try{renderAll();renderAuthWording(document.querySelector("#registerForm:not(.hidden)")?"register":document.querySelector("#forgotForm:not(.hidden)")?"forgot":"login")}catch(e){}},350);
   return r;
  };
  window.setLang._epCloudWrapped=true;
@@ -32700,6 +32779,1004 @@ function c10Send(kind){
  if(typeof toast==="function")toast(hi?"धन्यवाद! संदेश भेज दो, लाइव क्लास शुरू होते ही सबसे पहले तुम्हें बताएंगे।":"Thank you! Send the message and we will inform you first when live classes start.");
 }
 </script>
+<style>
+/* Class 10 AI Teacher */
+.ait-entry{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin:16px 0 6px;padding:16px;border:2px solid var(--sky,#2f7bff);background:var(--surface);border-radius:18px;cursor:pointer;color:var(--ink);font:inherit}
+.ait-entry-ic{font-size:32px;line-height:1;flex:none}
+.ait-entry-txt{flex:1;min-width:0}
+.ait-entry-txt b{display:block;font-size:17px;line-height:1.35}
+.ait-entry-txt small{display:block;color:var(--muted);font-weight:600;line-height:1.5;margin-top:3px;font-size:13.5px}
+.ait-entry-go{flex:none;font-weight:800;color:var(--sky,#2f7bff);white-space:nowrap}
+#aiTeacherPanel{margin:12px 0 20px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;scroll-margin-top:90px}
+.ait-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ait-head h3{font-size:20px}
+.ait-badge{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13px;font-weight:700;line-height:1.55;margin:12px 0}
+.ait-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:12px 0}
+.ait-row .btn{flex:1 1 140px}
+.ait-chip{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:800;font-size:14px;min-height:44px;cursor:pointer}
+.ait-chip.on{background:var(--blue,#1450d6);border-color:var(--blue,#1450d6);color:#fff}
+.ait-stage{background:linear-gradient(135deg,#ece5fc,#fde7ef);border-radius:18px;padding:14px;color:#3d2a5e;margin:6px 0 4px}
+.ait-stage .vtut-board{text-align:left}
+.ait-stage .vtut-ic{margin:0 0 10px}
+.ait-bar{height:10px;border-radius:999px;background:rgba(61,42,94,.18);overflow:hidden;margin:10px 0}
+.ait-bar i{display:block;height:100%;background:#5b3ea8;border-radius:999px}
+.ait-chaps{display:grid;gap:9px;margin:6px 0}
+.ait-chap{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:13px;padding:12px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:50px}
+.ait-chap small{color:var(--muted);font-weight:700}
+.ait-go{color:var(--sky,#2f7bff);font-weight:800;flex:none;font-size:13.5px}
+.ait-count{font-weight:800;color:var(--muted)}
+.ait-doubt{border-top:1px solid var(--line);margin-top:16px;padding-top:6px}
+.ait-doubt h4{margin:10px 0 4px;font-size:16px}
+.ait-doubt input{flex:1 1 220px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--surface);color:var(--ink);font:inherit}
+.ait-log{display:grid;gap:8px;margin:10px 0}
+.ait-msg{border-radius:13px;padding:10px 13px;font-size:14.5px;line-height:1.65;background:var(--surface2);border:1px solid var(--line)}
+.ait-msg.me{background:var(--surface);text-align:right}
+@media(max-width:560px){
+ .ait-entry-go{display:none}
+ #aiTeacherPanel{padding:13px}
+ .ait-stage{padding:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ #aiTeacherPanel .vtut-teacher .t-eye,#aiTeacherPanel .vtut-teacher.speaking .t-head,#aiTeacherPanel .vtut-teacher.speaking .t-mouth,#aiTeacherPanel .vtut-teacher.speaking .t-arm-point{animation:none}
+}
+</style>
+
+<script>
+/* ===== Class 10 AI Teacher (browser practice teacher) =====
+   Sach baat: ye browser ke andar ka practice teacher hai — taiyaar
+   original lesson notes + phone ki awaaz (TTS). Live human teacher
+   nahi hai; live class baad me aayegi. Progress
+   exampilot_aiteacher_v1 me save hoti hai, isliye cloud login par
+   Firestore sync me apne aap jaati hai (epCollectProgress). */
+var AIT_KEY="exampilot_aiteacher_v1";
+var AIT_SUBJS=[
+ {id:"maths",icon:"🧮",en:"Maths",hi:"गणित"},
+ {id:"science",icon:"🔬",en:"Science",hi:"विज्ञान"},
+ {id:"english",icon:"📖",en:"English",hi:"अंग्रेज़ी"},
+ {id:"hindi",icon:"🪔",en:"Hindi",hi:"हिंदी"},
+ {id:"sst",icon:"🌍",en:"Social Science",hi:"सामाजिक विज्ञान"}
+];
+/* Har chapter: t=title, k=doubt keywords, c1/c2=concept, ex=example,
+   mis=common mistake, q=3 check sawal [sawal, options, sahi index, wajah].
+   Option string = dono bhasha me ek, [en,hi] = alag-alag. */
+var AIT_LESSONS={
+maths:[
+{t:["Real Numbers","वास्तविक संख्याएँ"],k:"real number hcf lcm euclid irrational sqrt prime factorisation abhajya",
+c1:["Every number can be broken into prime factors in only one way. From prime factorisation, HCF takes the smallest power of each common prime and LCM takes the largest power of each prime.","हर संख्या को अभाज्य गुणनखंडों में सिर्फ़ एक ही तरीके से तोड़ा जा सकता है। HCF में हर साझा अभाज्य की सबसे छोटी घात और LCM में हर अभाज्य की सबसे बड़ी घात ली जाती है।"],
+c2:["Euclid's division lemma says a = bq + r, where 0 ≤ r < b. Numbers like √2 and √3 are irrational — they cannot be written as p/q. For two numbers, HCF × LCM = product of the numbers.","यूक्लिड विभाजन प्रमेयिका कहती है a = bq + r, जहाँ 0 ≤ r < b। √2 और √3 जैसी संख्याएँ अपरिमेय हैं — इन्हें p/q के रूप में नहीं लिखा जा सकता। दो संख्याओं के लिए HCF × LCM = दोनों संख्याओं का गुणनफल।"],
+ex:["HCF and LCM of 12 and 18: 12 = 2² × 3 and 18 = 2 × 3². HCF = 2 × 3 = 6. LCM = 2² × 3² = 36. Check: 6 × 36 = 216 and 12 × 18 = 216. Correct!","12 और 18 का HCF और LCM: 12 = 2² × 3 और 18 = 2 × 3²। HCF = 2 × 3 = 6। LCM = 2² × 3² = 36। जाँच: 6 × 36 = 216 और 12 × 18 = 216। सही!"],
+mis:["Common mistake: HCF × LCM = product works only for two numbers, not for three. Also, the remainder r is always smaller than the divisor b.","आम गलती: HCF × LCM = गुणनफल सिर्फ़ दो संख्याओं के लिए होता है, तीन के लिए नहीं। और शेषफल r हमेशा भाजक b से छोटा होता है।"],
+q:[[[ "HCF of 8 and 12 is —","8 और 12 का HCF है —"],["2","4","6","24"],1,["8 = 2³, 12 = 2² × 3, so HCF = 2² = 4.","8 = 2³, 12 = 2² × 3, इसलिए HCF = 2² = 4।"]],
+[["Which of these is irrational?","इनमें से कौन-सी अपरिमेय है?"],["2/3","√9","√2","0.5"],2,["√9 = 3, but √2 cannot be written as p/q.","√9 = 3, पर √2 को p/q में नहीं लिखा जा सकता।"]],
+[["In a = bq + r, the remainder r must satisfy —","a = bq + r में शेषफल r के लिए ज़रूरी है —"],["r > b","r = b","0 ≤ r < b","r < 0"],2,["The remainder is never negative and always smaller than the divisor.","शेषफल कभी ऋणात्मक नहीं होता और हमेशा भाजक से छोटा होता है।"]]]},
+{t:["Quadratic Equations","द्विघात समीकरण"],k:"quadratic dwighat discriminant roots mool equation samikaran",
+c1:["A quadratic equation looks like ax² + bx + c = 0, where a is never zero. The discriminant D = b² − 4ac tells the nature of the roots before solving.","द्विघात समीकरण ax² + bx + c = 0 जैसा दिखता है, जहाँ a कभी शून्य नहीं होता। विविक्तकर D = b² − 4ac हल करने से पहले ही मूलों की प्रकृति बता देता है।"],
+c2:["If D > 0, two different real roots. If D = 0, two equal real roots. If D < 0, no real roots. Roots come from x = (−b ± √D) / 2a. Sum of roots = −b/a and product = c/a.","अगर D > 0 तो दो अलग वास्तविक मूल। D = 0 तो दो बराबर मूल। D < 0 तो कोई वास्तविक मूल नहीं। मूल x = (−b ± √D) / 2a से मिलते हैं। मूलों का योग = −b/a और गुणनफल = c/a।"],
+ex:["Solve x² − 5x + 6 = 0. Split −5x into −2x − 3x: x(x − 2) − 3(x − 2) = (x − 2)(x − 3) = 0. So x = 2 or x = 3.","x² − 5x + 6 = 0 हल करो। −5x को −2x − 3x में तोड़ो: x(x − 2) − 3(x − 2) = (x − 2)(x − 3) = 0। इसलिए x = 2 या x = 3।"],
+mis:["Common mistake: forgetting the minus sign in −b. In x² − 5x + 6, b is −5, so sum of roots is 5, not −5.","आम गलती: −b का ऋण चिह्न भूलना। x² − 5x + 6 में b = −5 है, इसलिए मूलों का योग 5 है, −5 नहीं।"],
+q:[[[ "For x² + 2x + 1 = 0, the roots are —","x² + 2x + 1 = 0 के मूल हैं —"],[["Two different","दो अलग"],["Equal","बराबर"],["No real roots","कोई वास्तविक मूल नहीं"],["One root zero","एक मूल शून्य"]],1,["D = 4 − 4 = 0, so roots are equal (−1, −1).","D = 4 − 4 = 0, इसलिए मूल बराबर हैं (−1, −1)।"]],
+[["Sum of roots of x² − 7x + 10 = 0 is —","x² − 7x + 10 = 0 के मूलों का योग है —"],["−7","7","10","−10"],1,["Sum = −b/a = 7. Roots are 2 and 5.","योग = −b/a = 7। मूल 2 और 5 हैं।"]],
+[["Roots of x² − 9 = 0 are —","x² − 9 = 0 के मूल हैं —"],["3 only","−3 only","±3","9"],2,["x² = 9 gives x = 3 or x = −3.","x² = 9 से x = 3 या x = −3 मिलता है।"]]]},
+{t:["Introduction to Trigonometry","त्रिकोणमिति का परिचय"],k:"trigonometry sin cos tan trikonmiti angle kon",
+c1:["In a right triangle, for angle θ: sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse, tan θ = opposite/adjacent. Remember: sin²θ + cos²θ = 1.","समकोण त्रिभुज में कोण θ के लिए: sin θ = लंब/कर्ण, cos θ = आधार/कर्ण, tan θ = लंब/आधार। याद रखो: sin²θ + cos²θ = 1।"],
+c2:["Standard values: sin 30° = 1/2, cos 30° = √3/2, tan 45° = 1, sin 60° = √3/2. Also sin(90° − θ) = cos θ — complementary angles swap sin and cos.","मानक मान: sin 30° = 1/2, cos 30° = √3/2, tan 45° = 1, sin 60° = √3/2। साथ ही sin(90° − θ) = cos θ — पूरक कोणों में sin और cos बदल जाते हैं।"],
+ex:["Triangle with sides 3, 4, 5. For the angle opposite side 3: sin θ = 3/5, cos θ = 4/5, tan θ = 3/4. Check: (3/5)² + (4/5)² = 9/25 + 16/25 = 1.","3, 4, 5 भुजाओं वाला त्रिभुज। भुजा 3 के सामने वाले कोण के लिए: sin θ = 3/5, cos θ = 4/5, tan θ = 3/4। जाँच: (3/5)² + (4/5)² = 1।"],
+mis:["Common mistake: opposite and adjacent change when the angle changes. Always mark the angle first, then name the sides.","आम गलती: कोण बदलने पर लंब और आधार बदल जाते हैं। पहले कोण को चिह्नित करो, फिर भुजाओं के नाम रखो।"],
+q:[[[ "sin 30° equals —","sin 30° बराबर है —"],["1/2","√3/2","1","0"],0,["Standard value: sin 30° = 1/2.","मानक मान: sin 30° = 1/2।"]],
+[["tan 45° equals —","tan 45° बराबर है —"],["0","1/√2","1","√3"],2,["At 45°, opposite = adjacent, so tan = 1.","45° पर लंब = आधार, इसलिए tan = 1।"]],
+[["If sin θ = 3/5, then cos θ is —","अगर sin θ = 3/5, तो cos θ है —"],["4/5","3/4","5/3","2/5"],0,["cos²θ = 1 − 9/25 = 16/25, so cos θ = 4/5.","cos²θ = 1 − 9/25 = 16/25, इसलिए cos θ = 4/5।"]]]},
+{t:["Arithmetic Progressions","समांतर श्रेणी"],k:"arithmetic progression ap samantar shreni nth term sum yog",
+c1:["In an AP, each term grows by the same common difference d. The nth term is aₙ = a + (n − 1)d, where a is the first term.","समांतर श्रेणी में हर पद एक ही सार्व अंतर d से बढ़ता है। nवाँ पद aₙ = a + (n − 1)d होता है, जहाँ a पहला पद है।"],
+c2:["Sum of n terms: Sₙ = n/2 × [2a + (n − 1)d], which is also n/2 × (first term + last term). Use whichever is easier.","n पदों का योग: Sₙ = n/2 × [2a + (n − 1)d], जो n/2 × (पहला पद + आख़िरी पद) भी होता है। जो आसान लगे, वही उपयोग करो।"],
+ex:["AP 2, 5, 8, … Here a = 2, d = 3. 10th term = 2 + 9 × 3 = 29. Sum of 10 terms = 10/2 × (2 + 29) = 155.","श्रेणी 2, 5, 8, … यहाँ a = 2, d = 3। 10वाँ पद = 2 + 9 × 3 = 29। 10 पदों का योग = 10/2 × (2 + 29) = 155।"],
+mis:["Common mistake: writing a + nd instead of a + (n − 1)d. The first term has zero steps of d, not one.","आम गलती: a + (n − 1)d की जगह a + nd लिखना। पहले पद में d के शून्य कदम होते हैं, एक नहीं।"],
+q:[[[ "Common difference of 7, 10, 13, … is —","7, 10, 13, … का सार्व अंतर है —"],["2","3","7","10"],1,["10 − 7 = 3 and 13 − 10 = 3.","10 − 7 = 3 और 13 − 10 = 3।"]],
+[["5th term of 1, 3, 5, … is —","1, 3, 5, … का 5वाँ पद है —"],["7","9","11","5"],1,["a₅ = 1 + 4 × 2 = 9.","a₅ = 1 + 4 × 2 = 9।"]],
+[["Sum of first 10 natural numbers is —","पहली 10 प्राकृतिक संख्याओं का योग है —"],["50","55","100","45"],1,["S = 10/2 × (1 + 10) = 55.","S = 10/2 × (1 + 10) = 55।"]]]},
+{t:["Circles","वृत्त"],k:"circle vritt tangent sparsh rekha radius trijya",
+c1:["A tangent touches the circle at exactly one point. The radius to that point is perpendicular to the tangent — the angle is always 90°.","स्पर्श रेखा वृत्त को ठीक एक बिंदु पर छूती है। उस बिंदु तक की त्रिज्या स्पर्श रेखा पर लंब होती है — कोण हमेशा 90° होता है।"],
+c2:["Two tangents drawn from the same external point are equal in length. This one fact solves most circle questions in the board exam.","एक ही बाहरी बिंदु से खींची गई दो स्पर्श रेखाएँ लंबाई में बराबर होती हैं। यही एक बात बोर्ड परीक्षा के ज़्यादातर वृत्त सवाल हल कर देती है।"],
+ex:["From point P, tangents PA and PB touch a circle with centre O. PA = PB always. If OP = 5 cm and radius OA = 3 cm, then PA = √(25 − 9) = 4 cm, because triangle OAP is right-angled at A.","बिंदु P से स्पर्श रेखाएँ PA और PB केंद्र O वाले वृत्त को छूती हैं। PA = PB हमेशा। अगर OP = 5 cm और त्रिज्या OA = 3 cm, तो PA = √(25 − 9) = 4 cm, क्योंकि त्रिभुज OAP, A पर समकोण है।"],
+mis:["Common mistake: a tangent is not a secant. A secant cuts the circle at two points; a tangent touches at only one.","आम गलती: स्पर्श रेखा छेदक रेखा नहीं होती। छेदक वृत्त को दो बिंदुओं पर काटती है; स्पर्श रेखा सिर्फ़ एक बिंदु पर छूती है।"],
+q:[[[ "Angle between radius and tangent at the point of contact is —","स्पर्श बिंदु पर त्रिज्या और स्पर्श रेखा के बीच कोण है —"],["45°","60°","90°","180°"],2,["Radius is perpendicular to the tangent.","त्रिज्या स्पर्श रेखा पर लंब होती है।"]],
+[["Tangents from one external point are —","एक बाहरी बिंदु से स्पर्श रेखाएँ होती हैं —"],[["Equal","बराबर"],["Double","दोगुनी"],["Half","आधी"],["Perpendicular","लंब"]],0,["Both tangents from the same point have equal length.","एक ही बिंदु से दोनों स्पर्श रेखाओं की लंबाई बराबर होती है।"]],
+[["A tangent touches the circle at how many points?","स्पर्श रेखा वृत्त को कितने बिंदुओं पर छूती है?"],["0","1","2","3"],1,["Exactly one point — that is the meaning of tangent.","ठीक एक बिंदु — यही स्पर्श रेखा का अर्थ है।"]]]}
+],
+science:[
+{t:["Light — Reflection & Refraction","प्रकाश — परावर्तन व अपवर्तन"],k:"light prakash mirror darpan lens refaction reflection apvartan",
+c1:["In reflection, angle of incidence equals angle of reflection. For a spherical mirror, focal length f = R/2, and the mirror formula is 1/f = 1/v + 1/u.","परावर्तन में आपतन कोण = परावर्तन कोण। गोलीय दर्पण के लिए फोकस दूरी f = R/2, और दर्पण सूत्र है 1/f = 1/v + 1/u।"],
+c2:["Refraction is the bending of light when it changes medium. A convex lens converges light; a concave lens diverges it. Power of a lens P = 1/f, with f in metres, measured in dioptre.","अपवर्तन माध्यम बदलने पर प्रकाश का मुड़ना है। उत्तल लेंस प्रकाश को अभिसरित करता है; अवतल लेंस अपसरित करता है। लेंस की क्षमता P = 1/f, जहाँ f मीटर में होता है और इकाई डायोप्टर है।"],
+ex:["A concave mirror has radius of curvature 20 cm, so f = 10 cm. A lens of focal length 50 cm = 0.5 m has power P = 1/0.5 = 2 dioptre.","एक अवतल दर्पण की वक्रता त्रिज्या 20 cm है, इसलिए f = 10 cm। 50 cm = 0.5 m फोकस दूरी वाले लेंस की क्षमता P = 1/0.5 = 2 डायोप्टर।"],
+mis:["Common mistake: putting f in centimetres in P = 1/f. For power, always convert f to metres first.","आम गलती: P = 1/f में f को सेंटीमीटर में रखना। क्षमता के लिए पहले f को मीटर में बदलो।"],
+q:[[[ "If R = 30 cm, focal length f is —","अगर R = 30 cm, तो फोकस दूरी f है —"],["30 cm","15 cm","60 cm","10 cm"],1,["f = R/2 = 15 cm.","f = R/2 = 15 cm।"]],
+[["Unit of power of a lens is —","लेंस की क्षमता की इकाई है —"],[["Metre","मीटर"],["Dioptre","डायोप्टर"],["Watt","वॉट"],["Volt","वोल्ट"]],1,["Power is measured in dioptre (D).","क्षमता डायोप्टर (D) में मापी जाती है।"]],
+[["A convex lens is also called —","उत्तल लेंस को यह भी कहते हैं —"],[["Diverging lens","अपसारी लेंस"],["Converging lens","अभिसारी लेंस"],["Plane lens","समतल लेंस"],["Mirror","दर्पण"]],1,["Convex lens brings rays together — converging.","उत्तल लेंस किरणों को इकट्ठा करता है — अभिसारी।"]]]},
+{t:["Electricity","विद्युत"],k:"electricity vidyut ohm current voltage resistance series parallel",
+c1:["Ohm's law: V = I × R. Current I flows because of voltage V, and resistance R opposes it. Power P = V × I = I²R, measured in watt.","ओम का नियम: V = I × R। धारा I वोल्टेज V के कारण बहती है, और प्रतिरोध R उसका विरोध करता है। शक्ति P = V × I = I²R, इकाई वॉट।"],
+c2:["In series, resistances add: R = R₁ + R₂. In parallel, 1/R = 1/R₁ + 1/R₂, so total resistance becomes smaller than the smallest one. Heating effect: H = I²Rt.","श्रेणी में प्रतिरोध जुड़ते हैं: R = R₁ + R₂। समांतर में 1/R = 1/R₁ + 1/R₂, इसलिए कुल प्रतिरोध सबसे छोटे से भी छोटा हो जाता है। ऊष्मीय प्रभाव: H = I²Rt।"],
+ex:["A bulb of resistance 4 Ω is joined to 12 V. Current I = V/R = 12/4 = 3 A. Power P = V × I = 12 × 3 = 36 W.","4 Ω प्रतिरोध वाला बल्ब 12 V से जुड़ा है। धारा I = V/R = 12/4 = 3 A। शक्ति P = V × I = 36 W।"],
+mis:["Common mistake: adding parallel resistances directly like series. In parallel, always add the reciprocals 1/R.","आम गलती: समांतर प्रतिरोधों को श्रेणी की तरह सीधे जोड़ना। समांतर में हमेशा 1/R जोड़ो।"],
+q:[[[ "2 Ω and 3 Ω in series give total —","2 Ω और 3 Ω श्रेणी में कुल देते हैं —"],["1.2 Ω","5 Ω","6 Ω","1 Ω"],1,["Series: R = 2 + 3 = 5 Ω.","श्रेणी: R = 2 + 3 = 5 Ω।"]],
+[["If V = 6 V and R = 2 Ω, current I is —","अगर V = 6 V और R = 2 Ω, तो धारा I है —"],["12 A","3 A","0.33 A","8 A"],1,["I = V/R = 6/2 = 3 A.","I = V/R = 6/2 = 3 A।"]],
+[["Unit of electric power is —","विद्युत शक्ति की इकाई है —"],[["Volt","वोल्ट"],["Ampere","एम्पियर"],["Watt","वॉट"],["Ohm","ओम"]],2,["Power is measured in watt.","शक्ति वॉट में मापी जाती है।"]]]},
+{t:["Life Processes","जैव प्रक्रम"],k:"life processes jaiv prakram photosynthesis respiration heart nephron xylem",
+c1:["Plants make food by photosynthesis in chloroplasts. Respiration breaks glucose with oxygen to release energy. In humans, the heart pumps blood in double circulation — to the lungs and to the body.","पौधे हरितलवक में प्रकाश संश्लेषण से खाना बनाते हैं। श्वसन ऑक्सीजन के साथ ग्लूकोज़ तोड़कर ऊर्जा देता है। मनुष्य में हृदय दोहरे परिसंचरण में रक्त पंप करता है — फेफड़ों तक और शरीर तक।"],
+c2:["Nephrons in the kidney filter waste from blood. In plants, xylem carries water upward and phloem carries food to all parts.","वृक्क में नेफ्रॉन रक्त से अपशिष्ट छानते हैं। पौधों में ज़ाइलम पानी ऊपर ले जाता है और फ्लोएम खाना सभी भागों तक पहुँचाता है।"],
+ex:["Path of food: mouth → oesophagus → stomach → small intestine, where digested food is absorbed by villi into blood.","खाने का रास्ता: मुँह → ग्रासनली → आमाशय → छोटी आंत, जहाँ पचा खाना विली द्वारा रक्त में अवशोषित होता है।"],
+mis:["Common mistake: arteries carry blood away from the heart — they do not always carry oxygen-rich blood. The pulmonary artery is the famous exception.","आम गलती: धमनियाँ रक्त को हृदय से दूर ले जाती हैं — वे हमेशा ऑक्सीजन-युक्त रक्त नहीं ले जातीं। फुफ्फुस धमनी प्रसिद्ध अपवाद है।"],
+q:[[[ "Photosynthesis takes place in —","प्रकाश संश्लेषण होता है —"],[["Mitochondria","माइटोकॉन्ड्रिया"],["Chloroplast","हरितलवक"],["Nucleus","केंद्रक"],["Ribosome","राइबोसोम"]],1,["Chlorophyll in chloroplasts traps sunlight.","हरितलवक में क्लोरोफिल सूर्य का प्रकाश पकड़ता है।"]],
+[["Nephron is the filtering unit of —","नेफ्रॉन छानने की इकाई है —"],[["Heart","हृदय"],["Lung","फेफड़ा"],["Kidney","वृक्क"],["Liver","यकृत"]],2,["Nephrons filter blood in the kidney.","नेफ्रॉन वृक्क में रक्त छानते हैं।"]],
+[["Xylem transports —","ज़ाइलम ले जाता है —"],[["Food","खाना"],["Water","पानी"],["Oxygen","ऑक्सीजन"],["Hormones","हार्मोन"]],1,["Xylem carries water and minerals upward.","ज़ाइलम पानी और खनिज ऊपर ले जाता है।"]]]},
+{t:["Acids, Bases & Salts","अम्ल, क्षारक व लवण"],k:"acid base salt aml ksharak lavan ph litmus",
+c1:["pH scale runs from 0 to 14. Below 7 is acidic, exactly 7 is neutral, above 7 is basic. Acids turn blue litmus red; bases turn red litmus blue.","pH पैमाना 0 से 14 तक होता है। 7 से नीचे अम्लीय, ठीक 7 उदासीन, 7 से ऊपर क्षारीय। अम्ल नीले लिटमस को लाल और क्षारक लाल लिटमस को नीला करते हैं।"],
+c2:["Acid + base → salt + water; this is neutralisation. Remember: baking soda is NaHCO₃, washing soda is Na₂CO₃·10H₂O, and Plaster of Paris is CaSO₄·½H₂O.","अम्ल + क्षारक → लवण + पानी; यह उदासीनीकरण है। याद रखो: बेकिंग सोडा NaHCO₃, धोने का सोडा Na₂CO₃·10H₂O, और प्लास्टर ऑफ़ पेरिस CaSO₄·½H₂O है।"],
+ex:["HCl + NaOH → NaCl + H₂O. Hydrochloric acid and sodium hydroxide neutralise each other and make common salt and water.","HCl + NaOH → NaCl + H₂O। हाइड्रोक्लोरिक अम्ल और सोडियम हाइड्रॉक्साइड एक-दूसरे को उदासीन करके साधारण नमक और पानी बनाते हैं।"],
+mis:["Common mistake: adding water to concentrated acid. Always add acid slowly to water, stirring — never the reverse.","आम गलती: सांद्र अम्ल में पानी डालना। हमेशा अम्ल को धीरे-धीरे पानी में डालो, हिलाते हुए — उल्टा कभी नहीं।"],
+q:[[[ "A solution with pH 3 is —","pH 3 वाला विलयन है —"],[["Basic","क्षारीय"],["Neutral","उदासीन"],["Acidic","अम्लीय"],["Salt","लवण"]],2,["pH below 7 means acidic.","pH 7 से नीचे मतलब अम्लीय।"]],
+[["Formula of baking soda is —","बेकिंग सोडा का सूत्र है —"],["Na₂CO₃","NaHCO₃","NaOH","CaCO₃"],1,["Baking soda is sodium hydrogencarbonate, NaHCO₃.","बेकिंग सोडा सोडियम हाइड्रोजनकार्बोनेट, NaHCO₃ है।"]],
+[["Blue litmus in acid turns —","अम्ल में नीला लिटमस हो जाता है —"],[["Blue","नीला"],["Red","लाल"],["Green","हरा"],["Colourless","रंगहीन"]],1,["Acids turn blue litmus red.","अम्ल नीले लिटमस को लाल करते हैं।"]]]},
+{t:["Heredity","आनुवंशिकता"],k:"heredity aanuvanshikta mendel gene dna dominant recessive",
+c1:["Mendel crossed pea plants and found traits pass through genes. A dominant trait shows even with one copy; a recessive trait shows only with two copies. Genotype is the gene pair, phenotype is what we see.","मेंडल ने मटर के पौधों का संकरण किया और पाया कि लक्षण जीनों से जाते हैं। प्रभावी लक्षण एक प्रति से भी दिखता है; अप्रभावी लक्षण सिर्फ़ दो प्रतियों से दिखता है। जीनप्ररूप जीन-युग्म है, लक्षणप्ररूप वह है जो दिखता है।"],
+c2:["In a monohybrid cross Tt × Tt, phenotype ratio is 3 tall : 1 dwarf and genotype ratio is 1 : 2 : 1. Humans have 23 pairs of chromosomes; the father's X or Y sperm decides the child's sex.","एकसंकर संकरण Tt × Tt में लक्षणप्ररूप अनुपात 3 लंबे : 1 बौने और जीनप्ररूप अनुपात 1 : 2 : 1 होता है। मनुष्य में गुणसूत्रों के 23 जोड़े होते हैं; पिता का X या Y शुक्राणु बच्चे का लिंग तय करता है।"],
+ex:["Tt × Tt gives TT, Tt, Tt, tt. Three plants are tall (TT and Tt) and one is dwarf (tt). That is the famous 3 : 1 ratio.","Tt × Tt से TT, Tt, Tt, tt मिलते हैं। तीन पौधे लंबे (TT और Tt) और एक बौना (tt) होता है। यही प्रसिद्ध 3 : 1 अनुपात है।"],
+mis:["Common mistake: acquired traits, like muscles from exercise or a cut tail, are not inherited. Only changes in genes pass to children.","आम गलती: उपार्जित लक्षण, जैसे व्यायाम से बनी मांसपेशियाँ या कटी पूँछ, विरासत में नहीं मिलते। सिर्फ़ जीनों के बदलाव बच्चों तक जाते हैं।"],
+q:[[[ "A dominant trait is expressed when —","प्रभावी लक्षण व्यक्त होता है जब —"],[["Two copies are present","दो प्रतियाँ हों"],["Even one copy is present","एक प्रति भी हो"],["No copy is present","कोई प्रति न हो"],["Only in parents","सिर्फ़ माता-पिता में"]],1,["One copy of a dominant gene is enough to show.","प्रभावी जीन की एक प्रति ही दिखने के लिए काफ़ी है।"]],
+[["Number of chromosome pairs in humans is —","मनुष्य में गुणसूत्र जोड़ों की संख्या है —"],["22","23","44","46"],1,["23 pairs, that is 46 chromosomes in total.","23 जोड़े, यानी कुल 46 गुणसूत्र।"]],
+[["Sex of the child is decided by —","बच्चे का लिंग तय करता है —"],[["Mother's egg","माँ का अंडाणु"],["Father's sperm (X or Y)","पिता का शुक्राणु (X या Y)"],["Food","खाना"],["Age","उम्र"]],1,["Egg always has X; sperm brings X or Y.","अंडाणु में हमेशा X होता है; शुक्राणु X या Y लाता है।"]]]}
+],
+english:[
+{t:["Reported Speech","कथन परिवर्तन"],k:"reported speech indirect narration said told",
+c1:["In reported speech, present tense usually shifts to past: am/is → was, will → would, can → could. Pronouns and time words also change: today → that day, tomorrow → the next day.","कथन परिवर्तन में वर्तमान काल आमतौर पर भूतकाल में बदलता है: am/is → was, will → would, can → could। सर्वनाम और समय-शब्द भी बदलते हैं: today → that day, tomorrow → the next day।"],
+c2:["Say takes no object, tell needs an object: he told me. Questions use if/whether or the question word, with statement word order. Orders become to + verb.","Say के साथ कर्म नहीं आता, tell के साथ कर्म ज़रूरी है: he told me। प्रश्नों में if/whether या प्रश्न-शब्द आता है, कथन वाले शब्द-क्रम के साथ। आदेश to + क्रिया बन जाते हैं।"],
+ex:["Direct: He said, “I am busy today.” Reported: He said that he was busy that day. Three changes — I → he, am → was, today → that day.","प्रत्यक्ष: He said, “I am busy today.” अप्रत्यक्ष: He said that he was busy that day. तीन बदलाव — I → he, am → was, today → that day।"],
+mis:["Common mistake: writing “he told that…” without an object, or forgetting to change today/tomorrow. Always check tense, pronoun and time word.","आम गलती: कर्म के बिना “he told that…” लिखना, या today/tomorrow बदलना भूलना। हमेशा काल, सर्वनाम और समय-शब्द जाँचो।"],
+q:[[[ "She said, “I will come.” Reported: She said that she ___ come.","She said, “I will come.” अप्रत्यक्ष: She said that she ___ come."],["will","would","shall","can"],1,["Will changes to would in reported speech.","कथन परिवर्तन में will, would बन जाता है।"]],
+[["He asked, “Where do you live?” Reported: He asked where I ___.","He asked, “Where do you live?” अप्रत्यक्ष: He asked where I ___."],["do live","lived","live do","did lived"],1,["Question becomes statement order and past tense: where I lived.","प्रश्न कथन-क्रम और भूतकाल में बदलता है: where I lived।"]],
+[["In reported speech, “today” becomes —","कथन परिवर्तन में “today” बन जाता है —"],["that day","this day","yesterday","tomorrow"],0,["Today changes to that day.","Today बदलकर that day हो जाता है।"]]]},
+{t:["Active & Passive Voice","कर्तृवाच्य व कर्मवाच्य"],k:"active passive voice vachya english grammar",
+c1:["In passive voice, the object becomes the subject. The verb becomes be + past participle, and the tense stays the same: writes → is written, wrote → was written.","कर्मवाच्य में कर्म कर्ता बन जाता है। क्रिया be + भूत कृदंत बन जाती है, और काल वही रहता है: writes → is written, wrote → was written।"],
+c2:["The doer comes after by, and we can drop it when the doer is unknown or unimportant: “The road was repaired.”","कर्ता by के बाद आता है, और जब कर्ता अज्ञात या महत्त्वहीन हो तो उसे छोड़ सकते हैं: “The road was repaired.”"],
+ex:["Active: Ram wrote a letter. Passive: A letter was written by Ram. Object “a letter” came first, wrote became was written.","कर्तृवाच्य: Ram wrote a letter. कर्मवाच्य: A letter was written by Ram. कर्म “a letter” पहले आया, wrote बदलकर was written हुआ।"],
+mis:["Common mistake: forgetting the be verb — “The letter written by Ram” is wrong; it needs was. Also use the correct participle: write–wrote–written.","आम गलती: be क्रिया भूलना — “The letter written by Ram” गलत है; was चाहिए। सही कृदंत भी उपयोग करो: write–wrote–written।"],
+q:[[[ "Passive of “She sings a song” is —","“She sings a song” का कर्मवाच्य है —"],["A song is sung by her","A song was sung by her","A song sings by her","A song is sing by her"],0,["Present tense stays: is + sung.","वर्तमान काल रहता है: is + sung।"]],
+[["Passive of “They are playing the match” is —","“They are playing the match” का कर्मवाच्य है —"],["The match is played by them","The match is being played by them","The match was playing by them","The match played by them"],1,["Present continuous passive: is being + played.","वर्तमान सतत कर्मवाच्य: is being + played।"]],
+[["Past participle of “write” is —","“write” का भूत कृदंत है —"],["wrote","writing","written","writes"],2,["Write–wrote–written.","Write–wrote–written।"]]]},
+{t:["Modals & Subject–Verb","मोडल व कर्ता-क्रिया मेल"],k:"modal can may must should ought english",
+c1:["Modals show ability, permission, duty and advice: can = ability, may = permission or possibility, must = strong duty, should = advice. After a modal, always use the base verb without to and without s.","मोडल योग्यता, अनुमति, कर्तव्य और सलाह दिखाते हैं: can = योग्यता, may = अनुमति या संभावना, must = मज़बूत कर्तव्य, should = सलाह। मोडल के बाद हमेशा मूल क्रिया आती है, बिना to और बिना s के।"],
+c2:["So we say: She can swim. You must wear a helmet. You should revise daily. Never “cans”, never “must to go”. Ought to is the one exception that keeps to.","इसलिए कहते हैं: She can swim. You must wear a helmet. You should revise daily. कभी “cans” नहीं, कभी “must to go” नहीं। Ought to एक अपवाद है जिसमें to रहता है।"],
+ex:["“May I come in?” asks permission. “You must submit the form today” shows duty. “You should sleep early” gives advice.","“May I come in?” अनुमति माँगता है। “You must submit the form today” कर्तव्य दिखाता है। “You should sleep early” सलाह देता है।"],
+mis:["Common mistake: adding s or to after a modal — “He cans play” and “He must to go” are both wrong. Modal + base verb, that is all.","आम गलती: मोडल के बाद s या to लगाना — “He cans play” और “He must to go” दोनों गलत हैं। मोडल + मूल क्रिया, बस।"],
+q:[[[ "For advice, we use —","सलाह के लिए उपयोग करते हैं —"],["must","should","may not","can to"],1,["Should gives advice: You should revise.","Should सलाह देता है: You should revise।"]],
+[["“She ___ swim very well.” (ability)","“She ___ swim very well.” (योग्यता)"],["can","must to","cans","shoulds"],0,["Can shows ability, with base verb swim.","Can योग्यता दिखाता है, मूल क्रिया swim के साथ।"]],
+[["Choose the correct sentence —","सही वाक्य चुनो —"],["He must to obey rules","He musts obey rules","He must obey rules","He must obeying rules"],2,["Must + base verb: must obey.","Must + मूल क्रिया: must obey।"]]]},
+{t:["Subject–Verb Concord","कर्ता-क्रिया मेल"],k:"subject verb concord agreement each everyone neither",
+c1:["A singular subject takes a singular verb and a plural subject takes a plural verb. Each, everyone, everybody and either are singular: Each of the boys is present.","एकवचन कर्ता के साथ एकवचन क्रिया और बहुवचन कर्ता के साथ बहुवचन क्रिया आती है। Each, everyone, everybody और either एकवचन हैं: Each of the boys is present।"],
+c2:["With either–or and neither–nor, the verb agrees with the nearer subject. Words between subject and verb do not change it: The quality of these mangoes is good.","Either–or और neither–nor में क्रिया पास वाले कर्ता से मेल खाती है। कर्ता और क्रिया के बीच के शब्द उसे नहीं बदलते: The quality of these mangoes is good।"],
+ex:["Each of the students has a book. Neither Ram nor his friends are coming — friends is nearer, so are. The quality of mangoes is good — quality is the subject.","Each of the students has a book. Neither Ram nor his friends are coming — friends पास है, इसलिए are। The quality of mangoes is good — कर्ता quality है।"],
+mis:["Common mistake: matching the verb with the nearest noun in an of-phrase. Find the real subject first, then choose the verb.","आम गलती: of-वाक्यांश में पास वाले संज्ञा से क्रिया मिलाना। पहले असली कर्ता ढूँढो, फिर क्रिया चुनो।"],
+q:[[[ "Each of the students ___ a notebook.","Each of the students ___ a notebook."],["have","has","are having","were"],1,["Each is singular, so has.","Each एकवचन है, इसलिए has।"]],
+[["Neither Ram nor his friends ___ coming.","Neither Ram nor his friends ___ coming."],["is","are","was","has"],1,["Friends is nearer and plural, so are.","Friends पास है और बहुवचन है, इसलिए are।"]],
+[["The quality of these mangoes ___ good.","The quality of these mangoes ___ good."],["are","were","is","have"],2,["Subject is quality (singular), so is.","कर्ता quality (एकवचन) है, इसलिए is।"]]]},
+{t:["Writing — Letter & Analytical Paragraph","लेखन — पत्र व विश्लेषणात्मक अनुच्छेद"],k:"letter writing analytical paragraph formal patra lekhan",
+c1:["A formal letter has a fixed order: sender's address, date, receiver's address, subject, salutation, body in paragraphs, and closing like Yours faithfully. The subject line tells the purpose in one line.","औपचारिक पत्र का तय क्रम होता है: भेजने वाले का पता, तारीख़, पाने वाले का पता, विषय, अभिवादन, अनुच्छेदों में मुख्य भाग, और Yours faithfully जैसा समापन। विषय पंक्ति एक पंक्ति में उद्देश्य बताती है।"],
+c2:["An analytical paragraph is written from given data: introduce the topic, compare the main figures, point out the highest and lowest, and end with a conclusion based only on the data.","विश्लेषणात्मक अनुच्छेद दिए गए आँकड़ों से लिखा जाता है: विषय का परिचय दो, मुख्य आँकड़ों की तुलना करो, सबसे अधिक और सबसे कम बताओ, और सिर्फ़ आँकड़ों पर आधारित निष्कर्ष से समाप्त करो।"],
+ex:["Subject: Request for leave for three days. Body: reason, dates, promise to complete missed work. Closing: Yours faithfully, followed by name and class.","विषय: Request for leave for three days. मुख्य भाग: कारण, तारीख़ें, छूटा काम पूरा करने का वादा। समापन: Yours faithfully, फिर नाम और कक्षा।"],
+mis:["Common mistake: writing a formal letter like a friendly chat, or adding personal opinions in an analytical paragraph that the data does not support.","आम गलती: औपचारिक पत्र को दोस्ताना बातचीत जैसा लिखना, या विश्लेषणात्मक अनुच्छेद में ऐसी निजी राय जोड़ना जो आँकड़े समर्थित न करें।"],
+q:[[[ "The subject line in a formal letter tells —","औपचारिक पत्र में विषय पंक्ति बताती है —"],[["Your hobby","तुम्हारा शौक"],["The purpose in one line","एक पंक्ति में उद्देश्य"],["Your address","तुम्हारा पता"],["The date","तारीख़"]],1,["Subject = purpose of the letter in one line.","विषय = पत्र का उद्देश्य एक पंक्ति में।"]],
+[["An analytical paragraph is based on —","विश्लेषणात्मक अनुच्छेद आधारित होता है —"],[["Imagination","कल्पना"],["Given data","दिए गए आँकड़े"],["A story","कहानी"],["Poem","कविता"]],1,["We analyse the given chart or data only.","हम सिर्फ़ दिए गए चार्ट या आँकड़ों का विश्लेषण करते हैं।"]],
+[["A suitable closing for a formal letter is —","औपचारिक पत्र के लिए उपयुक्त समापन है —"],["With love","Yours faithfully","See you soon","Your friend"],1,["Formal letters close with Yours faithfully/sincerely.","औपचारिक पत्र Yours faithfully/sincerely से समाप्त होते हैं।"]]]}
+],
+hindi:[
+{t:["Vakya Bhed — sentence types","वाक्य भेद — रचना के आधार पर"],k:"vakya bhed saral sanyukt mishra vakya hindi",
+c1:["रचना के आधार पर वाक्य तीन प्रकार के होते हैं। सरल वाक्य में एक ही मुख्य क्रिया होती है। संयुक्त वाक्य में दो स्वतंत्र वाक्य और, किंतु, परंतु से जुड़ते हैं।","रचना के आधार पर वाक्य तीन प्रकार के होते हैं। सरल वाक्य में एक ही मुख्य क्रिया होती है। संयुक्त वाक्य में दो स्वतंत्र वाक्य और, किंतु, परंतु से जुड़ते हैं।"],
+c2:["मिश्र वाक्य में एक मुख्य उपवाक्य और एक आश्रित उपवाक्य होता है — जो–वह, यदि–तो, क्योंकि, जब–तब जैसे शब्दों से पहचाना जाता है।","मिश्र वाक्य में एक मुख्य उपवाक्य और एक आश्रित उपवाक्य होता है — जो–वह, यदि–तो, क्योंकि, जब–तब जैसे शब्दों से पहचाना जाता है।"],
+ex:["“राम आया और श्याम गया” संयुक्त वाक्य है। “जो मेहनत करेगा, वह सफल होगा” मिश्र वाक्य है। “राम विद्यालय जाता है” सरल वाक्य है।","“राम आया और श्याम गया” संयुक्त वाक्य है। “जो मेहनत करेगा, वह सफल होगा” मिश्र वाक्य है। “राम विद्यालय जाता है” सरल वाक्य है।"],
+mis:["आम गलती: “और” देखकर हर वाक्य को संयुक्त मान लेना। पहले देखो कि दोनों भाग स्वतंत्र हैं या एक दूसरे पर आश्रित है।","आम गलती: “और” देखकर हर वाक्य को संयुक्त मान लेना। पहले देखो कि दोनों भाग स्वतंत्र हैं या एक दूसरे पर आश्रित है।"],
+q:[[[ "“राम आया और श्याम गया” — वाक्य का भेद है —","“राम आया और श्याम गया” — वाक्य का भेद है —"],[["सरल","सरल"],["संयुक्त","संयुक्त"],["मिश्र","मिश्र"],["प्रश्नवाचक","प्रश्नवाचक"]],1,["दो स्वतंत्र वाक्य “और” से जुड़े हैं — संयुक्त।","दो स्वतंत्र वाक्य “और” से जुड़े हैं — संयुक्त।"]],
+[["“जो मेहनत करेगा, वह सफल होगा” — भेद है —","“जो मेहनत करेगा, वह सफल होगा” — भेद है —"],[["सरल","सरल"],["संयुक्त","संयुक्त"],["मिश्र","मिश्र"],["आज्ञावाचक","आज्ञावाचक"]],2,["जो–वह वाला आश्रित उपवाक्य है — मिश्र।","जो–वह वाला आश्रित उपवाक्य है — मिश्र।"]],
+[["सरल वाक्य में मुख्य क्रिया होती है —","सरल वाक्य में मुख्य क्रिया होती है —"],[["एक","एक"],["दो","दो"],["तीन","तीन"],["कोई नहीं","कोई नहीं"]],0,["सरल वाक्य में एक ही मुख्य क्रिया होती है।","सरल वाक्य में एक ही मुख्य क्रिया होती है।"]]]},
+{t:["Vachya","वाच्य"],k:"vachya kartri karma bhav hindi vyakaran",
+c1:["वाच्य बताता है कि वाक्य में किसकी प्रधानता है। कर्तृवाच्य में कर्ता प्रधान होता है: राम पत्र लिखता है। कर्मवाच्य में कर्म प्रधान होता है: राम द्वारा पत्र लिखा जाता है।","वाच्य बताता है कि वाक्य में किसकी प्रधानता है। कर्तृवाच्य में कर्ता प्रधान होता है: राम पत्र लिखता है। कर्मवाच्य में कर्म प्रधान होता है: राम द्वारा पत्र लिखा जाता है।"],
+c2:["भाववाच्य में क्रिया का भाव प्रधान होता है और यह प्रायः अकर्मक क्रियाओं में आता है: मुझसे चला नहीं जाता।","भाववाच्य में क्रिया का भाव प्रधान होता है और यह प्रायः अकर्मक क्रियाओं में आता है: मुझसे चला नहीं जाता।"],
+ex:["कर्तृवाच्य: बच्चे खेल रहे हैं। कर्मवाच्य: बच्चों द्वारा खेला जा रहा है। भाववाच्य: मुझसे हँसा नहीं जाता।","कर्तृवाच्य: बच्चे खेल रहे हैं। कर्मवाच्य: बच्चों द्वारा खेला जा रहा है। भाववाच्य: मुझसे हँसा नहीं जाता।"],
+mis:["आम गलती: “द्वारा” देखते ही कर्मवाच्य मान लेना। अगर कर्म ही नहीं है और भाव प्रधान है, तो वह भाववाच्य है।","आम गलती: “द्वारा” देखते ही कर्मवाच्य मान लेना। अगर कर्म ही नहीं है और भाव प्रधान है, तो वह भाववाच्य है।"],
+q:[[[ "“राम पत्र लिखता है” — वाच्य है —","“राम पत्र लिखता है” — वाच्य है —"],[["कर्तृवाच्य","कर्तृवाच्य"],["कर्मवाच्य","कर्मवाच्य"],["भाववाच्य","भाववाच्य"],["कोई नहीं","कोई नहीं"]],0,["कर्ता राम प्रधान है — कर्तृवाच्य।","कर्ता राम प्रधान है — कर्तृवाच्य।"]],
+[["“राम द्वारा पत्र लिखा जाता है” — वाच्य है —","“राम द्वारा पत्र लिखा जाता है” — वाच्य है —"],[["कर्तृवाच्य","कर्तृवाच्य"],["कर्मवाच्य","कर्मवाच्य"],["भाववाच्य","भाववाच्य"],["प्रश्नवाचक","प्रश्नवाचक"]],1,["कर्म पत्र प्रधान है — कर्मवाच्य।","कर्म पत्र प्रधान है — कर्मवाच्य।"]],
+[["“मुझसे चला नहीं जाता” — वाच्य है —","“मुझसे चला नहीं जाता” — वाच्य है —"],[["कर्तृवाच्य","कर्तृवाच्य"],["कर्मवाच्य","कर्मवाच्य"],["भाववाच्य","भाववाच्य"],["आज्ञावाचक","आज्ञावाचक"]],2,["क्रिया का भाव प्रधान है — भाववाच्य।","क्रिया का भाव प्रधान है — भाववाच्य।"]]]},
+{t:["Alankar — Upama & Rupak","अलंकार — उपमा और रूपक"],k:"alankar upama rupak hindi kavya",
+c1:["उपमा अलंकार में दो वस्तुओं की तुलना सा, से, समान, जैसा शब्दों से होती है: मुख चंद्रमा के समान है। जिसकी तुलना हो वह उपमेय, जिससे हो वह उपमान।","उपमा अलंकार में दो वस्तुओं की तुलना सा, से, समान, जैसा शब्दों से होती है: मुख चंद्रमा के समान है। जिसकी तुलना हो वह उपमेय, जिससे हो वह उपमान।"],
+c2:["रूपक अलंकार में उपमेय पर उपमान का अभेद आरोप होता है — दोनों एक ही मान लिए जाते हैं: मुख चंद्रमा है, चरण-कमल।","रूपक अलंकार में उपमेय पर उपमान का अभेद आरोप होता है — दोनों एक ही मान लिए जाते हैं: मुख चंद्रमा है, चरण-कमल।"],
+ex:["“मुख चंद्रमा के समान सुंदर है” उपमा है, क्योंकि तुलना-शब्द समान आया है। “मुख चंद्रमा है” रूपक है, क्योंकि मुख को ही चंद्रमा मान लिया गया है।","“मुख चंद्रमा के समान सुंदर है” उपमा है, क्योंकि तुलना-शब्द समान आया है। “मुख चंद्रमा है” रूपक है, क्योंकि मुख को ही चंद्रमा मान लिया गया है।"],
+mis:["आम गलती: उपमा और रूपक में अंतर न करना। तुलना-शब्द (सा, समान) है तो उपमा; सीधा आरोप है तो रूपक।","आम गलती: उपमा और रूपक में अंतर न करना। तुलना-शब्द (सा, समान) है तो उपमा; सीधा आरोप है तो रूपक।"],
+q:[[[ "“मुख चंद्रमा के समान है” — अलंकार है —","“मुख चंद्रमा के समान है” — अलंकार है —"],[["उपमा","उपमा"],["रूपक","रूपक"],["यमक","यमक"],["अनुप्रास","अनुप्रास"]],0,["समान शब्द से तुलना है — उपमा।","समान शब्द से तुलना है — उपमा।"]],
+[["“चरण-कमल” में अलंकार है —","“चरण-कमल” में अलंकार है —"],[["उपमा","उपमा"],["रूपक","रूपक"],["श्लेष","श्लेष"],["उत्प्रेक्षा","उत्प्रेक्षा"]],1,["चरणों पर कमल का आरोप है — रूपक।","चरणों पर कमल का आरोप है — रूपक।"]],
+[["उपमा में तुलना बताने वाले शब्द हैं —","उपमा में तुलना बताने वाले शब्द हैं —"],[["और, किंतु","और, किंतु"],["सा, समान","सा, समान"],["जो, वह","जो, वह"],["यदि, तो","यदि, तो"]],1,["सा, से, समान, जैसा उपमा के शब्द हैं।","सा, से, समान, जैसा उपमा के शब्द हैं।"]]]},
+{t:["Padbandh","पदबंध"],k:"padbandh sangya sarvnam visheshan kriya hindi",
+c1:["जब शब्दों का समूह मिलकर एक ही व्याकरणिक इकाई का काम करे, तो वह पदबंध होता है। संज्ञा पदबंध संज्ञा का, सर्वनाम पदबंध सर्वनाम का काम करता है।","जब शब्दों का समूह मिलकर एक ही व्याकरणिक इकाई का काम करे, तो वह पदबंध होता है। संज्ञा पदबंध संज्ञा का, सर्वनाम पदबंध सर्वनाम का काम करता है।"],
+c2:["विशेषण पदबंध संज्ञा की विशेषता बताता है, क्रिया पदबंध क्रिया का काम करता है और क्रिया-विशेषण पदबंध क्रिया की विशेषता बताता है।","विशेषण पदबंध संज्ञा की विशेषता बताता है, क्रिया पदबंध क्रिया का काम करता है और क्रिया-विशेषण पदबंध क्रिया की विशेषता बताता है।"],
+ex:["“मेरा छोटा भाई” संज्ञा पदबंध है। “बहुत तेज़ दौड़ता हुआ” क्रिया-विशेषण पदबंध जैसा काम करता है। “पढ़ता रहता है” क्रिया पदबंध है।","“मेरा छोटा भाई” संज्ञा पदबंध है। “बहुत तेज़ दौड़ता हुआ” क्रिया-विशेषण पदबंध जैसा काम करता है। “पढ़ता रहता है” क्रिया पदबंध है।"],
+mis:["आम गलती: एक शब्द को पदबंध मान लेना। पदबंध हमेशा शब्दों का समूह होता है जो एक इकाई बनकर काम करे।","आम गलती: एक शब्द को पदबंध मान लेना। पदबंध हमेशा शब्दों का समूह होता है जो एक इकाई बनकर काम करे।"],
+q:[[[ "“मेरा छोटा भाई” है —","“मेरा छोटा भाई” है —"],[["संज्ञा पदबंध","संज्ञा पदबंध"],["क्रिया पदबंध","क्रिया पदबंध"],["सर्वनाम पदबंध","सर्वनाम पदबंध"],["अव्यय पदबंध","अव्यय पदबंध"]],0,["यह समूह संज्ञा का काम करता है — संज्ञा पदबंध।","यह समूह संज्ञा का काम करता है — संज्ञा पदबंध।"]],
+[["“पढ़ता रहता है” है —","“पढ़ता रहता है” है —"],[["संज्ञा पदबंध","संज्ञा पदबंध"],["क्रिया पदबंध","क्रिया पदबंध"],["विशेषण पदबंध","विशेषण पदबंध"],["सर्वनाम पदबंध","सर्वनाम पदबंध"]],1,["यह समूह क्रिया का काम करता है — क्रिया पदबंध।","यह समूह क्रिया का काम करता है — क्रिया पदबंध।"]],
+[["पदबंध होता है —","पदबंध होता है —"],[["एक शब्द","एक शब्द"],["शब्दों का समूह, एक इकाई","शब्दों का समूह, एक इकाई"],["पूरा अनुच्छेद","पूरा अनुच्छेद"],["केवल क्रिया","केवल क्रिया"]],1,["पदबंध शब्दों का समूह है जो एक इकाई बनता है।","पदबंध शब्दों का समूह है जो एक इकाई बनता है।"]]]},
+{t:["Samas","समास"],k:"samas tatpurush dvandva bahuvrihi vigrah hindi",
+c1:["समास में दो या अधिक शब्द मिलकर एक नया शब्द बनाते हैं; उसे खोलना समास-विग्रह है। तत्पुरुष में दूसरा पद प्रधान होता है: राजपुत्र = राजा का पुत्र। द्वंद्व में दोनों पद प्रधान होते हैं: माता-पिता।","समास में दो या अधिक शब्द मिलकर एक नया शब्द बनाते हैं; उसे खोलना समास-विग्रह है। तत्पुरुष में दूसरा पद प्रधान होता है: राजपुत्र = राजा का पुत्र। द्वंद्व में दोनों पद प्रधान होते हैं: माता-पिता।"],
+c2:["बहुव्रीहि में कोई पद प्रधान नहीं होता, अर्थ किसी तीसरे की ओर जाता है: दशानन = दस हैं आनन जिसके, अर्थात रावण। द्विगु में पहला पद संख्या होता है: चौराहा।","बहुव्रीहि में कोई पद प्रधान नहीं होता, अर्थ किसी तीसरे की ओर जाता है: दशानन = दस हैं आनन जिसके, अर्थात रावण। द्विगु में पहला पद संख्या होता है: चौराहा।"],
+ex:["माता-पिता = माता और पिता (द्वंद्व)। राजपुत्र = राजा का पुत्र (तत्पुरुष)। दशानन = रावण (बहुव्रीहि)।","माता-पिता = माता और पिता (द्वंद्व)। राजपुत्र = राजा का पुत्र (तत्पुरुष)। दशानन = रावण (बहुव्रीहि)।"],
+mis:["आम गलती: दशानन को द्विगु मान लेना। संख्या होते हुए भी अर्थ रावण की ओर जाता है, इसलिए यह बहुव्रीहि है।","आम गलती: दशानन को द्विगु मान लेना। संख्या होते हुए भी अर्थ रावण की ओर जाता है, इसलिए यह बहुव्रीहि है।"],
+q:[[[ "“माता-पिता” में समास है —","“माता-पिता” में समास है —"],[["तत्पुरुष","तत्पुरुष"],["द्वंद्व","द्वंद्व"],["बहुव्रीहि","बहुव्रीहि"],["अव्ययीभाव","अव्ययीभाव"]],1,["दोनों पद प्रधान हैं — द्वंद्व।","दोनों पद प्रधान हैं — द्वंद्व।"]],
+[["“राजपुत्र” में समास है —","“राजपुत्र” में समास है —"],[["द्वंद्व","द्वंद्व"],["तत्पुरुष","तत्पुरुष"],["द्विगु","द्विगु"],["कर्मधारय","कर्मधारय"]],1,["राजा का पुत्र — तत्पुरुष।","राजा का पुत्र — तत्पुरुष।"]],
+[["“दशानन” में समास है —","“दशानन” में समास है —"],[["द्विगु","द्विगु"],["तत्पुरुष","तत्पुरुष"],["बहुव्रीहि","बहुव्रीहि"],["द्वंद्व","द्वंद्व"]],2,["अर्थ तीसरे, रावण, की ओर जाता है — बहुव्रीहि।","अर्थ तीसरे, रावण, की ओर जाता है — बहुव्रीहि।"]]]}
+],
+sst:[
+{t:["History — Nationalism in India","इतिहास — भारत में राष्ट्रवाद"],k:"nationalism gandhi salt march dandi jallianwala quit india history",
+c1:["After the First World War, the Rowlatt Act and the Jallianwala Bagh massacre of 1919 angered India. Gandhi ji started the Non-Cooperation Movement in 1920, uniting Hindus and Muslims.","प्रथम विश्व युद्ध के बाद रॉलेट अधिनियम और 1919 के जलियाँवाला बाग हत्याकांड ने भारत को नाराज़ किया। गांधी जी ने 1920 में असहयोग आंदोलन शुरू किया, जिसने हिंदुओं और मुसलमानों को जोड़ा।"],
+c2:["In 1930 Gandhi ji marched to Dandi and broke the salt law, starting Civil Disobedience. In 1942 the Quit India Movement demanded that the British leave India at once.","1930 में गांधी जी दांडी तक पैदल गए और नमक कानून तोड़ा, जिससे सविनय अवज्ञा आंदोलन शुरू हुआ। 1942 में भारत छोड़ो आंदोलन ने माँग की कि अंग्रेज़ तुरंत भारत छोड़ें।"],
+ex:["Timeline trick: 1919 Jallianwala, 1920 Non-Cooperation, 1930 Salt March, 1942 Quit India. Learn the four dates in this order and most questions become easy.","समयरेखा की तरकीब: 1919 जलियाँवाला, 1920 असहयोग, 1930 नमक यात्रा, 1942 भारत छोड़ो। चारों तारीख़ें इसी क्रम में याद करो, ज़्यादातर सवाल आसान हो जाएँगे।"],
+mis:["Common mistake: mixing up Non-Cooperation (1920) and Civil Disobedience (1930). Salt belongs to 1930, always.","आम गलती: असहयोग (1920) और सविनय अवज्ञा (1930) में गड़बड़ करना। नमक हमेशा 1930 से जुड़ा है।"],
+q:[[[ "The Salt March to Dandi was in —","दांडी नमक यात्रा हुई थी —"],["1919","1920","1930","1942"],2,["Gandhi ji marched to Dandi in 1930.","गांधी जी 1930 में दांडी गए थे।"]],
+[["Jallianwala Bagh massacre happened in —","जलियाँवाला बाग हत्याकांड हुआ था —"],["1919","1930","1942","1947"],0,["It happened on 13 April 1919 in Amritsar.","यह 13 अप्रैल 1919 को अमृतसर में हुआ था।"]],
+[["Quit India Movement was launched in —","भारत छोड़ो आंदोलन शुरू हुआ था —"],["1920","1930","1942","1947"],2,["Quit India began in August 1942.","भारत छोड़ो अगस्त 1942 में शुरू हुआ।"]]]},
+{t:["Geography — Resources & Development","भूगोल — संसाधन व विकास"],k:"resources soil mitti alluvial black soil geography bhugol",
+c1:["Resources are renewable, like sunlight and water, or non-renewable, like coal and petroleum. Careful use today keeps them for tomorrow — this is resource conservation.","संसाधन नवीकरणीय होते हैं, जैसे सूर्य का प्रकाश और पानी, या अनवीकरणीय, जैसे कोयला और पेट्रोलियम। आज सावधानी से उपयोग कल के लिए बचाता है — यही संसाधन संरक्षण है।"],
+c2:["Alluvial soil is the most widespread and fertile soil of India. Black soil suits cotton, red soil is rich in iron, and laterite soil forms in heavy rainfall areas.","जलोढ़ मिट्टी भारत की सबसे विस्तृत और उपजाऊ मिट्टी है। काली मिट्टी कपास के लिए उपयुक्त है, लाल मिट्टी में लोहा अधिक है, और लैटेराइट मिट्टी भारी वर्षा वाले क्षेत्रों में बनती है।"],
+ex:["Black soil of Maharashtra is called black cotton soil because cotton grows best in it — it holds moisture well.","महाराष्ट्र की काली मिट्टी को काली कपास मिट्टी कहते हैं क्योंकि इसमें कपास सबसे अच्छी होती है — यह नमी अच्छी तरह रोकती है।"],
+mis:["Common mistake: calling alluvial soil a soil of the Deccan plateau. Alluvial soil belongs to river plains; black soil belongs to the Deccan.","आम गलती: जलोढ़ मिट्टी को दक्कन पठार की मिट्टी कहना। जलोढ़ मिट्टी नदी-मैदानों की है; काली मिट्टी दक्कन की है।"],
+q:[[[ "Black soil is best for growing —","काली मिट्टी सबसे उपयुक्त है —"],[["Rice","चावल"],["Cotton","कपास"],["Tea","चाय"],["Wheat only","सिर्फ़ गेहूँ"]],1,["Black cotton soil suits cotton best.","काली कपास मिट्टी कपास के लिए सबसे उपयुक्त है।"]],
+[["Which is a renewable resource?","कौन-सा नवीकरणीय संसाधन है?"],[["Coal","कोयला"],["Petroleum","पेट्रोलियम"],["Sunlight","सूर्य का प्रकाश"],["Natural gas","प्राकृतिक गैस"]],2,["Sunlight never gets exhausted.","सूर्य का प्रकाश कभी समाप्त नहीं होता।"]],
+[["Contour ploughing helps on —","समोच्च जुताई मदद करती है —"],[["Plains","मैदान"],["Hill slopes","पहाड़ी ढलान"],["Deserts","मरुस्थल"],["Rivers","नदियाँ"]],1,["Ploughing along contours slows water on slopes.","समोच्च रेखाओं के साथ जुताई ढलान पर पानी धीमा करती है।"]]]},
+{t:["Civics — Federalism","नागरिक शास्त्र — संघवाद"],k:"federalism sanghvad union state concurrent list panchayat",
+c1:["Federalism means power is shared between the Union government and State governments. The Constitution gives three lists: Union, State and Concurrent.","संघवाद का अर्थ है शक्ति केंद्र सरकार और राज्य सरकारों के बीच बँटी होती है। संविधान तीन सूचियाँ देता है: संघ, राज्य और समवर्ती।"],
+c2:["Defence and foreign affairs are in the Union List, police and agriculture in the State List, and education and forests in the Concurrent List. Panchayati Raj got constitutional status by the 73rd Amendment of 1992.","रक्षा और विदेश मामले संघ सूची में, पुलिस और कृषि राज्य सूची में, और शिक्षा व वन समवर्ती सूची में हैं। पंचायती राज को 1992 के 73वें संशोधन से संवैधानिक दर्जा मिला।"],
+ex:["If a subject is in none of the lists, it is a residuary subject and only the Union Parliament can make laws on it — for example, computer software when it was new.","अगर कोई विषय किसी सूची में नहीं है, तो वह अवशिष्ट विषय है और उस पर सिर्फ़ संसद कानून बना सकती है — जैसे जब कंप्यूटर सॉफ़्टवेयर नया था।"],
+mis:["Common mistake: putting police in the Union List. Police and public order belong to the State List.","आम गलती: पुलिस को संघ सूची में रखना। पुलिस और लोक व्यवस्था राज्य सूची में हैं।"],
+q:[[[ "Defence is in which list?","रक्षा किस सूची में है?"],[["State List","राज्य सूची"],["Union List","संघ सूची"],["Concurrent List","समवर्ती सूची"],["Panchayat List","पंचायत सूची"]],1,["Defence is a Union subject.","रक्षा संघ का विषय है।"]],
+[["Police belongs to —","पुलिस संबंधित है —"],[["Union List","संघ सूची"],["State List","राज्य सूची"],["Concurrent List","समवर्ती सूची"],["Residuary","अवशिष्ट"]],1,["Police is in the State List.","पुलिस राज्य सूची में है।"]],
+[["Panchayati Raj got constitutional status in —","पंचायती राज को संवैधानिक दर्जा मिला —"],["1950","1976","1992","2000"],2,["The 73rd Amendment of 1992 gave it status.","1992 के 73वें संशोधन ने दर्जा दिया।"]]]},
+{t:["Geography — Water Resources","भूगोल — जल संसाधन"],k:"water jal dam baandh rainwater harvesting bhakra",
+c1:["Water is renewable but unevenly distributed, so some regions face scarcity. Multi-purpose dams give irrigation, electricity, flood control and drinking water together.","पानी नवीकरणीय है पर असमान रूप से बँटा है, इसलिए कुछ क्षेत्रों में कमी होती है। बहुउद्देशीय बाँध सिंचाई, बिजली, बाढ़ नियंत्रण और पीने का पानी एक साथ देते हैं।"],
+c2:["Rainwater harvesting collects rain from roofs and ground and recharges groundwater. Overuse of groundwater and pollution are the biggest threats to our water.","वर्षा जल संचयन छतों और ज़मीन से वर्षा इकट्ठा करके भूजल को फिर भरता है। भूजल का अत्यधिक उपयोग और प्रदूषण हमारे पानी के सबसे बड़े ख़तरे हैं।"],
+ex:["Bhakra Nangal on the Sutlej and Hirakud on the Mahanadi are famous multi-purpose projects. Hirakud is one of the longest dams in the world.","सतलुज पर भाखड़ा नांगल और महानदी पर हीराकुड प्रसिद्ध बहुउद्देशीय परियोजनाएँ हैं। हीराकुड विश्व के सबसे लंबे बाँधों में से एक है।"],
+mis:["Common mistake: thinking water scarcity means only less rainfall. Scarcity also comes from overuse, unequal access and pollution.","आम गलती: जल की कमी का अर्थ सिर्फ़ कम वर्षा मानना। कमी अत्यधिक उपयोग, असमान पहुँच और प्रदूषण से भी आती है।"],
+q:[[[ "Rainwater harvesting mainly helps to —","वर्षा जल संचयन मुख्यतः मदद करता है —"],[["Stop rain","वर्षा रोकने में"],["Recharge groundwater","भूजल फिर भरने में"],["Make rivers","नदियाँ बनाने में"],["Clean air","हवा साफ़ करने में"]],1,["Harvested rain goes down and recharges groundwater.","संचित वर्षा नीचे जाकर भूजल भरती है।"]],
+[["A multi-purpose dam provides —","बहुउद्देशीय बाँध देता है —"],[["Only irrigation","सिर्फ़ सिंचाई"],["Irrigation and electricity","सिंचाई और बिजली"],["Only drinking water","सिर्फ़ पीने का पानी"],["Only fishing","सिर्फ़ मछली पालन"]],1,["It serves many purposes together.","यह कई उद्देश्य एक साथ पूरे करता है।"]],
+[["Hirakud Dam is built on the river —","हीराकुड बाँध बना है नदी पर —"],[["Sutlej","सतलुज"],["Mahanadi","महानदी"],["Ganga","गंगा"],["Yamuna","यमुना"]],1,["Hirakud is on the Mahanadi in Odisha.","हीराकुड ओडिशा में महानदी पर है।"]]]},
+{t:["Economics — Sectors of Indian Economy","अर्थशास्त्र — भारतीय अर्थव्यवस्था के क्षेत्र"],k:"sectors primary secondary tertiary gdp arthvyavastha",
+c1:["Primary sector uses nature directly: farming, fishing, mining. Secondary sector makes goods in factories. Tertiary sector gives services: banking, transport, teaching, health.","प्राथमिक क्षेत्र प्रकृति का सीधा उपयोग करता है: खेती, मछली पालन, खनन। द्वितीयक क्षेत्र कारखानों में वस्तुएँ बनाता है। तृतीयक क्षेत्र सेवाएँ देता है: बैंकिंग, परिवहन, शिक्षण, स्वास्थ्य।"],
+c2:["GDP is the value of all final goods and services produced in a country in one year. Tertiary sector contributes the most to India's GDP, but primary sector still employs the most people.","GDP एक वर्ष में देश में उत्पादित सभी अंतिम वस्तुओं और सेवाओं का मूल्य है। तृतीयक क्षेत्र भारत के GDP में सबसे अधिक योगदान देता है, पर प्राथमिक क्षेत्र में अब भी सबसे अधिक लोग काम करते हैं।"],
+ex:["A farmer is primary, a factory worker making biscuits is secondary, and the truck driver carrying biscuits to shops is tertiary — one product, three sectors.","किसान प्राथमिक है, बिस्कुट बनाने वाला कारखाना मज़दूर द्वितीयक है, और बिस्कुट दुकानों तक ले जाने वाला ट्रक चालक तृतीयक है — एक उत्पाद, तीन क्षेत्र।"],
+mis:["Common mistake: thinking the sector with the highest GDP share also gives the most jobs. In India, services lead GDP while farming still employs the most people.","आम गलती: मानना कि सबसे अधिक GDP हिस्सा वाला क्षेत्र सबसे अधिक नौकरियाँ भी देता है। भारत में सेवाएँ GDP में आगे हैं जबकि खेती में अब भी सबसे अधिक लोग हैं।"],
+q:[[[ "Banking belongs to which sector?","बैंकिंग किस क्षेत्र में है?"],[["Primary","प्राथमिक"],["Secondary","द्वितीयक"],["Tertiary","तृतीयक"],["None","कोई नहीं"]],2,["Banking is a service — tertiary sector.","बैंकिंग एक सेवा है — तृतीयक क्षेत्र।"]],
+[["Disguised unemployment is mostly seen in —","प्रच्छन्न बेरोज़गारी ज़्यादातर दिखती है —"],[["Banking","बैंकिंग"],["Agriculture","कृषि"],["IT","आईटी"],["Railways","रेलवे"]],1,["Extra workers in farming add nothing — disguised unemployment.","खेती में अतिरिक्त मज़दूर कुछ नहीं जोड़ते — प्रच्छन्न बेरोज़गारी।"]],
+[["GDP counts the value of —","GDP मूल्य गिनता है —"],[["Only exports","सिर्फ़ निर्यात"],["Final goods and services","अंतिम वस्तुएँ और सेवाएँ"],["Only farming","सिर्फ़ खेती"],["Old goods","पुरानी वस्तुएँ"]],1,["GDP = value of all final goods and services in a year.","GDP = एक वर्ष की सभी अंतिम वस्तुओं और सेवाओं का मूल्य।"]]]}
+]
+};
+
+var ait={open:false,view:"setup",subj:"maths",chap:0,slide:0,qi:0,answers:[],teacher:"sir",voice:true,speaking:false,capIdx:-1,token:0,doubtLog:[],started:false};
+function aitHi(){return typeof state!=="undefined"&&state.lang==="hi"}
+function aitL(en,hn){return aitHi()?hn:en}
+function aitEsc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function aitP(pair){return pair?(aitHi()?pair[1]:pair[0]):""}
+function aitOpt(o){return Array.isArray(o)?aitP(o):o}
+function aitLoad(){
+ try{var p=JSON.parse(localStorage.getItem(AIT_KEY)||"{}");
+  if(p&&typeof p==="object"){if(!p.done)p.done={};return p}}catch(e){}
+ return{done:{}};
+}
+function aitSave(p){try{localStorage.setItem(AIT_KEY,JSON.stringify(p))}catch(e){}}
+function aitDoneCount(){var p=aitLoad(),n=0;Object.keys(p.done||{}).forEach(function(k){if(p.done[k])n++});return n}
+function aitTotal(){var n=0;AIT_SUBJS.forEach(function(s){n+=(AIT_LESSONS[s.id]||[]).length});return n}
+function aitLesson(){return (AIT_LESSONS[ait.subj]||[])[ait.chap]}
+function aitSubj(){for(var i=0;i<AIT_SUBJS.length;i++)if(AIT_SUBJS[i].id===ait.subj)return AIT_SUBJS[i];return AIT_SUBJS[0]}
+function aitTeacherName(){return aitHi()?(ait.teacher==="maam"?"मैम":"सर"):(ait.teacher==="maam"?"Ma'am":"Sir")}
+function aitGa(name,extra){
+ try{if(typeof gtag==="function"){var p={section:"class10school",feature:"ai_teacher"};if(extra)for(var k in extra)p[k]=extra[k];gtag("event",name,p)}}catch(e){}
+}
+function aitSyncCloud(){
+ try{
+  if(typeof window.epCloudUser==="function"&&window.epCloudUser()&&typeof window.epCloudSync==="function"){
+   window.epCloudSync(true);
+   return true;
+  }
+ }catch(e){}
+ return false;
+}
+function aitProgressLine(){
+ var n=aitDoneCount(),t=aitTotal();
+ var el=document.getElementById("aitEntryProgress");
+ if(el)el.textContent=aitL(n+" of "+t+" lessons complete",n+" / "+t+" पाठ पूरे");
+}
+function aiTeacherOpen(from){
+ var panel=document.getElementById("aiTeacherPanel");
+ if(!panel)return;
+ ait.open=true;
+ var p=aitLoad();
+ if(p.teacher==="maam"||p.teacher==="sir")ait.teacher=p.teacher;
+ if(p.last&&AIT_LESSONS[p.last.subj]&&AIT_LESSONS[p.last.subj][p.last.chap]){
+  ait.subj=p.last.subj;ait.chap=p.last.chap;
+ }
+ if(typeof vtut!=="undefined")vtut.teacher=ait.teacher;
+ panel.classList.remove("hidden");
+ aitGa("ai_teacher_start",{from:from||"class10"});
+ aitRender();
+ setTimeout(function(){panel.scrollIntoView({behavior:"smooth",block:"start"})},60);
+}
+function aiTeacherClose(){
+ aitStopVoice();
+ ait.open=false;
+ var panel=document.getElementById("aiTeacherPanel");
+ if(panel)panel.classList.add("hidden");
+ var entry=document.getElementById("aitEntry");
+ if(entry)entry.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function aitSetTeacher(who){
+ ait.teacher=who==="maam"?"maam":"sir";
+ if(typeof vtut!=="undefined")vtut.teacher=ait.teacher;
+ var p=aitLoad();p.teacher=ait.teacher;aitSave(p);
+ aitStopVoice();
+ aitRender();
+ if(typeof toast==="function")toast(aitL(aitTeacherName()+" will teach you now.",ait.teacher==="maam"?"अब मैम तुम्हें पढ़ाएँगी।":"अब सर तुम्हें पढ़ाएँगे।"));
+}
+function aitSetSubj(id){ait.subj=id;aitStopVoice();ait.view="setup";aitRender()}
+function aitSlides(){
+ var l=aitLesson(),s=aitSubj();
+ var greet=aitHi()
+  ?("नमस्ते बच्चों। मैं "+(ait.teacher==="maam"?"तुम्हारी मैम":"तुम्हारा सर")+" हूँ। आज का पाठ है: "+l.t[1]+"। कॉपी और पेन पास रखो। मैं धीरे-धीरे, आसान भाषा में समझाऊँगा। अंत में तीन सवालों की छोटी जाँच होगी।")
+  :("Namaste, students. I am your "+aitTeacherName()+". Today's lesson is "+l.t[0]+". Keep your notebook ready. I will explain slowly, in easy words. At the end there is a small three-question check.");
+ if(aitHi()&&ait.teacher==="maam")greet=greet.replace("समझाऊँगा","समझाऊँगी");
+ return [
+  {mood:"happy",icon:s.icon,kick:aitP([s.en,s.hi]),title:aitP(l.t),
+   body:aitL("In this lesson you will learn the main idea, see one solved example, avoid one common mistake, and answer three check questions.","इस पाठ में तुम मुख्य बात सीखोगे, एक हल किया उदाहरण देखोगे, एक आम गलती से बचोगे, और तीन जाँच सवालों के जवाब दोगे।"),
+   say:greet},
+  {mood:"teach",icon:"💡",kick:aitL("Step 1 — Main idea","कदम 1 — मुख्य बात"),title:aitL("Understand this first","पहले यह समझो"),body:aitP(l.c1),say:aitP(l.c1)},
+  {mood:"teach",icon:"📌",kick:aitL("Step 2 — Remember","कदम 2 — याद रखो"),title:aitL("The important point","महत्त्वपूर्ण बात"),body:aitP(l.c2),say:aitP(l.c2)},
+  {mood:"example",icon:"✏️",kick:aitL("Step 3 — Example","कदम 3 — उदाहरण"),title:aitL("Look at the board","बोर्ड पर देखो"),body:aitP(l.ex),say:aitP(l.ex)},
+  {mood:"warn",icon:"⚠️",kick:aitL("Step 4 — Common mistake","कदम 4 — आम गलती"),title:aitL("Do not make this mistake","यह गलती मत करना"),body:aitP(l.mis),say:aitP(l.mis)}
+ ];
+}
+function aitTeacherHtml(mood,bubble){
+ var svg="";
+ if(typeof vtutTeacherSVG==="function"){
+  if(typeof vtut!=="undefined")vtut.teacher=ait.teacher;
+  svg=vtutTeacherSVG({kind:"concept",mood:mood||"teach"});
+ }else{
+  svg='<div style="font-size:64px" aria-hidden="true">🧑‍🏫</div>';
+ }
+ return '<div class="vtut-teacherwrap"><div class="vtut-bubble">'+aitEsc(bubble)+'</div>'+svg
+  +'<div class="vtut-nameplate">'+aitEsc(aitTeacherName())+'</div></div>';
+}
+function aitBubble(mood){
+ var hi=aitHi();
+ var map=hi?{happy:"नमस्ते बच्चों!",teach:"ध्यान से सुनो",example:"बोर्ड पर देखो",warn:"गलती से बचो",think:"सोचकर जवाब दो"}
+           :{happy:"Namaste, students!",teach:"Listen carefully",example:"Look at the board",warn:"Avoid this mistake",think:"Think, then answer"};
+ return map[mood]||map.teach;
+}
+function aitCaptionHtml(text){
+ var sents=(typeof vtutSentences==="function")?vtutSentences(text):[text];
+ return '<div class="vtut-cap ait-cap'+(ait.speaking?" speaking":"")+'" id="aitCap" aria-live="polite"><b>CC</b>&nbsp; <b>'
+  +aitEsc(aitTeacherName())+':</b> '
+  +sents.map(function(sen,i){return '<span class="cap-sent'+(i===ait.capIdx?" now":"")+'">'+aitEsc(sen)+'</span>'}).join(" ")
+  +'</div>';
+}
+function aitControlsHtml(){
+ return '<div class="ait-row" role="group" aria-label="'+aitEsc(aitL("Teacher choice","शिक्षक चुनो"))+'">'
+  +'<button type="button" class="ait-chip'+(ait.teacher==="sir"?" on":"")+'" onclick="aitSetTeacher(\'sir\')" aria-pressed="'+(ait.teacher==="sir")+'">👨‍🏫 '+aitL("Sir","सर")+'</button>'
+  +'<button type="button" class="ait-chip'+(ait.teacher==="maam"?" on":"")+'" onclick="aitSetTeacher(\'maam\')" aria-pressed="'+(ait.teacher==="maam")+'">👩‍🏫 '+aitL("Ma'am","मैम")+'</button>'
+  +'<button type="button" class="ait-chip'+(ait.voice?" on":"")+'" onclick="aitToggleVoice()" aria-pressed="'+ait.voice+'">'+(ait.voice?"🔊 ":"🔇 ")+aitL("Voice","आवाज़")+'</button>'
+  +'</div>';
+}
+function aitDoubtHtml(){
+ var log=ait.doubtLog.map(function(m){
+  return '<div class="ait-msg '+(m.who==="me"?"me":"teacher")+'"><b>'+aitEsc(m.who==="me"?aitL("You","तुम"):aitTeacherName())+':</b> '+aitEsc(m.text)+'</div>';
+ }).join("");
+ return '<div class="ait-doubt"><h4>❓ '+aitL("Ask your doubt","अपना संदेह पूछो")+'</h4>'
+  +(log?'<div class="ait-log" aria-live="polite">'+log+'</div>':"")
+  +'<form onsubmit="return aitAskDoubt(event)"><label class="lbl" for="aitDoubtInput">'
+  +aitL("Type your question in easy words","अपना सवाल आसान शब्दों में लिखो")+'</label>'
+  +'<div class="ait-row"><input type="text" id="aitDoubtInput" maxlength="300" autocomplete="off" placeholder="'
+  +aitEsc(aitL("e.g. What is HCF?","जैसे HCF क्या होता है?"))+'">'
+  +'<button type="submit" class="btn btn-primary">'+aitL("Ask","पूछो")+'</button></div></form></div>';
+}
+function aitRender(){
+ var panel=document.getElementById("aiTeacherPanel");
+ if(!panel||!ait.open)return;
+ aitProgressLine();
+ var p=aitLoad(),done=p.done||{};
+ var head='<div class="ait-head"><div><h3>🧑‍🏫 '+aitL("AI Teacher — Class 10","AI शिक्षक — कक्षा 10")+'</h3>'
+  +'<p class="notice" style="margin:4px 0 0">'+aitL("Pick a subject and chapter. Your teacher explains step by step, with voice and captions.","विषय और अध्याय चुनो। तुम्हारे शिक्षक आवाज़ और कैप्शन के साथ कदम-दर-कदम समझाएँगे।")+'</p></div>'
+  +'<button type="button" class="ait-chip" onclick="aiTeacherClose()">✕ '+aitL("Close","बंद करो")+'</button></div>'
+  +'<p class="ait-badge">🤖 '+aitL("Browser AI teacher practice — ready lesson notes + phone voice. This is not a live human teacher; live classes will come later.","ब्राउज़र AI शिक्षक अभ्यास — तैयार पाठ नोट + फ़ोन की आवाज़। यह लाइव मानव शिक्षक नहीं है; लाइव क्लास बाद में आएगी।")+'</p>'
+  +aitControlsHtml();
+ var body="";
+ if(ait.view==="setup"){
+  var n=aitDoneCount(),t=aitTotal(),pct=t?Math.round(n/t*100):0;
+  body='<div class="ait-stage"><div class="vtut-class">'
+   +'<div class="vtut-board"><span class="vtut-kick">'+aitL("Class 10 Online School","कक्षा 10 ऑनलाइन स्कूल")+'</span>'
+   +'<div class="vtut-title">'+aitL("Which chapter shall we study today?","आज कौन-सा अध्याय पढ़ें?")+'</div>'
+   +'<div class="vtut-body">'+aitL("Your progress: ","तुम्हारी प्रगति: ")+n+" / "+t+" "+aitL("lessons complete","पाठ पूरे")+" ("+pct+"%)"
+   +'<div class="ait-bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div>'
+   +(typeof window.epCloudUser==="function"&&window.epCloudUser()
+     ?aitL("☁️ Cloud login is on — lesson progress syncs to your account.","☁️ क्लाउड लॉगिन चालू है — पाठ प्रगति तुम्हारे खाते में sync होती है।")
+     :aitL("Progress is saved on this phone. Log in to the cloud account to carry it to every phone.","प्रगति इस फ़ोन में सहेजी जाती है। हर फ़ोन पर ले जाने के लिए क्लाउड खाते में लॉगिन करो।"))
+   +'</div></div>'
+   +aitTeacherHtml("happy",aitBubble("happy"))
+   +'</div></div>'
+   +'<div class="ait-row" role="group" aria-label="'+aitEsc(aitL("Choose subject","विषय चुनो"))+'">'
+   +AIT_SUBJS.map(function(s){
+     return '<button type="button" class="ait-chip'+(ait.subj===s.id?" on":"")+'" onclick="aitSetSubj(\''+s.id+'\')" aria-pressed="'+(ait.subj===s.id)+'">'+s.icon+" "+aitEsc(aitP([s.en,s.hi]))+'</button>';
+    }).join("")
+   +'</div><div class="ait-chaps">'
+   +(AIT_LESSONS[ait.subj]||[]).map(function(l,i){
+     var d=done[ait.subj+"-"+i];
+     return '<button type="button" class="ait-chap" onclick="aitStartLesson(\''+ait.subj+'\','+i+')">'
+      +'<span>'+(d?"✅ ":"▶️ ")+aitEsc(aitP(l.t))+(d&&typeof d.score==="number"?'<small> · '+aitL("check","जाँच")+" "+d.score+"/3</small>":"")+'</span>'
+      +'<span class="ait-go">'+aitL("Start lesson","पाठ शुरू करो")+' →</span></button>';
+    }).join("")
+   +'</div>'+aitDoubtHtml();
+ }else if(ait.view==="lesson"){
+  var slides=aitSlides(),sl=slides[ait.slide];
+  body='<div class="ait-stage"><div class="vtut-class">'
+   +'<div class="vtut-board"><div class="vtut-ic" aria-hidden="true">'+sl.icon+'</div>'
+   +'<span class="vtut-kick">'+aitEsc(sl.kick)+'</span>'
+   +'<div class="vtut-title">'+aitEsc(sl.title)+'</div>'
+   +'<div class="vtut-body">'+aitEsc(sl.body)+'</div></div>'
+   +aitTeacherHtml(sl.mood,aitBubble(sl.mood))
+   +'</div>'+aitCaptionHtml(sl.say)+'</div>'
+   +'<div class="ait-row"><span class="ait-count">'+aitL("Slide","स्लाइड")+" "+(ait.slide+1)+" / "+slides.length+'</span>'
+   +'<button type="button" class="btn btn-soft" onclick="aitSpeakSlide()">🔊 '+aitL("Listen","सुनो")+'</button>'
+   +(ait.speaking?'<button type="button" class="btn btn-soft" onclick="aitStopVoice();aitRender()">⏹ '+aitL("Stop voice","आवाज़ रोको")+'</button>':"")
+   +'<button type="button" class="btn btn-soft" onclick="aitStep(-1)"'+(ait.slide===0?" disabled":"")+'>← '+aitL("Back","पीछे")+'</button>'
+   +(ait.slide<slides.length-1
+     ?'<button type="button" class="btn btn-primary" onclick="aitStep(1)">'+aitL("Next","आगे")+' →</button>'
+     :'<button type="button" class="btn btn-primary" onclick="aitStartCheck()">🎯 '+aitL("Start 3-question check","3 सवालों की जाँच शुरू करो")+'</button>')
+   +'<button type="button" class="btn btn-soft" onclick="aitBackSetup()">'+aitL("All chapters","सारे अध्याय")+'</button></div>'
+   +aitDoubtHtml();
+ }else if(ait.view==="check"){
+  var l2=aitLesson(),q=l2.q[ait.qi],answered=ait.answers[ait.qi]!==undefined;
+  body='<div class="ait-stage"><div class="vtut-class">'
+   +'<div class="vtut-board"><span class="vtut-kick">🎯 '+aitL("Check question","जाँच सवाल")+" "+(ait.qi+1)+" / 3 · "+aitEsc(aitP(l2.t))+'</span>'
+   +'<div class="vtut-title" style="font-size:clamp(18px,4.5vw,24px)">'+aitEsc(aitP(q[0]))+'</div>'
+   +'<div class="vtut-opts">'
+   +q[1].map(function(op,oi){
+     var cls=!answered?"":oi===q[2]?" right":oi===ait.answers[ait.qi]?" wrong":"";
+     return '<button type="button" class="vtut-opt'+cls+'" onclick="aitAnswer('+oi+')"'+(answered?" disabled":"")+'>'+"ABCD"[oi]+". "+aitEsc(aitOpt(op))+'</button>';
+    }).join("")
+   +'</div>'
+   +(answered?'<div class="vtut-feed">'+(ait.answers[ait.qi]===q[2]?"✅ <b>"+aitL("Correct!","सही!")+"</b> ":"❌ <b>"+aitL("Not correct.","सही नहीं।")+"</b> ")+aitEsc(aitP(q[3]))+'</div>':"")
+   +'</div>'
+   +aitTeacherHtml(answered?(ait.answers[ait.qi]===q[2]?"happy":"warn"):"think",
+      answered?(ait.answers[ait.qi]===q[2]?aitL("Well done!","शाबाश!"):aitL("No worry, understand this","कोई बात नहीं, यह समझो")):aitBubble("think"))
+   +'</div></div>'
+   +(answered?'<div class="ait-row">'
+     +(ait.qi<2?'<button type="button" class="btn btn-primary" onclick="aitNextQ()">'+aitL("Next question","अगला सवाल")+' →</button>'
+               :'<button type="button" class="btn btn-primary" onclick="aitFinishCheck()">'+aitL("See result","परिणाम देखो")+' →</button>')
+     +'</div>':"")
+   +aitDoubtHtml();
+ }else if(ait.view==="done"){
+  var l3=aitLesson(),score=aitScore(),d3=done[ait.subj+"-"+ait.chap];
+  var next=aitNextLesson();
+  body='<div class="ait-stage"><div class="vtut-class">'
+   +'<div class="vtut-board"><div class="vtut-ic" aria-hidden="true">🏆</div>'
+   +'<span class="vtut-kick">'+aitEsc(aitP(l3.t))+'</span>'
+   +'<div class="vtut-title">'+aitL("Check score: ","जाँच अंक: ")+score+" / 3</div>"
+   +'<div class="vtut-body">'
+   +(score===3?aitL("Full marks — this chapter is solid. Well done!","पूरे अंक — यह अध्याय पक्का हो गया। शाबाश!")
+     :score===2?aitL("Good. Read the one wrong answer once more, then mark the lesson complete.","अच्छा। एक गलत जवाब एक बार फिर पढ़ो, फिर पाठ पूरा चिह्नित करो।")
+     :aitL("No worry. Go through the lesson once more slowly — that is how learning happens.","कोई बात नहीं। पाठ एक बार फिर धीरे-धीरे देखो — सीखना ऐसे ही होता है।"))
+   +(d3?'<br>✅ '+aitL("This lesson is marked complete.","यह पाठ पूरा चिह्नित है।"):"")
+   +'</div></div>'
+   +aitTeacherHtml("happy",aitL("Well done!","शाबाश!"))
+   +'</div></div>'
+   +'<div class="ait-row">'
+   +(d3?"":'<button type="button" class="btn btn-primary" onclick="aitMarkComplete()">✅ '+aitL("Mark lesson complete","पाठ पूरा चिह्नित करो")+'</button>')
+   +'<button type="button" class="btn btn-soft" onclick="aitStartLesson(\''+ait.subj+'\','+ait.chap+')">↺ '+aitL("Study again","फिर पढ़ो")+'</button>'
+   +(next?'<button type="button" class="btn btn-soft" onclick="aitStartLesson(\''+next.subj+'\','+next.chap+')">'
+      +aitL("Next chapter","अगला अध्याय")+': '+aitEsc(aitP(AIT_LESSONS[next.subj][next.chap].t))+' →</button>':"")
+   +'<button type="button" class="btn btn-soft" onclick="aitBackSetup()">'+aitL("All chapters","सारे अध्याय")+'</button></div>'
+   +aitDoubtHtml();
+ }
+ panel.innerHTML=head+body;
+ var tsvg=panel.querySelector(".vtut-teacher");
+ if(tsvg)tsvg.setAttribute("aria-label",aitHi()
+  ?(ait.teacher==="maam"?"चश्मा पहने मैम, बोर्ड की ओर इशारा करते हुए":"चश्मा पहने सर, बोर्ड की ओर इशारा करते हुए")
+  :(ait.teacher==="maam"?"Animated Indian woman teacher with glasses, pointing at the board":"Animated Indian man teacher with glasses, pointing at the board"));
+}
+function aitScore(){
+ var l=aitLesson(),s=0;
+ l.q.forEach(function(q,i){if(ait.answers[i]===q[2])s++});
+ return s;
+}
+function aitNextLesson(){
+ var list=AIT_LESSONS[ait.subj]||[];
+ if(ait.chap+1<list.length)return{subj:ait.subj,chap:ait.chap+1};
+ var idx=0;AIT_SUBJS.forEach(function(s,i){if(s.id===ait.subj)idx=i});
+ if(idx+1<AIT_SUBJS.length)return{subj:AIT_SUBJS[idx+1].id,chap:0};
+ return null;
+}
+function aitStartLesson(subj,chap){
+ if(!AIT_LESSONS[subj]||!AIT_LESSONS[subj][chap])return;
+ ait.subj=subj;ait.chap=chap;ait.slide=0;ait.qi=0;ait.answers=[];ait.view="lesson";
+ var p=aitLoad();p.last={subj:subj,chap:chap};aitSave(p);
+ aitGa("ai_teacher_lesson_start",{subject:subj,chapter:chap});
+ aitStopVoice();
+ aitRender();
+ var panel=document.getElementById("aiTeacherPanel");
+ if(panel)panel.scrollIntoView({behavior:"smooth",block:"start"});
+ if(ait.voice)setTimeout(aitSpeakSlide,350);
+}
+function aitBackSetup(){aitStopVoice();ait.view="setup";aitRender()}
+function aitStep(d){
+ var slides=aitSlides();
+ ait.slide=Math.max(0,Math.min(slides.length-1,ait.slide+d));
+ aitStopVoice();
+ aitRender();
+ if(ait.voice)setTimeout(aitSpeakSlide,250);
+}
+function aitStartCheck(){
+ aitStopVoice();ait.view="check";ait.qi=0;ait.answers=[];aitRender();
+}
+function aitAnswer(oi){
+ if(ait.answers[ait.qi]!==undefined)return;
+ ait.answers[ait.qi]=oi;
+ aitRender();
+}
+function aitNextQ(){ait.qi=Math.min(2,ait.qi+1);aitRender()}
+function aitFinishCheck(){ait.view="done";aitRender()}
+function aitMarkComplete(){
+ var p=aitLoad();p.done=p.done||{};
+ var key=ait.subj+"-"+ait.chap,first=!p.done[key];
+ p.done[key]={score:aitScore(),at:new Date().toISOString()};
+ p.last={subj:ait.subj,chap:ait.chap};
+ aitSave(p);
+ var synced=aitSyncCloud();
+ aitGa("ai_teacher_lesson_complete",{subject:ait.subj,chapter:ait.chap,score:aitScore()});
+ if(first&&typeof addCoins==="function"){try{addCoins(10,aitL("AI Teacher lesson complete","AI शिक्षक पाठ पूरा"))}catch(e){}}
+ if(typeof toast==="function")toast(synced
+  ?aitL("Lesson complete ✓ Progress saved to your cloud account.","पाठ पूरा ✓ प्रगति तुम्हारे क्लाउड खाते में सहेजी गई।")
+  :aitL("Lesson complete ✓ Progress saved on this phone.","पाठ पूरा ✓ प्रगति इस फ़ोन में सहेजी गई।"));
+ aitRender();
+}
+function aitToggleVoice(){
+ ait.voice=!ait.voice;
+ if(!ait.voice)aitStopVoice();
+ aitRender();
+}
+/* ---- Voice narration with captions (phone TTS, Sir/Ma'am voice) ---- */
+function aitStopVoice(){
+ ait.token++;ait.speaking=false;ait.capIdx=-1;
+ if(window.speechSynthesis)try{speechSynthesis.cancel()}catch(e){}
+ var svg=document.querySelector("#aiTeacherPanel .vtut-teacher");
+ if(svg)svg.classList.remove("speaking");
+ var cap=document.getElementById("aitCap");
+ if(cap){cap.classList.remove("speaking");
+  cap.querySelectorAll(".cap-sent").forEach(function(sp){sp.classList.remove("now")});}
+}
+function aitSpeakText(text){
+ if(!window.speechSynthesis){
+  if(typeof toast==="function")toast(aitL("Voice is not available in this browser — read the captions below.","इस ब्राउज़र में आवाज़ उपलब्ध नहीं है — नीचे कैप्शन पढ़ो।"));
+  return;
+ }
+ aitStopVoice();
+ var token=ait.token;
+ var sents=(typeof vtutSentences==="function")?vtutSentences(text):[text];
+ if(!sents.length)return;
+ if(typeof vtut!=="undefined"){vtut.teacher=ait.teacher;vtut.lang=aitHi()?"hi":"en"}
+ var voice=null,prof=null;
+ try{
+  if(typeof vtutPickVoice==="function")voice=vtutPickVoice(ait.teacher);
+  if(typeof vtutVoiceProfile==="function")prof=vtutVoiceProfile(ait.teacher,voice);
+ }catch(e){}
+ ait.speaking=true;
+ var svg=document.querySelector("#aiTeacherPanel .vtut-teacher");
+ if(svg)svg.classList.add("speaking");
+ var cap=document.getElementById("aitCap");
+ if(cap)cap.classList.add("speaking");
+ function speakAt(i){
+  if(token!==ait.token)return;
+  if(i>=sents.length){ait.speaking=false;ait.capIdx=-1;aitRender();return}
+  ait.capIdx=i;
+  var capEl=document.getElementById("aitCap");
+  if(capEl)capEl.querySelectorAll(".cap-sent").forEach(function(sp,j){sp.classList.toggle("now",j===i)});
+  var spoken=sents[i];
+  try{if(typeof vtutSpokenText==="function")spoken=vtutSpokenText(sents[i],voice)}catch(e){}
+  var u=new SpeechSynthesisUtterance(spoken);
+  u.lang=(voice&&voice.lang)?voice.lang:(aitHi()?"hi-IN":"en-IN");
+  if(voice)u.voice=voice;
+  u.pitch=prof?prof.pitch:(ait.teacher==="maam"?1.08:0.92);
+  u.rate=(aitHi()?0.92:0.95)*(prof?prof.rateFactor:1);
+  u.onend=function(){if(token===ait.token)setTimeout(function(){speakAt(i+1)},180)};
+  u.onerror=function(){if(token===ait.token){ait.speaking=false;ait.capIdx=-1;aitRender()}};
+  try{speechSynthesis.speak(u)}catch(e){ait.speaking=false;ait.capIdx=-1;aitRender()}
+ }
+ speakAt(0);
+}
+function aitSpeakSlide(){
+ if(ait.view!=="lesson")return;
+ var sl=aitSlides()[ait.slide];
+ if(sl)aitSpeakText(sl.say);
+}
+/* ---- Doubt box: jawab taiyaar chapter notes se, jhootha jawab nahi ---- */
+function aitAskDoubt(ev){
+ if(ev&&ev.preventDefault)ev.preventDefault();
+ var input=document.getElementById("aitDoubtInput");
+ var q=input?input.value.trim():"";
+ if(!q){if(input)input.focus();return false}
+ ait.doubtLog.push({who:"me",text:q});
+ var ans=aitDoubtAnswer(q);
+ ait.doubtLog.push({who:"teacher",text:ans});
+ if(ait.doubtLog.length>8)ait.doubtLog=ait.doubtLog.slice(-8);
+ aitGa("ai_teacher_doubt",{subject:ait.subj});
+ aitRender();
+ var inp=document.getElementById("aitDoubtInput");
+ if(inp)inp.focus();
+ return false;
+}
+function aitDoubtAnswer(q){
+ var low=" "+q.toLowerCase()+" ";
+ var best=null,bestScore=0;
+ AIT_SUBJS.forEach(function(s){
+  (AIT_LESSONS[s.id]||[]).forEach(function(l,i){
+   var score=0;
+   (l.k||"").split(" ").forEach(function(w){
+    if(w.length>2&&low.indexOf(w.toLowerCase())>-1)score+=w.length;
+   });
+   if(low.indexOf(l.t[0].toLowerCase())>-1)score+=12;
+   if(low.indexOf(l.t[1])>-1)score+=12;
+   if(s.id===ait.subj&&i===ait.chap)score+=2;
+   if(score>bestScore){bestScore=score;best={subj:s,lesson:l,chap:i}}
+  });
+ });
+ if(best&&bestScore>=4){
+  var l=best.lesson;
+  return aitL("Good question. From the chapter “"+l.t[0]+"”: ","अच्छा सवाल। अध्याय “"+l.t[1]+"” से: ")
+   +aitP(l.c1)+" "+aitL("Example: ","उदाहरण: ")+aitP(l.ex)
+   +" "+aitL("Open this chapter above and study it step by step with me.","ऊपर यह अध्याय खोलो और मेरे साथ कदम-दर-कदम पढ़ो।");
+ }
+ var cur=aitLesson();
+ return aitL("I do not have a ready note for this exact question, so I will not make up a wrong answer. Try asking with the chapter or topic name, for example “What is HCF?” or “Salt March kab hua?”. Right now we are on “"+cur.t[0]+"” — its main point is: ",
+             "इस ठीक सवाल के लिए मेरे पास तैयार नोट नहीं है, इसलिए गलत जवाब बनाना ठीक नहीं होगा। अध्याय या विषय का नाम लिखकर पूछो, जैसे “HCF क्या होता है?” या “नमक यात्रा कब हुई?”। अभी हम “"+cur.t[1]+"” पर हैं — इसकी मुख्य बात है: ")
+  +aitP(cur.c1);
+}
+/* Language badalne par panel bhi usi bhasha me */
+if(typeof window.setLang==="function"&&!window.setLang._aitWrapped){
+ var aitPrevLang=window.setLang;
+ window.setLang=function(l){
+  var r=aitPrevLang.apply(this,arguments);
+  setTimeout(function(){try{aitStopVoice();aitProgressLine();if(ait.open)aitRender()}catch(e){}},420);
+  return r;
+ };
+ window.setLang._aitWrapped=true;
+}
+aitProgressLine();
+
+</script>
+<style>.goal-off{display:none!important}</style>
+<script>
+/* ===== Strict goal-wise experience =====
+   Student ne jo exam chuni, Home/Practice/Mock/Daily/Study/drawer me
+   sirf usi exam ke section dikhenge. Dusri exam ke section chhupe
+   rahenge — badalna ho to Change Exam / See all exams se badlo.
+   Common tools (Tutor, Planner, Dashboard, Spoken English, Offline,
+   Coach, Daily Quiz, Weekly Challenge) sabke liye rehte hain, par
+   unke andar ka exam-chooser bhi goal par lock rehta hai. */
+(function(){
+"use strict";
+var GOVT=["ssc","rail","states","bihar","apt","defence"];
+var WORD=["ssc","rail","states","bihar","apt","defence","upsc","cuet","university"];
+var TRACK=["ssc","rail","bihar","states","apt","csit","med","eng"];
+var SCHOOL=["board","med","eng","cuet","university"];
+/* section id -> kin goals ke liye hai. List me nahi = common, sabke liye. */
+var SECTION_GOALS={
+ categories:[],
+ tracks:[],
+ competition:["board","ssc","rail","states","bihar","apt","defence","upsc","med","eng","cuet","university","gate","csit"],
+ pyqpapers:GOVT.concat(["upsc","csit","gate"]),
+ pyq:GOVT.concat(["upsc","csit","gate"]),
+ pyqmock:GOVT.concat(["upsc","csit","gate"]),
+ pyqbank:GOVT.concat(["upsc","csit","gate"]),
+ pyqpaper:GOVT.concat(["upsc","csit","gate"]),
+ decoder:GOVT.concat(["upsc","csit"]),
+ gk:GOVT.concat(["upsc"]),
+ current:GOVT.concat(["upsc"]),
+ vocab:WORD,
+ vocabbuilder:WORD,
+ practice:TRACK,
+ mock:TRACK,
+ adaptive:TRACK,
+ realtime:TRACK,
+ examhall:TRACK,
+ board:["board"],
+ class10school:["board"],
+ cuet:["cuet","university"],
+ chapterhub:["med","eng","cuet","university"],
+ qbank:["board","ssc","rail","bihar","states","apt","csit","med","eng"],
+ interview:["csit","gate","apt","cuet","university"],
+ tools:["csit","gate","apt","cuet","university"],
+ maths:["ssc","rail","states","bihar","apt","defence","eng","gate","csit"],
+ writing:["board","ssc","rail","states","bihar","apt","defence","upsc","cuet","university"],
+ speed:["ssc","rail","states","bihar","apt","defence","csit","gate"],
+ cutoff:["ssc","rail","states","bihar","apt","defence","upsc","med","eng","cuet","university","gate","csit"],
+ predictor:["ssc","rail","states","bihar","apt","defence","upsc","med","eng","cuet","university","gate","csit"],
+ statepacks:["states","bihar"],
+ parentreport:SCHOOL
+};
+var DRAWER_ID_TARGET={epDrawerDemo:"aidemo",epDrawerCloud:"cloudbackup",
+ ep6DrawerTutor:"tutor",ep6DrawerDash:"analytics",ep6DrawerScan:"scansolve",
+ ep6DrawerWeekly:"weeklychallenge",ep6DrawerOffline:"offlinepack"};
+var QB_LABEL={board:"Board",ssc:"SSC",rail:"Railways",bihar:"Bihar Govt",
+ states:"All State Govt",apt:"Aptitude",csit:"CS / IT",med:"Medical",eng:"Engineering"};
+var CH_EXAM={med:"neet",eng:"jee",cuet:"cuet",university:"cuet"};
+var COMP_NAME={ssc:["SSC","एसएससी"],rail:["Railways","रेलवे"],bank:["Banking","बैंकिंग"],
+ state:["State / Bihar Govt","राज्य / बिहार सरकार"],upsc:["UPSC","यूपीएससी"],
+ neet:["NEET","नीट"],jee:["JEE","जेईई"],cuet:["CUET","सीयूईटी"],gate:["GATE","गेट"],
+ defence:["Defence","रक्षा"],board:["Board","बोर्ड"]};
+function hi(){return typeof state!=="undefined"&&state.lang==="hi"}
+function goal(){try{return (typeof getGoal==="function")?getGoal():null}catch(e){return null}}
+function allowed(id,g){
+ if(!g)return true;
+ if(!Object.prototype.hasOwnProperty.call(SECTION_GOALS,id))return true;
+ return SECTION_GOALS[id].indexOf(g)>-1;
+}
+window.epGoalAllowed=allowed;
+function lockSelect(id,value){
+ var sel=document.getElementById(id);if(!sel||!sel.options)return false;
+ var changed=false,found=false;
+ for(var i=0;i<sel.options.length;i++){
+  var keep=sel.options[i].value===value;
+  sel.options[i].hidden=!keep;
+  sel.options[i].disabled=!keep;
+  if(keep)found=true;
+ }
+ if(found&&sel.value!==value){sel.value=value;changed=true}
+ return changed;
+}
+function unlockSelect(id){
+ var sel=document.getElementById(id);if(!sel||!sel.options)return;
+ for(var i=0;i<sel.options.length;i++){sel.options[i].hidden=false;sel.options[i].disabled=false}
+}
+function ensureChangeExamBtn(){
+ var nav=document.querySelector(".drawer-nav");
+ if(!nav||document.getElementById("epDrawerChangeExam"))return;
+ var b=document.createElement("button");
+ b.type="button";b.id="epDrawerChangeExam";
+ b.innerHTML='<span class="de">🔄</span><span data-en="Change exam / See all exams" data-hi="परीक्षा बदलो / सारी परीक्षाएँ देखो">'
+  +(hi()?"परीक्षा बदलो / सारी परीक्षाएँ देखो":"Change exam / See all exams")+"</span>";
+ b.onclick=function(){window.epChangeExam()};
+ if(nav.children.length>1)nav.insertBefore(b,nav.children[1]);else nav.appendChild(b);
+}
+window.epChangeExam=function(){
+ if(typeof closeDrawer==="function")closeDrawer();
+ if(typeof showTab==="function")showTab("home");
+ setTimeout(function(){
+  var box=document.getElementById("homeGoalBox");
+  var ch=document.getElementById("homeGoalChange");
+  if(ch)ch.click();
+  if(box)box.scrollIntoView({behavior:"smooth",block:"center"});
+ },120);
+};
+var applying=false;
+function apply(){
+ if(applying)return;
+ applying=true;
+ try{
+  ensureChangeExamBtn();
+  var g=goal();
+  /* sections */
+  document.querySelectorAll("section[id]").forEach(function(sec){
+   sec.classList.toggle("goal-off",!allowed(sec.id,g));
+  });
+  /* tab submenu chips */
+  document.querySelectorAll(".tabchips button[data-chip]").forEach(function(chip){
+   var id=chip.getAttribute("data-chip");
+   chip.classList.toggle("goal-off",id!=="all"&&!allowed(id,g));
+  });
+  /* drawer buttons */
+  document.querySelectorAll(".drawer-nav button").forEach(function(btn){
+   if(btn.id==="epDrawerChangeExam"){btn.classList.remove("goal-off");return}
+   var target=DRAWER_ID_TARGET[btn.id]||null;
+   var oc=btn.getAttribute("onclick")||"";
+   if(!target){
+    var m=oc.match(/drawerGo\('([a-z0-9]+)'\)/)||oc.match(/\bgo\('([a-z0-9]+)'\)/);
+    if(m)target=m[1];
+    else if(oc.indexOf("aiTeacherOpen")>-1||oc.indexOf("c10Go")>-1||oc.indexOf("c10Ga")>-1)target="class10school";
+   }
+   if(target)btn.classList.toggle("goal-off",!allowed(target,g));
+  });
+  /* section ke andar dusri exam par le jaane wale banner/button */
+  if(g)document.querySelectorAll("[onclick]").forEach(function(el){
+   var oc=el.getAttribute("onclick")||"";
+   var m=oc.match(/\bgo\('([a-z0-9]+)'\)/);
+   if(m&&!allowed(m[1],g))el.classList.add("goal-off");
+   else if(m)el.classList.remove("goal-off");
+  });
+  /* footer section links */
+  document.querySelectorAll('footer a[href^="#"]').forEach(function(a){
+   var id=(a.getAttribute("href")||"").slice(1);
+   if(id)a.classList.toggle("goal-off",!allowed(id,g));
+  });
+  /* Home: Class 10 banner sirf Board ke liye; "everything else" list goal par band */
+  document.querySelectorAll(".c10-home").forEach(function(el){
+   el.classList.toggle("goal-off",!!g&&g!=="board");
+  });
+  var links=document.getElementById("epHomeLinks");
+  if(links)links.classList.toggle("goal-off",!!g);
+  /* track selects goal par lock */
+  if(g&&TRACK.indexOf(g)>-1){
+   if(lockSelect("pTrack",g)&&typeof restartPractice==="function")try{restartPractice()}catch(e){}
+   if(lockSelect("mTrack",g)&&typeof mockInfo==="function")try{mockInfo()}catch(e){}
+   lockSelect("plTrack",g);
+  }else{
+   unlockSelect("pTrack");unlockSelect("mTrack");unlockSelect("plTrack");
+  }
+  ["pfExam","sylExam"].forEach(function(id){
+   if(g){var sel=document.getElementById(id);
+    if(sel&&sel.querySelector('option[value="'+g+'"]')){
+     if(lockSelect(id,g)){
+      if(typeof renderSyllabus==="function")try{renderSyllabus()}catch(e){}
+      if(typeof renderSmart==="function")try{renderSmart()}catch(e){}
+     }
+    }else unlockSelect(id);
+   }else unlockSelect(id);
+  });
+  /* Question Bank: sirf apni exam ke sawal */
+  if(g&&QB_LABEL[g]){
+   if(lockSelect("qbExam",QB_LABEL[g])&&typeof qbRender==="function")try{qbRender(true)}catch(e){}
+  }else unlockSelect("qbExam");
+  var qbClass=document.getElementById("qbClass");
+  if(qbClass){
+   var wrap=qbClass.closest?qbClass.closest("div"):null;
+   if(wrap)wrap.classList.toggle("goal-off",!!g&&g!=="board");
+  }
+  /* Chapter hub: sirf apni exam ke chapters */
+  if(g&&CH_EXAM[g]){
+   if(typeof CH!=="undefined"&&CH.exam!==CH_EXAM[g]&&typeof chSetExam==="function"){
+    try{chSetExam(CH_EXAM[g])}catch(e){}
+   }
+   document.querySelectorAll("#chExams .ch-exam").forEach(function(btn){
+    var oc=btn.getAttribute("onclick")||"";
+    btn.classList.toggle("goal-off",oc.indexOf("'"+CH_EXAM[g]+"'")===-1);
+   });
+   var chH=document.querySelector("#chapterhub .sec-head h2");
+   if(chH)chH.textContent=CH_EXAM[g].toUpperCase()+(hi()?" अध्याय — एक-एक अध्याय करके":" chapters — chapter by chapter");
+   var pill=document.getElementById("chProgPill");
+   if(pill)pill.textContent=pill.textContent.replace(/\/\s*18/,"/ 6");
+  }
+  /* Competition levels: sirf apni exam ka chip */
+  if(g&&typeof compExamForTrack==="function"){
+   var compId=null;
+   try{compId=compExamForTrack(g)}catch(e){}
+   if(compId&&COMP_NAME[compId]){
+    if(typeof comp!=="undefined"&&comp.exam!==compId){
+     comp.exam=compId;
+     if(typeof compReset==="function")try{compReset()}catch(e){}
+    }
+    document.querySelectorAll("#compChips .comp-chip").forEach(function(chip){
+     var b=chip.querySelector("b");
+     var txt=b?b.textContent.trim():"";
+     chip.classList.toggle("goal-off",COMP_NAME[compId].indexOf(txt)===-1);
+    });
+   }
+  }
+ }catch(e){}
+ applying=false;
+}
+window.epApplyGoalFilter=apply;
+/* Tab khule aur chuna section goal ka na ho, to us tab ka pehla
+   goal-wala section kholo — khaali tab kabhi nahi dikhega. */
+var fixingTab=false;
+function fixTab(tab){
+ if(fixingTab||!goal())return;
+ var secs=Array.prototype.slice.call(document.querySelectorAll("section[data-tab]"));
+ var inTab=secs.filter(function(sec){
+  return (sec.getAttribute("data-tab")||"").split(" ").indexOf(tab)>-1;
+ });
+ if(!inTab.length)return;
+ var visible=inTab.some(function(sec){
+  return !sec.classList.contains("tab-off")&&!sec.classList.contains("goal-off");
+ });
+ if(visible)return;
+ var first=inTab.filter(function(sec){return !sec.classList.contains("goal-off")})[0];
+ if(!first){
+  /* Is tab me goal ka koi section nahi (jaise Board ka Mock tab):
+     goal ke apne mock/paper par le jao, khaali tab kabhi nahi. */
+  var g=goal();
+  var fb={board:"board",cuet:"cuet",university:"cuet",upsc:"competition",gate:"competition",defence:"competition"}[g];
+  if(fb&&typeof go==="function"){
+   fixingTab=true;
+   try{
+    if(g==="board"&&typeof bdSetMode==="function")bdSetMode("subjectmock");
+    go(fb);
+   }catch(e){}
+   fixingTab=false;
+  }
+  return;
+ }
+ if(typeof go==="function"){
+  fixingTab=true;
+  try{go(first.id)}catch(e){}
+  fixingTab=false;
+ }
+}
+if(typeof window.showTab==="function"&&!window.showTab._epGoalWrapped){
+ var origShowTab=window.showTab;
+ window.showTab=function(tab,opts){
+  var r=origShowTab.apply(this,arguments);
+  apply();fixTab(tab);
+  return r;
+ };
+ window.showTab._epGoalWrapped=true;
+}
+if(typeof window.go==="function"&&!window.go._epGoalWrapped){
+ var origGo=window.go;
+ window.go=function(id,tabOverride){
+  var g=goal();
+  if(g&&id&&!allowed(id,g)){
+   if(typeof toast==="function")toast(hi()
+    ?"यह हिस्सा तुम्हारी परीक्षा का नहीं है — परीक्षा बदलनी हो तो Change Exam दबाओ।"
+    :"This part is not for your exam — tap Change Exam to switch.");
+   if(typeof showTab==="function")showTab("home");
+   setTimeout(function(){
+    var box=document.getElementById("homeGoalBox");
+    if(box)box.scrollIntoView({behavior:"smooth",block:"center"});
+   },150);
+   return;
+  }
+  var r=origGo.apply(this,arguments);
+  setTimeout(apply,80);
+  setTimeout(apply,450);
+  return r;
+ };
+ window.go._epGoalWrapped=true;
+}
+["setGoal","gatePickGoal","enterApp","openDrawer"].forEach(function(name){
+ if(typeof window[name]==="function"&&!window[name]._epGoalWrapped){
+  var orig=window[name];
+  window[name]=function(){
+   var r=orig.apply(this,arguments);
+   apply();
+   setTimeout(apply,350);
+   setTimeout(apply,1200);
+   return r;
+  };
+  window[name]._epGoalWrapped=true;
+ }
+});
+if(typeof window.setLang==="function"&&!window.setLang._epGoalWrapped){
+ var origLang=window.setLang;
+ window.setLang=function(l){
+  var r=origLang.apply(this,arguments);
+  setTimeout(apply,600);
+  return r;
+ };
+ window.setLang._epGoalWrapped=true;
+}
+/* Chapter/competition/qbank ke apne render ke turant baad filter */
+["chRender","compRenderSetup","qbInit"].forEach(function(name){
+ if(typeof window[name]==="function"&&!window[name]._epGoalWrapped){
+  var orig=window[name];
+  window[name]=function(){
+   var r=orig.apply(this,arguments);
+   apply();
+   return r;
+  };
+  window[name]._epGoalWrapped=true;
+ }
+});
+/* Dynamic renders (drawer/chips/comp) ke baad bhi filter bana rahe */
+var timer=null;
+try{
+ var mo=new MutationObserver(function(){
+  clearTimeout(timer);
+  timer=setTimeout(apply,300);
+ });
+ mo.observe(document.body,{childList:true,subtree:true});
+}catch(e){}
+apply();
+setTimeout(apply,600);
+setTimeout(apply,1800);
+})();
+</script>
+
 </body>
 
 </html>
