@@ -3169,7 +3169,7 @@ img,svg,video{max-width:100%}
 </section>
 
 <section id="daily">
-<div class="sec-head"><div><h2 id="tDailyH">Daily Quiz</h2><p data-en="A new quiz every day — 10 questions mixed from all tracks. Come daily, build your streak and earn coins. Tomorrow’s quiz comes tomorrow — don’t miss today’s!" data-hi="हर दिन एक नया मुफ़्त क्विज़ — 10 सवाल, सारे tracks से मिलाकर। रोज़ आओ, स्ट्रीक बनाओ, कॉइन्स कमाओ। कल का क्विज़ कल मिलेगा, आज वाला मत छोड़ो!">A new free quiz every day — 10 questions mixed from all tracks. Come daily, build your streak and earn coins. Tomorrow’s quiz comes tomorrow — don’t miss today’s!</p></div><span class="pill" id="dailyDate"></span></div>
+<div class="sec-head"><div><h2 id="tDailyH">Daily Quiz</h2><p data-en="A new free quiz every day — 10 questions from your selected exam only. Come daily, build your streak and earn coins. Tomorrow’s quiz comes tomorrow — don’t miss today’s!" data-hi="हर दिन एक नया मुफ़्त क्विज़ — सिर्फ़ तुम्हारी चुनी परीक्षा के 10 सवाल। रोज़ आओ, स्ट्रीक बनाओ, कॉइन्स कमाओ। कल का क्विज़ कल मिलेगा, आज वाला मत छोड़ो!">A new free quiz every day — 10 questions from your selected exam only. Come daily, build your streak and earn coins. Tomorrow’s quiz comes tomorrow — don’t miss today’s!</p></div><span class="pill" id="dailyDate"></span></div>
 <p class="notice" data-en="🎚️ Today's quiz mixes 6 basic questions with 2 Intermediate and 2 Advance questions, so the level matches the real exam." data-hi="🎚️ आज के क्विज़ में 6 आधार सवालों के साथ 2 मध्यम और 2 उन्नत सवाल हैं, ताकि स्तर असली परीक्षा जैसा रहे।">🎚️ Today's quiz mixes basic with Intermediate and Advance questions.</p>
 <div class="card" id="dailyCard">
 <div id="dailyStart">
@@ -34089,7 +34089,7 @@ function installDaily(){
   window.renderDaily._v3=true;
  }
  var head=document.querySelector("#daily .sec-head p");
- if(head)head.textContent=L("10 questions from your selected exam only — no random mix of all exams. Come daily, build your streak and earn coins.","सिर्फ़ तुम्हारी चुनी परीक्षा के 10 सवाल — सारी परीक्षाओं का मिला-जुला सेट नहीं। रोज़ आओ, स्ट्रीक बनाओ और सिक्के कमाओ।");
+ if(head)head.textContent=L("A new free quiz every day — 10 questions from your selected exam only. Come daily, build your streak and earn coins. Tomorrow’s quiz comes tomorrow — don’t miss today’s!","हर दिन एक नया मुफ़्त क्विज़ — सिर्फ़ तुम्हारी चुनी परीक्षा के 10 सवाल। रोज़ आओ, स्ट्रीक बनाओ, कॉइन्स कमाओ। कल का क्विज़ कल मिलेगा, आज वाला मत छोड़ो!");
 }
 function focusStrip(){
  var tracks=$("tracks");if(!tracks||$("v3Focus"))return;
