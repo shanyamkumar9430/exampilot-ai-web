@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- security: CSP se sirf zaroori cheezein allowed hain — site ki apni inline script, Google Fonts, aur visitor ginne ke liye Google Analytics. Baaki bahari script/data browser khud rok deta hai. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://www.googletagmanager.com https://www.gstatic.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://analytics.google.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://*.googleapis.com; media-src 'none'; worker-src 'self'; frame-src 'none'; child-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://www.googletagmanager.com https://www.gstatic.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://analytics.google.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://*.googleapis.com; media-src 'none'; worker-src 'self'; frame-src https://exampilot-ai-3e912.firebaseapp.com https://accounts.google.com; child-src https://exampilot-ai-3e912.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'none'; form-action 'self'; manifest-src 'self'">
 <!-- Google Analytics 4 (visitor ginne ke liye) — naam/email/password kabhi nahi bheja jata -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-543YY4Y5KF"></script>
 <script>
@@ -13,7 +13,8 @@ gtag('js',new Date());
 gtag('config','G-543YY4Y5KF',{send_page_view:false,anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});
 (function(){var sec=(location.hash||'').replace(/^#/,'')||'home';if(!/^[A-Za-z0-9_-]{1,40}$/.test(sec))sec='home';window.__epGaSection=sec;gtag('event','page_view',{page_title:document.title,page_path:'/#'+sec,section:sec});})();
 </script>
-<meta name="referrer" content="no-referrer">
+<!-- Google login popup ko sirf site ka origin chahiye, page ka path/query kabhi nahi jata -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -843,6 +844,21 @@ html.auth-gate body{background:radial-gradient(640px 380px at 88% -8%,rgba(255,1
 .guest-or::before,.guest-or::after{content:"";flex:1;height:1.5px;background:var(--line)}
 .guest-btn{width:100%;border:2px dashed var(--blue);background:var(--surface2);color:var(--blue);border-radius:15px;padding:14px;font-weight:800;font-size:15.5px}
 html[data-theme="dark"] .guest-btn{color:#8db4ff}
+/* Google se ek-tap login + signup welcome card */
+.google-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;color:#1f1f1f;border:1.5px solid #dadce0;border-radius:15px;padding:14px 16px;font-weight:800;font-size:16px;box-shadow:0 2px 10px rgba(11,47,122,.10)}
+.google-btn:hover{background:#f8f9fa}
+.google-btn:disabled{opacity:.65;cursor:wait}
+.google-btn svg{flex:none}
+.signup-reward-note{text-align:center;font-weight:800;font-size:13.5px;color:var(--green);margin:10px 4px 0;line-height:1.55}
+.welcome-overlay{position:fixed;inset:0;z-index:200;background:rgba(4,14,38,.66);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:18px}
+.welcome-card{background:var(--surface);color:var(--ink);width:100%;max-width:420px;border-radius:26px;padding:28px 24px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.45);max-height:92dvh;overflow:auto}
+.welcome-avatar{width:76px;height:76px;margin:0 auto 12px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-family:"Sora",sans-serif;font-size:34px;font-weight:800;border:3px solid var(--gold)}
+.welcome-card h2{font-size:24px;margin-bottom:6px}
+.welcome-name-badge{display:inline-block;background:linear-gradient(120deg,#ffb020,#ff7a1a);color:#231300;border-radius:999px;padding:8px 16px;font-weight:800;font-size:14.5px;margin:8px 0;box-shadow:0 4px 14px rgba(255,122,26,.35);overflow-wrap:anywhere}
+.welcome-coins{font-family:"Sora",sans-serif;font-size:34px;font-weight:800;color:var(--green);margin:10px 0 2px}
+.welcome-card p{color:var(--muted);font-weight:600;line-height:1.65;font-size:14.5px;margin:8px 0}
+.welcome-actions{display:grid;gap:10px;margin-top:18px}
+@media (prefers-reduced-motion: no-preference){.welcome-card{animation:pop .35s ease}}
 .gate-disc{display:none;text-align:center;color:var(--muted);font-size:12px;line-height:1.6;margin:14px 4px 2px}
 #authOverlay.gate .gate-disc{display:block}
 /* compact home */
@@ -2910,6 +2926,7 @@ img,table,pre{max-width:100%}
 <div class="catcard" id="cat-daily"><h3 data-en="Daily habit" data-hi="रोज़ की आदत">Daily habit</h3><p data-en="Study a little every day, the habit will form itself." data-hi="रोज़ थोड़ा-थोड़ा पढ़ो, आदत खुद बन जाएगी।">Study a little every day, the habit will form itself.</p><div class="catlinks"><button onclick="go('daily')" data-en="Daily Quiz" data-hi="रोज़ का क्विज़">Daily Quiz</button><button onclick="go('gk')" data-en="🌏 GK — Daily 20, Static, History" data-hi="🌏 जीके — रोज़ के 20, स्टैटिक, इतिहास">🌏 GK — Daily 20, Static, History</button><button onclick="go('vocab')" data-en="Daily 100 Vocabulary" data-hi="रोज़ के 100 शब्द">Daily 100 Vocabulary</button><button onclick="go('current')" data-en="Current Affairs" data-hi="करेंट अफेयर्स">Current Affairs</button><button onclick="go('challenge21')" data-en="21-Day Challenge — Coming Soon" data-hi="21 दिन की चुनौती — जल्द आ रहा है">21-Day Challenge — Coming Soon</button><button onclick="go('start')" data-en="My plan" data-hi="मेरी योजना">My plan</button></div></div>
 <div class="catcard" id="cat-advanced"><h3 data-en="More" data-hi="कुछ और">More</h3><p data-en="Progress, coins and a report for your family." data-hi="रैंक, सिक्के और घर वालों के लिए रिपोर्ट।">Rank, coins and a report for your family.</p><div class="catlinks"><button onclick="go('analytics')" data-en="My progress" data-hi="मेरी प्रगति">My progress</button><button onclick="go('leaderboard')" data-en="My Progress — Leaderboard Coming Soon" data-hi="मेरी प्रगति — रैंक सूची जल्द आ रही है">My Progress — Leaderboard Coming Soon</button><button onclick="go('rewards')" data-en="Coins and badges" data-hi="सिक्के और बैज">Coins and badges</button><button onclick="go('premium')" data-en="Premium — coming soon" data-hi="प्रीमियम — जल्द आ रहा है">Premium — coming soon</button><button onclick="go('install')" data-en="Install the app" data-hi="ऐप लगाओ">Install the app</button></div></div>
 <div class="catcard" id="cat-international"><h3 data-en="🌍 International — Free" data-hi="🌍 अंतरराष्ट्रीय — मुफ़्त">🌍 International — Free</h3><p data-en="For students outside India and those planning to study abroad." data-hi="भारत के बाहर के छात्रों और बाहर पढ़ने जाने वालों के लिए।">For students outside India and those planning to study abroad.</p><div class="catlinks"><button onclick="go('international')" data-en="Learn Hindi, IELTS / TOEFL words, GRE / GMAT maths, World GK" data-hi="हिंदी सीखो, IELTS / TOEFL शब्द, GRE / GMAT गणित, विश्व सामान्य ज्ञान">Learn Hindi, IELTS / TOEFL words, GRE / GMAT maths, World GK</button><button onclick="go('spoken')" data-en="🗣️ Spoken English" data-hi="🗣️ बोली अंग्रेज़ी">🗣️ Spoken English</button></div></div>
+<div class="catcard" id="cat-pharmacy"><h3 data-en="💊 Pharmacy — Free" data-hi="💊 फ़ार्मेसी — मुफ़्त">💊 Pharmacy — Free</h3><p data-en="For GPAT and Pharmacist exam students. Study material only — not medical advice." data-hi="GPAT और फ़ार्मासिस्ट परीक्षा के छात्रों के लिए। सिर्फ़ पढ़ाई की सामग्री — इलाज की सलाह नहीं।">For GPAT and Pharmacist exam students. Study material only — not medical advice.</p><div class="catlinks"><button onclick="go('pharmacy')" data-en="Pharmacology basics, drug names &amp; uses, dose calculation practice, 10-question quiz, daily practice" data-hi="औषध विज्ञान की बुनियाद, दवा के नाम और काम, खुराक गणना अभ्यास, 10 सवाल का क्विज़, रोज़ की प्रैक्टिस">Pharmacology basics, drug names &amp; uses, dose calculation practice, 10-question quiz, daily practice</button></div></div>
 </div></details>
 </section>
 
@@ -4893,6 +4910,12 @@ img,table,pre{max-width:100%}
 <div class="auth-err" id="authErr" role="alert"></div>
 <div class="auth-ok" id="authOk" aria-live="polite"></div>
 
+<div id="googleAuthBlock">
+<button type="button" class="google-btn" id="googleBtn" onclick="epGoogleLogin()" aria-label="Continue with Google" data-en-aria="Continue with Google" data-hi-aria="Google से जारी रखो"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span data-en="Continue with Google" data-hi="Google से जारी रखो">Continue with Google</span></button>
+<p class="signup-reward-note" data-en="🎁 New account = +100 coins and a welcome badge with your name — once only. No password to remember with Google." data-hi="🎁 नया खाता = +100 सिक्के और तुम्हारे नाम का स्वागत बैज — सिर्फ़ एक बार। Google से पासवर्ड याद नहीं रखना पड़ेगा।">🎁 New account = +100 coins and a welcome badge with your name — once only. No password to remember with Google.</p>
+<div class="guest-or" data-en="or with email" data-hi="या ईमेल से">or with email</div>
+</div>
+
 <form id="loginForm" onsubmit="return loginUser(event)" novalidate>
 <label class="lbl" for="liEmail" data-en="Email" data-hi="ईमेल">Email</label>
 <input type="email" id="liEmail" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="e.g. komal@gmail.com" data-en-ph="e.g. komal@gmail.com" data-hi-ph="जैसे komal@gmail.com">
@@ -4955,7 +4978,7 @@ img,table,pre{max-width:100%}
 <button class="guest-btn" type="button" onclick="guestEnter()" data-en="Start as guest — this phone only, no account" data-hi="अतिथि बनकर शुरू करो — सिर्फ़ यह फ़ोन, कोई खाता नहीं">Start as guest — this phone only, no account</button>
 <p class="notice" style="margin-top:12px" data-en="Forgot your cloud password? Tap “Forgot password?” above — a reset email will be sent to your email. Guest progress stays on this phone only." data-hi="क्लाउड पासवर्ड भूल गए? ऊपर “पासवर्ड भूल गए?” दबाओ — तुम्हारे ईमेल पर बदलने का ईमेल भेजा जाएगा। अतिथि प्रगति सिर्फ़ इसी फ़ोन पर रहती है।">Forgot your cloud password? Tap “Forgot password?” above — a reset email will be sent to your email. Guest progress stays on this phone only.</p>
 
-<div class="auth-note" data-en-html="<b>☁️ Where is your account saved?</b><br>Your <strong>cloud account</strong> is saved in <strong>Firebase (Google)</strong>: Firebase Authentication keeps your email and password safely (we never see your password), and your profile and study progress sync to your account so they open on <strong>every phone</strong> after login. <strong>Guest mode is separate</strong> — guest progress stays only in this browser. Do <strong>not</strong> use an important bank/email password here — make a separate password only for ExamPilot." data-hi-html="<b>☁️ खाता कहाँ सेव होता है?</b><br>तुम्हारा <strong>क्लाउड खाता</strong> <strong>Firebase (Google)</strong> में सेव होता है: Firebase Authentication तुम्हारा ईमेल और पासवर्ड सुरक्षित रखता है (पासवर्ड हमें कभी नहीं दिखता), और तुम्हारी प्रोफ़ाइल व पढ़ाई प्रगति खाते में sync होती है ताकि लॉगिन के बाद <strong>हर फ़ोन</strong> पर खुले। <strong>अतिथि मोड अलग है</strong> — अतिथि प्रगति सिर्फ़ इसी ब्राउज़र में रहती है। बैंक/ईमेल वाला महत्त्वपूर्ण पासवर्ड यहाँ <strong>मत</strong> इस्तेमाल करो — सिर्फ़ ExamPilot के लिए अलग पासवर्ड बनाओ।"><b>☁️ Where is your account saved?</b><br>Your <strong>cloud account</strong> is saved in <strong>Firebase (Google)</strong>: Firebase Authentication keeps your email and password safely (we never see your password), and your profile and study progress sync to your account so they open on <strong>every phone</strong> after login. <strong>Guest mode is separate</strong> — guest progress stays only in this browser. Do <strong>not</strong> use an important bank/email password here — make a separate password only for ExamPilot.</div>
+<div class="auth-note" data-en-html="<b>☁️ Where is your account saved?</b><br>Your <strong>cloud account</strong> is saved in <strong>Firebase (Google)</strong>: Firebase Authentication keeps your email and password safely (we never see your password), and your profile and study progress sync to your account so they open on <strong>every phone</strong> after login. <strong>Guest mode is separate</strong> — guest progress stays only in this browser. Do <strong>not</strong> use an important bank/email password here — make a separate password only for ExamPilot. If you tap <strong>Continue with Google</strong>, Google and Firebase share your name and email with ExamPilot so your account can be created; we save that name and email in your profile and never see your Google password. A new account gets <strong>+100 coins and a welcome badge once only</strong> — logging in again does not give the bonus again." data-hi-html="<b>☁️ खाता कहाँ सेव होता है?</b><br>तुम्हारा <strong>क्लाउड खाता</strong> <strong>Firebase (Google)</strong> में सेव होता है: Firebase Authentication तुम्हारा ईमेल और पासवर्ड सुरक्षित रखता है (पासवर्ड हमें कभी नहीं दिखता), और तुम्हारी प्रोफ़ाइल व पढ़ाई प्रगति खाते में sync होती है ताकि लॉगिन के बाद <strong>हर फ़ोन</strong> पर खुले। <strong>अतिथि मोड अलग है</strong> — अतिथि प्रगति सिर्फ़ इसी ब्राउज़र में रहती है। बैंक/ईमेल वाला महत्त्वपूर्ण पासवर्ड यहाँ <strong>मत</strong> इस्तेमाल करो — सिर्फ़ ExamPilot के लिए अलग पासवर्ड बनाओ। अगर तुम <strong>Google से जारी रखो</strong> दबाते हो, तो Google और Firebase तुम्हारा नाम और ईमेल ExamPilot को देते हैं ताकि खाता बन सके; हम वह नाम और ईमेल तुम्हारी प्रोफ़ाइल में सहेजते हैं और तुम्हारा Google पासवर्ड कभी नहीं देखते। नए खाते पर <strong>+100 सिक्के और स्वागत बैज सिर्फ़ एक बार</strong> मिलते हैं — दोबारा लॉगिन करने पर बोनस फिर नहीं मिलता।"><b>☁️ Where is your account saved?</b><br>Your <strong>cloud account</strong> is saved in <strong>Firebase (Google)</strong>: Firebase Authentication keeps your email and password safely (we never see your password), and your profile and study progress sync to your account so they open on <strong>every phone</strong> after login. <strong>Guest mode is separate</strong> — guest progress stays only in this browser. Do <strong>not</strong> use an important bank/email password here — make a separate password only for ExamPilot. If you tap <strong>Continue with Google</strong>, Google and Firebase share your name and email with ExamPilot so your account can be created; we save that name and email in your profile and never see your Google password. A new account gets <strong>+100 coins and a welcome badge once only</strong> — logging in again does not give the bonus again.</div>
 <p class="gate-disc" style="margin-bottom:6px"><a href="#privacy" style="color:var(--blue);font-weight:800" data-en="Privacy Policy" data-hi="गोपनीयता नीति">Privacy Policy</a> &nbsp;•&nbsp; <a href="#terms" style="color:var(--blue);font-weight:800" data-en="Terms of Use" data-hi="उपयोग की शर्तें">Terms of Use</a> &nbsp;•&nbsp; <a href="#contact" style="color:var(--blue);font-weight:800" data-en="Contact" data-hi="संपर्क">Contact</a></p>
 <p class="gate-disc" data-en="ExamPilot AI is not connected with any government body or exam board, and it does not guarantee selection. The questions are made by me." data-hi="ExamPilot AI किसी सरकारी संस्था या परीक्षा निकाय से जुड़ा नहीं है, और चयन की कोई गारंटी नहीं देता। सारे सवाल मेरे खुद के बनाए हुए हैं।">ExamPilot AI is not connected with any government body or exam board, and it does not guarantee selection. The questions are made by me.</p>
 </div>
@@ -5160,7 +5183,7 @@ var TUTOR={
 "simple interest":"Simple Interest (Sadharan Byaj)\nFormula: SI = (P × R × T) / 100\nP = asal rakam, R = dar %, T = samay (saal).\nExample: ₹10,000 par 5% se 2 saal → (10000×5×2)/100 = ₹1,000.\nTotal wapas = P + SI = ₹11,000.",
 "default":"Bahut badhiya sawal! Ise simple steps me samjho:\n1. Pehle concept ki definition ek line me likho.\n2. Ek chhota numerical / example khud solve karo.\n3. Ussi topic ke 5 MCQ practice section se solve karo — galti hogi to explanation padho.\nTip: Apna sawal thoda aur specific likho (jaise 'percentage', 'photosynthesis', 'binary search', 'ohm') to main pura concept example ke saath samjhaunga. Practice tab se related questions zaroor try karo!"
 };
-var state={attempted:0,correct:0,byTrack:{},bookmarks:[],pIdx:0,pAnswered:false,mock:null,timerId:null,coins:0,streak:1,lang:"en",dailyDone:false,mockDone:0,refJoins:0,vocabDone:false,pyqMockDone:false};
+var state={attempted:0,correct:0,byTrack:{},bookmarks:[],pIdx:0,pAnswered:false,mock:null,timerId:null,coins:0,streak:1,lang:"en",dailyDone:false,mockDone:0,refJoins:0,vocabDone:false,pyqMockDone:false,signupBonus:false};
 /* Progress isi browser me save hota hai (localStorage). Dusre phone par
    nahi khulta — asli account/database backend baad me aayega, tab tak
    yahi imaandaar tareeka hai. */
@@ -5174,7 +5197,8 @@ function saveProgress(){
    dailyDone:state.dailyDone,mockDone:state.mockDone,refJoins:state.refJoins,
    vocabDone:state.vocabDone,pyqMockDone:state.pyqMockDone,
    goalDone:state.goalDone||{},notesDone:!!state.notesDone,caDone:!!state.caDone,
-   revMarked:state.revMarked||0,mistakesCleared:state.mistakesCleared||0,day:today}));
+   revMarked:state.revMarked||0,mistakesCleared:state.mistakesCleared||0,
+   signupBonus:!!state.signupBonus,day:today}));
  }catch(e){}
 }
 (function loadProgress(){
@@ -5183,6 +5207,7 @@ function saveProgress(){
   if(!p)return;
   ["attempted","correct","coins","streak","mockDone","refJoins","revMarked","mistakesCleared"].forEach(function(k){
    if(typeof p[k]==="number"&&p[k]>=0)state[k]=p[k];});
+  state.signupBonus=!!p.signupBonus;
   if(p.byTrack&&typeof p.byTrack==="object")state.byTrack=p.byTrack;
   if(Array.isArray(p.bookmarks))state.bookmarks=p.bookmarks;
   state.goalDone=(p.goalDone&&typeof p.goalDone==="object")?p.goalDone:{};
@@ -5317,7 +5342,7 @@ var PYQM_EXAMS=[
 var LANG={en:{tagline:"A little practice every day — that is what works.",heroSub:"I am a student too, so I made this for students like me. Board, SSC, Railway, State Govt, NEET, JEE — practice, mocks and revision are all here. Right now everything is FREE in the launch offer — mocks, notes, plans, all open.",cta1:"Today\u2019s Free Quiz — 10 Questions",cta2:"▶️ Start Practice",dailyH:"Daily Free Quiz",pyqH:"PYQ Style Practice",lbH:"Leaderboard & Your Rank",cdH:"Exam Countdown",tipsH:"Study Tips from Toppers",refH:"Invite Friends, Study Together",vocabH:"Vocab — Learn Topic by Topic",pyqmH:"PYQ-Based Mock Test — Old Pattern + New Questions"},hi:{tagline:"रोज़ थोड़ी प्रैक्टिस — यही काम आएगी।",heroSub:"SSC, रेलवे, राज्य सरकार, NEET और JEE के छात्रों के लिए मुफ़्त प्रैक्टिस, मॉक टेस्ट, रोज़ का प्लान और रिवीज़न। अभी launch offer में सब कुछ FREE है — mock, notes, plan, सब खुला है।",cta1:"आज का मुफ़्त quiz (10 सवाल)",cta2:"▶️ मुफ़्त प्रैक्टिस शुरू करो",dailyH:"रोज़ का मुफ़्त Quiz",pyqH:"PYQ शैली प्रैक्टिस",lbH:"लीडरबोर्ड और तुम्हारी रैंक",cdH:"परीक्षा में कितने दिन बचे?",tipsH:"टॉपर्स की पढ़ाई टिप्स",refH:"दोस्तों को बुलाओ, साथ पढ़ो",vocabH:"Vocab — विषय अनुसार सीखो",pyqmH:"PYQ-आधारित मॉक — पुराने पैटर्न के सवाल + उसी विषय पर नए सवाल"}};
 function setLang(l){state.lang=l;$("langEn").classList.toggle("on",l==="en");$("langHi").classList.toggle("on",l==="hi");var d=LANG[l];[["tTagline","tagline"],["tHeroSub","heroSub"],["tCta1","cta1"],["tCta2","cta2"]].forEach(function(p){var el=$(p[0]);if(el)el.textContent=d[p[1]]});$("tDailyH").textContent=d.dailyH;$("tPyqH").textContent=d.pyqH;$("tLbH").textContent=d.lbH;$("tCountdownH").textContent=d.cdH;$("tTipsH").textContent=d.tipsH;$("tRefH").textContent=d.refH;if($("tVocabH"))$("tVocabH").textContent=d.vocabH;if($("tPyqmH")&&d.pyqmH)$("tPyqmH").textContent=d.pyqmH;toast(l==="hi"?"भाषा हिंदी हो गई — सवाल, नोट्स और जवाब अब हिंदी में दिखेंगे":"Language set to English — explanations will show English first");if(state.pAnswered||true){}}
 function addCoins(n,why){state.coins+=n;updateRewards();saveProgress();if(why)toast("+"+n+" coins — "+why)}
-function updateRewards(){$("coinCount").textContent=state.coins;$("coinStreak").textContent=state.streak+(state.streak===1?" day":" days");var earned=0;var badges=[{e:"🌱",n:"Pehla Kadam",d:"Pehla question attempt karo",ok:state.attempted>=1},{e:"🔥",n:"Streak wala",d:"Daily Quiz complete karo",ok:state.dailyDone},{e:"🎯",n:"Nishana Pakka",d:"20 sahi jawab do (abhi "+Math.min(state.correct,20)+"/20)",ok:state.correct>=20},{e:"🏆",n:"Mock pura kiya",d:"Ek mock test pura karo",ok:state.mockDone>=1},{e:"📚",n:"Vocab wala",d:"150-question vocab mock pura karo",ok:state.vocabDone},{e:"🗂️",n:"Purana pattern",d:"Ek PYQ-Based Mock pura karo (PYQ + New sawal)",ok:state.pyqMockDone},{e:"📋",n:"Syllabus shuru",d:"Syllabus kitna hua me 3 topics mark karo",ok:(state.sylMarked||0)>=3},{e:"🍅",n:"Focus wala",d:"Ek Pomodoro focus session pura karo",ok:state.focusDone},{e:"🔁",n:"Revision wala",d:"5 revision cards mark karo",ok:(state.revMarked||0)>=5},{e:"🎧",n:"Sun ke seekha",d:"Voice Revision me 10 items suno",ok:state.voiceDone},{e:"📕",n:"Galti sudhari",d:"Galtiyon wali copy ki 5 galtiyan theek karo (abhi "+Math.min(state.mistakesCleared||0,5)+"/5)",ok:(state.mistakesCleared||0)>=5},{e:"🏫",n:"Exam hall wala",d:"Ek Exam Hall jaisa Mock test pura karo",ok:state.hallDone},{e:"🤔",n:"Doubt Solver",d:"Doubt Solver se ek doubt solve karo",ok:state.doubtDone},{e:"🗞️",n:"Khabar wala",d:"Roz ka Current Affairs quiz pura karo",ok:state.caDone},{e:"⚡",n:"Tez wala",d:"60 second wala challenge me 8+ sahi jawab (best "+Math.min(state.speedBest||0,8)+"/8)",ok:(state.speedBest||0)>=8},{e:"✍️",n:"Likhne wala",d:"Likhne ki practice puri karo",ok:state.writingDone},{e:"🎚️",n:"Level wala",d:"Level ke hisaab se practice me Level 4 tak pahuncho",ok:(state.adaptiveBest||1)>=4},{e:"📅",n:"Roz wala",d:"21-Day Challenge ke 7 din pure karo",ok:(state.ch21Days||0)>=7},{e:"🏆",n:"21 din pure",d:"Poora 21-Day Challenge pura karo",ok:(state.ch21Days||0)>=21},{e:"🃏",n:"Card bheja",d:"Roz ka revision card dosto ko share karo",ok:!!state.cardShared},{e:"🗺️",n:"Apne state wala",d:"State Special Pack me 10 sawal sahi karo ("+Math.min(state.stateCorrect||0,10)+"/10)",ok:(state.stateCorrect||0)>=10},{e:"👨‍👩‍👧",n:"Ghar walo ki report",d:"Progress report mummy-papa ko bhejo",ok:!!state.parentShared}];badges.forEach(function(b){if(b.ok)earned++});$("coinBadges").textContent=earned+" / "+badges.length;var g=$("badgeGrid");if(g){g.innerHTML="";badges.forEach(function(b){var div=document.createElement("div");div.className="badge "+(b.ok?"earned":"locked");div.innerHTML='<div class="be">'+b.e+'</div><b>'+b.n+'</b><small>'+b.d+'</small><small style="margin-top:5px;font-weight:800">'+(b.ok?"Mil gaya!":"Abhi baki hai")+"</small>";g.appendChild(div)})}}
+function updateRewards(){$("coinCount").textContent=state.coins;$("coinStreak").textContent=state.streak+(state.streak===1?" day":" days");var earned=0;var badges=[{e:"🏅",n:((typeof currentUser!=="undefined"&&currentUser&&currentUser.name)?currentUser.name.split(" ")[0]+" — ":"")+(state.lang==="hi"?"स्वागत बैज":"Welcome Badge"),d:state.lang==="hi"?"मुफ़्त खाता बनाओ — +100 सिक्के सिर्फ़ एक बार":"Create a free account — +100 coins, once only",ok:!!state.signupBonus},{e:"🌱",n:"Pehla Kadam",d:"Pehla question attempt karo",ok:state.attempted>=1},{e:"🔥",n:"Streak wala",d:"Daily Quiz complete karo",ok:state.dailyDone},{e:"🎯",n:"Nishana Pakka",d:"20 sahi jawab do (abhi "+Math.min(state.correct,20)+"/20)",ok:state.correct>=20},{e:"🏆",n:"Mock pura kiya",d:"Ek mock test pura karo",ok:state.mockDone>=1},{e:"📚",n:"Vocab wala",d:"150-question vocab mock pura karo",ok:state.vocabDone},{e:"🗂️",n:"Purana pattern",d:"Ek PYQ-Based Mock pura karo (PYQ + New sawal)",ok:state.pyqMockDone},{e:"📋",n:"Syllabus shuru",d:"Syllabus kitna hua me 3 topics mark karo",ok:(state.sylMarked||0)>=3},{e:"🍅",n:"Focus wala",d:"Ek Pomodoro focus session pura karo",ok:state.focusDone},{e:"🔁",n:"Revision wala",d:"5 revision cards mark karo",ok:(state.revMarked||0)>=5},{e:"🎧",n:"Sun ke seekha",d:"Voice Revision me 10 items suno",ok:state.voiceDone},{e:"📕",n:"Galti sudhari",d:"Galtiyon wali copy ki 5 galtiyan theek karo (abhi "+Math.min(state.mistakesCleared||0,5)+"/5)",ok:(state.mistakesCleared||0)>=5},{e:"🏫",n:"Exam hall wala",d:"Ek Exam Hall jaisa Mock test pura karo",ok:state.hallDone},{e:"🤔",n:"Doubt Solver",d:"Doubt Solver se ek doubt solve karo",ok:state.doubtDone},{e:"🗞️",n:"Khabar wala",d:"Roz ka Current Affairs quiz pura karo",ok:state.caDone},{e:"⚡",n:"Tez wala",d:"60 second wala challenge me 8+ sahi jawab (best "+Math.min(state.speedBest||0,8)+"/8)",ok:(state.speedBest||0)>=8},{e:"✍️",n:"Likhne wala",d:"Likhne ki practice puri karo",ok:state.writingDone},{e:"🎚️",n:"Level wala",d:"Level ke hisaab se practice me Level 4 tak pahuncho",ok:(state.adaptiveBest||1)>=4},{e:"📅",n:"Roz wala",d:"21-Day Challenge ke 7 din pure karo",ok:(state.ch21Days||0)>=7},{e:"🏆",n:"21 din pure",d:"Poora 21-Day Challenge pura karo",ok:(state.ch21Days||0)>=21},{e:"🃏",n:"Card bheja",d:"Roz ka revision card dosto ko share karo",ok:!!state.cardShared},{e:"🗺️",n:"Apne state wala",d:"State Special Pack me 10 sawal sahi karo ("+Math.min(state.stateCorrect||0,10)+"/10)",ok:(state.stateCorrect||0)>=10},{e:"👨‍👩‍👧",n:"Ghar walo ki report",d:"Progress report mummy-papa ko bhejo",ok:!!state.parentShared}];badges.forEach(function(b){if(b.ok)earned++});$("coinBadges").textContent=earned+" / "+badges.length;var g=$("badgeGrid");if(g){g.innerHTML="";badges.forEach(function(b){var div=document.createElement("div");div.className="badge "+(b.ok?"earned":"locked");div.innerHTML='<div class="be">'+b.e+'</div><b>'+b.n+'</b><small>'+b.d+'</small><small style="margin-top:5px;font-weight:800">'+(b.ok?"Mil gaya!":"Abhi baki hai")+"</small>";g.appendChild(div)})}}
 function dailySet(){var all=[];TRACKS.forEach(function(t){t.qs.forEach(function(q,i){all.push({q:q,track:t.name,tid:t.id})})});var day=Math.floor(Date.now()/86400000);var out=[],used={};for(var k=0;k<10;k++){var idx=(day*7+k*11)%all.length;var guard=0;while(used[idx]&&guard<70){idx=(idx+5)%all.length;guard++}used[idx]=1;out.push(all[idx])}return out}
 var daily={list:[],idx:0,score:0,answered:false};
 function renderWeekDots(){var names=["Su","Mo","Tu","We","Th","Fr","Sa"];var today=new Date().getDay();var monday=(today+6)%7;var g=$("weekDots");g.innerHTML="";for(var i=0;i<7;i++){var d=(monday+i)%7;var sp=document.createElement("span");sp.textContent=names[(i+1)%7];if(state.dailyDone&&i<=monday)sp.className="done";if(i===monday)sp.classList.add("today");sp.title=names[(i+1)%7];g.appendChild(sp)}}
@@ -7327,7 +7352,7 @@ function downloadSheet(){
     ".sheetcols{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}"+
     ".sheetfoot{margin-top:16px;border-top:1.5px solid #dbe4f5;padding-top:9px;color:#5a6b8c;font-size:11.5px}"+
     "@media print{@page{size:A4;margin:9mm}body{margin:0}}</style></head><body>"+
-    $("sheetPrint").innerHTML+"\n</body></html>";
+    $("sheetPrint").innerHTML+"\n</body></body></html>";
   var blob=new Blob([doc],{type:"text/html"});
   var a=document.createElement("a");
   a.href=URL.createObjectURL(blob);a.download="exampilot-revision-sheet.html";
@@ -32311,7 +32336,15 @@ function errText(err){
   "auth/invalid-email":L("Please enter a correct email.","सही ईमेल लिखो।"),
   "auth/network-request-failed":L("Internet problem — cloud could not connect. Check your connection and try again; guest mode still works.","इंटरनेट की दिक्कत — क्लाउड नहीं जुड़ पाया। कनेक्शन जाँचकर दोबारा कोशिश करो; अतिथि मोड चलता रहेगा।"),
   "auth/too-many-requests":L("Too many attempts. Wait a little and try again.","बहुत ज़्यादा कोशिशें हुईं। थोड़ा रुककर दोबारा कोशिश करो।"),
-  "permission-denied":L("Cloud permission was refused. Please tell us on the Contact page.","क्लाउड अनुमति नहीं मिली। संपर्क पेज से हमें बताओ।")
+  "permission-denied":L("Cloud permission was refused. Please tell us on the Contact page.","क्लाउड अनुमति नहीं मिली। संपर्क पेज से हमें बताओ।"),
+  "auth/popup-closed-by-user":L("The Google window was closed before login finished. Tap Continue with Google again, or log in with email below.","लॉगिन पूरा होने से पहले Google वाली खिड़की बंद हो गई। फिर से Google से जारी रखो दबाओ, या नीचे ईमेल से लॉगिन करो।"),
+  "auth/cancelled-popup-request":L("Google login was cancelled. Tap Continue with Google again when you are ready.","Google लॉगिन रुक गया। तैयार हो तो फिर से Google से जारी रखो दबाओ।"),
+  "auth/popup-blocked":L("Your browser blocked the Google window. Allow pop-ups for this site, or log in with email below. Guest mode still works.","तुम्हारे ब्राउज़र ने Google वाली खिड़की रोक दी। इस साइट के लिए पॉप-अप अनुमति दो, या नीचे ईमेल से लॉगिन करो। अतिथि मोड चलता रहेगा।"),
+  "auth/unauthorized-domain":L("Google login is not switched on for this website address yet. Please log in with email below, or start as guest — everything is still free.","इस वेबसाइट पते के लिए Google लॉगिन अभी चालू नहीं है। कृपया नीचे ईमेल से लॉगिन करो, या अतिथि बनकर शुरू करो — सब कुछ फिर भी मुफ़्त है।"),
+  "auth/operation-not-allowed":L("Google login is not switched on yet. Please log in with email below, or start as guest — everything is still free.","Google लॉगिन अभी चालू नहीं है। कृपया नीचे ईमेल से लॉगिन करो, या अतिथि बनकर शुरू करो — सब कुछ फिर भी मुफ़्त है।"),
+  "auth/account-exists-with-different-credential":L("An account with this Google email already exists with a password. Please log in with that email and password below.","इस Google ईमेल से पासवर्ड वाला खाता पहले से है। कृपया नीचे उसी ईमेल और पासवर्ड से लॉगिन करो।"),
+  "auth/user-disabled":L("This account has been disabled. Please contact us from the Contact page.","यह खाता बंद कर दिया गया है। कृपया संपर्क पेज से हमसे संपर्क करो।"),
+  "auth/web-storage-unsupported":L("Your browser is blocking the storage Google login needs. Turn off private/incognito mode for this site, or log in with email below.","तुम्हारा ब्राउज़र Google लॉगिन के लिए ज़रूरी भंडारण रोक रहा है। इस साइट के लिए निजी/गुप्त मोड बंद करो, या नीचे ईमेल से लॉगिन करो।")
  };
  return map[code]||L("Something went wrong with the cloud — please try again. Guest mode still works.",
                      "क्लाउड में कुछ गड़बड़ हुई — दोबारा कोशिश करो। अतिथि मोड चलता रहेगा।");
@@ -32392,6 +32425,7 @@ function mergeProgress(localData,cloudData){
      var x=a.byTrack[t]||{a:0,c:0},y=b.byTrack[t]||{a:0,c:0};
      a.byTrack[t]={a:Math.max(x.a||0,y.a||0),c:Math.max(x.c||0,y.c||0)};
     });
+    a.signupBonus=!!(a.signupBonus||b.signupBonus);
     a.dailyDone=!!(a.dailyDone||b.dailyDone);
     a.vocabDone=!!(a.vocabDone||b.vocabDone);
     out[k]=JSON.stringify(a);changed=true;return;
@@ -32439,7 +32473,9 @@ function loadCloudProgress(){
     var already=false;
     try{already=sessionStorage.getItem(flag)==="1";sessionStorage.setItem(flag,"1")}catch(e){}
     toastMsg(L("Cloud progress loaded ✓","क्लाउड प्रगति आ गई ✓"));
-    if(!already){setTimeout(function(){try{location.reload()}catch(e){}},700);return true}
+    var welcomeShowing=false;
+    try{welcomeShowing=sessionStorage.getItem("ep_welcome_showing")==="1"}catch(e){}
+    if(!already&&!welcomeShowing){setTimeout(function(){try{location.reload()}catch(e){}},700);return true}
    }
    return epCloudSync(true);
   })
@@ -32475,7 +32511,8 @@ function cloudSectionHTML(){
   +(cloudUser
     ?'<button type="button" class="btn btn-primary" onclick="epCloudSync(false)">☁️ '+esc(L("Save progress to cloud now","प्रगति अभी क्लाउड में सहेजो"))+'</button>'
      +'<button type="button" class="btn btn-soft" onclick="epCloudLogout()">'+esc(L("Log out","लॉगआउट"))+'</button>'
-    :'<button type="button" class="btn btn-primary" onclick="epOpenCloudAuth(\'login\')">'+esc(L("Cloud Log in","क्लाउड लॉगिन"))+'</button>'
+    :'<button type="button" class="btn btn-primary" onclick="epGoogleLogin()">'+esc(L("Continue with Google","Google से जारी रखो"))+'</button>'
+     +'<button type="button" class="btn btn-soft" onclick="epOpenCloudAuth(\'login\')">'+esc(L("Cloud Log in with email","ईमेल से क्लाउड लॉगिन"))+'</button>'
      +'<button type="button" class="btn btn-soft" onclick="epOpenCloudAuth(\'register\')">'+esc(L("Create cloud account — free","क्लाउड खाता बनाओ — मुफ़्त"))+'</button>'
      +'<button type="button" class="btn btn-soft" onclick="epOpenCloudAuth(\'forgot\')">'+esc(L("Forgot password","पासवर्ड भूल गए"))+'</button>')
   +'</div>'
@@ -32514,8 +32551,8 @@ window.epCloudLogout=function(){
 /* ---------- Privacy / security note ---------- */
 function privacyNote(){
  var html='<div class="ep-brand-note"><strong>'+esc(L("Cloud account privacy (Firebase)","क्लाउड खाता गोपनीयता (Firebase)"))+'</strong><br>'
-  +esc(L("If you create a cloud account, Firebase Authentication keeps your email and password safely, and Firestore saves your profile (name, exam, language, target) and study progress (attempted questions, streak, coins, bookmarks, mistakes, plan and revision dates) under your own account so it opens on every phone. Guest study stays only in this browser. We do not sell your data, and Google Analytics never receives your name, email, password or answers. To delete your cloud account and its data, email ",
-         "अगर तुम क्लाउड खाता बनाते हो, तो Firebase Authentication तुम्हारा ईमेल और पासवर्ड सुरक्षित रखता है, और Firestore तुम्हारी प्रोफ़ाइल (नाम, परीक्षा, भाषा, लक्ष्य) और पढ़ाई प्रगति (लगाए सवाल, स्ट्रीक, सिक्के, सहेजे सवाल, गलतियाँ, योजना और दोहराव तारीख़ें) तुम्हारे अपने खाते में सहेजता है ताकि हर फ़ोन पर खुले। अतिथि पढ़ाई सिर्फ़ इसी ब्राउज़र में रहती है। हम तुम्हारा डेटा नहीं बेचते, और Google Analytics को तुम्हारा नाम, ईमेल, पासवर्ड या जवाब कभी नहीं मिलते। क्लाउड खाता और उसका डेटा हटाने के लिए ईमेल करो "))
+  +esc(L("If you create a cloud account, Firebase Authentication keeps your email and password safely. If you use Continue with Google, Google and Firebase share your name and email with ExamPilot so the account can be created; we save that name and email in your profile and never see your Google password. A new account gets +100 coins and a welcome badge once only, recorded in your own account so logging in again does not give the bonus again. and Firestore saves your profile (name, exam, language, target) and study progress (attempted questions, streak, coins, bookmarks, mistakes, plan and revision dates) under your own account so it opens on every phone. Guest study stays only in this browser. We do not sell your data, and Google Analytics never receives your name, email, password or answers. To delete your cloud account and its data, email ",
+         "अगर तुम क्लाउड खाता बनाते हो, तो Firebase Authentication तुम्हारा ईमेल और पासवर्ड सुरक्षित रखता है। अगर तुम Google से जारी रखो इस्तेमाल करते हो, तो Google और Firebase तुम्हारा नाम और ईमेल ExamPilot को देते हैं ताकि खाता बन सके; हम वह नाम और ईमेल तुम्हारी प्रोफ़ाइल में सहेजते हैं और तुम्हारा Google पासवर्ड कभी नहीं देखते। नए खाते पर +100 सिक्के और स्वागत बैज सिर्फ़ एक बार मिलते हैं, और यह तुम्हारे अपने खाते में लिखा रहता है ताकि दोबारा लॉगिन पर बोनस फिर न मिले। और Firestore तुम्हारी प्रोफ़ाइल (नाम, परीक्षा, भाषा, लक्ष्य) और पढ़ाई प्रगति (लगाए सवाल, स्ट्रीक, सिक्के, सहेजे सवाल, गलतियाँ, योजना और दोहराव तारीख़ें) तुम्हारे अपने खाते में सहेजता है ताकि हर फ़ोन पर खुले। अतिथि पढ़ाई सिर्फ़ इसी ब्राउज़र में रहती है। हम तुम्हारा डेटा नहीं बेचते, और Google Analytics को तुम्हारा नाम, ईमेल, पासवर्ड या जवाब कभी नहीं मिलते। क्लाउड खाता और उसका डेटा हटाने के लिए ईमेल करो "))
   +'<a href="mailto:ssatyamkumar957@gmail.com">ssatyamkumar957@gmail.com</a>.</div>';
  ["privacy","security"].forEach(function(id){
   var sec=$(id);if(!sec)return;
@@ -32527,19 +32564,235 @@ function privacyNote(){
 }
 
 /* ---------- Auth hooks: cloud pehle, local fallback saaf bolkar ---------- */
-function finishCloudLogin(user,profile,msg){
+var cloudAuthBusy=false; /* handler khud finish karega, onAuthStateChanged beech me na aaye */
+function pendingProfile(){
+ try{return JSON.parse(sessionStorage.getItem("ep_pending_profile")||"null")}catch(e){return null}
+}
+function setPendingProfile(p){
+ try{
+  if(p)sessionStorage.setItem("ep_pending_profile",JSON.stringify(p));
+  else sessionStorage.removeItem("ep_pending_profile");
+ }catch(e){}
+}
+function chosenExam(){
+ var pend=pendingProfile();
+ if(pend&&pend.exam)return pend.exam;
+ var sel=$("rgExam");
+ if(sel&&sel.value)return sel.value;
+ try{return sessionStorage.getItem("exampilot_goal_v1")||"ssc"}catch(e){return "ssc"}
+}
+
+/* ---------- Signup inaam: +100 coins + naam wala welcome badge, sirf ek baar ----------
+   Ledger users/{uid}.rewards.signupBonus me likha jata hai (Firestore
+   transaction), isliye dobara login par bonus phir kabhi nahi milta —
+   dusre phone par bhi nahi. Coins progress ke andar bhi badha diye
+   jate hain taaki har phone par dikhein. */
+var bonusClaimInFlight={};
+function claimSignupBonus(user,source){
+ if(!fbReady||!user||!user.uid)return Promise.resolve({granted:false,failed:true});
+ var uid=user.uid,flagKey="ep_signup_bonus_"+uid;
+ if(bonusClaimInFlight[uid])return bonusClaimInFlight[uid];
+ var known=false;
+ try{known=localStorage.getItem(flagKey)==="1"}catch(e){}
+ if(known){
+  if(typeof state!=="undefined"&&!state.signupBonus){
+   state.signupBonus=true;
+   if(typeof saveProgress==="function")saveProgress();
+   if(typeof updateRewards==="function")updateRewards();
+  }
+  return Promise.resolve({granted:false,already:true});
+ }
+ var ref=fbDb.collection("users").doc(uid);
+ var p=fbDb.runTransaction(function(tx){
+  return tx.get(ref).then(function(snap){
+   var doc=snap.exists?(snap.data()||{}):{};
+   var rewards=doc.rewards||{};
+   if(rewards.signupBonus)return {granted:false,already:true};
+   var progress=doc.progress||{};
+   var prog={};
+   try{prog=JSON.parse(progress["exampilot_progress_v1"]||"{}")}catch(e){}
+   var localCoins=(typeof state!=="undefined"&&typeof state.coins==="number")?state.coins:0;
+   var base=Math.max(localCoins,prog.coins||0,(doc.summary&&doc.summary.coins)||0);
+   var newCoins=base+100;
+   if(!progress["exampilot_progress_v1"]&&typeof epCollectProgress==="function"){
+    progress=trimForCloud(epCollectProgress().data||{});
+    try{prog=JSON.parse(progress["exampilot_progress_v1"]||"{}")}catch(e){}
+   }
+   prog.coins=newCoins;prog.signupBonus=true;
+   progress["exampilot_progress_v1"]=JSON.stringify(prog);
+   var summaryOut=doc.summary||{};
+   summaryOut.coins=newCoins;
+   var write={
+    rewards:{signupBonus:{amount:100,badge:"welcome",source:source||"account",
+             grantedAt:firebase.firestore.FieldValue.serverTimestamp()}},
+    progress:progress,
+    summary:summaryOut,
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+   };
+   if(!doc.profile){
+    var cu=(typeof currentUser!=="undefined"&&currentUser)?currentUser:{};
+    write.profile={name:cu.name||user.displayName||"Student",
+     email:user.email||cu.email||"",exam:cu.exam||chosenExam(),
+     lang:cu.lang||(hi()?"hi":"en"),target:cu.target||10};
+   }
+   tx.set(ref,write,{merge:true});
+   return {granted:true,newCoins:newCoins};
+  });
+ }).then(function(res){
+  delete bonusClaimInFlight[uid];
+  try{localStorage.setItem(flagKey,"1")}catch(e){}
+  if(typeof state!=="undefined"){
+   state.signupBonus=true;
+   if(res.granted&&typeof res.newCoins==="number")state.coins=res.newCoins;
+   if(typeof saveProgress==="function")saveProgress();
+   if(typeof updateRewards==="function")updateRewards();
+  }
+  if(res.granted){gaEv("signup_bonus");epCloudSync(true)}
+  return res;
+ }).catch(function(){
+  delete bonusClaimInFlight[uid];
+  return {granted:false,failed:true};
+ });
+ bonusClaimInFlight[uid]=p;
+ return p;
+}
+function showWelcomeCard(name){
+ var first=String(name||"Student").trim().split(" ")[0]||"Student";
+ var old=$("epWelcomeOverlay");if(old)old.remove();
+ try{sessionStorage.setItem("ep_welcome_showing","1")}catch(e){}
+ var coins=(typeof state!=="undefined"&&typeof state.coins==="number")?state.coins:100;
+ var ov=document.createElement("div");
+ ov.className="welcome-overlay";ov.id="epWelcomeOverlay";
+ ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");
+ ov.setAttribute("aria-label",L("Welcome to ExamPilot AI","ExamPilot AI में स्वागत है"));
+ ov.innerHTML='<div class="welcome-card">'
+  +'<div class="welcome-avatar" aria-hidden="true">'+esc(first.charAt(0).toUpperCase())+'</div>'
+  +'<h2>'+esc(L("Welcome, "+first+"! 🎉","स्वागत है, "+first+"! 🎉"))+'</h2>'
+  +'<div><span class="welcome-name-badge">🏅 '+esc(name||first)+' • '+esc(L("Welcome Badge","स्वागत बैज"))+'</span></div>'
+  +'<div class="welcome-coins">+100 '+esc(L("coins","सिक्के"))+'</div>'
+  +'<p>'+esc(L("Your new account bonus is added. You now have "+coins+" coins. This bonus comes once only — your progress, streak and coins will now come with you on every phone.",
+               "तुम्हारे नए खाते का बोनस जुड़ गया। अब तुम्हारे पास "+coins+" सिक्के हैं। यह बोनस सिर्फ़ एक बार मिलता है — अब तुम्हारी प्रगति, स्ट्रीक और सिक्के हर फ़ोन पर तुम्हारे साथ आएँगे।"))+'</p>'
+  +'<div class="welcome-actions">'
+  +'<button type="button" class="btn btn-primary" id="epWelcomeQuiz">'+esc(L("🔥 Start today's Daily Quiz","🔥 आज का रोज़ क्विज़ शुरू करो"))+'</button>'
+  +'<button type="button" class="btn btn-soft" id="epWelcomeClose">'+esc(L("See my Home","मेरा होम देखो"))+'</button>'
+  +'</div></div>';
+ document.body.appendChild(ov);
+ var close=function(){
+  try{sessionStorage.removeItem("ep_welcome_showing")}catch(e){}
+  ov.remove();
+ };
+ $("epWelcomeClose").addEventListener("click",close);
+ $("epWelcomeQuiz").addEventListener("click",function(){
+  close();
+  if(typeof go==="function")go("daily");
+  if(typeof startDaily==="function")startDaily();
+ });
+ ov.addEventListener("click",function(e){if(e.target===ov)close()});
+ var q=$("epWelcomeQuiz");if(q)q.focus();
+}
+function finishCloudLogin(user,profile,msg,opts){
  cloudUser=user;
+ opts=opts||{};
  var p=profile||{};
+ var pend=pendingProfile();
+ if(pend&&(!pend.email||!user.email||pend.email===String(user.email).toLowerCase())){
+  if(!p.name&&pend.name)p.name=pend.name;
+  if(!p.exam&&pend.exam)p.exam=pend.exam;
+  if(!p.lang&&pend.lang)p.lang=pend.lang;
+ }
+ var displayName=opts.name||p.name||user.displayName||"Student";
  if(typeof setSession==="function")setSession({
-  name:p.name||user.displayName||"Student",
+  name:displayName,
   email:user.email||p.email||"",
-  exam:p.exam||"ssc",lang:p.lang||(hi()?"hi":"en"),target:p.target||10,photo:p.photo||""
+  exam:p.exam||chosenExam(),lang:p.lang||(hi()?"hi":"en"),target:p.target||10,photo:p.photo||""
  });
  if(typeof enterApp==="function")enterApp();
- if(msg)toastMsg(msg);
  renderCloudSection();
- loadCloudProgress();
+ var expectBonus=!!opts.source;
+ if(msg&&!expectBonus)toastMsg(msg);
+ loadCloudProgress().then(function(){
+  return claimSignupBonus(user,opts.source||"account");
+ }).then(function(res){
+  setPendingProfile(null);
+  if(res&&res.granted){
+   showWelcomeCard(displayName);
+  }else if(msg&&expectBonus){
+   toastMsg(res&&res.failed
+    ?msg+" "+L("Your +100 coins welcome bonus will be added when the cloud connects — it is kept for your account.","तुम्हारा +100 सिक्कों का स्वागत बोनस क्लाउड जुड़ते ही जुड़ जाएगा — वह तुम्हारे खाते के लिए रखा है।")
+    :msg);
+  }
+  renderCloudSection();
+ });
 }
+
+/* ---------- Continue with Google: ek tap, popup pehle, redirect fallback ---------- */
+function googleBtnBusy(busy){
+ var b=$("googleBtn");if(!b)return;
+ b.disabled=!!busy;
+ var sp=b.querySelector("span");
+ if(sp)sp.textContent=busy?L("Opening Google…","Google खुल रहा है…")
+                           :L("Continue with Google","Google से जारी रखो");
+}
+function handleGoogleCred(cred){
+ var user=cred.user;
+ var isNew=!!(cred.additionalUserInfo&&cred.additionalUserInfo.isNewUser);
+ gaEv(isNew?"google_register":"google_login");
+ return fbDb.collection("users").doc(user.uid).get()
+  .then(function(snap){
+   var prof=(snap.exists&&snap.data()&&snap.data().profile)||{};
+   if(!prof.exam)prof.exam=chosenExam();
+   if(!prof.lang)prof.lang=hi()?"hi":"en";
+   finishCloudLogin(user,prof,
+    isNew?L("Welcome! Your account is ready with Google.","स्वागत है! Google से तुम्हारा खाता तैयार है।")
+         :L("Welcome back! Your cloud progress is loading.","फिर स्वागत है! तुम्हारी क्लाउड प्रगति आ रही है।"),
+    {source:"google",isNew:isNew,name:user.displayName||prof.name||""});
+  })
+  .catch(function(){
+   finishCloudLogin(user,{exam:chosenExam(),lang:hi()?"hi":"en"},
+    L("Welcome! Your cloud progress is loading.","स्वागत है! तुम्हारी क्लाउड प्रगति आ रही है।"),
+    {source:"google",isNew:isNew,name:user.displayName||""});
+  });
+}
+window.epGoogleLogin=function(){
+ if(cloudUser){
+  toastMsg(L("You are already logged in to the cloud: ","तुम पहले से क्लाउड में लॉगिन हो: ")+(cloudUser.email||""));
+  return;
+ }
+ if(!fbReady||!window.firebase||!firebase.auth){
+  if(typeof epOpenCloudAuth==="function")epOpenCloudAuth("login");
+  if(typeof authErr==="function")authErr(L("Cloud could not load — check your internet and try again. You can start as guest meanwhile; guest progress stays on this phone only.","क्लाउड नहीं खुला — इंटरनेट जाँचकर दोबारा कोशिश करो। तब तक अतिथि बनकर शुरू कर सकते हो; अतिथि प्रगति सिर्फ़ इस फ़ोन पर रहती है।"));
+  return;
+ }
+ var provider=new firebase.auth.GoogleAuthProvider();
+ provider.setCustomParameters({prompt:"select_account"});
+ setPendingProfile({exam:chosenExam(),lang:hi()?"hi":"en"});
+ cloudAuthBusy=true;
+ googleBtnBusy(true);
+ fbAuth.signInWithPopup(provider)
+  .then(function(cred){
+   cloudAuthBusy=false;googleBtnBusy(false);
+   return handleGoogleCred(cred);
+  })
+  .catch(function(err){
+   var code=(err&&err.code)||"";
+   if(code==="auth/popup-blocked"||code==="auth/operation-not-supported-in-this-environment"){
+    /* popup ruka to wahi Google login redirect se — wapas aane par
+       getRedirectResult use pakad lega */
+    if(typeof authOkMsg==="function")authOkMsg(L("Opening Google on this page… you will come back here after choosing your account.","इसी पेज पर Google खुल रहा है… खाता चुनने के बाद तुम यहीं वापस आओगे।"));
+    return fbAuth.signInWithRedirect(provider).catch(function(err2){
+     cloudAuthBusy=false;googleBtnBusy(false);setPendingProfile(null);
+     if(typeof authErr==="function")authErr(errText(err2));
+    });
+   }
+   cloudAuthBusy=false;googleBtnBusy(false);setPendingProfile(null);
+   if(code==="auth/cancelled-popup-request")return;
+   if(typeof epOpenCloudAuth==="function"){
+    var ov=$("authOverlay");
+    if(!ov||!ov.classList.contains("open"))epOpenCloudAuth("login");
+   }
+   if(typeof authErr==="function")authErr(errText(err));
+  });
+};
 var origRegister=window.registerUser,origLogin=window.loginUser,
     origForgot=window.forgotUser,origLogout=window.logoutUser;
 if(typeof origRegister==="function"&&!origRegister._epCloudWrapped){
@@ -32555,17 +32808,22 @@ if(typeof origRegister==="function"&&!origRegister._epCloudWrapped){
   if(typeof validEmail==="function"&&!validEmail(email)){if(typeof authErr==="function")authErr(L("Please enter a correct email.","सही ईमेल लिखो।"));return false}
   if(typeof pwProblem==="function"){var prob=pwProblem(pass,name,email);
    if(prob){if(typeof authErr==="function")authErr(prob);return false}}
+  setPendingProfile({name:name,email:email,exam:exam,lang:lang});
+  cloudAuthBusy=true;
   fbAuth.createUserWithEmailAndPassword(email,pass)
    .then(function(cred){
+    cloudAuthBusy=false;
     gaEv("cloud_register");
     var prof={name:name,email:email,exam:exam,lang:lang,target:10};
     if(cred.user.updateProfile)cred.user.updateProfile({displayName:name}).catch(function(){});
     if(typeof authClearPw==="function")authClearPw();
     finishCloudLogin(cred.user,prof,
       L("Welcome, "+name+"! Your cloud account is ready — progress will come on every phone.",
-        "स्वागत है, "+name+"! तुम्हारा क्लाउड खाता तैयार है — प्रगति हर फ़ोन पर आएगी।"));
+        "स्वागत है, "+name+"! तुम्हारा क्लाउड खाता तैयार है — प्रगति हर फ़ोन पर आएगी।"),
+      {source:"email",isNew:true,name:name});
    })
    .catch(function(err){
+    cloudAuthBusy=false;setPendingProfile(null);
     if(isNetworkErr(err)){
      if(typeof authClearPw==="function")authClearPw();
      if(typeof authErr==="function")authErr(L("Cloud could not connect, so no account was made. Check your internet and try again — or start as guest (this phone only).","क्लाउड नहीं जुड़ पाया, इसलिए कोई खाता नहीं बना। इंटरनेट जाँचकर दोबारा कोशिश करो — या अतिथि बनकर शुरू करो (सिर्फ़ यह फ़ोन)।"));
@@ -32589,22 +32847,26 @@ if(typeof origLogin==="function"&&!origLogin._epCloudWrapped){
       pass=($("liPass")||{}).value||"";
   if(typeof validEmail==="function"&&!validEmail(email)){if(typeof authErr==="function")authErr(L("Please enter a correct email.","सही ईमेल लिखो।"));return false}
   if(!pass){if(typeof authErr==="function")authErr(L("Please enter your password.","पासवर्ड लिखो।"));return false}
+  cloudAuthBusy=true;
   fbAuth.signInWithEmailAndPassword(email,pass)
    .then(function(cred){
+    cloudAuthBusy=false;
     gaEv("cloud_login");
     if(typeof authClearPw==="function")authClearPw();
     return fbDb.collection("users").doc(cred.user.uid).get()
      .then(function(snap){
       var prof=(snap.exists&&snap.data()&&snap.data().profile)||{};
       finishCloudLogin(cred.user,prof,
-        L("Welcome back! Your cloud progress is loading.","फिर स्वागत है! तुम्हारी क्लाउड प्रगति आ रही है।"));
+        L("Welcome back! Your cloud progress is loading.","फिर स्वागत है! तुम्हारी क्लाउड प्रगति आ रही है।"),
+        {source:"email"});
      })
      .catch(function(){
       finishCloudLogin(cred.user,{},
-        L("Welcome back!","फिर स्वागत है!"));
+        L("Welcome back!","फिर स्वागत है!"),{source:"email"});
      });
    })
    .catch(function(err){
+    cloudAuthBusy=false;
     if(isNetworkErr(err)){
      if(typeof authClearPw==="function")authClearPw();
      if(typeof authErr==="function")authErr(errText(err));
@@ -32619,7 +32881,11 @@ if(typeof origLogin==="function"&&!origLogin._epCloudWrapped){
        fbAuth.createUserWithEmailAndPassword(email,pass)
         .then(function(cred){
          gaEv("cloud_register");
-         cloudUser=cred.user;renderCloudSection();epCloudSync(true);
+         cloudUser=cred.user;renderCloudSection();
+         claimSignupBonus(cred.user,"email").then(function(res){
+          if(res&&res.granted)showWelcomeCard((typeof currentUser!=="undefined"&&currentUser)?currentUser.name:"");
+          else epCloudSync(true);
+         });
          toastMsg(L("Your account is now on cloud too — progress will come on every phone ✓",
                     "तुम्हारा खाता अब क्लाउड पर भी है — प्रगति हर फ़ोन पर आएगी ✓"));
         }).catch(function(){});
@@ -32690,6 +32956,9 @@ function renderAuthWording(tab){
  if(fgBtn)fgBtn.textContent=L("Send password-reset email","पासवर्ड बदलने का ईमेल भेजो");
  var liBtn=$("liSubmit");
  if(liBtn)liBtn.textContent=L("☁️ Cloud Log in","☁️ क्लाउड लॉगिन");
+ var gBlock=$("googleAuthBlock");
+ if(gBlock)gBlock.style.display=tab==="forgot"?"none":"";
+ googleBtnBusy(false);
 }
 window.epOpenCloudAuth=function(tab){
  tab=tab||"login";
@@ -32728,10 +32997,25 @@ renderAuthWording("login");
 
 /* ---------- Session restore + auto sync ---------- */
 if(fbReady){
+ /* Google redirect se wapas aaye ho to wahi login yahan pura hoga */
+ fbAuth.getRedirectResult()
+  .then(function(cred){
+   if(cred&&cred.user){cloudAuthBusy=false;return handleGoogleCred(cred)}
+  })
+  .catch(function(err){
+   cloudAuthBusy=false;setPendingProfile(null);
+   var code=(err&&err.code)||"";
+   if(code&&code!=="auth/no-auth-event"){
+    if(typeof epOpenCloudAuth==="function")epOpenCloudAuth("login");
+    if(typeof authErr==="function")authErr(errText(err));
+   }
+  });
  fbAuth.onAuthStateChanged(function(user){
   cloudUser=user||null;
   renderCloudSection();
-  if(user&&!(typeof currentUser!=="undefined"&&currentUser)){
+  if(user&&cloudAuthBusy){
+   /* register/login/Google handler khud profile ke saath finish karega */
+  }else if(user&&!(typeof currentUser!=="undefined"&&currentUser)){
    fbDb.collection("users").doc(user.uid).get()
     .then(function(snap){
      var prof=(snap.exists&&snap.data()&&snap.data().profile)||{};
@@ -35599,6 +35883,385 @@ if(typeof window.setLang==="function"&&!window.setLang._intlWrapped){
 }
 /* Bhasha ka nishan html lang par bhi badalta hai — wahan se bhi pakdo,
    taaki section hamesha chuni bhasha me rahe */
+try{
+ new MutationObserver(function(){render()})
+  .observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+}catch(e){}
+})();
+</script>
+
+<style>
+/* ===== Pharmacy chhota section (Explore / See all ke andar) ===== */
+#pharmacy .opt{min-height:48px;cursor:pointer;color:var(--ink);font:inherit}
+.ph-drugs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+@media(min-width:760px){.ph-drugs{grid-template-columns:1fr 1fr}}
+.ph-drug{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface2);line-height:1.5;min-width:0}
+.ph-drug b{font-size:15.5px}
+.ph-drug .ph-class{display:inline-block;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;color:var(--muted);margin-left:6px}
+.ph-drug span{display:block;color:var(--muted);font-weight:600;font-size:13.5px;margin-top:3px}
+.ph-calc{border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin:10px 0;background:var(--surface)}
+.ph-calc p{margin:0 0 9px;font-weight:700;line-height:1.6}
+.ph-calc-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.ph-calc-row input{flex:1 1 130px;min-width:0}
+.ph-calc-row .btn{flex:0 1 auto;min-height:48px}
+.ph-calc-out{margin-top:9px;font-weight:700;line-height:1.65;font-size:14.5px}
+.ph-calc-out.ok{color:var(--green)}
+.ph-calc-out.bad{color:var(--red)}
+</style>
+<script>
+/* ===== Pharmacy section — chhota sa, Explore / See all ke andar =====
+   GPAT / Pharmacist pattern ki padhai ke liye: pharmacology ki
+   buniyad, dawa ke naam aur unke aam kaam, dose calculation ka
+   abhyaas, 10 sawal ka quiz aur roz ki practice. Saara material
+   apne shabdon me likha shaikshanik (educational) content hai.
+   Ye ilaaj ki salah nahi hai: kisi mareez ka ilaaj yahan se tay
+   nahi hota, aur asli dose hamesha standard reference, dawa ke
+   label aur doctor/pharmacist se jaanchni chahiye. Pehli screen
+   aur goal wala Home nahi badla gaya. */
+(function(){
+"use strict";
+function $(id){return document.getElementById(id)}
+function hi(){return (typeof state!=="undefined"&&state.lang==="hi")||document.documentElement.lang==="hi"}
+function L(en,hn){return hi()?hn:en}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* Buniyadi shabd: [term, matlab EN, matlab HI] */
+var TERMS=[
+ ["Pharmacokinetics","What the body does to the drug — absorption, distribution, metabolism and excretion (ADME).","शरीर दवा के साथ क्या करता है — अवशोषण, वितरण, उपापचय और उत्सर्जन (ADME)।"],
+ ["Pharmacodynamics","What the drug does to the body — its action and effect.","दवा शरीर पर क्या असर करती है — उसकी क्रिया और प्रभाव।"],
+ ["Agonist","A drug that binds to a receptor and switches it on.","वह दवा जो रिसेप्टर से जुड़कर उसे चालू कर देती है।"],
+ ["Antagonist","A drug that binds to a receptor and blocks it, without switching it on.","वह दवा जो रिसेप्टर से जुड़कर उसे रोक देती है, चालू नहीं करती।"],
+ ["Half-life","The time in which the amount of drug in the body falls to half.","वह समय जिसमें शरीर में दवा की मात्रा आधी रह जाती है।"],
+ ["Bioavailability","The fraction of a dose that reaches the blood circulation unchanged.","खुराक का वह हिस्सा जो बिना बदले खून के प्रवाह तक पहुँचता है।"],
+ ["First-pass metabolism","Breakdown of a drug in the liver before it reaches the general circulation, after absorption from the gut.","आंत से अवशोषण के बाद, आम प्रवाह में पहुँचने से पहले यकृत (लीवर) में दवा का टूटना।"],
+ ["Therapeutic index","A safety measure comparing the dose that harms with the dose that helps; a bigger gap means a wider safety margin.","सुरक्षा का एक माप जो नुकसान वाली खुराक की तुलना फायदे वाली खुराक से करता है; अंतर जितना बड़ा, सुरक्षा उतनी ज़्यादा।"]
+];
+/* Dawa ke naam aur aam kaam: [name, class EN, class HI, use EN, use HI]
+   Sirf padhai ke liye aam jaankari — kisi mareez ke liye salah nahi. */
+var DRUGS=[
+ ["Paracetamol","Analgesic / antipyretic","दर्द-निवारक / बुखार-निवारक","Commonly studied for relief of pain and fever.","दर्द और बुखार में राहत के लिए आम तौर पर पढ़ाई जाने वाली दवा।"],
+ ["Ibuprofen","NSAID","NSAID (सूजन-रोधी दर्द-निवारक)","A non-steroidal anti-inflammatory drug studied for pain, fever and inflammation.","दर्द, बुखार और सूजन के लिए पढ़ाई जाने वाली गैर-स्टेरॉयड सूजन-रोधी दवा।"],
+ ["Cetirizine","Antihistamine","एंटीहिस्टामिन (एलर्जी-रोधी)","Studied for allergy symptoms such as sneezing and itching.","छींक और खुजली जैसे एलर्जी के लक्षणों के लिए पढ़ाई जाती है।"],
+ ["Omeprazole","Proton pump inhibitor","प्रोटॉन पंप अवरोधक","Reduces stomach acid; studied in acidity and reflux topics.","पेट का अम्ल कम करती है; अम्लता और रिफ्लक्स के विषयों में पढ़ाई जाती है।"],
+ ["Metformin","Biguanide","Biguanide","A first-line topic drug in type 2 diabetes chapters.","टाइप 2 मधुमेह के अध्यायों की प्रमुख दवा।"],
+ ["Amlodipine","Calcium channel blocker","कैल्शियम चैनल अवरोधक","Studied in high blood pressure (hypertension) chapters.","उच्च रक्तचाप (हाइपरटेंशन) के अध्यायों में पढ़ाई जाती है।"],
+ ["Salbutamol","Beta-2 agonist","Beta-2 agonist","A reliever bronchodilator studied in asthma chapters.","अस्थमा के अध्यायों में पढ़ाई जाने वाली राहत देने वाली ब्रोंकोडायलेटर दवा।"],
+ ["Amoxicillin","पेनिसिलिन एंटीबायोटिक","पेनिसिलिन एंटीबायोटिक","An antibiotic studied for bacterial infections; antibiotics do not work on viruses.","जीवाणु संक्रमणों के लिए पढ़ाई जाने वाली एंटीबायोटिक; एंटीबायोटिक वायरस पर काम नहीं करती।"],
+ ["ORS","Oral rehydration salts","मुख पुनर्जलायन लवण","Glucose and salts in water, studied for dehydration from diarrhoea.","पानी में ग्लूकोज़ और लवण; दस्त से होने वाले निर्जलीकरण के लिए पढ़ाया जाता है।"],
+ ["Atorvastatin","Statin","Statin","Studied in high cholesterol chapters; it reduces cholesterol production in the liver.","उच्च कोलेस्ट्रॉल के अध्यायों में पढ़ाई जाती है; यह यकृत में कोलेस्ट्रॉल बनना कम करती है।"]
+];
+/* Dose calculation ke formula: [EN, HI] */
+var FORMULAS=[
+ ["Volume needed = (desired dose ÷ stock concentration) × stock volume. Keep the units the same on both sides.","ज़रूरी आयतन = (चाही गई खुराक ÷ स्टॉक की सांद्रता) × स्टॉक का आयतन। दोनों तरफ़ इकाई एक जैसी रखो।"],
+ ["Percent w/v: 1% w/v means 1 g in 100 ml, which is 10 mg in 1 ml. So 2% w/v = 20 mg/ml.","प्रतिशत w/v: 1% w/v का मतलब है 100 ml में 1 g, यानी 1 ml में 10 mg। इसलिए 2% w/v = 20 mg/ml।"],
+ ["Weight-based amount = amount per kg × body weight in kg. (Practice arithmetic only — real doses come from standard references.)","वज़न के हिसाब से मात्रा = प्रति kg मात्रा × शरीर का वज़न kg में। (यह सिर्फ़ गणित का अभ्यास है — असली खुराक मानक संदर्भ से आती है।)"],
+ ["Dilution: C1 × V1 = C2 × V2. Concentration before × volume before = concentration after × volume after.","तनुकरण: C1 × V1 = C2 × V2। पहले की सांद्रता × पहले का आयतन = बाद की सांद्रता × बाद का आयतन।"],
+ ["Drip rate (drops/min) = volume in ml × drop factor ÷ time in minutes.","ड्रिप की गति (बूँद/min) = आयतन ml में × ड्रॉप फ़ैक्टर ÷ समय मिनट में।"]
+];
+/* Calculation practice: [sawal EN, sawal HI, jawab, ikai, samjhaya EN, samjhaya HI]
+   Saare number abhyaas ke liye hain, kisi asli mareez ke liye nahi. */
+var CALCS=[
+ ["Practice only: a stock solution has 50 mg in 1 ml. How many ml contain 150 mg?","सिर्फ़ अभ्यास: एक स्टॉक घोल के 1 ml में 50 mg है। 150 mg कितने ml में होगा?",
+  3,"ml","150 ÷ 50 = 3 ml.","150 ÷ 50 = 3 ml."],
+ ["What is 2% w/v in mg/ml?","2% w/v कितने mg/ml होता है?",
+  20,"mg/ml","1% w/v = 10 mg/ml, so 2% w/v = 20 mg/ml.","1% w/v = 10 mg/ml, इसलिए 2% w/v = 20 mg/ml।"],
+ ["Practice only: fictional Drug X is calculated at 5 mg/kg. What amount comes for 20 kg?","सिर्फ़ अभ्यास: काल्पनिक Drug X की गणना 5 mg/kg है। 20 kg के लिए कितनी मात्रा आएगी?",
+  100,"mg","5 × 20 = 100 mg. This is arithmetic practice, not a real dose.","5 × 20 = 100 mg। यह गणित का अभ्यास है, असली खुराक नहीं।"],
+ ["Dilution practice: how many ml of a 10% solution are needed to make 100 ml of a 2% solution?","तनुकरण अभ्यास: 2% घोल के 100 ml बनाने के लिए 10% घोल के कितने ml चाहिए?",
+  20,"ml","C1V1 = C2V2, so V1 = 2 × 100 ÷ 10 = 20 ml.","C1V1 = C2V2, इसलिए V1 = 2 × 100 ÷ 10 = 20 ml।"],
+ ["Drip practice: 500 ml runs over 250 minutes with a drop factor of 20 drops/ml. What is the rate in drops/min?","ड्रिप अभ्यास: 500 ml, 250 मिनट में चलता है और ड्रॉप फ़ैक्टर 20 बूँद/ml है। गति बूँद/min में कितनी है?",
+  40,"drops/min","500 × 20 ÷ 250 = 40 drops/min.","500 × 20 ÷ 250 = 40 बूँद/min।"]
+];
+var calcState=CALCS.map(function(){return {val:"",checked:false,ok:false}});
+
+/* Quiz bank: [category EN, category HI, sawal EN, sawal HI, options EN, options HI, sahi index, samjhaya EN, samjhaya HI]
+   Pehle 10 GPAT/Pharmacist pattern quiz ke hain; roz ki practice
+   inhi 15 me se tareekh ke hisaab se 5 leti hai. */
+var QS=[
+ ["Pharmacology","औषध विज्ञान","In pharmacokinetics, ADME stands for…","फ़ार्माकोकाइनेटिक्स में ADME का मतलब है…",
+  ["Absorption, Distribution, Metabolism, Excretion","Action, Dose, Medicine, Effect","Absorption, Digestion, Motion, Energy","Antidote, Drug, Mixture, Extract"],
+  ["अवशोषण, वितरण, उपापचय, उत्सर्जन","क्रिया, खुराक, दवा, प्रभाव","अवशोषण, पाचन, गति, ऊर्जा","विष-निवारक, दवा, मिश्रण, अर्क"],0,
+  "ADME = Absorption, Distribution, Metabolism, Excretion — what the body does to the drug.","ADME = अवशोषण, वितरण, उपापचय, उत्सर्जन — शरीर दवा के साथ क्या करता है।"],
+ ["Pharmacology","औषध विज्ञान","An agonist is a drug that…","एगोनिस्ट वह दवा है जो…",
+  ["Blocks a receptor","Switches a receptor on","Destroys the receptor","Only changes the drug's colour"],
+  ["रिसेप्टर को रोकती है","रिसेप्टर को चालू करती है","रिसेप्टर को नष्ट करती है","सिर्फ़ दवा का रंग बदलती है"],1,
+  "An agonist binds to a receptor and activates it.","एगोनिस्ट रिसेप्टर से जुड़कर उसे सक्रिय करती है।"],
+ ["Pharmacology","औषध विज्ञान","First-pass metabolism mainly happens in which organ?","फ़र्स्ट-पास उपापचय मुख्य रूप से किस अंग में होता है?",
+  ["Kidney","Lung","Liver","Skin"],["गुर्दा","फेफड़ा","यकृत (लीवर)","त्वचा"],2,
+  "After absorption from the gut, blood goes to the liver first, where part of the drug is broken down.","आंत से अवशोषण के बाद खून पहले यकृत जाता है, जहाँ दवा का कुछ हिस्सा टूट जाता है।"],
+ ["Pharmacology","औषध विज्ञान","Half-life of a drug means the time in which…","दवा की अर्ध-आयु (half-life) का मतलब वह समय है जिसमें…",
+  ["The drug is fully removed","The amount of drug falls to half","The drug starts working","The tablet dissolves"],
+  ["दवा पूरी तरह निकल जाती है","दवा की मात्रा आधी रह जाती है","दवा काम शुरू करती है","गोली घुल जाती है"],1,
+  "In one half-life the amount falls to half; after the next half-life, to one quarter.","एक अर्ध-आयु में मात्रा आधी रह जाती है; अगली में एक-चौथाई।"],
+ ["Calculations","गणना","1% w/v solution contains how much in 1 ml?","1% w/v घोल के 1 ml में कितना होता है?",
+  ["1 mg","10 mg","100 mg","1000 mg"],["1 mg","10 mg","100 mg","1000 mg"],1,
+  "1% w/v = 1 g in 100 ml = 1000 mg in 100 ml = 10 mg in 1 ml.","1% w/v = 100 ml में 1 g = 100 ml में 1000 mg = 1 ml में 10 mg।"],
+ ["Microbiology","सूक्ष्म जीव विज्ञान","The standard autoclave condition for sterilisation is…","निर्जीविकरण के लिए मानक ऑटोक्लेव स्थिति है…",
+  ["100°C for 5 minutes","121°C for 15 minutes","60°C for 30 minutes","180°C for 2 hours"],
+  ["100°C, 5 मिनट","121°C, 15 मिनट","60°C, 30 मिनट","180°C, 2 घंटे"],1,
+  "Moist heat sterilisation in an autoclave is commonly 121°C for 15 minutes.","ऑटोक्लेव में नम गर्मी से निर्जीविकरण आम तौर पर 121°C पर 15 मिनट होता है।"],
+ ["Pharmacology","औषध विज्ञान","Omeprazole belongs to which class?","Omeprazole किस वर्ग की दवा है?",
+  ["Antihistamine","Proton pump inhibitor","Antibiotic","Statin"],
+  ["Antihistamine","प्रोटॉन पंप अवरोधक","Antibiotic","Statin"],1,
+  "Omeprazole is a proton pump inhibitor; it reduces stomach acid.","Omeprazole प्रोटॉन पंप अवरोधक है; यह पेट का अम्ल कम करती है।"],
+ ["Pharmacology","औषध विज्ञान","Bioavailability means…","जैव-उपलब्धता (bioavailability) का मतलब है…",
+  ["The price of the drug","The fraction of dose reaching blood circulation unchanged","The colour of the tablet","The expiry date"],
+  ["दवा की कीमत","खुराक का वह हिस्सा जो बिना बदले खून के प्रवाह तक पहुँचे","गोली का रंग","समाप्ति तिथि"],1,
+  "Bioavailability is the fraction of the dose that reaches systemic circulation unchanged.","जैव-उपलब्धता खुराक का वह हिस्सा है जो बिना बदले आम प्रवाह तक पहुँचता है।"],
+ ["Pharmacology","औषध विज्ञान","An antagonist…","Antagonist…",
+  ["Activates a receptor","Blocks a receptor without activating it","Increases absorption always","Is the same as an agonist"],
+  ["रिसेप्टर को सक्रिय करता है","रिसेप्टर को सक्रिय किए बिना रोकता है","हमेशा अवशोषण बढ़ाता है","एगोनिस्ट के बराबर है"],1,
+  "An antagonist occupies the receptor and prevents the agonist from acting.","एंटागोनिस्ट रिसेप्टर पर बैठकर एगोनिस्ट को काम करने से रोकता है।"],
+ ["Pharmacognosy","औषध पादप विज्ञान","Quinine is obtained from the bark of which plant?","क्विनीन किस पौधे की छाल से मिलती है?",
+  ["नीम","सिनकोना","तुलसी","अश्वगंधा"],["नीम","सिनकोना","तुलसी","अश्वगंधा"],1,
+  "Quinine is an alkaloid obtained from Cinchona bark.","क्विनीन एक एल्कलॉइड है जो सिनकोना की छाल से मिलता है।"],
+ ["Pharmaceutics","औषध निर्माण","Dissolution of a tablet means…","गोली के dissolution का मतलब है…",
+  ["The tablet breaking into granules","The drug dissolving into the surrounding liquid","The tablet changing colour","The coating shining"],
+  ["गोली का दानों में टूटना","दवा का आस-पास के तरल में घुलना","गोली का रंग बदलना","परत का चमकना"],1,
+  "Disintegration breaks the tablet apart; dissolution is the drug going into solution.","Disintegration में गोली टूटती है; dissolution में दवा घोल में घुलती है।"],
+ ["Pharmaceutical chemistry","औषध रसायन","A neutral solution at 25°C has pH…","25°C पर उदासीन घोल का pH होता है…",
+  ["0","1","7","14"],["0","1","7","14"],2,
+  "pH 7 is neutral; below 7 is acidic and above 7 is alkaline.","pH 7 उदासीन है; 7 से कम अम्लीय और 7 से ज़्यादा क्षारीय।"],
+ ["Pharmacology","औषध विज्ञान","Salbutamol is studied as which type of drug?","Salbutamol किस प्रकार की दवा के रूप में पढ़ाई जाती है?",
+  ["बीटा-2 एगोनिस्ट ब्रोंकोडायलेटर","एंटीबायोटिक","स्टैटिन","एंटीहिस्टामिन"],
+  ["बीटा-2 एगोनिस्ट ब्रोंकोडायलेटर","एंटीबायोटिक","स्टैटिन","एंटीहिस्टामिन"],0,
+  "Salbutamol is a beta-2 agonist that relaxes airway muscles.","Salbutamol बीटा-2 एगोनिस्ट है जो साँस की नली की मांसपेशियों को ढीला करती है।"],
+ ["Calculations","गणना","Practice only: a stock has 20 mg in 1 ml. How many ml contain 60 mg?","सिर्फ़ अभ्यास: स्टॉक के 1 ml में 20 mg है। 60 mg कितने ml में होगा?",
+  ["2 ml","3 ml","4 ml","6 ml"],["2 ml","3 ml","4 ml","6 ml"],1,
+  "60 ÷ 20 = 3 ml.","60 ÷ 20 = 3 ml."],
+ ["Clinical pharmacy","नैदानिक फ़ार्मेसी","An adverse drug reaction is…","प्रतिकूल दवा प्रतिक्रिया (adverse drug reaction) है…",
+  ["The wanted effect of a drug","A harmful or unwanted response to a drug","The price rise of a drug","A drug's expiry"],
+  ["दवा का चाहा गया प्रभाव","दवा के प्रति हानिकारक या अनचाही प्रतिक्रिया","दवा की कीमत बढ़ना","दवा की समाप्ति"],1,
+  "An adverse drug reaction is a harmful, unintended response to a medicine.","प्रतिकूल दवा प्रतिक्रिया दवा के प्रति हानिकारक, अनचाही प्रतिक्रिया है।"]
+];
+
+function dayNumber(){
+ var d=new Date();
+ return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+}
+function dailyIndexes(){
+ var start=((dayNumber()%QS.length)+QS.length)%QS.length,out=[];
+ for(var i=0;i<5;i++)out.push((start+i)%QS.length);
+ return out;
+}
+function dailySaved(){
+ try{
+  var v=JSON.parse(localStorage.getItem("exampilot_pharmacy_daily_v1")||"null");
+  if(v&&v.day===dayNumber())return v;
+ }catch(e){}
+ return null;
+}
+var quiz={started:false,idx:0,score:0,answered:false,chosen:-1,finished:false};
+var daily={started:false,idx:0,score:0,answered:false,chosen:-1,finished:false,list:dailyIndexes()};
+
+function quizHTML(kind,st,list){
+ var startFn=kind==="daily"?"phDailyStart":"phQuizStart";
+ var ansFn=kind==="daily"?"phDailyAnswer":"phQuizAnswer";
+ var nextFn=kind==="daily"?"phDailyNext":"phQuizNext";
+ if(!st.started){
+  return '<div class="intl-actions"><button type="button" class="btn btn-primary" onclick="'+startFn+'()">'
+   +esc(kind==="daily"?L("Start today's 5 questions →","आज के 5 सवाल शुरू करो →")
+                      :L("Start the 10-question quiz →","10 सवाल का क्विज़ शुरू करो →"))+"</button></div>";
+ }
+ if(st.finished){
+  return '<p class="intl-score">'+esc(L("Your score: ","तुम्हारा स्कोर: "))+st.score+" / "+list.length+"</p>"
+   +"<p>"+esc(st.score>=Math.ceil(list.length*0.8)
+      ?L("Very good. Revise the drug list once and this will stay in memory.","बहुत बढ़िया। दवाओं की सूची एक बार दोहरा लो, यह याद में पक्का हो जाएगा।")
+      :L("Good practice. Read the basics and drug list above once more, then try again.","अच्छा अभ्यास। ऊपर की बुनियाद और दवाओं की सूची एक बार फिर पढ़ो, फिर दोबारा लगाओ।"))+"</p>"
+   +'<div class="intl-actions"><button type="button" class="btn btn-primary" onclick="'+startFn+'()">'
+   +esc(L("Try again","फिर से लगाओ"))+"</button></div>";
+ }
+ var q=QS[list[st.idx]];
+ var opts=(hi()?q[5]:q[4]).map(function(op,i){
+  var cls="opt";
+  if(st.answered&&i===q[6])cls+=" correct";
+  else if(st.answered&&i===st.chosen)cls+=" wrong";
+  return '<button type="button" class="'+cls+'" '+(st.answered?"disabled":"")+' onclick="'+ansFn+"("+i+')">'
+   +'<span class="ltr" aria-hidden="true">'+"ABCD"[i]+"</span><span>"+esc(op)+"</span></button>";
+ }).join("");
+ var exp="";
+ if(st.answered){
+  var ok=st.chosen===q[6];
+  exp='<div class="explain show"><strong>'
+   +esc(ok?L("Correct answer! +10 coins","सही जवाब! +10 सिक्के")
+          :L("Wrong — correct answer: ","गलत — सही जवाब: ")+"ABCD"[q[6]])
+   +"</strong><br>"+esc(hi()?q[8]:q[7])+"</div>"
+   +'<div class="intl-actions"><button type="button" class="btn btn-primary" onclick="'+nextFn+'()">'
+   +esc(st.idx===list.length-1?L("See my score →","मेरा स्कोर देखो →"):L("Next question →","अगला सवाल →"))
+   +"</button></div>";
+ }
+ return '<div class="intl-quiz-head"><span class="pill">'+esc(hi()?q[1]:q[0])+"</span>"
+  +'<span class="pill">'+esc(L("Question ","सवाल "))+(st.idx+1)+" / "+list.length
+  +" • "+esc(L("Score ","स्कोर "))+st.score+"</span></div>"
+  +'<div class="progress" aria-hidden="true"><i style="width:'+Math.round(st.idx/list.length*100)+'%"></i></div>'
+  +'<p class="intl-q">'+esc(hi()?q[3]:q[2])+"</p>"+opts+exp;
+}
+function renderQuiz(){var b=$("phQuiz");if(b)b.innerHTML=quizHTML("quiz",quiz,[0,1,2,3,4,5,6,7,8,9])}
+function renderDaily(){var b=$("phDaily");if(b)b.innerHTML=quizHTML("daily",daily,daily.list)}
+function answerInto(st,list,i,renderFn){
+ if(!st.started||st.finished||st.answered)return;
+ st.answered=true;st.chosen=i;
+ var ok=i===QS[list[st.idx]][6];
+ if(ok)st.score++;
+ if(typeof record==="function"){try{record("pharmacy",ok)}catch(e){}}
+ renderFn();
+}
+window.phQuizStart=function(){
+ quiz={started:true,idx:0,score:0,answered:false,chosen:-1,finished:false};
+ try{if(typeof gtag==="function")gtag("event","pharmacy_quiz_start",{})}catch(e){}
+ renderQuiz();
+};
+window.phQuizAnswer=function(i){answerInto(quiz,[0,1,2,3,4,5,6,7,8,9],i,renderQuiz)};
+window.phQuizNext=function(){
+ if(quiz.idx>=9)quiz.finished=true;
+ else{quiz.idx++;quiz.answered=false;quiz.chosen=-1}
+ renderQuiz();
+};
+window.phDailyStart=function(){
+ daily={started:true,idx:0,score:0,answered:false,chosen:-1,finished:false,list:dailyIndexes()};
+ try{if(typeof gtag==="function")gtag("event","pharmacy_daily_start",{})}catch(e){}
+ renderDaily();
+};
+window.phDailyAnswer=function(i){answerInto(daily,daily.list,i,renderDaily)};
+window.phDailyNext=function(){
+ if(daily.idx>=daily.list.length-1){
+  daily.finished=true;
+  try{localStorage.setItem("exampilot_pharmacy_daily_v1",
+       JSON.stringify({day:dayNumber(),score:daily.score,total:daily.list.length}))}catch(e){}
+ }else{daily.idx++;daily.answered=false;daily.chosen=-1}
+ renderDaily();
+ var note=$("phDailyDone");
+ if(note&&daily.finished)note.textContent=L("Today's practice done: ","आज का अभ्यास पूरा: ")
+  +daily.score+" / "+daily.list.length+" ✓";
+};
+window.phCalcCheck=function(i){
+ var input=$("phCalcIn"+i);if(!input)return;
+ var v=parseFloat(String(input.value).replace(",","."));
+ calcState[i].val=input.value;
+ calcState[i].checked=true;
+ calcState[i].ok=isFinite(v)&&Math.abs(v-CALCS[i][2])<0.011;
+ var out=$("phCalcOut"+i);
+ if(out){
+  out.className="ph-calc-out "+(calcState[i].ok?"ok":"bad");
+  out.textContent=(calcState[i].ok
+    ?L("Correct! ","सही! ")
+    :L("Not yet — correct answer: ","अभी नहीं — सही जवाब: ")+CALCS[i][2]+" "+CALCS[i][3]+". ")
+   +(hi()?CALCS[i][5]:CALCS[i][4]);
+ }
+ if(calcState[i].ok&&typeof record==="function"){try{record("pharmacy",true)}catch(e){}}
+};
+
+function render(){
+ var sec=$("pharmacy");if(!sec)return;
+ var day=dayNumber();
+ var drug=DRUGS[((day%DRUGS.length)+DRUGS.length)%DRUGS.length];
+ var term=TERMS[((day%TERMS.length)+TERMS.length)%TERMS.length];
+ var saved=dailySaved();
+ sec.innerHTML=
+  '<div class="sec-head"><div><h2>💊 '+esc(L("Pharmacy — Free","फ़ार्मेसी — मुफ़्त"))+"</h2>"
+  +"<p>"+esc(L("A small corner for GPAT and Pharmacist exam students: pharmacology basics, drug names and their common uses, dose calculation practice, a 10-question quiz and daily practice — in English and Hindi.",
+                "GPAT और फ़ार्मासिस्ट परीक्षा के छात्रों के लिए एक छोटा-सा हिस्सा: औषध विज्ञान की बुनियाद, दवा के नाम और उनके आम काम, खुराक गणना का अभ्यास, 10 सवाल का क्विज़ और रोज़ की प्रैक्टिस — अंग्रेज़ी और हिंदी में।"))+"</p></div>"
+  +'<span class="pill">'+esc(L("FREE • 10 questions","मुफ़्त • 10 सवाल"))+"</span></div>"
+  +'<div class="warnbox"><strong>'+esc(L("Please read — study only:","कृपया पढ़ो — सिर्फ़ पढ़ाई के लिए:"))+"</strong> "
+  +esc(L("This section is original educational content for exam study. It is not medical advice and it does not guide any patient's treatment. Never start, stop or change a medicine from this page. Always verify every dose from standard references, the medicine label and your textbook, and ask a doctor or pharmacist for real treatment.",
+         "यह हिस्सा परीक्षा की पढ़ाई के लिए अपने शब्दों में लिखी शैक्षणिक सामग्री है। यह इलाज की सलाह नहीं है और किसी मरीज़ के इलाज का मार्गदर्शन नहीं करता। इस पेज से कोई दवा शुरू, बंद या बदलो मत। हर खुराक हमेशा मानक संदर्भ, दवा के लेबल और अपनी पाठ्य-पुस्तक से जाँचो, और असली इलाज के लिए डॉक्टर या फ़ार्मासिस्ट से पूछो।"))
+  +"</div>"
+  +'<div class="intl-grid">'
+  +'<div class="intl-card"><h3>📅 '+esc(L("Today's pharmacy practice","आज की फ़ार्मेसी प्रैक्टिस"))+"</h3>"
+  +"<p><strong>"+esc(L("Drug of the day: ","आज की दवा: "))+esc(drug[0])+"</strong> — "+esc(hi()?drug[4]:drug[3])+"</p>"
+  +"<p><strong>"+esc(L("Term of the day: ","आज का शब्द: "))+esc(term[0])+"</strong> — "+esc(hi()?term[2]:term[1])+"</p>"
+  +'<p class="notice" id="phDailyDone">'+esc(saved
+      ?L("Today's practice done: ","आज का अभ्यास पूरा: ")+saved.score+" / "+saved.total+" ✓ "
+        +L("You can practise again below; new questions come tomorrow.","नीचे फिर अभ्यास कर सकते हो; नए सवाल कल आएँगे।")
+      :L("5 questions change every day. Small daily practice beats one long day.","5 सवाल हर रोज़ बदलते हैं। रोज़ का छोटा अभ्यास एक लंबे दिन से बेहतर है।"))+"</p>"
+  +'<div id="phDaily"></div></div>'
+  +'<div class="intl-card"><h3>🧠 '+esc(L("Pharmacology basics — 8 key terms","औषध विज्ञान की बुनियाद — 8 मुख्य शब्द"))+"</h3>"
+  +'<ul class="intl-words">'+TERMS.map(function(t){
+     return "<li><b>"+esc(t[0])+"</b><span>"+esc(hi()?t[2]:t[1])+"</span></li>";
+    }).join("")+"</ul></div>"
+  +'<div class="intl-card intl-wide"><h3>💊 '+esc(L("Drug names and common uses","दवा के नाम और आम काम"))+"</h3>"
+  +"<p>"+esc(L("Name, class and the common use topic — for revision only. No dose is given here on purpose: real doses are checked from standard references and the label.",
+                "नाम, वर्ग और आम काम का विषय — सिर्फ़ दोहराने के लिए। यहाँ जान-बूझकर कोई खुराक नहीं दी गई है: असली खुराक मानक संदर्भ और लेबल से जाँची जाती है।"))+"</p>"
+  +'<ul class="ph-drugs">'+DRUGS.map(function(d){
+     return '<li class="ph-drug"><b>'+esc(d[0])+'</b><span class="ph-class">'+esc(hi()?d[2]:d[1])
+      +"</span><span>"+esc(hi()?d[4]:d[3])+"</span></li>";
+    }).join("")+"</ul></div>"
+  +'<div class="intl-card"><h3>🧮 '+esc(L("Dose calculation — formulas","खुराक गणना — फ़ॉर्मूला"))+"</h3>"
+  +'<ul class="intl-list">'+FORMULAS.map(function(f){
+     return "<li>"+esc(hi()?f[1]:f[0])+"</li>";
+    }).join("")+"</ul>"
+  +'<p class="notice" style="margin-top:10px">'+esc(L("Units first, always: mg with mg, ml with ml. Most calculation mistakes are unit mistakes.",
+                "हमेशा पहले इकाई: mg के साथ mg, ml के साथ ml। ज़्यादातर गणना की गलतियाँ इकाई की गलतियाँ होती हैं।"))+"</p></div>"
+  +'<div class="intl-card"><h3>✏️ '+esc(L("Dose calculation practice — 5 sums","खुराक गणना अभ्यास — 5 सवाल"))+"</h3>"
+  +"<p>"+esc(L("Type your answer and check it. All numbers are practice numbers, not any patient's dose.",
+                "अपना जवाब लिखो और जाँचो। सारे नंबर अभ्यास के नंबर हैं, किसी मरीज़ की खुराक नहीं।"))+"</p>"
+  +CALCS.map(function(c,i){
+     var st=calcState[i];
+     return '<div class="ph-calc"><p>'+(i+1)+". "+esc(hi()?c[1]:c[0])+"</p>"
+      +'<div class="ph-calc-row"><input type="number" inputmode="decimal" step="any" id="phCalcIn'+i
+      +'" value="'+esc(st.val)+'" placeholder="'+esc(L("Your answer","तुम्हारा जवाब"))+" ("+esc(c[3])+')" aria-label="'
+      +esc(L("Your answer for calculation ","गणना के लिए तुम्हारा जवाब "))+(i+1)+'">'
+      +'<button type="button" class="btn btn-soft" onclick="phCalcCheck('+i+')">'
+      +esc(L("Check","जाँचो"))+"</button></div>"
+      +'<div class="ph-calc-out'+(st.checked?(st.ok?" ok":" bad"):"")+'" id="phCalcOut'+i+'" aria-live="polite">'
+      +(st.checked?esc((st.ok?L("Correct! ","सही! ")
+        :L("Not yet — correct answer: ","अभी नहीं — सही जवाब: ")+c[2]+" "+c[3]+". ")+(hi()?c[5]:c[4])):"")
+      +"</div></div>";
+    }).join("")+"</div>"
+  +'<div class="intl-card intl-wide"><h3>🎯 '+esc(L("GPAT / Pharmacist pattern quiz — 10 questions","GPAT / फ़ार्मासिस्ट पैटर्न क्विज़ — 10 सवाल"))+"</h3>"
+  +"<p>"+esc(L("Pharmacology, pharmaceutics, pharmacognosy, microbiology and calculations — one question at a time, answer and explanation come at once. This is pattern practice in my own words, not official GPAT material, and no rank is guaranteed.",
+                "औषध विज्ञान, औषध निर्माण, औषध पादप विज्ञान, सूक्ष्म जीव विज्ञान और गणना — एक बार में एक सवाल, जवाब और समझाया तुरंत मिलेगा। यह मेरे अपने शब्दों में पैटर्न अभ्यास है, आधिकारिक GPAT सामग्री नहीं, और किसी रैंक की गारंटी नहीं है।"))+"</p>"
+  +'<div id="phQuiz"></div></div>'
+  +"</div>"
+  +'<p class="notice" style="margin-top:12px">'+esc(L("Reminder: study material only — not medical advice, no patient treatment guidance. Verify doses from standard references, the medicine label and your textbook.",
+                "याद रखो: सिर्फ़ पढ़ाई की सामग्री — इलाज की सलाह नहीं, किसी मरीज़ के इलाज का मार्गदर्शन नहीं। खुराक मानक संदर्भ, दवा के लेबल और अपनी पाठ्य-पुस्तक से जाँचो।"))+"</p>";
+ renderQuiz();renderDaily();
+ var db=$("phDrawerBtn");
+ if(db){var sp=db.querySelector("span:last-child");if(sp)sp.textContent=L("Pharmacy — Free","फ़ार्मेसी — मुफ़्त")}
+}
+window.phOpen=function(){
+ if(typeof closeDrawer==="function")closeDrawer();
+ var ov=$("authOverlay");
+ if(ov&&ov.classList.contains("gate")&&typeof enterApp==="function"){
+  try{enterApp(true)}catch(e){}
+  setTimeout(function(){if(typeof go==="function")go("pharmacy")},350);
+  setTimeout(function(){
+   var sec=$("pharmacy");
+   if(sec&&sec.classList.contains("tab-off")&&typeof go==="function")go("pharmacy");
+  },1400);
+ }else if(typeof go==="function")go("pharmacy");
+};
+function build(){
+ if($("pharmacy")){render();return}
+ var wrap=document.querySelector(".wrap");if(!wrap)return;
+ var footer=wrap.querySelector("footer");
+ var sec=document.createElement("section");
+ sec.id="pharmacy";sec.className="tab-off";
+ sec.setAttribute("data-tab","practice");
+ sec.setAttribute("aria-label","Pharmacy practice");
+ sec.setAttribute("data-no-lang","");
+ if(footer)wrap.insertBefore(sec,footer);else wrap.appendChild(sec);
+ /* Side menu entry — International ke baad */
+ var nav=document.querySelector(".drawer-nav");
+ if(nav&&!$("phDrawerBtn")){
+  var db=document.createElement("button");
+  db.type="button";db.id="phDrawerBtn";db.setAttribute("data-no-lang","");
+  db.innerHTML='<span class="de" aria-hidden="true">💊</span><span></span>';
+  db.onclick=function(){window.phOpen()};
+  var anchor=$("intlDrawerBtn");
+  if(anchor&&anchor.nextSibling)nav.insertBefore(db,anchor.nextSibling);else nav.appendChild(db);
+ }
+ render();
+ if((location.hash||"")==="#pharmacy")
+  setTimeout(function(){window.phOpen()},60);
+}
+build();
+/* Bhasha badle to ye section bhi usi bhasha me */
+if(typeof window.setLang==="function"&&!window.setLang._phWrapped){
+ var prevSetLang=window.setLang;
+ window.setLang=function(l){var r;try{r=prevSetLang.apply(this,arguments)}finally{setTimeout(render,40)}return r};
+ window.setLang._phWrapped=true;
+}
 try{
  new MutationObserver(function(){render()})
   .observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
