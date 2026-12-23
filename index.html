@@ -4,6 +4,59 @@
 <meta charset="utf-8">
 <!-- security: CSP se sirf zaroori cheezein allowed hain — site ki apni inline script, Google Fonts, aur visitor ginne ke liye Google Analytics. Baaki bahari script/data browser khud rok deta hai. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://www.googletagmanager.com https://www.gstatic.com https://apis.google.com https://accounts.google.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://analytics.google.com https://*.googleusercontent.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://*.googleapis.com https://apis.google.com https://accounts.google.com https://exampilot-ai-3e912.firebaseapp.com; media-src 'none'; worker-src 'self'; frame-src https://exampilot-ai-3e912.firebaseapp.com https://accounts.google.com https://apis.google.com; child-src https://exampilot-ai-3e912.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'self' https://exampilot-ai-3e912.firebaseapp.com https://accounts.google.com; manifest-src 'self'">
+<script>
+/* ===== Version check: purana cached page atak jaye to ek baar saaf karke taaza page lao =====
+   Har naye version par sirf EK baar: purani service worker hatao, purane cache saaf karo,
+   phir network se taaza index lekar reload karo. sessionStorage wala nishan loop rokta hai —
+   reload ke baad bhi kuch atke to dobara reload nahi hoga. Pehli baar aane wale ko reload nahi. */
+window.EP_BUILD="2026-12-24-v94";
+(function(){
+ try{
+  if(window.top!==window.self)return;
+  var B=window.EP_BUILD,KEY="ep_build_seen",GUARD="ep_reloaded_for";
+  var seen=null,guard=null;
+  try{seen=localStorage.getItem(KEY);guard=sessionStorage.getItem(GUARD)}catch(e){}
+  /* URL me ?epv= bacha ho to saaf kar do, page waisa hi rahega */
+  try{
+   var u=new URL(location.pathname+location.search+location.hash,"https://ep.invalid");
+   if(u.searchParams.get("epv")===B){u.searchParams.delete("epv");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}
+  }catch(e){}
+  if(seen===B)return;                       /* taaza version hi chal raha hai */
+  if(guard===B){try{localStorage.setItem(KEY,B)}catch(e){}return}  /* is version ke liye reload ho chuka — loop nahi */
+  if(navigator.onLine===false)return;       /* offline me reload mat karo, agli baar koshish hogi */
+  var hadController=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
+  if(!seen&&!hadController){                /* bilkul naya visitor — kuch purana saaf karne ko nahi */
+   try{localStorage.setItem(KEY,B)}catch(e){}
+   return;
+  }
+  try{sessionStorage.setItem(GUARD,B);localStorage.setItem(KEY,B)}catch(e){}
+  var jobs=[];
+  if("serviceWorker" in navigator){
+   jobs.push(navigator.serviceWorker.getRegistrations().then(function(regs){
+    return Promise.all(regs.map(function(r){
+     return r.update().catch(function(){}).then(function(){return r.unregister()}).catch(function(){});
+    }));
+   }).catch(function(){}));
+  }
+  if(window.caches&&caches.keys){
+   jobs.push(caches.keys().then(function(keys){
+    return Promise.all(keys.map(function(k){return caches.delete(k)}));
+   }).catch(function(){}));
+  }
+  var done=false;
+  function goFresh(){
+   if(done)return;done=true;
+   try{
+    var u2=new URL(location.pathname+location.search+location.hash,"https://ep.invalid");
+    u2.searchParams.set("epv",B);          /* naya pata = purana cache miss, seedha network */
+    location.replace(u2.pathname+u2.search+u2.hash);
+   }catch(e){location.reload()}
+  }
+  Promise.all(jobs).then(goFresh).catch(goFresh);
+  setTimeout(goFresh,2500);                /* kuch atke to bhi taaza page lao */
+ }catch(e){}
+})();
+</script>
 <!-- Google Analytics 4 (visitor ginne ke liye) — naam/email/password kabhi nahi bheja jata -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-543YY4Y5KF"></script>
 <script>
@@ -4837,6 +4890,7 @@ img,table,pre{max-width:100%}
 <div class="sharebar" style="margin-bottom:14px"><button class="btn btn-wa" onclick="shareApp('whatsapp')" data-en="Send to friends" data-hi="दोस्तों को भेजो">Send to friends</button><button class="btn btn-soft" onclick="installApp()" data-en="Install the app" data-hi="ऐप लगाओ">Install the app</button><button class="btn btn-soft" onclick="go('practice')" data-en="Start practice" data-hi="प्रैक्टिस शुरू करो">Start practice</button></div>
 <p data-en="The straight truth: ExamPilot AI is not connected with any government body or exam board (SSC, Railway, NEET, JEE, CBSE, ICSE or any State Board), and I do not guarantee selection. Questions are my own original practice questions; PYQ-style ones follow the previous-year pattern and are not real old papers. Rank and cutoff are only estimates. Always check exam dates and syllabus from the official notification." data-hi="साफ़ सच यह है: ExamPilot AI किसी सरकारी संस्था या परीक्षा बोर्ड (SSC, रेलवे, NEET, JEE, CBSE, ICSE या किसी राज्य बोर्ड) से जुड़ा नहीं है, और मैं चयन की गारंटी नहीं देता। सवाल मेरे अपने मूल अभ्यास सवाल हैं; पुराने पैटर्न जैसे सवाल पिछले साल के पैटर्न पर हैं, असली पुराने पेपर नहीं। रैंक और कटऑफ़ सिर्फ़ अनुमान हैं। परीक्षा की तारीख़ और पाठ्यक्रम हमेशा आधिकारिक सूचना से जाँचो।">The straight truth: ExamPilot AI is not connected with any government body or exam board (SSC, Railway, NEET, JEE, CBSE, ICSE or any State Board), and I do not guarantee selection. Questions are my own original practice questions; PYQ-style ones follow the previous-year pattern and are not real old papers. Rank and cutoff are only estimates. Always check exam dates and syllabus from the official notification.</p>
 <p style="margin-top:12px"><strong>© 2026 Shanyam Kumar</strong> <span data-en="— made by me, for students like me." data-hi="— मैंने बनाया है, अपने जैसे छात्रों के लिए।">— made by me, for students like me.</span></p>
+<p class="ep-build" data-no-lang style="margin-top:6px;font-size:12px;opacity:.65">ExamPilot version 2026-12-24-v94</p>
 </footer>
 </div>
 
@@ -4910,6 +4964,7 @@ img,table,pre{max-width:100%}
 <button id="authTabLogin" class="on" onclick="authTab('login')" data-en="Login" data-hi="लॉगिन">Login</button>
 <button id="authTabRegister" onclick="authTab('register')" data-en="Join for free" data-hi="मुफ़्त जुड़ो">Join for free</button>
 </div>
+<p class="ep-build" data-no-lang style="margin:0 0 10px;font-size:12px;opacity:.65">ExamPilot version 2026-12-24-v94</p>
 <div class="auth-err" id="authErr" role="alert"></div>
 <div class="auth-ok" id="authOk" aria-live="polite"></div>
 
@@ -11324,7 +11379,7 @@ function setGoal(v,quiet){
     Preview/iframe me nahi chalega; register na ho paye to site normal chalti rahegi. */
  if("serviceWorker" in navigator&&window.isSecureContext&&window.top===window.self){
   window.addEventListener("load",function(){
-   navigator.serviceWorker.register("sw.js",{scope:"./"}).then(function(){
+   navigator.serviceWorker.register("sw.js?v="+(window.EP_BUILD||"2026-12-24-v94"),{scope:"./",updateViaCache:"none"}).then(function(reg){if(reg&&reg.update)reg.update().catch(function(){});
     setStatus("Offline-ready — app install karke bina internet bhi khulega");
    }).catch(function(){/* sw.js abhi nahi hai ya register nahi hua — koi baat nahi, site normal chalegi */});
   });
@@ -32363,8 +32418,9 @@ function errText(err){
  };
  var friendly=map[code]||L("Something went wrong with the cloud — please try again. Guest mode still works.",
                      "क्लाउड में कुछ गड़बड़ हुई — दोबारा कोशिश करो। अतिथि मोड चलता रहेगा।");
- /* asli error code chhoti line me dikhega, taaki dikkat pakdi ja sake */
- return code?friendly+" ["+code+"]":friendly;
+ /* asli error code hamesha dikhega, taaki dikkat pakdi ja sake — code na mile to message se nikalo */
+ if(!code&&err&&err.message){var m=String(err.message).match(/auth\/[a-z0-9-]+/i);if(m)code=m[0]}
+ return friendly+" ["+(code||"unknown-error")+"]";
 }
 function isNetworkErr(err){
  var c=(err&&err.code)||"";
@@ -32777,7 +32833,7 @@ window.epGoogleLogin=function(){
  }
  if(!tryInitFb()||!window.firebase||!firebase.auth){
   if(typeof epOpenCloudAuth==="function")epOpenCloudAuth("login");
-  if(typeof authErr==="function")authErr(L("Cloud could not load — check your internet and try again. You can start as guest meanwhile; guest progress stays on this phone only.","क्लाउड नहीं खुला — इंटरनेट जाँचकर दोबारा कोशिश करो। तब तक अतिथि बनकर शुरू कर सकते हो; अतिथि प्रगति सिर्फ़ इस फ़ोन पर रहती है।"));
+  if(typeof authErr==="function")authErr(L("Cloud could not load — check your internet and try again. You can start as guest meanwhile; guest progress stays on this phone only. [cloud-not-loaded]","क्लाउड नहीं खुला — इंटरनेट जाँचकर दोबारा कोशिश करो। तब तक अतिथि बनकर शुरू कर सकते हो; अतिथि प्रगति सिर्फ़ इस फ़ोन पर रहती है।"));
   return;
  }
  var provider=new firebase.auth.GoogleAuthProvider();
@@ -32815,7 +32871,7 @@ var origRegister=window.registerUser,origLogin=window.loginUser,
 if(typeof origRegister==="function"&&!origRegister._epCloudWrapped){
  window.registerUser=function(ev){
   if(ev&&ev.preventDefault)ev.preventDefault();
-  if(!fbReady){if(typeof authErr==="function")authErr(L("Cloud could not load — check your internet and try again. You can start as guest meanwhile; guest progress stays on this phone only.","क्लाउड नहीं खुला — इंटरनेट जाँचकर दोबारा कोशिश करो। तब तक अतिथि बनकर शुरू कर सकते हो; अतिथि प्रगति सिर्फ़ इस फ़ोन पर रहती है।"));return false}
+  if(!fbReady){if(typeof authErr==="function")authErr(L("Cloud could not load — check your internet and try again. You can start as guest meanwhile; guest progress stays on this phone only. [cloud-not-loaded]","क्लाउड नहीं खुला — इंटरनेट जाँचकर दोबारा कोशिश करो। तब तक अतिथि बनकर शुरू कर सकते हो; अतिथि प्रगति सिर्फ़ इस फ़ोन पर रहती है।"));return false}
   var name=($("rgName")||{}).value||"",email=(($("rgEmail")||{}).value||"").trim().toLowerCase(),
       pass=($("rgPass")||{}).value||"",pass2=($("rgPass2")||{}).value||"",
       exam=($("rgExam")||{}).value||"ssc",lang=($("rgLang")||{}).value||"en";
@@ -32859,7 +32915,7 @@ if(typeof origRegister==="function"&&!origRegister._epCloudWrapped){
 if(typeof origLogin==="function"&&!origLogin._epCloudWrapped){
  window.loginUser=function(ev){
   if(ev&&ev.preventDefault)ev.preventDefault();
-  if(!fbReady){if(typeof authErr==="function")authErr(L("Cloud could not load — check your internet and try again. You can start as guest meanwhile; guest progress stays on this phone only.","क्लाउड नहीं खुला — इंटरनेट जाँचकर दोबारा कोशिश करो। तब तक अतिथि बनकर शुरू कर सकते हो; अतिथि प्रगति सिर्फ़ इस फ़ोन पर रहती है।"));return false}
+  if(!fbReady){if(typeof authErr==="function")authErr(L("Cloud could not load — check your internet and try again. You can start as guest meanwhile; guest progress stays on this phone only. [cloud-not-loaded]","क्लाउड नहीं खुला — इंटरनेट जाँचकर दोबारा कोशिश करो। तब तक अतिथि बनकर शुरू कर सकते हो; अतिथि प्रगति सिर्फ़ इस फ़ोन पर रहती है।"));return false}
   var email=(($("liEmail")||{}).value||"").trim().toLowerCase(),
       pass=($("liPass")||{}).value||"";
   if(typeof validEmail==="function"&&!validEmail(email)){if(typeof authErr==="function")authErr(L("Please enter a correct email.","सही ईमेल लिखो।"));return false}
