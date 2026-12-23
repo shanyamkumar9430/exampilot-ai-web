@@ -34921,6 +34921,251 @@ if(typeof renderWeekDots==="function")renderWeekDots();
 })();
 </script>
 
+<style>
+/* ===== Login fayda + pehle padhai + roz wapas (streak/kal ka hint) ===== */
+.ep8-card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px;text-align:left}
+.ep8-card h3{font-size:17.5px;margin:0 0 6px;line-height:1.35}
+.ep8-card p{font-size:14.5px;line-height:1.6;margin:6px 0}
+.ep8-streak{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ep8-flame{font-size:34px;line-height:1}
+.ep8-streak b{font-size:19px}
+.ep8-streak small{display:block;font-size:13.5px;opacity:.85;margin-top:2px}
+.ep8-week{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+.ep8-day{width:38px;min-height:38px;border-radius:11px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700;padding:3px 0}
+.ep8-day.done{background:rgba(37,99,235,.14);border-color:rgba(37,99,235,.45)}
+.ep8-day.today{outline:2px solid rgba(37,99,235,.55);outline-offset:1px}
+.ep8-hint{background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.4);border-radius:13px;padding:11px 13px;margin-top:12px;font-size:14.5px;line-height:1.6}
+.ep8-login{background:rgba(37,99,235,.07);border-color:rgba(37,99,235,.3)}
+.ep8-benefits{list-style:none;margin:8px 0;padding:0}
+.ep8-benefits li{font-size:14.5px;line-height:1.55;padding:4px 0 4px 26px;position:relative}
+.ep8-benefits li::before{content:"✓";position:absolute;left:2px;font-weight:900;color:#2563eb}
+.ep8-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.ep8-actions .btn{min-height:48px;flex:1 1 150px}
+.ep8-first{font-weight:800}
+.ep8-gate{margin:14px 0 4px;text-align:left}
+.ep8-auth{margin:0 0 14px}
+.ep8-result{margin-top:16px}
+.ep8-saved{margin-top:14px;background:rgba(22,163,74,.12);border:1px solid rgba(22,163,74,.4);border-radius:13px;padding:11px 13px;font-size:14.5px;line-height:1.6;color:var(--ink);text-align:left}
+@media(max-width:420px){.ep8-card{padding:14px}.ep8-day{width:34px}.ep8-actions .btn{flex:1 1 100%}}
+</style>
+<script>
+/* ===== Pehle padhao, phir login mango =====
+   1 Login ka fayda saaf: progress, streak, coins har phone par (cloud account);
+     guest sirf isi phone par.
+   2 Daily Quiz / Mock pehle free, bina login. Score ke baad hi save ka prompt,
+     band karne par padhai rukti nahi.
+   3 Roz wapas: asli calendar streak + kal ke Daily Quiz ke asal topics ka hint
+     (kal ki date se wahi dailySet chalakar, jawab nahi dikhaya jata). */
+(function(){
+"use strict";
+function $(id){return document.getElementById(id)}
+function hi(){return typeof state!=="undefined"&&state.lang==="hi"}
+function T(en,hin){return hi()?hin:en}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function cloud(){try{return typeof window.epCloudUser==="function"?window.epCloudUser():null}catch(e){return null}}
+function key(off){var d=new Date();d.setDate(d.getDate()+(off||0));var m=d.getMonth()+1,day=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(day<10?"0":"")+day}
+function dailyDates(){try{var a=JSON.parse(localStorage.getItem("exampilot_daily_dates_v1")||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function streakNow(){
+ var set={};dailyDates().forEach(function(d){set[d]=1});
+ var start=set[key(0)]?0:(set[key(-1)]?-1:null);
+ if(start===null)return (typeof state!=="undefined"&&state.dailyDone)?1:0;
+ var n=0;for(var i=start;i>-366;i--){if(set[key(i)])n++;else break}
+ return n;
+}
+function todayDone(){return dailyDates().indexOf(key(0))>-1||(typeof state!=="undefined"&&!!state.dailyDone)}
+var TOPIC_HI={Percentage:"प्रतिशत",Average:"औसत",Ratio:"अनुपात",Profit:"लाभ",Loss:"हानि",Interest:"ब्याज",Speed:"चाल",Time:"समय",Distance:"दूरी",Algebra:"बीजगणित",Geometry:"ज्यामिति",Trigonometry:"त्रिकोणमिति",Maths:"गणित",Reasoning:"तर्कशक्ति",English:"अंग्रेज़ी",Vocabulary:"शब्दावली",Grammar:"व्याकरण",Science:"विज्ञान",Physics:"भौतिकी",Chemistry:"रसायन",Biology:"जीव विज्ञान",History:"इतिहास",Geography:"भूगोल",Polity:"राजव्यवस्था",Economy:"अर्थव्यवस्था",GK:"सामान्य ज्ञान","General Knowledge":"सामान्य ज्ञान",Number:"संख्या",Series:"श्रृंखला",Blood:"रक्त",Relations:"संबंध",Coding:"कोडिंग",Decoding:"डिकोडिंग",Direction:"दिशा",Calendar:"कैलेंडर",Clock:"घड़ी",Area:"क्षेत्रफल",Volume:"आयतन",Probability:"प्रायिकता",Fractions:"भिन्न",Simplification:"सरलीकरण",Train:"ट्रेन",Work:"कार्य",Partnership:"साझेदारी",Mixture:"मिश्रण",Ages:"आयु",Mensuration:"क्षेत्रमिति",Statistics:"सांख्यिकी",Computer:"कंप्यूटर",Current:"करंट",Affairs:"अफेयर्स",Static:"स्थिर",Awards:"पुरस्कार",Sports:"खेल",Books:"पुस्तकें",Authors:"लेखक",Capitals:"राजधानियाँ",Rivers:"नदियाँ",Mountains:"पर्वत",Constitution:"संविधान",Articles:"अनुच्छेद",Amendment:"संशोधन",Cell:"कोशिका",Human:"मानव",Body:"शरीर",Plants:"पौधे",Animals:"जंतु",Light:"प्रकाश",Sound:"ध्वनि",Electricity:"बिजली",Heat:"ऊष्मा",Force:"बल",Motion:"गति",Energy:"ऊर्जा",Acids:"अम्ल",Bases:"क्षार",Metals:"धातुएँ",Periodic:"आवर्त",Table:"तालिका",Reading:"पठन",Comprehension:"बोध",Synonyms:"पर्यायवाची",Antonyms:"विलोम",Idioms:"मुहावरे",Spelling:"वर्तनी",Sentence:"वाक्य",Tense:"काल",Voice:"वाच्य",Narration:"कथन"};
+function topicLabel(t){
+ t=String(t||"").replace(/^[^A-Za-z\u0900-\u097F]+/,"").trim();
+ if(!hi())return t;
+ return t.split(/(\s+|[-/&])/).map(function(w){return TOPIC_HI[w]||w}).join("");
+}
+function tomorrowTopics(){
+ if(typeof window.dailySet!=="function")return [];
+ var realNow=Date.now, list=[];
+ try{
+  Date.now=function(){return realNow()+86400000};
+  list=window.dailySet()||[];
+ }catch(e){list=[]}
+ Date.now=realNow;
+ var seen={},out=[];
+ list.forEach(function(item){
+  var t=(item&&(item.topic||(item.q&&item.q.t)||item.track))||"";
+  t=topicLabel(String(t).split("•").pop());
+  if(t&&!seen[t]){seen[t]=1;out.push(t)}
+ });
+ return out.slice(0,3);
+}
+function benefitsHTML(){
+ return '<ul class="ep8-benefits">'
+  +'<li>'+T("Your <strong>progress, streak and coins</strong> open on <strong>every phone</strong>.","तुम्हारी <strong>प्रगति, स्ट्रीक और सिक्के</strong> <strong>हर फ़ोन</strong> पर खुलेंगे।")+'</li>'
+  +'<li>'+T("Phone changed or browser cleared — your study stays safe in your account.","फ़ोन बदले या ब्राउज़र साफ़ हो जाए — तुम्हारी पढ़ाई खाते में सुरक्षित रहेगी।")+'</li>'
+  +'<li>'+T("Studying as a guest is fine too, but it stays <strong>only on this phone</strong>.","अतिथि बनकर पढ़ना भी ठीक है, पर वह <strong>सिर्फ़ इसी फ़ोन</strong> पर रहता है।")+'</li>'
+  +'</ul>';
+}
+function studyFirstHTML(){
+ return '<p class="ep8-first">'+T("Study first, log in later.","पहले पढ़ो, लॉगिन बाद में।")+'</p>'
+  +'<p>'+T("Daily Quiz and Mock Test start free — no account needed. Log in only when you want to save your score.","रोज़ का क्विज़ और मॉक टेस्ट बिना खाते मुफ़्त शुरू होते हैं। लॉगिन सिर्फ़ तब करो जब स्कोर सहेजना हो।")+'</p>';
+}
+window.ep8OpenAuth=function(tab){
+ if(typeof window.epOpenCloudAuth==="function")window.epOpenCloudAuth(tab||"register");
+ else if(typeof window.openAuth==="function")window.openAuth(tab||"register");
+};
+window.ep8StartDaily=function(){
+ if(typeof go==="function")go("daily");
+ if(typeof startDaily==="function")setTimeout(function(){try{startDaily()}catch(e){}},250);
+};
+var dismissed=false;
+window.ep8Dismiss=function(btn){
+ dismissed=true;
+ var box=btn&&btn.closest?btn.closest(".ep8-result"):null;
+ if(box)box.remove();
+};
+/* ---------- Home: streak + kal ka hint + login fayda ---------- */
+function weekHTML(){
+ var set={};dailyDates().forEach(function(d){set[d]=1});
+ var names=hi()?["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"]:["Su","Mo","Tu","We","Th","Fr","Sa"];
+ var today=new Date(),mondayOff=-((today.getDay()+6)%7),html='<div class="ep8-week" aria-label="'+T("This week","यह सप्ताह")+'">';
+ for(var i=0;i<7;i++){
+  var off=mondayOff+i,d=new Date();d.setDate(d.getDate()+off);
+  html+='<span class="ep8-day'+(set[key(off)]?" done":"")+(off===0?" today":"")+'"><span>'+names[d.getDay()]+'</span><span>'+(set[key(off)]?"🔥":d.getDate())+'</span></span>';
+ }
+ return html+"</div>";
+}
+function homeHTML(){
+ var streak=streakNow(),done=todayDone(),topics=tomorrowTopics();
+ var streakLine=streak>0
+  ?T("<b>"+streak+"-day streak</b>","<b>"+streak+" दिन की स्ट्रीक</b>")
+  :T("<b>Start your streak today</b>","<b>आज अपनी स्ट्रीक शुरू करो</b>");
+ var streakSub=done
+  ?T("Today's quiz is done ✓ — come back tomorrow for Day "+(streak+1)+".","आज का क्विज़ हो गया ✓ — कल आओ और "+(streak+1)+"वाँ दिन पूरा करो।")
+  :T("Today's Daily Quiz is still left — finish it and today's streak is safe.","आज का रोज़ का क्विज़ बाकी है — पूरा करो, आज की स्ट्रीक पक्की हो जाएगी।");
+ var hint=topics.length
+  ?T("<strong>👀 Tomorrow's hint:</strong> tomorrow's 10 questions include <strong>"+esc(topics.join(", "))+"</strong>. A little revision tonight, then come back tomorrow.","<strong>👀 कल का संकेत:</strong> कल के 10 सवालों में <strong>"+esc(topics.join(", "))+"</strong> आएगा। आज रात थोड़ा दोहरा लो, फिर कल वापस आओ।")
+  :T("<strong>👀 Tomorrow's hint:</strong> 10 new questions will come tomorrow. Choose your exam above and tomorrow's topics will show here.","<strong>👀 कल का संकेत:</strong> कल 10 नए सवाल आएँगे। ऊपर अपनी परीक्षा चुनो, कल के विषय यहीं दिखेंगे।");
+ var html='<div class="ep8-card"><h3>'+T("Come back tomorrow — keep your streak","कल फिर आओ — स्ट्रीक बनाए रखो")+'</h3>'
+  +'<div class="ep8-streak"><span class="ep8-flame" aria-hidden="true">🔥</span><span>'+streakLine+'<small>'+streakSub+'</small></span></div>'
+  +weekHTML()
+  +'<div class="ep8-hint">'+hint+'</div>'
+  +'<div class="ep8-actions">'
+  +(done
+    ?'<button type="button" class="btn btn-primary" onclick="go(\'mock\')">'+T("Try a Mock Test →","मॉक टेस्ट दो →")+'</button>'
+    :'<button type="button" class="btn btn-primary" onclick="ep8StartDaily()">'+T("Do today's Daily Quiz →","आज का रोज़ का क्विज़ दो →")+'</button>')
+  +'</div></div>';
+ if(cloud()){
+  html+='<div class="ep8-saved">☁️ '+T("<strong>Your account is saving your study.</strong> Progress, streak and coins will open on every phone after login.","<strong>तुम्हारा खाता तुम्हारी पढ़ाई सहेज रहा है।</strong> प्रगति, स्ट्रीक और सिक्के लॉगिन के बाद हर फ़ोन पर खुलेंगे।")+'</div>';
+ }else{
+  html+='<div class="ep8-card ep8-login"><h3>'+T("Why log in?","लॉगिन करने का फ़ायदा")+'</h3>'
+   +benefitsHTML()+studyFirstHTML()
+   +'<div class="ep8-actions">'
+   +'<button type="button" class="btn btn-primary" onclick="ep8OpenAuth(\'register\')">'+T("Create free account","मुफ़्त खाता बनाओ")+'</button>'
+   +'<button type="button" class="btn btn-soft" onclick="ep8OpenAuth(\'login\')">'+T("Log in","लॉगिन करो")+'</button>'
+   +'</div></div>';
+ }
+ return html;
+}
+function renderHome(){
+ var host=$("ep8Home");
+ if(!host){host=document.createElement("div");host.id="ep8Home";host.className="v3-sec"}
+ var tools=$("v3Tools");
+ if(tools&&tools.parentNode){
+  if(host.nextSibling!==tools)tools.parentNode.insertBefore(host,tools);
+ }else if(!host.parentNode){
+  var stats=document.querySelector("#homedash .home-stats");
+  if(!stats)return;
+  stats.parentNode.insertBefore(host,stats.nextSibling);
+ }
+ host.innerHTML=homeHTML();
+}
+/* ---------- Pehli screen (gate) + login dialog: fayda saaf ---------- */
+function renderGate(){
+ var host=$("ep8Gate");
+ if(!host){
+  var line=document.querySelector(".gate-login-line");
+  if(!line)return;
+  host=document.createElement("div");host.id="ep8Gate";host.className="ep8-card ep8-login ep8-gate";
+  line.parentNode.insertBefore(host,line.nextSibling);
+ }
+ host.innerHTML='<h3>'+T("Why log in?","लॉगिन करने का फ़ायदा")+'</h3>'+benefitsHTML()+studyFirstHTML();
+}
+function renderAuth(){
+ var host=$("ep8Auth");
+ if(!host){
+  var body=document.querySelector("#authOverlay .prem-mbody");
+  if(!body)return;
+  host=document.createElement("div");host.id="ep8Auth";host.className="ep8-card ep8-login ep8-auth";
+  body.insertBefore(host,body.firstChild);
+ }
+ host.innerHTML='<h3>'+T("Why log in?","लॉगिन करने का फ़ायदा")+'</h3>'+benefitsHTML()+studyFirstHTML();
+}
+/* ---------- Score ke baad hi login mango ---------- */
+function resultPromptHTML(kind){
+ if(cloud()){
+  return '<div class="ep8-saved">☁️ '+T("<strong>Saved to your account.</strong> This score, your streak and coins will open on every phone after login.","<strong>तुम्हारे खाते में सहेजा गया।</strong> यह स्कोर, स्ट्रीक और सिक्के लॉगिन के बाद हर फ़ोन पर खुलेंगे।")+'</div>';
+ }
+ if(dismissed)return "";
+ var streak=streakNow(),coins=(typeof state!=="undefined")?(state.coins||0):0;
+ return '<div class="ep8-card ep8-login ep8-result"><h3>'+T("Save this score on every phone?","यह स्कोर हर फ़ोन पर सहेजो?")+'</h3>'
+  +'<p>'+T("Your score is ready — first you studied, now save it if you like. With a free account, this score, your <strong>"+streak+"-day streak</strong> and <strong>"+coins+" coins</strong> stay saved and open on any phone. Without login, they stay only on this phone.",
+          "तुम्हारा स्कोर तैयार है — पहले तुमने पढ़ा, अब चाहो तो सहेज लो। मुफ़्त खाते से यह स्कोर, तुम्हारी <strong>"+streak+" दिन की स्ट्रीक</strong> और <strong>"+coins+" सिक्के</strong> सहेजे रहेंगे और किसी भी फ़ोन पर खुलेंगे। बिना लॉगिन ये सिर्फ़ इसी फ़ोन पर रहेंगे।")+'</p>'
+  +'<div class="ep8-actions">'
+  +'<button type="button" class="btn btn-primary" onclick="ep8OpenAuth(\'register\')">'+T("Create free account","मुफ़्त खाता बनाओ")+'</button>'
+  +'<button type="button" class="btn btn-soft" onclick="ep8OpenAuth(\'login\')">'+T("Log in","लॉगिन करो")+'</button>'
+  +'<button type="button" class="btn btn-soft" onclick="ep8Dismiss(this)">'+T("Later — keep studying","बाद में — पढ़ाई जारी रखो")+'</button>'
+  +'</div></div>';
+}
+function showResultPrompt(hostId){
+ var host=$(hostId);if(!host)return;
+ var old=host.querySelector(".ep8-result,.ep8-saved");
+ if(old)old.remove();
+ var html=resultPromptHTML(hostId);
+ if(!html)return;
+ var wrap=document.createElement("div");wrap.innerHTML=html;
+ host.appendChild(wrap.firstChild);
+ if(cloud()&&typeof window.epCloudSync==="function"){try{window.epCloudSync(true)}catch(e){}}
+ renderHome();
+}
+function wrapResult(name,hostId){
+ if(typeof window[name]!=="function"||window[name]._ep8)return;
+ var orig=window[name];
+ window[name]=function(){
+  var r=orig.apply(this,arguments);
+  setTimeout(function(){showResultPrompt(hostId)},60);
+  return r;
+ };
+ window[name]._ep8=1;
+}
+wrapResult("finishDaily","dailyDone");
+wrapResult("submitMock","mockResult");
+wrapResult("submitPyqMock","pmResultWrap");
+/* ---------- Language / login / streak badle to dobara dikhao ---------- */
+function renderAll(){renderHome();renderGate();renderAuth()}
+if(typeof window.setLang==="function"&&!window.setLang._ep8){
+ var prevSetLang=window.setLang;
+ window.setLang=function(l){var r=prevSetLang.apply(this,arguments);setTimeout(renderAll,30);return r};
+ window.setLang._ep8=1;
+}
+var lastSig="";
+function signature(){
+ var goal="";try{goal=sessionStorage.getItem("exampilot_goal_v1")||""}catch(e){}
+ return [hi()?"hi":"en",cloud()?"cloud":"guest",streakNow(),todayDone()?"done":"left",
+  (typeof state!=="undefined")?(state.coins||0):0,goal,key(0)].join("|");
+}
+function tick(){
+ /* result dikh raha ho aur prompt na ho to yahi se jodo (har finish raaste par) */
+ ["dailyDone","mockResult","pmResultWrap"].forEach(function(id){
+  var host=$(id);
+  if(host&&!host.classList.contains("hidden")&&host.offsetParent!==null&&
+     !host.querySelector(".ep8-result,.ep8-saved")&&!dismissed)showResultPrompt(id);
+ });
+ var sig=signature();
+ var host=$("ep8Home"),tools=$("v3Tools");
+ if(sig!==lastSig||!host||(tools&&host.nextSibling!==tools)){lastSig=sig;renderAll()}
+}
+renderAll();lastSig=signature();
+setInterval(tick,1500);
+})();
+</script>
+
 </body>
 
 </html>
