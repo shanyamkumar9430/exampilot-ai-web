@@ -9,7 +9,7 @@
    Har naye version par sirf EK baar: purani service worker hatao, purane cache saaf karo,
    phir network se taaza index lekar reload karo. sessionStorage wala nishan loop rokta hai —
    reload ke baad bhi kuch atke to dobara reload nahi hoga. Pehli baar aane wale ko reload nahi. */
-window.EP_BUILD="2026-12-24-v97";
+window.EP_BUILD="2026-12-25-v99";
 (function(){
  try{
   if(window.top!==window.self)return;
@@ -4913,7 +4913,7 @@ img,table,pre{max-width:100%}
 <div class="sharebar" style="margin-bottom:14px"><button class="btn btn-wa" onclick="shareApp('whatsapp')" data-en="Send to friends" data-hi="दोस्तों को भेजो">Send to friends</button><button class="btn btn-soft" onclick="installApp()" data-en="Install the app" data-hi="ऐप लगाओ">Install the app</button><button class="btn btn-soft" onclick="go('practice')" data-en="Start practice" data-hi="प्रैक्टिस शुरू करो">Start practice</button></div>
 <p data-en="The straight truth: ExamPilot AI is not connected with any government body or exam board (SSC, Railway, NEET, JEE, CBSE, ICSE or any State Board), and I do not guarantee selection. Questions are my own original practice questions; PYQ-style ones follow the previous-year pattern and are not real old papers. Rank and cutoff are only estimates. Always check exam dates and syllabus from the official notification." data-hi="साफ़ सच यह है: ExamPilot AI किसी सरकारी संस्था या परीक्षा बोर्ड (SSC, रेलवे, NEET, JEE, CBSE, ICSE या किसी राज्य बोर्ड) से जुड़ा नहीं है, और मैं चयन की गारंटी नहीं देता। सवाल मेरे अपने मूल अभ्यास सवाल हैं; पुराने पैटर्न जैसे सवाल पिछले साल के पैटर्न पर हैं, असली पुराने पेपर नहीं। रैंक और कटऑफ़ सिर्फ़ अनुमान हैं। परीक्षा की तारीख़ और पाठ्यक्रम हमेशा आधिकारिक सूचना से जाँचो।">The straight truth: ExamPilot AI is not connected with any government body or exam board (SSC, Railway, NEET, JEE, CBSE, ICSE or any State Board), and I do not guarantee selection. Questions are my own original practice questions; PYQ-style ones follow the previous-year pattern and are not real old papers. Rank and cutoff are only estimates. Always check exam dates and syllabus from the official notification.</p>
 <p style="margin-top:12px"><strong>© 2026 Shanyam Kumar</strong> <span data-en="— made by me, for students like me." data-hi="— मैंने बनाया है, अपने जैसे छात्रों के लिए।">— made by me, for students like me.</span></p>
-<p class="ep-build" data-no-lang style="margin-top:6px;font-size:12px;opacity:.65">ExamPilot version 2026-12-24-v97</p>
+<p class="ep-build" data-no-lang style="margin-top:6px;font-size:12px;opacity:.65">ExamPilot version 2026-12-25-v99</p>
 </footer>
 </div>
 
@@ -4987,7 +4987,7 @@ img,table,pre{max-width:100%}
 <button id="authTabLogin" class="on" onclick="authTab('login')" data-en="Login" data-hi="लॉगिन">Login</button>
 <button id="authTabRegister" onclick="authTab('register')" data-en="Join for free" data-hi="मुफ़्त जुड़ो">Join for free</button>
 </div>
-<p class="ep-build" data-no-lang style="margin:0 0 10px;font-size:12px;opacity:.65">ExamPilot version 2026-12-24-v97</p>
+<p class="ep-build" data-no-lang style="margin:0 0 10px;font-size:12px;opacity:.65">ExamPilot version 2026-12-25-v99</p>
 <div class="auth-err" id="authErr" role="alert"></div>
 <div class="auth-ok" id="authOk" aria-live="polite"></div>
 
@@ -11402,7 +11402,7 @@ function setGoal(v,quiet){
     Preview/iframe me nahi chalega; register na ho paye to site normal chalti rahegi. */
  if("serviceWorker" in navigator&&window.isSecureContext&&window.top===window.self){
   window.addEventListener("load",function(){
-   navigator.serviceWorker.register("sw.js?v="+(window.EP_BUILD||"2026-12-24-v97"),{scope:"./",updateViaCache:"none"}).then(function(reg){if(reg&&reg.update)reg.update().catch(function(){});
+   navigator.serviceWorker.register("sw.js?v="+(window.EP_BUILD||"2026-12-25-v99"),{scope:"./",updateViaCache:"none"}).then(function(reg){if(reg&&reg.update)reg.update().catch(function(){});
     setStatus("Offline-ready — app install karke bina internet bhi khulega");
    }).catch(function(){/* sw.js abhi nahi hai ya register nahi hua — koi baat nahi, site normal chalegi */});
   });
@@ -35698,6 +35698,11 @@ if(typeof renderWeekDots==="function")renderWeekDots();
 .ep8-gate{margin:14px 0 4px;text-align:left}
 .ep8-auth{margin:0 0 14px}
 .ep8-result{margin-top:16px}
+.ep8-gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:800}
+.ep8-gbtn .ep8-g{background:#fff;color:#1f2937;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-weight:900;flex:none}
+.ep8-gbtn[disabled]{opacity:.65}
+.ep8-reward{display:inline-block;background:rgba(245,158,11,.16);border:1px solid rgba(245,158,11,.45);border-radius:999px;padding:5px 12px;font-weight:800;font-size:13.5px;margin:4px 0 2px}
+.ep8-nolock{font-size:13px;opacity:.85;margin-top:8px}
 .ep8-saved{margin-top:14px;background:rgba(22,163,74,.12);border:1px solid rgba(22,163,74,.4);border-radius:13px;padding:11px 13px;font-size:14.5px;line-height:1.6;color:var(--ink);text-align:left}
 @media(max-width:420px){.ep8-card{padding:14px}.ep8-day{width:34px}.ep8-actions .btn{flex:1 1 100%}}
 </style>
@@ -35750,6 +35755,7 @@ function tomorrowTopics(){
 }
 function benefitsHTML(){
  return '<ul class="ep8-benefits">'
+  +'<li>'+T("New account gets <strong>+100 coins</strong> and a <strong>welcome badge with your name</strong> — once only.","नए खाते पर <strong>+100 सिक्के</strong> और <strong>तुम्हारे नाम का स्वागत बैज</strong> — सिर्फ़ एक बार।")+'</li>'
   +'<li>'+T("Your <strong>progress, streak and coins</strong> open on <strong>every phone</strong>.","तुम्हारी <strong>प्रगति, स्ट्रीक और सिक्के</strong> <strong>हर फ़ोन</strong> पर खुलेंगे।")+'</li>'
   +'<li>'+T("Phone changed or browser cleared — your study stays safe in your account.","फ़ोन बदले या ब्राउज़र साफ़ हो जाए — तुम्हारी पढ़ाई खाते में सुरक्षित रहेगी।")+'</li>'
   +'<li>'+T("Studying as a guest is fine too, but it stays <strong>only on this phone</strong>.","अतिथि बनकर पढ़ना भी ठीक है, पर वह <strong>सिर्फ़ इसी फ़ोन</strong> पर रहता है।")+'</li>'
@@ -35759,17 +35765,73 @@ function studyFirstHTML(){
  return '<p class="ep8-first">'+T("Study first, log in later.","पहले पढ़ो, लॉगिन बाद में।")+'</p>'
   +'<p>'+T("Daily Quiz and Mock Test start free — no account needed. Log in only when you want to save your score.","रोज़ का क्विज़ और मॉक टेस्ट बिना खाते मुफ़्त शुरू होते हैं। लॉगिन सिर्फ़ तब करो जब स्कोर सहेजना हो।")+'</p>';
 }
+function saveGuestFirst(){
+ /* login se pehle guest ka score/coins isi phone par pakka save —
+    phir cloud merge use account me le jata hai, kuch khoya nahi */
+ try{if(typeof saveProgress==="function")saveProgress()}catch(e){}
+}
+function gaPrompt(name){
+ try{if(typeof gtag==="function")gtag("event",name,{section:"signup_prompt"})}catch(e){}
+}
 window.ep8OpenAuth=function(tab){
+ saveGuestFirst();gaPrompt("signup_prompt_email");
  if(typeof window.epOpenCloudAuth==="function")window.epOpenCloudAuth(tab||"register");
  else if(typeof window.openAuth==="function")window.openAuth(tab||"register");
 };
+/* Ek-tap Google: result/home se seedha Google khule, form nahi */
+window.ep8Google=function(btn){
+ saveGuestFirst();gaPrompt("signup_prompt_google");
+ if(btn&&!btn.disabled){
+  btn.disabled=true;
+  var label=btn.querySelector("[data-ep8-glabel]");
+  if(label)label.textContent=T("Opening Google…","Google खुल रहा है…");
+  /* popup band kar diya to button wapas chalu — atakna nahi chahiye */
+  setTimeout(function(){
+   if(!cloud()&&btn.isConnected){
+    btn.disabled=false;
+    if(label)label.textContent=T("Continue with Google — one tap","Google से जारी रखो — एक टैप");
+   }
+  },20000);
+ }
+ if(typeof window.epGoogleLogin==="function")window.epGoogleLogin();
+ else window.ep8OpenAuth("register");
+};
+function googleBtnHTML(){
+ return '<button type="button" class="btn btn-primary ep8-gbtn" onclick="ep8Google(this)">'
+  +'<span class="ep8-g" aria-hidden="true">G</span>'
+  +'<span data-ep8-glabel>'+T("Continue with Google — one tap","Google से जारी रखो — एक टैप")+'</span></button>';
+}
 window.ep8StartDaily=function(){
  if(typeof go==="function")go("daily");
  if(typeof startDaily==="function")setTimeout(function(){try{startDaily()}catch(e){}},250);
 };
-var dismissed=false;
+/* "Later" = us din dobara nahi mangna. Agle din score ke baad ek baar
+   yaad dilao; teen baar mana kare to hafte bhar chup — nag nahi. */
+var DISMISS_KEY="exampilot_signup_prompt_v1";
+function dismissState(){
+ try{
+  var d=JSON.parse(localStorage.getItem(DISMISS_KEY)||"null");
+  if(d&&d.last)return d;
+ }catch(e){}
+ return null;
+}
+function promptSuppressed(){
+ var d=dismissState();if(!d)return false;
+ if(d.last===key(0))return true;
+ if((d.count||0)>=3){
+  var last=new Date(d.last+"T00:00:00"),now=new Date(key(0)+"T00:00:00");
+  if(now-last<7*86400000)return true;
+ }
+ return false;
+}
 window.ep8Dismiss=function(btn){
- dismissed=true;
+ gaPrompt("signup_prompt_later");
+ try{
+  var d=dismissState()||{count:0};
+  if(d.last!==key(0))d.count=(d.count||0)+1;
+  d.last=key(0);
+  localStorage.setItem(DISMISS_KEY,JSON.stringify(d));
+ }catch(e){}
  var box=btn&&btn.closest?btn.closest(".ep8-result"):null;
  if(box)box.remove();
 };
@@ -35810,9 +35872,11 @@ function homeHTML(){
   html+='<div class="ep8-card ep8-login"><h3>'+T("Why log in?","लॉगिन करने का फ़ायदा")+'</h3>'
    +benefitsHTML()+studyFirstHTML()
    +'<div class="ep8-actions">'
-   +'<button type="button" class="btn btn-primary" onclick="ep8OpenAuth(\'register\')">'+T("Create free account","मुफ़्त खाता बनाओ")+'</button>'
+   +googleBtnHTML()
+   +'<button type="button" class="btn btn-soft" onclick="ep8OpenAuth(\'register\')">'+T("Free account with email","ईमेल से मुफ़्त खाता")+'</button>'
    +'<button type="button" class="btn btn-soft" onclick="ep8OpenAuth(\'login\')">'+T("Log in","लॉगिन करो")+'</button>'
-   +'</div></div>';
+   +'</div>'
+   +'<p class="ep8-nolock">'+T("No lock — studying stays free without login too.","कोई रोक नहीं — बिना लॉगिन भी पढ़ाई मुफ़्त रहेगी।")+'</p></div>';
  }
  return html;
 }
@@ -35855,17 +35919,20 @@ function resultPromptHTML(kind){
  if(cloud()){
   return '<div class="ep8-saved">☁️ '+T("<strong>Saved to your account.</strong> This score, your streak and coins will open on every phone after login.","<strong>तुम्हारे खाते में सहेजा गया।</strong> यह स्कोर, स्ट्रीक और सिक्के लॉगिन के बाद हर फ़ोन पर खुलेंगे।")+'</div>';
  }
- if(dismissed)return "";
+ if(promptSuppressed())return "";
  var streak=streakNow(),coins=(typeof state!=="undefined")?(state.coins||0):0;
- return '<div class="ep8-card ep8-login ep8-result"><h3>'+T("Save this score on every phone?","यह स्कोर हर फ़ोन पर सहेजो?")+'</h3>'
-  +'<p>'+T("Your score is ready — first you studied, now save it if you like. With a free account, this score, your <strong>"+streak+"-day streak</strong> and <strong>"+coins+" coins</strong> stay saved and open on any phone. Without login, they stay only on this phone.",
-          "तुम्हारा स्कोर तैयार है — पहले तुमने पढ़ा, अब चाहो तो सहेज लो। मुफ़्त खाते से यह स्कोर, तुम्हारी <strong>"+streak+" दिन की स्ट्रीक</strong> और <strong>"+coins+" सिक्के</strong> सहेजे रहेंगे और किसी भी फ़ोन पर खुलेंगे। बिना लॉगिन ये सिर्फ़ इसी फ़ोन पर रहेंगे।")+'</p>'
+ return '<div class="ep8-card ep8-login ep8-result"><h3>'+T("Save this score — and get 100 free coins?","यह स्कोर सहेजो — और 100 मुफ़्त सिक्के पाओ?")+'</h3>'
+  +'<span class="ep8-reward">🎁 '+T("New account: +100 coins + welcome badge with your name","नया खाता: +100 सिक्के + तुम्हारे नाम का स्वागत बैज")+'</span>'
+  +'<p>'+T("First you studied, now save it if you like. One tap with Google — no password to remember — and this score, your <strong>"+streak+"-day streak</strong> and <strong>"+coins+" coins</strong> move into your free account and open on any phone. Nothing you earned as a guest is lost. Without login, they stay only on this phone.",
+          "पहले तुमने पढ़ा, अब चाहो तो सहेज लो। Google से एक टैप — पासवर्ड याद नहीं रखना — और यह स्कोर, तुम्हारी <strong>"+streak+" दिन की स्ट्रीक</strong> और <strong>"+coins+" सिक्के</strong> तुम्हारे मुफ़्त खाते में चले जाएँगे और किसी भी फ़ोन पर खुलेंगे। अतिथि बनकर कमाया कुछ भी नहीं खोएगा। बिना लॉगिन ये सिर्फ़ इसी फ़ोन पर रहेंगे।")+'</p>'
   +'<div class="ep8-actions">'
-  +'<button type="button" class="btn btn-primary" onclick="ep8OpenAuth(\'register\')">'+T("Create free account","मुफ़्त खाता बनाओ")+'</button>'
-  +'<button type="button" class="btn btn-soft" onclick="ep8OpenAuth(\'login\')">'+T("Log in","लॉगिन करो")+'</button>'
+  +googleBtnHTML()
+  +'<button type="button" class="btn btn-soft" onclick="ep8OpenAuth(\'register\')">'+T("Free account with email","ईमेल से मुफ़्त खाता")+'</button>'
   +'<button type="button" class="btn btn-soft" onclick="ep8Dismiss(this)">'+T("Later — keep studying","बाद में — पढ़ाई जारी रखो")+'</button>'
-  +'</div></div>';
+  +'</div>'
+  +'<p class="ep8-nolock">'+T("No lock — quiz and mock stay free without login. “Later” means we will not ask again today.","कोई रोक नहीं — बिना लॉगिन भी क्विज़ और मॉक मुफ़्त रहेंगे। “बाद में” दबाया तो आज फिर नहीं पूछेंगे।")+'</p></div>';
 }
+var promptShownFor={};
 function showResultPrompt(hostId){
  var host=$(hostId);if(!host)return;
  var old=host.querySelector(".ep8-result,.ep8-saved");
@@ -35874,6 +35941,9 @@ function showResultPrompt(hostId){
  if(!html)return;
  var wrap=document.createElement("div");wrap.innerHTML=html;
  host.appendChild(wrap.firstChild);
+ if(!cloud()&&promptShownFor[hostId]!==key(0)){
+  promptShownFor[hostId]=key(0);gaPrompt("signup_prompt_shown");
+ }
  if(cloud()&&typeof window.epCloudSync==="function"){try{window.epCloudSync(true)}catch(e){}}
  renderHome();
 }
@@ -35891,7 +35961,13 @@ wrapResult("finishDaily","dailyDone");
 wrapResult("submitMock","mockResult");
 wrapResult("submitPyqMock","pmResultWrap");
 /* ---------- Language / login / streak badle to dobara dikhao ---------- */
-function renderAll(){renderHome();renderGate();renderAuth()}
+function renderAll(){
+ renderHome();renderGate();renderAuth();
+ ["dailyDone","mockResult","pmResultWrap"].forEach(function(id){
+  var host=$(id);
+  if(host&&!host.classList.contains("hidden")&&host.querySelector(".ep8-result,.ep8-saved"))showResultPrompt(id);
+ });
+}
 if(typeof window.setLang==="function"&&!window.setLang._ep8){
  var prevSetLang=window.setLang;
  window.setLang=function(l){var r=prevSetLang.apply(this,arguments);setTimeout(renderAll,30);return r};
@@ -35907,8 +35983,12 @@ function tick(){
  /* result dikh raha ho aur prompt na ho to yahi se jodo (har finish raaste par) */
  ["dailyDone","mockResult","pmResultWrap"].forEach(function(id){
   var host=$(id);
-  if(host&&!host.classList.contains("hidden")&&host.offsetParent!==null&&
-     !host.querySelector(".ep8-result,.ep8-saved")&&!dismissed)showResultPrompt(id);
+  if(!host||host.classList.contains("hidden")||host.offsetParent===null)return;
+  var ask=host.querySelector(".ep8-result"),saved=host.querySelector(".ep8-saved");
+  /* login ho gaya to prompt ki jagah "saved" dikhao, logout par ulta */
+  if(cloud()&&ask)showResultPrompt(id);
+  else if(!cloud()&&saved)showResultPrompt(id);
+  else if(!ask&&!saved&&!promptSuppressed())showResultPrompt(id);
  });
  var sig=signature();
  var host=$("ep8Home"),tools=$("v3Tools");
