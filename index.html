@@ -3301,7 +3301,7 @@ img,table,pre{max-width:100%}
 <p class="notice" data-en="🎚️ Today's quiz mixes 6 basic questions with 2 Intermediate and 2 Advance questions, so the level matches the real exam." data-hi="🎚️ आज के क्विज़ में 6 आधार सवालों के साथ 2 मध्यम और 2 उन्नत सवाल हैं, ताकि स्तर असली परीक्षा जैसा रहे।">🎚️ Today's quiz mixes basic with Intermediate and Advance questions.</p>
 <div class="card" id="dailyCard">
 <div id="dailyStart">
-<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span style="font-size:38px">🔥</span><div style="flex:1;min-width:200px"><strong style="font-size:17px" data-en="Today’s quiz is ready — completely FREE" data-hi="आज का क्विज़ तैयार है — बिल्कुल मुफ़्त">Today’s quiz is ready — completely FREE</strong><p class="notice" style="margin-top:4px">10 questions • Koi negative marking nahi • Complete karne par +50 coins judenge aur streak +1 din. Roz quiz karne wale students ki revision sabse pakki hoti hai.</p></div><button class="btn btn-primary" onclick="startDaily()">▶ Start Today's Quiz</button></div>
+<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span style="font-size:38px">🔥</span><div style="flex:1;min-width:200px"><strong style="font-size:17px" data-en="Today’s quiz is ready — completely FREE" data-hi="आज का क्विज़ तैयार है — बिल्कुल मुफ़्त">Today’s quiz is ready — completely FREE</strong><p class="notice" style="margin-top:4px" data-en="10 questions (6 Basic + 2 Intermediate + 2 Advance) • No negative marking • Finish to earn +50 coins and +1 streak day. Students who quiz daily revise the strongest." data-hi="10 सवाल (6 आधार + 2 मध्यम + 2 उन्नत) • कोई ऋणात्मक अंकन नहीं • पूरा करने पर +50 coins और स्ट्रीक +1 दिन। रोज़ क्विज़ करने वालों का दोहराव सबसे पक्का होता है।">10 questions (6 Basic + 2 Intermediate + 2 Advance) • No negative marking • Finish to earn +50 coins and +1 streak day.</p></div><button class="btn btn-primary" onclick="startDaily()" data-en="▶ Start Today's Quiz" data-hi="▶ आज का क्विज़ शुरू करो">▶ Start Today's Quiz</button></div>
 <div class="weekdots" id="weekDots" aria-label="Is hafte ki streak"></div>
 <p class="notice" style="margin-top:8px" data-en="Your streak is tracked in this session — come back daily, complete the quiz and watch your weekly chain grow." data-hi="स्ट्रीक इसी सत्र में दर्ज होती है — रोज़ वापस आकर क्विज़ पूरा करो और अपने हफ़्ते की chain बनती देखो।">Your streak is tracked in this session — come back daily, complete the quiz and watch your weekly chain grow.</p>
 </div>
@@ -3315,9 +3315,9 @@ img,table,pre{max-width:100%}
 </div>
 <div id="dailyDone" class="hidden" style="text-align:center;padding:8px 0">
 <div style="font-size:44px">🎉</div>
-<h3 style="font-size:21px;margin:8px 0" id="dDoneTitle">Aaj ka quiz ho gaya</h3>
+<h3 style="font-size:21px;margin:8px 0" id="dDoneTitle" data-en="Today's quiz is done" data-hi="आज का क्विज़ हो गया">Today's quiz is done</h3>
 <p id="dDoneText" style="line-height:1.7"></p>
-<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button class="btn btn-blue" onclick="go('leaderboard')">Apni Rank Dekho <span class="soon-badge soon-inline" data-en="Leaderboard: Coming Soon" data-hi="रैंक सूची: जल्द आ रही है">Leaderboard: Coming Soon</span></button><button class="btn btn-soft" onclick="go('mistakes')">Galtiyan Notebook Me</button><button class="btn btn-soft" onclick="shareDailyResult()">Result WhatsApp par Share Karo</button><button class="btn btn-soft" onclick="copyResultText('daily')">Result Copy Karo</button><button class="btn btn-soft" onclick="shareResultImage('daily')">Result ki photo bhejo</button></div>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button class="btn btn-blue" onclick="go('leaderboard')"><span data-en="See your rank" data-hi="अपनी रैंक देखो">See your rank</span> <span class="soon-badge soon-inline" data-en="Leaderboard: Coming Soon" data-hi="रैंक सूची: जल्द आ रही है">Leaderboard: Coming Soon</span></button><button class="btn btn-soft" onclick="go('mistakes')" data-en="Mistake Notebook" data-hi="गलती-नोटबुक">Mistake Notebook</button><button class="btn btn-soft" onclick="shareDailyResult()" data-en="Share result on WhatsApp" data-hi="परिणाम WhatsApp पर भेजो">Share result on WhatsApp</button><button class="btn btn-soft" onclick="copyResultText('daily')" data-en="Copy result" data-hi="परिणाम कॉपी करो">Copy result</button><button class="btn btn-soft" onclick="shareResultImage('daily')" data-en="Send result photo" data-hi="परिणाम की फ़ोटो भेजो">Send result photo</button></div>
 </div>
 </div>
 </section>
@@ -5431,7 +5431,7 @@ var daily={list:[],idx:0,score:0,answered:false};
 function renderWeekDots(){var names=["Su","Mo","Tu","We","Th","Fr","Sa"];var today=new Date().getDay();var monday=(today+6)%7;var g=$("weekDots");g.innerHTML="";for(var i=0;i<7;i++){var d=(monday+i)%7;var sp=document.createElement("span");sp.textContent=names[(i+1)%7];if(state.dailyDone&&i<=monday)sp.className="done";if(i===monday)sp.classList.add("today");sp.title=names[(i+1)%7];g.appendChild(sp)}}
 function startDaily(){if(state.dailyDone){toast("Aaj ka quiz ho gaya hai — kal naya quiz milega. Ab Practice ya Mock try karo!");go("practice");return}daily={list:dailySet(),idx:0,score:0,answered:false};$("dailyStart").classList.add("hidden");$("dailyDone").classList.add("hidden");$("dailyLive").classList.remove("hidden");renderDaily()}
 function renderDaily(){var item=daily.list[daily.idx];var q=item.q;daily.answered=false;$("dCount").textContent="Question "+(daily.idx+1)+" of 10 • "+item.track;$("dScore").textContent="Score: "+daily.score+" / "+daily.idx;$("dBar").style.width=(daily.idx/daily.list.length*100)+"%";$("dQ").textContent=q.q;$("dExp").className="explain";$("dExp").innerHTML="";$("dNext").classList.add("hidden");var box=$("dOpts");box.innerHTML="";q.o.forEach(function(op,i){var b=document.createElement("button");b.className="opt";b.innerHTML='<span class="ltr">'+"ABCD"[i]+"</span><span>"+op+"</span>";b.onclick=function(){answerDaily(i)};box.appendChild(b)})}
-function answerDaily(i){if(daily.answered)return;daily.answered=true;var item=daily.list[daily.idx];var q=item.q;var ok=i===q.a;var opts=$("dOpts").children;for(var k=0;k<opts.length;k++){opts[k].disabled=true;if(k===q.a)opts[k].classList.add("correct");else if(k===i)opts[k].classList.add("wrong")}if(ok){daily.score++}var expHtml=state.lang==="hi"?('<div class="hi" style="color:var(--ink);margin:0 0 6px">'+q.h+"</div>"+q.e):(q.e+'<div class="hi">'+q.h+"</div>");$("dExp").innerHTML="<strong>"+(ok?((typeof state!=="undefined"&&state.lang==="hi")?"सही जवाब! +10 coins":"Correct answer! +10 coins"):((typeof state!=="undefined"&&state.lang==="hi")?"गलत — सही जवाब: ":"Wrong — correct answer: ")+"ABCD"[q.a])+"</strong><br>"+expHtml;$("dExp").classList.add("show");$("dNext").textContent=daily.idx===daily.list.length-1?((typeof state!=="undefined"&&state.lang==="hi")?"परिणाम देखो":"See result"):((typeof state!=="undefined"&&state.lang==="hi")?"अगला सवाल →":"Next question →");$("dNext").classList.remove("hidden");record(item.tid,ok);if(typeof nbCapture==="function")nbCapture({source:"Daily Free Quiz",subject:item.track,topic:q.t,q:q.q,o:q.o,a:q.a,chosen:i,e:q.e,h:q.h,ok:ok,trackId:item.tid});renderLeaderboard()}
+function answerDaily(i){if(daily.answered)return;daily.answered=true;var item=daily.list[daily.idx];var q=item.q;var ok=i===q.a;var opts=$("dOpts").children;for(var k=0;k<opts.length;k++){opts[k].disabled=true;if(k===q.a)opts[k].classList.add("correct");else if(k===i)opts[k].classList.add("wrong")}if(ok){daily.score++}var expTxt=state.lang==="hi"?(q.h||q.e):(q.e||q.h);var expHtml=expTxt?escHtml(expTxt):(state.lang==="hi"?"इस सवाल की व्याख्या जोड़ी जा रही है — सही जवाब ऊपर है और गलती-नोटबुक में सहेज लिया गया है।":"Explanation is being added for this question — the correct answer is above and saved in your Mistake Notebook.");$("dExp").innerHTML="<strong>"+(ok?((typeof state!=="undefined"&&state.lang==="hi")?"सही जवाब! 🎯":"Correct answer! 🎯"):((typeof state!=="undefined"&&state.lang==="hi")?"गलत — सही जवाब: ":"Wrong — correct answer: ")+"ABCD"[q.a]+". "+escHtml((state.lang==="hi"&&q._oHi?q._oHi:q.o)[q.a]))+"</strong><br>"+expHtml;$("dExp").classList.add("show");$("dNext").textContent=daily.idx===daily.list.length-1?((typeof state!=="undefined"&&state.lang==="hi")?"परिणाम देखो":"See result"):((typeof state!=="undefined"&&state.lang==="hi")?"अगला सवाल →":"Next question →");$("dNext").classList.remove("hidden");record(item.tid,ok);if(typeof nbCapture==="function")nbCapture({source:"Daily Free Quiz",subject:item.track,topic:q.t,q:q.q,o:q.o,a:q.a,chosen:i,e:q.e,h:q.h,ok:ok,trackId:item.tid});renderLeaderboard()}
 function addCoinsSilent(){state.coins+=10;updateRewards()}
 function nextDaily(){daily.idx++;if(daily.idx>=daily.list.length){finishDaily();return}renderDaily()}
 function finishDaily(){$("dailyLive").classList.add("hidden");$("dailyDone").classList.remove("hidden");state.dailyDone=true;state.coins+=50;$("dDoneText").innerHTML="Tumhara score: <strong>"+daily.score+" / 10</strong> sahi jawab.<br>Bonus: <strong>+50 coins</strong> quiz complete karne ke liye! Aaj ka din streak me jud gaya hai — kal aoge to streak aage badhegi.<br>Kal naya quiz milega — streak todna mat!";$("statStreak").textContent=" Day "+state.streak+"";updateStats();updateRewards();renderWeekDots();renderLeaderboard();toast("Daily Quiz complete! +50 coins mile")}
@@ -7435,7 +7435,7 @@ function downloadSheet(){
     ".sheetcols{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}"+
     ".sheetfoot{margin-top:16px;border-top:1.5px solid #dbe4f5;padding-top:9px;color:#5a6b8c;font-size:11.5px}"+
     "@media print{@page{size:A4;margin:9mm}body{margin:0}}</style></head><body>"+
-    $("sheetPrint").innerHTML+"\n</body></body></html>";
+    $("sheetPrint").innerHTML+"\n</body></html>";
   var blob=new Blob([doc],{type:"text/html"});
   var a=document.createElement("a");
   a.href=URL.createObjectURL(blob);a.download="exampilot-revision-sheet.html";
@@ -36866,6 +36866,926 @@ wrap("epMakeNotes",{
   syncSoon();
  }
 });
+})();
+</script>
+
+<style>
+/* Quiz + Mock strong layer */
+.qm-card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0;text-align:left;box-shadow:var(--shadow)}
+.qm-score{font-size:34px;font-weight:800;line-height:1.1}
+.qm-sub{color:var(--muted);font-size:14px;line-height:1.6;margin-top:4px}
+.qm-chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.qm-chip{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600;cursor:pointer;min-height:38px}
+.qm-chip:active{transform:scale(.97)}
+.qm-review details{border-top:1px solid var(--line);padding:10px 0}
+.qm-review summary{cursor:pointer;font-weight:600;line-height:1.5}
+.qm-review p{line-height:1.65;margin:8px 0 2px;font-size:14.5px}
+.qm-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.qm-on-grad .qm-chip{background:#fff;color:#0b2f7a;border-color:transparent}
+.qm-on-grad{color:var(--on-grad,#fff);text-align:left;margin-top:14px}
+.qm-on-grad .qm-sub{color:inherit;opacity:.92}
+#qmDailyTimer{font-variant-numeric:tabular-nums}
+@media (max-width:560px){.qm-score{font-size:28px}.qm-row .btn{flex:1 1 44%}}
+</style>
+<script>
+/* ===== Quiz + Mock strong layer =====
+   Daily Quiz: 6 Basic + 2 Intermediate + 2 Advance (rising order),
+   explanation in the chosen language only, result card with weak
+   topics, mistake-notebook review and WhatsApp share.
+   Mock: deadline-based timer (tab switch se time nahi rukta),
+   skipped questions bhi Mistake Notebook me, bonus coins din me
+   ek baar per exam+level, weak-topic practice chips.
+   Sab FREE hai, koi feature delete nahi hua. */
+(function(){
+"use strict";
+function $(id){return document.getElementById(id)}
+function hi2(){return typeof state!=="undefined"&&state.lang==="hi"}
+function L2(en,hn){return hi2()?hn:en}
+function esc2(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function todayKey(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k){try{localStorage.setItem(k,"1")}catch(e){}}
+function lvlLabel(lvl){var m=(typeof LEVEL_META!=="undefined")?LEVEL_META[lvl]:null;
+ if(!m)return lvl;return m.icon+" "+(hi2()?m.hi:m.en)}
+function fmtSecs(s){s=Math.max(0,Math.round(s||0));var m=Math.floor(s/60),r=s%60;
+ return m+":"+(r<10?"0":"")+r}
+var SHARE="https://exampilotai.in/";
+
+/* ---------- weak topic -> seedha usi topic ki practice ---------- */
+window.qmWeakPractice=function(tid,topic){
+ var sel=$("pTrack"),t=null,idx=0;
+ if(sel&&tid){for(var i=0;i<sel.options.length;i++)if(sel.options[i].value===tid){sel.value=tid;break}}
+ try{t=(typeof trackById==="function")?trackById(sel?sel.value:tid):null}catch(e){}
+ if(t&&topic){
+  for(var a=0;a<t.qs.length;a++)if(t.qs[a].t===topic){idx=a;break}
+  if(!idx)for(var b=0;b<t.qs.length;b++){var tt=t.qs[b].t||"";
+   if(tt&&(tt.indexOf(topic)>-1||topic.indexOf(tt)>-1)){idx=b;break}}
+ }
+ if(typeof state!=="undefined")state.pIdx=idx;
+ if(typeof renderQ==="function")try{renderQ()}catch(e){}
+ if(typeof go==="function")go("practice");
+ if(typeof toast==="function")toast(L2(
+  "Weak topic: "+topic+" — practice starts from this topic. Answer, read the explanation, then press Next.",
+  "कमज़ोर विषय: "+topic+" — अभ्यास इसी विषय से शुरू होगा। जवाब दो, व्याख्या पढ़ो, फिर अगला दबाओ।"));
+};
+function weakChipsHTML(weakList,weakCounts){
+ return weakList.map(function(t){
+  return '<button type="button" class="qm-chip" data-qmweak="'+esc2(t)+'">📌 '+esc2(t)+
+   (weakCounts&&weakCounts[t]>1?" ×"+weakCounts[t]:"")+" →</button>"}).join("");
+}
+function bindWeakChips(root,tid){
+ if(!root)return;
+ root.querySelectorAll("[data-qmweak]").forEach(function(b){
+  b.onclick=function(){window.qmWeakPractice(tid,b.getAttribute("data-qmweak"))}});
+}
+
+/* ---------- Daily Quiz set: 6 Basic + 2 Intermediate + 2 Advance ---------- */
+var GOAL_TRACK={ssc:"ssc",rail:"rail",med:"med",eng:"eng",states:"states",bihar:"bihar",
+ apt:"apt",csit:"csit",upsc:"upsc",gate:"gate",defence:"defence",university:"university"};
+var GOAL_COMP={ssc:"ssc",rail:"rail",board:"board",apt:"bank",states:"state",bihar:"state",
+ med:"neet",eng:"jee",cuet:"cuet",university:"cuet",upsc:"upsc",gate:"gate",
+ defence:"defence",csit:"gate"};
+function goalId(){try{return (typeof getGoal==="function")?getGoal():null}catch(e){return null}}
+function dailyPool(g){
+ var basic=[],inter=[],adv=[],isHi=hi2();
+ var tid=GOAL_TRACK[g];
+ if(typeof TRACKS!=="undefined"&&tid)TRACKS.forEach(function(t){
+  if(t.id!==tid)return;
+  (t.qs||[]).forEach(function(q){
+   basic.push({q:{q:q.q,o:q.o,a:q.a,t:q.t,e:q.e||"",h:q.h||"",
+     _qEn:q.q,_qHi:q.q,_oEn:q.o,_oHi:q.o,_tEn:q.t,_tHi:q.t},
+    track:t.name,tid:t.id,topic:q.t,lvl:"basic",
+    difficulty:L2("Basic","आधार"),exam:t.name,
+    source:L2("ExamPilot original practice","ExamPilot मूल अभ्यास")})})});
+ var compId=GOAL_COMP[g];
+ if(typeof COMP_EXAMS!=="undefined"&&compId)COMP_EXAMS.forEach(function(e){
+  if(e.id!==compId||!e.levels)return;
+  [["basic",basic],["inter",inter],["adv",adv]].forEach(function(pair){
+   (e.levels[pair[0]]||[]).forEach(function(q){
+    pair[1].push({q:{q:isHi?q[3]:q[2],o:isHi?q[5]:q[4],a:q[6],t:isHi?q[1]:q[0],
+      e:q[7]||"",h:q[8]||"",_qEn:q[2],_qHi:q[3],_oEn:q[4],_oHi:q[5],_tEn:q[0],_tHi:q[1]},
+     track:e.name||g,tid:e.track||tid||"apt",topic:isHi?q[1]:q[0],lvl:pair[0],
+     difficulty:pair[0]==="adv"?L2("Advance","उन्नत"):pair[0]==="inter"?L2("Intermediate","मध्यम"):L2("Basic","आधार"),
+     exam:e.name||g,
+     source:L2("ExamPilot original exam-pattern practice","ExamPilot मूल परीक्षा-पैटर्न अभ्यास")})})})});
+ return {basic:basic,inter:inter,adv:adv};
+}
+function seedOf(str){var h=0;for(var i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))>>>0;return h}
+function pickSeeded(arr,n,seed,used,out){
+ if(!arr.length||n<=0)return;
+ var start=seed%arr.length,stride=7+(seed%5)*2,guard=0,got=0;
+ while(got<n&&guard<arr.length*3){
+  var item=arr[(start+guard*stride)%arr.length],guard2=guard;guard++;
+  var key=String(item.q._qEn||item.q.q).toLowerCase().slice(0,90);
+  if(used[key])continue;
+  used[key]=1;out.push(item);got++;
+ }
+}
+function installQmDailySet(){
+ if(typeof window.dailySet!=="function"||window.dailySet._qm)return;
+ var prevDailySet=window.dailySet;
+ window.dailySet=function(){
+  var g=goalId();
+  if(!g)return prevDailySet();
+  var pool=dailyPool(g),used={},out=[];
+  var day=todayKey();
+  pickSeeded(pool.basic,6,seedOf(day+g+"basic"),used,out);
+  var inter=[],adv=[];
+  pickSeeded(pool.inter,2,seedOf(day+g+"inter"),used,inter);
+  pickSeeded(pool.adv,2,seedOf(day+g+"adv"),used,adv);
+  out=out.concat(inter,adv);
+  /* koi bucket chhota ho to baaki se bharo — kul 10 ki koshish */
+  if(out.length<10)pickSeeded(pool.basic,10-out.length,seedOf(day+g+"fill1"),used,out);
+  if(out.length<10)pickSeeded(pool.inter,10-out.length,seedOf(day+g+"fill2"),used,out);
+  if(out.length<10)pickSeeded(pool.adv,10-out.length,seedOf(day+g+"fill3"),used,out);
+  if(!out.length)return prevDailySet();
+  return out.slice(0,10);
+ };
+ window.dailySet._qm=true;
+}
+installQmDailySet();
+
+/* ---------- Daily live: level chip, saaf bhasha, halka timer ---------- */
+function dailyTimerPill(){
+ var meta=document.querySelector("#dailyLive .qmeta");
+ if(!meta)return null;
+ var pill=$("qmDailyTimer");
+ if(!pill){pill=document.createElement("span");pill.className="pill";pill.id="qmDailyTimer";
+  pill.textContent="⏱ 0:00";meta.appendChild(pill)}
+ return pill;
+}
+if(typeof window.startDaily==="function"&&!window.startDaily._qm){
+ var prevStartDaily=window.startDaily;
+ window.startDaily=function(){
+  installQmDailySet(); /* baad wala init dailySet badal de to bhi 6+2+2 wala set hi chale */
+  var r=prevStartDaily.apply(this,arguments);
+  var live=$("dailyLive");
+  if(live&&!live.classList.contains("hidden")){
+   window.__qmDailyStart=Date.now();
+   var pill=dailyTimerPill();
+   clearInterval(window.__qmDailyTick);
+   var upd=function(){if(pill&&window.__qmDailyStart)
+    pill.textContent="⏱ "+fmtSecs((Date.now()-window.__qmDailyStart)/1000)};
+   upd();window.__qmDailyTick=setInterval(upd,500);
+  }
+  return r;
+ };
+ window.startDaily._qm=true;
+}
+if(typeof window.renderDaily==="function"&&!window.renderDaily._qm){
+ var prevRenderDaily=window.renderDaily;
+ window.renderDaily=function(){
+  var r=prevRenderDaily.apply(this,arguments);
+  try{
+   var d=(typeof daily!=="undefined")?daily:null;
+   if(d&&d.list&&d.list[d.idx]){
+    var item=d.list[d.idx],q=item.q,isHi=hi2();
+    if(q._qEn){var dq=$("dQ");if(dq)dq.textContent=isHi?q._qHi:q._qEn;
+     var box=$("dOpts");
+     if(box)(isHi?q._oHi:q._oEn).forEach(function(op,i){
+      var b=box.children[i];if(b&&b.children[1])b.children[1].textContent=op})}
+    var dc=$("dCount");
+    if(dc)dc.textContent=L2("Question "+(d.idx+1)+" of "+d.list.length+" • "+item.track,
+                            "सवाल "+(d.idx+1)+" / "+d.list.length+" • "+item.track);
+    var ds=$("dScore");
+    if(ds)ds.textContent=L2("Score: "+d.score+" / "+d.idx,"स्कोर: "+d.score+" / "+d.idx);
+    var meta=document.querySelector("#dailyLive .qmeta");
+    if(meta){
+     var chip=$("qmDailyLvl");
+     if(!chip){chip=document.createElement("span");chip.className="pill";chip.id="qmDailyLvl";
+      meta.appendChild(chip)}
+     if(item.lvl){chip.classList.remove("hidden");
+      chip.textContent=lvlLabel(item.lvl)+" • "+(isHi?(q._tHi||item.topic):(q._tEn||item.topic))}
+     else chip.classList.add("hidden");
+     dailyTimerPill();
+    }
+   }
+  }catch(e){}
+  return r;
+ };
+ window.renderDaily._qm=true;
+}
+
+/* ---------- Daily answer: choice yaad rakho, coins/stats din me ek baar ---------- */
+if(typeof window.answerDaily==="function"&&!window.answerDaily._qm){
+ var prevAnswerDaily=window.answerDaily;
+ window.answerDaily=function(i){
+  var d=(typeof daily!=="undefined")?daily:null;
+  if(!d||d.answered||!d.list||!d.list[d.idx])return prevAnswerDaily.apply(this,arguments);
+  d.choices=d.choices||{};d.choices[d.idx]=i;
+  var key="ep_qm_daily_"+todayKey()+"_"+d.idx,seen=lsGet(key);
+  var tid=d.list[d.idx].tid;
+  var snap={coins:state.coins,att:state.attempted,cor:state.correct,
+   bt:(state.byTrack&&state.byTrack[tid])?{a:state.byTrack[tid].a,c:state.byTrack[tid].c}:null};
+  var r=prevAnswerDaily.apply(this,arguments);
+  if(seen){
+   state.coins=snap.coins;state.attempted=snap.att;state.correct=snap.cor;
+   if(snap.bt&&state.byTrack[tid]){state.byTrack[tid].a=snap.bt.a;state.byTrack[tid].c=snap.bt.c}
+   if(typeof updateRewards==="function")updateRewards();
+   if(typeof updateStats==="function")updateStats();
+   if(typeof renderAnalytics==="function")try{renderAnalytics()}catch(e){}
+  }else lsSet(key);
+  return r;
+ };
+ window.answerDaily._qm=true;
+}
+
+/* ---------- Daily result card: score, weak topic, galti review ---------- */
+if(typeof window.finishDaily==="function"&&!window.finishDaily._qm){
+ var prevFinishDaily=window.finishDaily;
+ function buildDailyCard(){
+  try{
+   var d=(typeof daily!=="undefined")?daily:null;
+   var done=$("dailyDone");
+   if(!d||!done||!d.list)return;
+   var secs=window.__qmDailyStart?Math.round((Date.now()-window.__qmDailyStart)/1000):0;
+   var total=d.list.length,score=d.score,isHi=hi2();
+   var weak={},wrong=[];
+   d.list.forEach(function(item,i){
+    var chosen=d.choices?d.choices[i]:undefined;
+    if(chosen!==item.q.a){wrong.push({item:item,chosen:chosen,i:i});
+     var t=isHi?(item.q._tHi||item.topic):(item.q._tEn||item.topic);
+     weak[t]=(weak[t]||0)+1}});
+   var weakList=Object.keys(weak).sort(function(a,b){return weak[b]-weak[a]});
+   var streak=(typeof state!=="undefined"&&state.streak)?state.streak:1;
+   window.__qmDailyResult={score:score,total:total,streak:streak,weak:weakList,secs:secs,
+    tid:d.list[0]?d.list[0].tid:"apt"};
+   var host=$("qmDailyReview");
+   if(!host){host=document.createElement("div");host.id="qmDailyReview";var dtEl=$("dDoneText");if(dtEl&&dtEl.nextSibling)done.insertBefore(host,dtEl.nextSibling);else done.appendChild(host)}
+   var verdict=score>=9?L2("Outstanding! 🏆 Even the Advance level cannot stop you now.","शानदार! 🏆 उन्नत स्तर भी तुमसे नहीं बचेगा।")
+    :score>=7?L2("Very good! A little revision and 10/10 is yours.","बहुत बढ़िया! थोड़ा दोहराव और स्कोर पक्का 10/10 होगा।")
+    :score>=4?L2("Good try! Revise the weak topics below today itself.","अच्छा प्रयास! नीचे वाले कमज़ोर विषय आज ही दोहराओ।")
+    :L2("No problem — every topper starts exactly here. Your mistakes are in the notebook; make them solid one by one.",
+        "कोई बात नहीं — हर टॉपर यहीं से शुरू करता है। गलतियाँ नोटबुक में हैं, एक-एक करके पक्की करो।");
+   var rows=wrong.map(function(w){
+    var q=w.item.q,opts=isHi?(q._oHi||q.o):(q._oEn||q.o);
+    var exp=isHi?(q.h||q.e):(q.e||q.h);
+    return "<details><summary>❌ Q"+(w.i+1)+". "+esc2(isHi?(q._qHi||q.q):(q._qEn||q.q))+
+     ' <span class="pill">'+esc2(lvlLabel(w.item.lvl||"basic"))+"</span></summary>"+
+     "<p>"+L2("Your answer: ","तुम्हारा जवाब: ")+"<strong>"+
+     esc2(w.chosen===undefined?L2("Skipped","छोड़ा"):opts[w.chosen])+"</strong><br>"+
+     L2("Correct answer: ","सही जवाब: ")+"<strong>"+esc2(opts[q.a])+"</strong></p>"+
+     "<p>"+esc2(exp||L2("Explanation is being added for this question — the correct answer above is saved in your Mistake Notebook.",
+                        "इस सवाल की व्याख्या जोड़ी जा रही है — ऊपर का सही जवाब तुम्हारी गलती-नोटबुक में सहेज लिया गया है।"))+"</p></details>";
+   }).join("");
+   host.innerHTML='<div class="qm-card">'+
+    '<div class="qm-score">'+score+" / "+total+"</div>"+
+    '<div class="qm-sub">'+esc2(verdict)+"<br>🔥 "+
+    L2(streak+"-day streak","लगातार "+streak+" दिन की स्ट्रीक")+
+    (secs?" • ⏱ "+fmtSecs(secs):"")+" • "+
+    L2("6 Basic + 2 Intermediate + 2 Advance","6 आधार + 2 मध्यम + 2 उन्नत")+"</div>"+
+    (weakList.length
+     ?'<div class="qm-sub" style="margin-top:10px"><strong>'+
+       L2("Weak topics — tap one to practice it first:","कमज़ोर विषय — किसी एक पर दबाओ, वही पहले अभ्यास होगा:")+
+       '</strong></div><div class="qm-chips">'+weakChipsHTML(weakList,weak)+"</div>"+
+       '<div class="qm-sub">📕 '+L2(wrong.length+" wrong answer(s) saved in your Mistake Notebook — revise them tomorrow.",
+                                    wrong.length+" गलत जवाब तुम्हारी गलती-नोटबुक में सहेज लिए गए — कल दोहराना।")+"</div>"
+     :'<div class="qm-sub" style="margin-top:10px">🎉 '+
+       L2("No weak topic today — every answer correct! Now try an Advance mock.",
+          "आज कोई कमज़ोर विषय नहीं — सारे जवाब सही! अब उन्नत मॉक आज़माओ।")+"</div>")+
+    (rows?'<div class="qm-review" style="margin-top:8px"><strong>'+
+       L2("Wrong answers — explanation with each one","गलत जवाब — हर एक के साथ व्याख्या")+"</strong>"+rows+"</div>":"")+
+    '<div class="qm-row">'+
+     (weakList.length?'<button type="button" class="btn btn-blue" id="qmDailyWeakBtn">'+
+       L2("Practice weak topic →","कमज़ोर विषय का अभ्यास →")+"</button>":"")+
+     '<button type="button" class="btn btn-soft" onclick="go(\'mistakes\')">'+
+       L2("Mistake Notebook","गलती-नोटबुक")+"</button>"+
+     '<button type="button" class="btn wa" onclick="shareDailyResult()">'+
+       L2("Share on WhatsApp","WhatsApp पर भेजो")+"</button>"+
+    "</div></div>";
+   bindWeakChips(host,window.__qmDailyResult.tid);
+   var wb=$("qmDailyWeakBtn");
+   if(wb)wb.onclick=function(){window.qmWeakPractice(window.__qmDailyResult.tid,weakList[0])};
+  }catch(e){}
+ }
+ window.__qmBuildDailyCard=buildDailyCard;
+ window.finishDaily=function(){
+  var r=prevFinishDaily.apply(this,arguments);
+  clearInterval(window.__qmDailyTick);
+  buildDailyCard();
+  return r;
+ };
+ window.finishDaily._qm=true;
+}
+
+/* ---------- Share text: saaf EN / Hindi, score + streak + link ---------- */
+function dailyShareText(){
+ var r=window.__qmDailyResult;
+ var score=r?r.score:((typeof daily!=="undefined"&&daily)?daily.score:0);
+ var total=r?r.total:10,streak=r?r.streak:((typeof state!=="undefined"&&state.streak)||1);
+ var weak=r&&r.weak&&r.weak.length?r.weak[0]:"";
+ if(hi2())return "🎯 मैंने ExamPilot AI के आज के रोज़ के क्विज़ में "+total+" में से "+score+
+  " अंक लाए (🔥 "+streak+" दिन की स्ट्रीक)।"+
+  (weak?" मेरा कमज़ोर विषय: "+weak+" — आज वही दोहरा रहा हूँ।":"")+
+  " तुम भी आज का मुफ़्त क्विज़ लगाओ और मुझे हराओ: "+SHARE;
+ return "🎯 I scored "+score+"/"+total+" in today's Daily Quiz on ExamPilot AI (🔥 "+streak+
+  "-day streak)."+(weak?" My weak topic: "+weak+" — revising it today.":"")+
+  " Try today's free quiz and beat me: "+SHARE;
+}
+function mockShareText(){
+ var m=(typeof state!=="undefined")?state.lastMock:null;
+ if(!m)return null;
+ var weak=(window.__qmMockWeak&&window.__qmMockWeak.length)?window.__qmMockWeak[0]:"";
+ if(hi2())return "⏱️ मैंने ExamPilot AI पर "+m.name+" मॉक टेस्ट में "+m.score+"/"+m.max+
+  " अंक लाए ("+m.total+" में से "+m.c+" सही)।"+
+  (weak?" कमज़ोर विषय: "+weak+"।":"")+
+  " तुम भी यही मॉक मुफ़्त में दो: "+SHARE;
+ return "⏱️ I scored "+m.score+"/"+m.max+" in the "+m.name+" Mock Test on ExamPilot AI ("+
+  m.c+"/"+m.total+" correct)."+(weak?" Weak topic: "+weak+".":"")+
+  " Try the same mock free: "+SHARE;
+}
+if(typeof window.resultText==="function"&&!window.resultText._qm){
+ var prevResultText=window.resultText;
+ window.resultText=function(kind){
+  if(kind==="daily")return dailyShareText();
+  if(kind==="mock"){var t=mockShareText();if(t)return t}
+  return prevResultText.apply(this,arguments);
+ };
+ window.resultText._qm=true;
+}
+window.shareDailyResult=function(){
+ window.open("https://wa.me/?text="+encodeURIComponent(dailyShareText()),"_blank","noopener,noreferrer");
+};
+
+/* ---------- Mock timer: deadline based, tab switch par bhi sahi ---------- */
+function mockTick(mk){
+ if(typeof state==="undefined"||!state.mock||state.mock!==mk){clearInterval(state.timerId);return}
+ var left=Math.max(0,Math.ceil((mk._deadline-Date.now())/1000));
+ mk.left=left;
+ var el=$("mTimer");
+ if(el){var m=Math.floor(left/60),s=left%60;
+  el.textContent=m+":"+(s<10?"0":"")+s;
+  el.style.color=left<=60?"#ff5a3c":"";
+  el.style.fontWeight=left<=60?"800":"";
+  el.setAttribute("aria-label",L2(left+" seconds left","अभी "+left+" सेकंड बाकी"))}
+ if(left<=0){clearInterval(state.timerId);window.submitMock(true)}
+}
+if(typeof window.startMock==="function"&&!window.startMock._qm){
+ var prevStartMock=window.startMock;
+ window.startMock=function(){
+  var r=prevStartMock.apply(this,arguments);
+  var mk=(typeof state!=="undefined")?state.mock:null;
+  if(mk){
+   mk._deadline=Date.now()+Math.max(0,mk.left||0)*1000;
+   clearInterval(state.timerId);
+   state.timerId=setInterval(function(){mockTick(mk)},250);
+   mockTick(mk);
+  }
+  return r;
+ };
+ window.startMock._qm=true;
+}
+document.addEventListener("visibilitychange",function(){
+ if(!document.hidden&&typeof state!=="undefined"&&state.mock&&state.mock._deadline)
+  mockTick(state.mock);
+});
+
+/* ---------- Mock submit: skipped notebook me, bonus ek baar, weak chips ---------- */
+if(typeof window.submitMock==="function"&&!window.submitMock._qm){
+ var prevSubmitMock=window.submitMock;
+ window.submitMock=function(auto){
+  var mk=(typeof state!=="undefined")?state.mock:null;
+  if(!mk)return prevSubmitMock.apply(this,arguments);
+  var qs=mk.track.qs.slice(),ans={},tid=mk.track.id,
+      lvl=mk.lvlChoice||"mixed",coinsBefore=state.coins;
+  Object.keys(mk.ans).forEach(function(k){ans[k]=mk.ans[k]});
+  var r=prevSubmitMock.apply(this,arguments);
+  if(typeof state!=="undefined"&&state.mock)return r; /* submit hua hi nahi */
+  try{
+   var skipped=0,weak={};
+   qs.forEach(function(q,i){
+    if(ans[i]===undefined){skipped++;
+     if(typeof nbCapture==="function")nbCapture({source:"Mock Test",subject:mk.track.name,
+      topic:q.t,q:q.q,o:q.o,a:q.a,chosen:null,e:q.e,h:q.h,ok:false,trackId:tid})}
+    if(ans[i]!==q.a){var t=(hi2()&&q.tHi)?q.tHi:(q.t||"General");weak[t]=(weak[t]||0)+1}
+   });
+   var weakList=Object.keys(weak).sort(function(a,b){return weak[b]-weak[a]});
+   window.__qmMockWeak=weakList;window.__qmMockTrack=tid;
+   /* +30 bonus: din me ek baar per exam + level */
+   var bkey="ep_qm_mockbonus_"+todayKey()+"_"+tid+"_"+lvl;
+   if(lsGet(bkey)){
+    if(state.coins>=coinsBefore+30){
+     state.coins-=30;
+     if(typeof updateRewards==="function")updateRewards();
+     var rd=$("rDetail");
+     if(rd)rd.innerHTML+="<br>"+L2(
+      "Note: today's +30 mock bonus for this exam and level was already given, so it was not added again. Your practice and score still count fully.",
+      "नोट: इस परीक्षा और स्तर का आज का +30 मॉक बोनस पहले ही मिल चुका था, इसलिए दोबारा नहीं जुड़ा। तुम्हारा अभ्यास और स्कोर पूरा गिना गया है।");
+    }
+   }else lsSet(bkey);
+   /* weak topic chips + skipped note */
+   var host=$("mockResult");
+   if(host){
+    var old=$("qmMockNext");if(old)old.remove();
+    var div=document.createElement("div");div.id="qmMockNext";div.className="qm-on-grad";
+    div.innerHTML=
+     (weakList.length
+      ?'<div class="qm-sub"><strong>'+
+        L2("Weak topics — tap one to practice it first:","कमज़ोर विषय — किसी एक पर दबाओ, वही पहले अभ्यास होगा:")+
+        '</strong></div><div class="qm-chips">'+weakChipsHTML(weakList,weak)+"</div>"
+      :'<div class="qm-sub">🎉 '+L2("No weak topic — every question correct. Try the next level mock!",
+                                     "कोई कमज़ोर विषय नहीं — सारे सवाल सही। अगले स्तर का मॉक आज़माओ!")+"</div>")+
+     (skipped?'<div class="qm-sub">📕 '+L2(
+        skipped+" skipped question(s) also saved in your Mistake Notebook for revision.",
+        skipped+" छोड़े हुए सवाल भी दोहराव के लिए तुम्हारी गलती-नोटबुक में सहेज लिए गए।")+"</div>":"")+
+     '<div class="qm-row">'+
+      (weakList.length?'<button type="button" class="btn btn-blue" id="qmMockWeakBtn">'+
+        L2("Practice weak topic →","कमज़ोर विषय का अभ्यास →")+"</button>":"")+
+      '<button type="button" class="btn btn-ghost" onclick="go(\'mistakes\')">'+
+        L2("Mistake Notebook","गलती-नोटबुक")+"</button>"+
+     "</div>";
+    host.appendChild(div);
+    bindWeakChips(div,tid);
+    var wb=$("qmMockWeakBtn");
+    if(wb)wb.onclick=function(){window.qmWeakPractice(tid,weakList[0])};
+   }
+  }catch(e){}
+  return r;
+ };
+ window.submitMock._qm=true;
+}
+})();
+</script>
+
+<style>
+/* Quiz + Mock engaging loop */
+.qm-bar{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin:10px 0 4px}
+.qm-bar i{display:block;height:100%;width:0;background:var(--grad2);border-radius:99px;transition:width .35s ease}
+.qm-flame{font-weight:800}
+.qm-mode-row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.qm-mode{flex:1 1 200px;text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:56px}
+.qm-mode b{display:block;font-size:15px}
+.qm-mode small{color:var(--muted);line-height:1.45;display:block;margin-top:2px}
+.qm-mode.on{border-color:var(--orange);background:var(--surface2)}
+.qm-best{font-weight:700;margin-top:8px}
+.qm-retry-q{font-size:16.5px;font-weight:700;line-height:1.5;margin:10px 0}
+@media (prefers-reduced-motion:reduce){.qm-bar i{transition:none}}
+</style>
+<script>
+/* ===== Quiz + Mock engaging loop =====
+   Instant feedback mode (practice) vs exam mode, progress bar,
+   streak flame, score animation, personal best, retry wrong
+   questions, next challenge suggestion, time-per-question insight.
+   Koi dark pattern nahi, koi fake urgency nahi — bas padhai me maza. */
+(function(){
+"use strict";
+function $(id){return document.getElementById(id)}
+function hi2(){return typeof state!=="undefined"&&state.lang==="hi"}
+function L2(en,hn){return hi2()?hn:en}
+function esc2(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(el,to,suffix){
+ if(!el)return;
+ if(reduced||to<=0){el.textContent=to+suffix;return}
+ var t0=Date.now(),dur=700;
+ (function step(){var p=Math.min(1,(Date.now()-t0)/dur);
+  el.textContent=Math.round(to*p)+suffix;
+  if(p<1)requestAnimationFrame(step)})();
+}
+
+/* ---------- Retry wrong questions (coins nahi, sirf seekhna) ---------- */
+window.qmRetry=function(list,hostId,tid,source){
+ var host=$(hostId);if(!host||!list||!list.length)return;
+ var idx=0,right=0,answered=false;
+ function render(){
+  if(idx>=list.length){
+   host.innerHTML='<div class="qm-card"><div class="qm-score">'+right+" / "+list.length+"</div>"+
+    '<div class="qm-sub">'+(right===list.length
+      ?L2("All retry questions correct now! 🎉 These mistakes are becoming your strength.","सारे दोहराव सवाल अब सही! 🎉 ये गलतियाँ तुम्हारी ताक़त बन रही हैं।")
+      :L2("Good effort! The ones still wrong are in your Mistake Notebook — look at them once more tomorrow.","अच्छा प्रयास! जो अब भी गलत हुए, वो गलती-नोटबुक में हैं — कल फिर एक बार देखना।"))+"</div>"+
+    '<div class="qm-row"><button type="button" class="btn btn-soft" onclick="go(\'mistakes\')">'+
+     L2("Mistake Notebook","गलती-नोटबुक")+"</button>"+
+    '<button type="button" class="btn btn-blue" id="qmRetryAgain">'+
+     L2("Retry again","फिर से दोहराओ")+"</button></div></div>";
+   var again=$("qmRetryAgain");
+   if(again)again.onclick=function(){idx=0;right=0;render()};
+   host.scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});
+   return;
+  }
+  var item=list[idx],isHi=hi2();
+  var q=isHi?(item.qHi||item.q):item.q,opts=isHi?(item.oHi||item.o):item.o;
+  answered=false;
+  host.innerHTML='<div class="qm-card"><div class="qm-sub">🔁 '+
+   L2("Retry wrong questions — "+(idx+1)+" of "+list.length+" • correct so far: "+right,
+      "गलत सवाल दोहराओ — "+(idx+1)+" / "+list.length+" • अब तक सही: "+right)+"</div>"+
+   '<div class="qm-bar"><i style="width:'+Math.round(idx/list.length*100)+'%"></i></div>'+
+   '<div class="qm-retry-q">'+esc2(q)+"</div>"+
+   '<div class="qm-retry-opts">'+opts.map(function(op,i){
+     return '<button type="button" class="opt" data-qmretry="'+i+'"><span class="ltr">'+"ABCD"[i]+
+      "</span><span>"+esc2(op)+"</span></button>"}).join("")+"</div>"+
+   '<div class="explain" id="qmRetryExp"></div>'+
+   '<div class="qm-row"><button type="button" class="btn btn-blue hidden" id="qmRetryNext">'+
+    (idx===list.length-1?L2("See retry result","दोहराव परिणाम देखो"):L2("Next question →","अगला सवाल →"))+
+   "</button></div></div>";
+  host.querySelectorAll("[data-qmretry]").forEach(function(b){
+   b.onclick=function(){
+    if(answered)return;answered=true;
+    var i=+b.getAttribute("data-qmretry"),ok=i===item.a;
+    if(ok)right++;
+    host.querySelectorAll("[data-qmretry]").forEach(function(x,j){
+     x.disabled=true;
+     if(j===item.a)x.classList.add("correct");
+     else if(j===i)x.classList.add("wrong")});
+    var exp=$("qmRetryExp"),txt=isHi?(item.h||item.e):(item.e||item.h);
+    if(exp){exp.className="explain show";
+     exp.innerHTML="<strong>"+(ok?L2("Correct now! 🎯","अब सही! 🎯")
+       :L2("Correct answer: ","सही जवाब: ")+"ABCD"[item.a]+". "+esc2(opts[item.a]))+
+      "</strong><br>"+esc2(txt||L2("Explanation is being added for this question.",
+                                   "इस सवाल की व्याख्या जोड़ी जा रही है।"))}
+    if(typeof nbCapture==="function")nbCapture({source:source||"Retry",
+     subject:item.subject||"Retry",topic:item.topic||"General",q:item.q,o:item.o,
+     a:item.a,chosen:i,e:item.e,h:item.h,ok:ok,trackId:tid||"apt"});
+    var next=$("qmRetryNext");
+    if(next){next.classList.remove("hidden");
+     next.onclick=function(){idx++;render()}}
+   }});
+ }
+ render();
+ host.scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});
+};
+
+/* ---------- Daily: flame, time-per-question, best, retry, next challenge ---------- */
+function dailyFlame(){
+ var meta=document.querySelector("#dailyLive .qmeta");if(!meta)return null;
+ var chip=$("qmDailyFlame");
+ if(!chip){chip=document.createElement("span");chip.className="pill qm-flame";
+  chip.id="qmDailyFlame";meta.appendChild(chip)}
+ return chip;
+}
+function updateDailyFlame(){
+ var chip=dailyFlame();if(!chip)return;
+ var d=(typeof daily!=="undefined")?daily:null,streak=0;
+ if(d&&d.choices){
+  var idxs=Object.keys(d.choices).map(Number).sort(function(a,b){return a-b});
+  for(var i=idxs.length-1;i>=0;i--){
+   if(d.choices[idxs[i]]===d.list[idxs[i]].q.a)streak++;else break}
+ }
+ chip.textContent=streak>=2?"🔥 x"+streak:L2("🔥 streak","🔥 स्ट्रीक");
+ chip.title=L2("Correct answers in a row","लगातार सही जवाब");
+}
+if(typeof window.renderDaily==="function"&&!window.renderDaily._qm2){
+ var prevRD=window.renderDaily;
+ window.renderDaily=function(){
+  var r=prevRD.apply(this,arguments);
+  try{var d=(typeof daily!=="undefined")?daily:null;
+   if(d){d._shownAt=Date.now();updateDailyFlame()}}catch(e){}
+  return r;
+ };
+ window.renderDaily._qm2=true;
+}
+if(typeof window.answerDaily==="function"&&!window.answerDaily._qm2){
+ var prevAD=window.answerDaily;
+ window.answerDaily=function(i){
+  var d=(typeof daily!=="undefined")?daily:null;
+  var wasAnswered=d?d.answered:true;
+  var r=prevAD.apply(this,arguments);
+  try{
+   if(d&&!wasAnswered){
+    d._times=d._times||{};
+    if(d._shownAt)d._times[d.idx]=Math.max(1,Math.round((Date.now()-d._shownAt)/1000));
+    updateDailyFlame();
+   }
+  }catch(e){}
+  return r;
+ };
+ window.answerDaily._qm2=true;
+}
+if(typeof window.finishDaily==="function"&&!window.finishDaily._qm2){
+ var prevFD=window.finishDaily;
+ function dailyExtras(){
+  try{
+   var d=(typeof daily!=="undefined")?daily:null,res=window.__qmDailyResult;
+   var card=document.querySelector("#qmDailyReview .qm-card");
+   if(!d||!res||!card||card.querySelector(".qm-best"))return;
+   /* score animation */
+   var scoreEl=card.querySelector(".qm-score");
+   if(scoreEl){var total=res.total;
+    if(reduced)scoreEl.textContent=res.score+" / "+total;
+    else{var t0=Date.now();(function step(){
+      var p=Math.min(1,(Date.now()-t0)/700);
+      scoreEl.textContent=Math.round(res.score*p)+" / "+total;
+      if(p<1)requestAnimationFrame(step)})()}}
+   /* personal best */
+   var bestKey="ep_qm_best_daily",best=+lsGet(bestKey)||0,isBest=res.score>best;
+   if(isBest)lsSet(bestKey,res.score);
+   /* time-per-question insight */
+   var times=d._times?Object.keys(d._times).map(function(k){return +k}):[];
+   var insight="";
+   if(times.length>=3){
+    var sum=0,slowIdx=times[0];
+    times.forEach(function(i){sum+=d._times[i];
+     if(d._times[i]>d._times[slowIdx])slowIdx=i});
+    var avg=Math.round(sum/times.length),slowItem=d.list[slowIdx];
+    var slowTopic=hi2()?(slowItem.q._tHi||slowItem.topic):(slowItem.q._tEn||slowItem.topic);
+    insight="⏱ "+L2("Average "+avg+" sec per question. Slowest: Q"+(slowIdx+1)+" ("+slowTopic+", "+d._times[slowIdx]+" sec) — revise this topic and your speed will grow.",
+                     "औसत "+avg+" सेकंड प्रति सवाल। सबसे धीमा: सवाल "+(slowIdx+1)+" ("+slowTopic+", "+d._times[slowIdx]+" सेकंड) — यह विषय दोहराओ, गति बढ़ेगी।");
+   }
+   var extra=document.createElement("div");
+   extra.innerHTML='<div class="qm-best">'+(isBest
+     ?L2("🏅 New personal best! Your best Daily Quiz score is now "+res.score+"/"+res.total+".",
+         "🏅 नया व्यक्तिगत सर्वश्रेष्ठ! तुम्हारा सबसे अच्छा रोज़ क्विज़ स्कोर अब "+res.score+"/"+res.total+" है।")
+     :L2("🏅 Personal best: "+best+"/"+res.total+" — beat it tomorrow, no hurry.",
+         "🏅 व्यक्तिगत सर्वश्रेष्ठ: "+best+"/"+res.total+" — कल इसे तोड़ना, कोई जल्दबाज़ी नहीं।"))+"</div>"+
+    (insight?'<div class="qm-sub">'+esc2(insight)+"</div>":"");
+   var row=card.querySelector(".qm-row");
+   if(row)card.insertBefore(extra,row);else card.appendChild(extra);
+   /* retry wrong + next challenge buttons */
+   var wrongList=[];
+   d.list.forEach(function(item,i){
+    var chosen=d.choices?d.choices[i]:undefined;
+    if(chosen!==item.q.a)wrongList.push({q:item.q._qEn||item.q.q,qHi:item.q._qHi||item.q.q,
+     o:item.q._oEn||item.q.o,oHi:item.q._oHi||item.q.o,a:item.q.a,
+     e:item.q.e,h:item.q.h,topic:item.q._tEn||item.topic,subject:item.track})});
+   window.__qmDailyWrong=wrongList;
+   if(row){
+    if(wrongList.length){
+     var rb=document.createElement("button");rb.type="button";rb.className="btn btn-soft";
+     rb.textContent=L2("🔁 Retry wrong questions ("+wrongList.length+")",
+                       "🔁 गलत सवाल दोहराओ ("+wrongList.length+")");
+     rb.onclick=function(){
+      var host=$("qmDailyRetry");
+      if(!host){host=document.createElement("div");host.id="qmDailyRetry";
+       $("dailyDone").appendChild(host)}
+      window.qmRetry(window.__qmDailyWrong,"qmDailyRetry",res.tid,"Daily Quiz Retry")};
+     row.appendChild(rb);
+    }
+    var nb=document.createElement("button");nb.type="button";nb.className="btn btn-primary";
+    if(res.score>=8){nb.textContent=L2("Next challenge: Advance mock →","अगली चुनौती: उन्नत मॉक →");
+     nb.onclick=function(){if(typeof mockSetLevel==="function")mockSetLevel("adv");
+      if(typeof resetMock==="function")resetMock();go("mock")}}
+    else if(res.score>=5){nb.textContent=L2("Next challenge: Intermediate mock →","अगली चुनौती: मध्यम मॉक →");
+     nb.onclick=function(){if(typeof mockSetLevel==="function")mockSetLevel("inter");
+      if(typeof resetMock==="function")resetMock();go("mock")}}
+    else{nb.textContent=L2("Next: Basic level practice →","अगला कदम: आधार स्तर अभ्यास →");
+     nb.onclick=function(){
+      var exam=(typeof compExamForTrack==="function")?compExamForTrack(res.tid):null;
+      if(exam&&typeof openCompetition==="function")openCompetition(exam,"basic");
+      else go("practice")}}
+    row.appendChild(nb);
+   }
+  }catch(e){}
+ }
+ window.__qmDailyExtras=dailyExtras;
+ window.finishDaily=function(){
+  var r=prevFD.apply(this,arguments);
+  dailyExtras();
+  return r;
+ };
+ window.finishDaily._qm2=true;
+}
+
+/* ---------- Mock: mode choice, progress bar, instant feedback, flame ---------- */
+function mountModeChoice(){
+ var setup=$("mockSetup"),start=$("mockStartBtn");
+ if(!setup||!start||$("qmMockModes"))return;
+ var wrap=document.createElement("div");wrap.id="qmMockModes";
+ wrap.innerHTML='<label class="lbl">'+L2("Mock mode","मॉक मोड")+"</label>"+
+  '<div class="qm-mode-row" role="group" aria-label="'+L2("Mock mode","मॉक मोड")+'">'+
+  '<button type="button" class="qm-mode on" id="qmModeExam" aria-pressed="true"><b>'+
+   L2("⏱️ Exam mode","⏱️ परीक्षा मोड")+"</b><small>"+
+   L2("Like the real exam — answers and explanations only after submit.",
+      "असली परीक्षा जैसा — जवाब और व्याख्या जमा करने के बाद ही।")+"</small></button>"+
+  '<button type="button" class="qm-mode" id="qmModeInstant" aria-pressed="false"><b>'+
+   L2("💡 Instant feedback","💡 तुरंत जाँच")+"</b><small>"+
+   L2("Practice mode — every answer checked at once with explanation. Timer still runs.",
+      "अभ्यास मोड — हर जवाब तुरंत व्याख्या के साथ जाँचा जाएगा। टाइमर फिर भी चलेगा।")+"</small></button></div>";
+ setup.insertBefore(wrap,start);
+ function setMode(instant){
+  window.__qmInstant=!!instant;
+  $("qmModeExam").classList.toggle("on",!instant);
+  $("qmModeInstant").classList.toggle("on",!!instant);
+  $("qmModeExam").setAttribute("aria-pressed",instant?"false":"true");
+  $("qmModeInstant").setAttribute("aria-pressed",instant?"true":"false");
+ }
+ $("qmModeExam").onclick=function(){setMode(false)};
+ $("qmModeInstant").onclick=function(){setMode(true)};
+ setMode(!!window.__qmInstant);
+}
+mountModeChoice();
+if(typeof window.setLang==="function"&&!window.setLang._qm2){
+ var prevSL=window.setLang;
+ window.setLang=function(l){
+  var r=prevSL.apply(this,arguments);
+  var old=$("qmMockModes");if(old)old.remove();
+  mountModeChoice();
+  return r;
+ };
+ window.setLang._qm2=true;
+}
+if(typeof window.startMock==="function"&&!window.startMock._qm2){
+ var prevSM=window.startMock;
+ window.startMock=function(){
+  var r=prevSM.apply(this,arguments);
+  var mk=(typeof state!=="undefined")?state.mock:null;
+  if(mk){mk._instant=!!window.__qmInstant;mk._locked={};mk._lockOrder=[];
+   mk._qTimes={};mk._qView={idx:mk.idx,since:Date.now()}}
+  return r;
+ };
+ window.startMock._qm2=true;
+}
+function mockProgress(mk){
+ var live=$("mockLive");if(!live)return;
+ var bar=$("qmMockBarWrap");
+ if(!bar){bar=document.createElement("div");bar.id="qmMockBarWrap";
+  bar.innerHTML='<div class="qm-bar"><i id="qmMockBar"></i></div>'+
+   '<div class="qm-sub" id="qmMockProgTxt" style="color:var(--muted)"></div>';
+  var top=live.querySelector(".cbt-top");
+  if(top&&top.nextSibling)live.insertBefore(bar,top.nextSibling);
+  else live.insertBefore(bar,live.firstChild)}
+ var done=Object.keys(mk.ans).length,total=mk.track.qs.length;
+ var fill=$("qmMockBar");if(fill)fill.style.width=Math.round(done/total*100)+"%";
+ var txt=$("qmMockProgTxt");
+ if(txt)txt.textContent=L2(done+" of "+total+" answered","जवाब दिए: "+done+" / "+total)+
+  (mk._instant?L2(" • Instant feedback mode"," • तुरंत जाँच मोड"):"");
+}
+function mockFlame(mk){
+ var top=document.querySelector("#mockLive .cbt-top");if(!top)return;
+ var chip=$("qmMockFlame");
+ if(!chip){chip=document.createElement("span");chip.className="pill qm-flame";
+  chip.id="qmMockFlame";top.appendChild(chip)}
+ if(!mk._instant){chip.classList.add("hidden");return}
+ chip.classList.remove("hidden");
+ var streak=0,order=mk._lockOrder||[];
+ for(var i=order.length-1;i>=0;i--){
+  var qi=order[i];
+  if(mk._locked[qi]===mk.track.qs[qi].a)streak++;else break}
+ chip.textContent=streak>=2?"🔥 x"+streak:L2("🔥 streak","🔥 स्ट्रीक");
+ chip.title=L2("Correct answers in a row","लगातार सही जवाब");
+}
+if(typeof window.renderMock==="function"&&!window.renderMock._qm2){
+ var prevRM=window.renderMock;
+ window.renderMock=function(){
+  var mk=(typeof state!=="undefined")?state.mock:null;
+  /* time-per-question: pichhle sawal par bitaya samay */
+  if(mk&&mk._qView&&mk._qView.idx!==mk.idx){
+   mk._qTimes=mk._qTimes||{};
+   mk._qTimes[mk._qView.idx]=(mk._qTimes[mk._qView.idx]||0)+
+    Math.max(0,Math.round((Date.now()-mk._qView.since)/1000));
+   mk._qView={idx:mk.idx,since:Date.now()};
+  }
+  var r=prevRM.apply(this,arguments);
+  try{
+   mk=(typeof state!=="undefined")?state.mock:null;
+   if(!mk)return r;
+   mockProgress(mk);mockFlame(mk);
+   var q=mk.track.qs[mk.idx];
+   /* instant feedback: pehla chuna jawab lock + rang + vyakhya */
+   var exp=$("qmMockExp");
+   if(mk._instant&&q){
+    mk._locked=mk._locked||{};mk._lockOrder=mk._lockOrder||[];
+    if(mk.ans[mk.idx]!==undefined&&mk._locked[mk.idx]===undefined){
+     mk._locked[mk.idx]=mk.ans[mk.idx];mk._lockOrder.push(mk.idx);
+     mockProgress(mk);mockFlame(mk);
+    }
+    if(mk._locked[mk.idx]!==undefined){
+     mk.ans[mk.idx]=mk._locked[mk.idx];
+     var box=$("mOpts"),isHi=hi2(),opts=isHi?(q.oHi||q.o):q.o;
+     if(box)Array.prototype.forEach.call(box.children,function(b,j){
+      b.disabled=true;b.classList.remove("sel");
+      if(j===q.a)b.classList.add("correct");
+      else if(j===mk._locked[mk.idx])b.classList.add("wrong")});
+     if(!exp){exp=document.createElement("div");exp.id="qmMockExp";
+      var optsEl=$("mOpts");optsEl.parentNode.insertBefore(exp,optsEl.nextSibling)}
+     var ok=mk._locked[mk.idx]===q.a,txt=isHi?(q.h||q.e):(q.e||q.h);
+     exp.className="explain show";
+     exp.innerHTML="<strong>"+(ok?L2("Correct! 🎯","सही! 🎯")
+       :L2("Correct answer: ","सही जवाब: ")+"ABCD"[q.a]+". "+esc2(opts[q.a]))+
+      "</strong><br>"+esc2(txt||L2("Explanation is being added for this question.",
+                                   "इस सवाल की व्याख्या जोड़ी जा रही है।"));
+    }else if(exp){exp.className="explain";exp.innerHTML=""}
+   }else if(exp){exp.className="explain";exp.innerHTML=""}
+  }catch(e){}
+  return r;
+ };
+ window.renderMock._qm2=true;
+}
+
+/* ---------- Mock result: best, retry, next challenge, time insight ---------- */
+if(typeof window.submitMock==="function"&&!window.submitMock._qm2){
+ var prevSub=window.submitMock;
+ window.submitMock=function(auto){
+  var mk=(typeof state!=="undefined")?state.mock:null;
+  var snap=null;
+  if(mk){
+   if(mk._qView){mk._qTimes=mk._qTimes||{};
+    mk._qTimes[mk._qView.idx]=(mk._qTimes[mk._qView.idx]||0)+
+     Math.max(0,Math.round((Date.now()-mk._qView.since)/1000))}
+   snap={qs:mk.track.qs.slice(),ans:{},tid:mk.track.id,lvl:mk.lvlChoice||"mixed",
+    times:mk._qTimes||{},name:mk.track.name};
+   Object.keys(mk.ans).forEach(function(k){snap.ans[k]=mk.ans[k]});
+  }
+  var r=prevSub.apply(this,arguments);
+  if(!snap||(typeof state!=="undefined"&&state.mock))return r;
+  try{
+   var next=$("qmMockNext");if(!next)return r;
+   var c=0,wrongList=[];
+   snap.qs.forEach(function(q,i){
+    if(snap.ans[i]===q.a)c++;
+    else wrongList.push({q:q.q,qHi:q.qHi||q.q,o:q.o,oHi:q.oHi||q.o,a:q.a,
+     e:q.e,h:q.h,topic:q.t,subject:snap.name})});
+   var pct=snap.qs.length?Math.round(c/snap.qs.length*100):0;
+   window.__qmMockWrong=wrongList;
+   /* animated score line sabse upar */
+   var scoreLine=document.createElement("div");
+   scoreLine.innerHTML='<div class="qm-score"><span id="qmMockPct">0%</span></div>'+
+    '<div class="qm-sub">'+L2(c+" of "+snap.qs.length+" correct",
+                               snap.qs.length+" में से "+c+" सही")+"</div>";
+   next.insertBefore(scoreLine,next.firstChild);
+   countUp($("qmMockPct"),pct,"%");
+   /* personal best */
+   var bestKey="ep_qm_best_mock_"+snap.tid+"_"+snap.lvl,best=+lsGet(bestKey)||0;
+   var isBest=pct>best;
+   if(isBest)lsSet(bestKey,pct);
+   var bestDiv=document.createElement("div");bestDiv.className="qm-best";
+   bestDiv.textContent=isBest
+    ?L2("🏅 New personal best for this mock: "+pct+"%!","🏅 इस मॉक में नया व्यक्तिगत सर्वश्रेष्ठ: "+pct+"%!")
+    :L2("🏅 Personal best for this mock: "+best+"% — beat it next time, no hurry.",
+        "🏅 इस मॉक में व्यक्तिगत सर्वश्रेष्ठ: "+best+"% — अगली बार तोड़ना, कोई जल्दबाज़ी नहीं।");
+   next.appendChild(bestDiv);
+   /* time-per-question insight */
+   var tIdx=Object.keys(snap.times).map(Number).filter(function(i){return snap.times[i]>0});
+   if(tIdx.length>=3){
+    var sum=0,slow=tIdx[0];
+    tIdx.forEach(function(i){sum+=snap.times[i];
+     if(snap.times[i]>snap.times[slow])slow=i});
+    var avg=Math.round(sum/tIdx.length);
+    var slowTopic=(hi2()&&snap.qs[slow].tHi)?snap.qs[slow].tHi:snap.qs[slow].t;
+    var tDiv=document.createElement("div");tDiv.className="qm-sub";
+    tDiv.textContent="⏱ "+L2(
+     "Average "+avg+" sec per question. Slowest: Q"+(slow+1)+" ("+slowTopic+", "+snap.times[slow]+" sec) — revise this topic and your speed will grow.",
+     "औसत "+avg+" सेकंड प्रति सवाल। सबसे धीमा: सवाल "+(slow+1)+" ("+slowTopic+", "+snap.times[slow]+" सेकंड) — यह विषय दोहराओ, गति बढ़ेगी।");
+    next.appendChild(tDiv);
+   }
+   /* retry + next challenge */
+   var row=next.querySelector(".qm-row");
+   if(row){
+    if(wrongList.length){
+     var rb=document.createElement("button");rb.type="button";rb.className="btn btn-ghost";
+     rb.textContent=L2("🔁 Retry wrong questions ("+wrongList.length+")",
+                       "🔁 गलत सवाल दोहराओ ("+wrongList.length+")");
+     rb.onclick=function(){
+      var host=$("qmMockRetry");
+      if(!host){host=document.createElement("div");host.id="qmMockRetry";
+       $("mockResult").appendChild(host)}
+      window.qmRetry(window.__qmMockWrong,"qmMockRetry",snap.tid,"Mock Retry")};
+     row.appendChild(rb);
+    }
+    var nb=document.createElement("button");nb.type="button";nb.className="btn btn-primary";
+    var nextLvl=snap.lvl==="mixed"?"inter":snap.lvl==="inter"?"adv":null;
+    if(pct>=70&&nextLvl){
+     nb.textContent=L2("Next challenge: "+(nextLvl==="adv"?"Advance":"Intermediate")+" mock →",
+                       "अगली चुनौती: "+(nextLvl==="adv"?"उन्नत":"मध्यम")+" मॉक →");
+     nb.onclick=function(){if(typeof resetMock==="function")resetMock();
+      if(typeof mockSetLevel==="function")mockSetLevel(nextLvl);go("mock")};
+    }else if(pct>=70){
+     nb.textContent=L2("Next challenge: today's Daily Quiz →","अगली चुनौती: आज का रोज़ क्विज़ →");
+     nb.onclick=function(){go("daily")};
+    }else if(pct>=40){
+     nb.textContent=L2("Revise weak topics, then retry this mock →","कमज़ोर विषय दोहराओ, फिर यही मॉक फिर दो →");
+     nb.onclick=function(){
+      var weak=window.__qmMockWeak&&window.__qmMockWeak[0];
+      if(weak&&typeof window.qmWeakPractice==="function")window.qmWeakPractice(snap.tid,weak);
+      else go("practice")};
+    }else{
+     nb.textContent=L2("Next: Basic level practice →","अगला कदम: आधार स्तर अभ्यास →");
+     nb.onclick=function(){
+      var exam=(typeof compExamForTrack==="function")?compExamForTrack(snap.tid):null;
+      if(exam&&typeof openCompetition==="function")openCompetition(exam,"basic");
+      else go("practice")};
+    }
+    row.appendChild(nb);
+   }
+  }catch(e){}
+  return r;
+ };
+ window.submitMock._qm2=true;
+}
+})();
+</script>
+
+<script>
+/* Daily result card: section dobara khule to card wapas banao */
+(function(){
+"use strict";
+/* Stats/UI update ki galti quiz ya mock submit ko kabhi na roke */
+["record","updateStats","updateRewards","renderLeaderboard","renderAnalytics","nbCapture","renderNotebook","renderSmart","renderLevel"].forEach(function(name){
+ if(typeof window[name]==="function"&&!window[name]._qmSafe){
+  var orig=window[name];
+  window[name]=function(){try{return orig.apply(this,arguments)}catch(e){}};
+  window[name]._qmSafe=true;
+ }
+});
+setInterval(function(){
+ try{
+  var done=document.getElementById("dailyDone");
+  if(done&&!done.classList.contains("hidden")&&window.__qmDailyResult&&
+     !document.getElementById("qmDailyReview")&&
+     typeof window.__qmBuildDailyCard==="function"){window.__qmBuildDailyCard();
+     if(typeof window.__qmDailyExtras==="function")window.__qmDailyExtras()}
+ }catch(e){}
+},1200);
 })();
 </script>
 
