@@ -37789,6 +37789,466 @@ setInterval(function(){
 })();
 </script>
 
+<style>
+/* Mock submit robust layer: confirm bar hamesha overlay ke upar */
+#mockConfirm,#pmConfirm,#hallConfirm{position:relative;z-index:130;scroll-margin-top:96px;scroll-margin-bottom:190px}
+#mockConfirm .btn,#pmConfirm .btn,#hallConfirm .btn{position:relative;z-index:131;pointer-events:auto!important;touch-action:manipulation;min-height:52px}
+body.ep-confirm-open .chatbot-wrap{display:none!important}
+.ep-confirm-prog{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin:10px 0 4px}
+.ep-confirm-prog i{display:block;height:100%;background:var(--grad2);border-radius:99px}
+.ep-confirm-note{font-size:13.5px;font-weight:600;line-height:1.55;margin-top:6px}
+#mockResult,#pmResultWrap,#hallResultWrap{scroll-margin-top:96px}
+@media (prefers-reduced-motion:reduce){.ep-confirm-prog i{transition:none}}
+</style>
+<script>
+/* ===== Mock submit robust layer =====
+   Live issue: Submit -> "Yes, submit" kabhi unresponsive lagta tha,
+   result screen nahi aata tha. Wajah ke teen raaste band kiye:
+   1) Floating "Doubt?" button / bottom nav confirm buttons ko dhak
+      sakta tha — confirm khulte hi wo chhup jata hai, confirm bar
+      z-index me sabse upar, screen ke beech me scroll hota hai.
+   2) Inline onclick par bharosa nahi — document-level capture
+      binding se Yes button hamesha hamare handler tak pahunchega.
+   3) Submit chain ke kisi wrapper me error aaye to bhi result
+      screen fallback se banega — score, sahi/galat/chhode, weak
+      topics, explanation review aur next step ke saath.
+   Saath me: submit se pehle answered progress + "chhode sawal
+   pehle karo" jump, taaki student galti se aadha mock submit
+   na kare aur pura mock dhyaan se kare. */
+(function(){
+"use strict";
+function $(id){return document.getElementById(id)}
+function hi(){return typeof state!=="undefined"&&state&&state.lang==="hi"}
+function L(en,hn){return hi()?hn:en}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){
+ return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function visible(el){return !!el&&!el.classList.contains("hidden")&&el.offsetParent!==null}
+function scrollToEl(el){
+ if(!el)return;
+ try{el.scrollIntoView({behavior:"smooth",block:"center"})}
+ catch(e){try{el.scrollIntoView()}catch(e2){}}
+}
+
+/* ---------- confirm bar: overlay se upar, beech me, focus ke saath ---------- */
+var CONFIRMS=["mockConfirm","pmConfirm","hallConfirm"];
+function anyConfirmOpen(){
+ return CONFIRMS.some(function(id){var el=$(id);
+  return el&&!el.classList.contains("hidden")});
+}
+function syncConfirmOverlay(){
+ document.body.classList.toggle("ep-confirm-open",anyConfirmOpen());
+}
+function openConfirm(id){
+ var el=$(id);if(!el)return;
+ el.classList.remove("hidden");
+ syncConfirmOverlay();
+ scrollToEl(el);
+ var yes=el.querySelector(".btn-primary");
+ if(yes){try{yes.focus({preventScroll:true})}catch(e){}}
+}
+CONFIRMS.forEach(function(id){
+ var el=$(id);if(!el||typeof MutationObserver==="undefined")return;
+ new MutationObserver(function(){
+  syncConfirmOverlay();
+  if(!el.classList.contains("hidden"))scrollToEl(el);
+ }).observe(el,{attributes:true,attributeFilter:["class"]});
+});
+
+/* ---------- mock confirm: progress + chhode sawal par jump ---------- */
+function decorateMockConfirm(){
+ var bar=$("mockConfirm");if(!bar)return;
+ var mk=(typeof state!=="undefined"&&state)?state.mock:null;
+ if(!mk||!mk.track||!mk.track.qs)return;
+ var total=mk.track.qs.length,done=0,firstSkip=-1;
+ mk.track.qs.forEach(function(_,i){
+  if(mk.ans&&mk.ans[i]!==undefined)done++;
+  else if(firstSkip<0)firstSkip=i});
+ var pct=total?Math.round(done/total*100):0;
+ var host=$("epConfirmExtra");
+ if(!host){
+  host=document.createElement("div");host.id="epConfirmExtra";
+  var txt=$("mockConfirmText");
+  if(txt&&txt.nextSibling)bar.insertBefore(host,txt.nextSibling);
+  else bar.appendChild(host);
+ }
+ host.innerHTML='<div class="ep-confirm-prog" aria-hidden="true"><i style="width:'+pct+'%"></i></div>'+
+  '<div class="ep-confirm-note">'+esc(L(
+   done+" of "+total+" answered ("+pct+"%).",
+   total+" में से "+done+" सवालों के जवाब दिए ("+pct+"%)।"))+
+  (firstSkip>=0?esc(L(
+   " "+(total-done)+" question(s) are still left — attempting them can only help your score practice.",
+   " अभी "+(total-done)+" सवाल बाकी हैं — उन्हें करने से अभ्यास और पक्का होगा।")):"")+"</div>"+
+  (firstSkip>=0?'<div style="margin-top:8px"><button type="button" class="btn btn-blue" id="epJumpSkip">'+
+   esc(L("Attempt skipped questions first →","पहले छोड़े हुए सवाल करो →"))+"</button></div>":"");
+ var yesBtn=bar.querySelector(".btn-primary");
+ if(yesBtn&&!yesBtn.disabled){
+  yesBtn.removeAttribute("data-ep-label");
+  yesBtn.textContent=L("Yes, submit","हाँ, जमा करो");
+ }
+ var jump=$("epJumpSkip");
+ if(jump)jump.onclick=function(){
+  var m=(typeof state!=="undefined"&&state)?state.mock:null;
+  if(!m||!m.track||!m.track.qs)return;
+  for(var i=0;i<m.track.qs.length;i++){
+   if(!m.ans||m.ans[i]===undefined){m.idx=i;break}}
+  bar.classList.add("hidden");syncConfirmOverlay();
+  if(typeof window.renderMock==="function")try{window.renderMock()}catch(e){}
+  scrollToEl($("mockLive"));
+ };
+}
+if(typeof window.mockAskSubmit==="function"&&!window.mockAskSubmit._epFix){
+ var prevAsk=window.mockAskSubmit;
+ window.mockAskSubmit=function(){
+  var r;
+  try{r=prevAsk.apply(this,arguments)}catch(e){}
+  decorateMockConfirm();
+  openConfirm("mockConfirm");
+  return r;
+ };
+ window.mockAskSubmit._epFix=true;
+}
+["pmAskSubmit","hallAskFinal","hallAskSection"].forEach(function(name){
+ if(typeof window[name]!=="function"||window[name]._epFix)return;
+ var prev=window[name],barId=(name==="pmAskSubmit")?"pmConfirm":"hallConfirm";
+ window[name]=function(){
+  var r;try{r=prev.apply(this,arguments)}catch(e){}
+  openConfirm(barId);return r;
+ };
+ window[name]._epFix=true;
+});
+
+/* ---------- fallback result: error aaye to bhi result dikhe ---------- */
+function markingFor(id){
+ try{
+  if(typeof window.mockMarking==="function"){
+   var m=window.mockMarking({id:id||""});
+   if(m&&m.length>=2)return m;
+  }
+ }catch(e){}
+ return id==="med"?[4,1]:id==="ssc"?[2,0.5]:id==="apt"?[1,0]:[1,0.25];
+}
+function tally(qs,ans){
+ var c=0,w=0,sk=0,weak={},wrong=[];
+ (qs||[]).forEach(function(q,i){
+  var chosen=ans?ans[i]:undefined;
+  if(chosen===undefined){sk++;wrong.push({q:q,i:i,chosen:undefined})}
+  else if(chosen===q.a)c++;
+  else{w++;wrong.push({q:q,i:i,chosen:chosen})}
+  if(chosen!==q.a){
+   var t=(hi()&&(q.tHi||q.topicHi))||q.t||q.topic||"General";
+   weak[t]=(weak[t]||0)+1;
+  }
+ });
+ return{c:c,w:w,sk:sk,weak:weak,wrong:wrong,
+  weakList:Object.keys(weak).sort(function(a,b){return weak[b]-weak[a]})};
+}
+function reviewHTML(snap,t){
+ var rows=t.wrong.map(function(x){
+  var q=x.q,opts=(hi()&&q.oHi)?q.oHi:(q.o||[]);
+  var exp=hi()?(q.h||q.e):(q.e||q.h);
+  return "<details><summary>"+(x.chosen===undefined?"⏭️":"❌")+" Q"+(x.i+1)+". "+
+   esc((hi()&&q.qHi)?q.qHi:q.q)+"</summary><p>"+
+   esc(L("Your answer: ","तुम्हारा जवाब: "))+"<strong>"+
+   esc(x.chosen===undefined?L("Skipped","छोड़ा"):opts[x.chosen])+"</strong><br>"+
+   esc(L("Correct answer: ","सही जवाब: "))+"<strong>"+esc(opts[q.a])+"</strong></p>"+
+   (exp?"<p>"+esc(exp)+"</p>":"")+"</details>";
+ }).join("");
+ return '<div class="qm-on-grad" id="epFixReview"><h3 style="margin:10px 0 6px">'+
+  esc(L("Answer review — explanation with every wrong or skipped question",
+        "जवाब समीक्षा — हर गलत या छोड़े सवाल के साथ व्याख्या"))+"</h3>"+
+  (t.weakList.length?'<div class="qm-sub"><strong>'+
+   esc(L("Weak topics — revise these first:","कमज़ोर विषय — पहले ये दोहराओ:"))+
+   "</strong> "+esc(t.weakList.join(", "))+"</div>":"")+
+  '<div class="qm-review">'+rows+"</div></div>";
+}
+function nextStepHTML(snap,t){
+ return '<div class="qm-on-grad" id="epFixNext"><div class="qm-sub"><strong>'+
+  esc(t.wrong.length
+   ?L("Next step: retry the wrong questions now, while they are fresh — that is where marks grow.",
+      "अगला कदम: गलत सवाल अभी दोहराओ, जब ताज़ा हैं — अंक वहीं से बढ़ते हैं।")
+   :L("Perfect mock! Next step: try a harder level or today's Daily Quiz.",
+      "पूरा सही मॉक! अगला कदम: कठिन स्तर या आज का रोज़ क्विज़ आज़माओ।"))+
+  '</strong></div><div class="qm-row">'+
+  (t.wrong.length?'<button type="button" class="btn btn-blue" id="epFixRetry">'+
+   esc(L("🔁 Retry wrong questions ("+t.wrong.length+")",
+         "🔁 गलत सवाल दोहराओ ("+t.wrong.length+")"))+"</button>":"")+
+  '<button type="button" class="btn btn-ghost" id="epFixAnother">'+
+   esc(L("Try another mock","दूसरा मॉक दो"))+"</button>"+
+  '<button type="button" class="btn btn-ghost" id="epFixMistakes">'+
+   esc(L("Mistake Notebook","गलती-नोटबुक"))+"</button>"+
+  "</div><div id=\"epFixRetryHost\"></div></div>";
+}
+function bindNextStep(snap,t){
+ var rb=$("epFixRetry");
+ if(rb)rb.onclick=function(){
+  if(typeof window.qmRetry!=="function")return;
+  var list=t.wrong.map(function(x){var q=x.q;return{
+   q:q.q,qHi:q.qHi||q.q,o:q.o,oHi:q.oHi||q.o,a:q.a,e:q.e,h:q.h,
+   topic:q.t||q.topic||"General",subject:snap.name}});
+  window.qmRetry(list,"epFixRetryHost",snap.tid||"apt","Mock Retry");
+ };
+ var ab=$("epFixAnother");
+ if(ab)ab.onclick=function(){
+  if(typeof window.resetMock==="function")try{window.resetMock()}catch(e){}
+  if(typeof window.go==="function")window.go("mock");
+  scrollToEl($("mockSetup"));
+ };
+ var mb=$("epFixMistakes");
+ if(mb)mb.onclick=function(){if(typeof window.go==="function")window.go("mistakes")};
+}
+function ensureMockExtras(snap){
+ var host=$("mockResult");if(!host||!snap)return;
+ var t=tally(snap.qs,snap.ans);
+ if(!$("ep7MockReview")&&!$("epFixReview")&&t.wrong.length){
+  var d=document.createElement("div");d.innerHTML=reviewHTML(snap,t);
+  host.appendChild(d.firstChild);
+ }
+ if(!$("qmMockNext")&&!$("epFixNext")){
+  var d2=document.createElement("div");d2.innerHTML=nextStepHTML(snap,t);
+  host.appendChild(d2.firstChild);bindNextStep(snap,t);
+ }
+}
+function mockSnapshot(){
+ var mk=(typeof state!=="undefined"&&state)?state.mock:null;
+ if(!mk||!mk.track||!mk.track.qs||!mk.track.qs.length)return null;
+ var ans={};
+ Object.keys(mk.ans||{}).forEach(function(k){ans[k]=mk.ans[k]});
+ return{qs:mk.track.qs.slice(),ans:ans,tid:mk.track.id||"",
+  name:mk.track.name||"Mock",mark:mk.track.mark||"",
+  coins:(typeof state!=="undefined")?state.coins:0,
+  mockDone:(typeof state!=="undefined")?(state.mockDone||0):0};
+}
+function mockFallbackResult(snap,auto){
+ var t=tally(snap.qs,snap.ans),mm=markingFor(snap.tid);
+ var score=Math.round((t.c*mm[0]-t.w*mm[1])*100)/100;
+ var maxS=snap.qs.length*mm[0];
+ var pct=maxS?Math.round(score/maxS*100):0;
+ try{clearInterval(state.timerId)}catch(e){}
+ var live=$("mockLive"),res=$("mockResult"),bar=$("mockConfirm");
+ if(live)live.classList.add("hidden");
+ if(bar)bar.classList.add("hidden");
+ if(res)res.classList.remove("hidden");
+ var rt=$("rText");
+ if(rt)rt.textContent=(auto?L("Time up! ","समय खत्म! "):"")+
+  snap.name+" — "+L("your score: ","तुम्हारा स्कोर: ")+score+" / "+maxS+
+  " ("+pct+"%) • "+L("Correct: ","सही: ")+t.c+" • "+
+  L("Wrong: ","गलत: ")+t.w+" • "+L("Skipped: ","छोड़े: ")+t.sk;
+ var rd=$("rDetail");
+ if(rd&&!rd.innerHTML)rd.innerHTML=esc(L(
+  "Marking: +"+mm[0]+" for correct"+(mm[1]?", −"+mm[1]+" for wrong":"")+". "+
+  (pct>=70?"Very good! Keep this speed with revision."
+   :pct>=40?"Good try! Revise the weak topics below, then take this mock again."
+   :"No problem — every topper starts here. Revise the weak topics below one by one."),
+  "मार्किंग: सही पर +"+mm[0]+(mm[1]?", गलत पर −"+mm[1]:"")+"। "+
+  (pct>=70?"बहुत बढ़िया! दोहराव के साथ यही गति बनाए रखो।"
+   :pct>=40?"अच्छा प्रयास! नीचे के कमज़ोर विषय दोहराओ, फिर यही मॉक फिर दो।"
+   :"कोई बात नहीं — हर टॉपर यहीं से शुरू करता है। नीचे के कमज़ोर विषय एक-एक करके पक्के करो।")));
+ if(typeof state!=="undefined"&&state){
+  if(state.coins===snap.coins)state.coins+=30;
+  if((state.mockDone||0)===snap.mockDone)state.mockDone=(state.mockDone||0)+1;
+  state.lastMock={score:score,max:maxS,c:t.c,total:snap.qs.length,name:snap.name};
+  state.mock=null;
+  if(typeof window.updateRewards==="function")try{window.updateRewards()}catch(e){}
+  if(typeof window.saveProgress==="function")try{window.saveProgress()}catch(e){}
+ }
+ window.__qmMockWeak=t.weakList;window.__qmMockTrack=snap.tid;
+ ensureMockExtras(snap);
+ syncConfirmOverlay();
+ scrollToEl(res);
+}
+
+/* ---------- outermost submit wrappers: kabhi atke nahi ---------- */
+var submitting={mock:false,pm:false,hall:false};
+function setYesState(barId,busy){
+ var bar=$(barId);if(!bar)return;
+ var yes=bar.querySelector(".btn-primary");if(!yes)return;
+ if(busy){
+  if(!yes.getAttribute("data-ep-label"))yes.setAttribute("data-ep-label",yes.textContent);
+  yes.textContent=L("Submitting…","जमा हो रहा है…");
+  yes.disabled=true;
+ }else{
+  var lbl=yes.getAttribute("data-ep-label");
+  if(lbl)yes.textContent=lbl;
+  yes.disabled=false;
+ }
+}
+if(typeof window.submitMock==="function"&&!window.submitMock._epFix){
+ var prevSubmitMock=window.submitMock;
+ window.submitMock=function(auto){
+  if(submitting.mock)return;
+  var snap=mockSnapshot();
+  if(!snap){
+   /* mock pehle hi submit ho chuka ho to result par le jao */
+   if(visible($("mockResult")))scrollToEl($("mockResult"));
+   return;
+  }
+  submitting.mock=true;setYesState("mockConfirm",true);
+  var r,failed=false;
+  try{r=prevSubmitMock.call(this,auto)}catch(e){failed=true}
+  var res=$("mockResult"),rt=$("rText");
+  var shown=visible(res)&&rt&&rt.textContent.trim().length>0;
+  var stillLive=(typeof state!=="undefined"&&state&&state.mock);
+  if(failed&&!shown||stillLive||!shown){
+   try{mockFallbackResult(snap,auto)}catch(e2){
+    /* aakhri raasta: result card to dikhao hi */
+    var live=$("mockLive");if(live)live.classList.add("hidden");
+    if(res)res.classList.remove("hidden");
+    if(rt&&!rt.textContent)rt.textContent=L(
+     "Mock submitted. Your result is saved — open Progress to see your score.",
+     "मॉक जमा हो गया। तुम्हारा परिणाम सहेजा गया — स्कोर प्रगति में देखो।");
+    if(typeof state!=="undefined"&&state)state.mock=null;
+   }
+  }else{
+   try{ensureMockExtras(snap)}catch(e3){}
+   var bar=$("mockConfirm");if(bar)bar.classList.add("hidden");
+   syncConfirmOverlay();scrollToEl(res);
+  }
+  setYesState("mockConfirm",false);
+  setTimeout(function(){submitting.mock=false},400);
+  return r;
+ };
+ window.submitMock._epFix=true;
+}
+if(typeof window.startMock==="function"&&!window.startMock._epFix){
+ var prevStartMock=window.startMock;
+ window.startMock=function(){
+  submitting.mock=false;setYesState("mockConfirm",false);
+  var bar=$("mockConfirm");if(bar)bar.classList.add("hidden");
+  syncConfirmOverlay();
+  return prevStartMock.apply(this,arguments);
+ };
+ window.startMock._epFix=true;
+}
+
+/* PYQ mock fallback */
+function pmFallbackResult(snap,auto){
+ var t=tally(snap.qs,snap.ans);
+ var score=Math.round((t.c*snap.pos-t.w*snap.neg)*100)/100;
+ var maxS=snap.qs.length*snap.pos;
+ var pct=maxS?Math.round(score/maxS*100):0;
+ try{clearInterval(pmTimerId)}catch(e){}
+ var live=$("pmLive"),res=$("pmResultWrap"),bar=$("pmConfirm");
+ if(live)live.classList.add("hidden");
+ if(bar)bar.classList.add("hidden");
+ if(res)res.classList.remove("hidden");
+ var rt=$("pmResultText");
+ if(rt&&!rt.innerHTML)rt.innerHTML=(auto?esc(L("Time up! Auto-submitted.","समय खत्म! खुद जमा हो गया।"))+"<br>":"")+
+  "<strong>"+esc(snap.name)+"</strong> — "+esc(L("your score: ","तुम्हारा स्कोर: "))+
+  "<strong>"+score+" / "+maxS+"</strong> ("+pct+"%)<br>"+
+  esc(L("Correct: ","सही: ")+t.c+" • "+L("Wrong: ","गलत: ")+t.w+" • "+
+      L("Skipped: ","छोड़े: ")+t.sk);
+ syncConfirmOverlay();scrollToEl(res);
+}
+if(typeof window.submitPyqMock==="function"&&!window.submitPyqMock._epFix){
+ var prevSubmitPm=window.submitPyqMock;
+ window.submitPyqMock=function(auto){
+  if(submitting.pm)return;
+  var snap=null;
+  try{
+   if(typeof pm!=="undefined"&&pm&&pm.qs&&pm.qs.length){
+    var ans={};Object.keys(pm.ans||{}).forEach(function(k){ans[k]=pm.ans[k]});
+    snap={qs:pm.qs.slice(),ans:ans,name:(pm.exam&&pm.exam.name)||"PYQ Mock",
+     pos:(pm.exam&&pm.exam.pos)||1,neg:(pm.exam&&pm.exam.neg)||0};
+   }
+  }catch(e){}
+  if(!snap){
+   if(visible($("pmResultWrap")))scrollToEl($("pmResultWrap"));
+   return;
+  }
+  submitting.pm=true;setYesState("pmConfirm",true);
+  var r,failed=false;
+  try{r=prevSubmitPm.call(this,auto)}catch(e2){failed=true}
+  if(failed||!visible($("pmResultWrap"))){
+   try{pmFallbackResult(snap,auto)}catch(e3){}
+  }else{
+   var bar=$("pmConfirm");if(bar)bar.classList.add("hidden");
+   syncConfirmOverlay();scrollToEl($("pmResultWrap"));
+  }
+  setYesState("pmConfirm",false);
+  setTimeout(function(){submitting.pm=false},400);
+  return r;
+ };
+ window.submitPyqMock._epFix=true;
+}
+
+/* Exam Hall fallback */
+function hallFallbackResult(snap,auto){
+ var t=tally(snap.qs,snap.ans);
+ var score=Math.round((t.c*snap.pos-t.w*snap.neg)*100)/100;
+ var maxS=snap.qs.length*snap.pos;
+ var pct=maxS?Math.round(score/maxS*100):0;
+ try{clearInterval(hallTimerId)}catch(e){}
+ var live=$("hallLive"),res=$("hallResultWrap"),bar=$("hallConfirm");
+ if(live)live.classList.add("hidden");
+ if(bar)bar.classList.add("hidden");
+ if(res)res.classList.remove("hidden");
+ var rt=$("hallResultText");
+ if(rt&&!rt.innerHTML)rt.innerHTML=(auto?esc(L("Time up — OMR submitted itself.","समय खत्म — OMR खुद जमा हो गई।"))+"<br>":"")+
+  "<strong>"+esc(snap.name)+"</strong> — "+esc(L("your score: ","तुम्हारा स्कोर: "))+
+  "<strong>"+score+" / "+maxS+"</strong> ("+pct+"%)<br>"+
+  esc(L("Correct: ","सही: ")+t.c+" • "+L("Wrong: ","गलत: ")+t.w+" • "+
+      L("Skipped: ","छोड़े: ")+t.sk);
+ syncConfirmOverlay();scrollToEl(res);
+}
+if(typeof window.submitHall==="function"&&!window.submitHall._epFix){
+ var prevSubmitHall=window.submitHall;
+ window.submitHall=function(auto){
+  if(submitting.hall)return;
+  var snap=null;
+  try{
+   if(typeof hall!=="undefined"&&hall&&hall.qs&&hall.qs.length){
+    var ans={};Object.keys(hall.ans||{}).forEach(function(k){ans[k]=hall.ans[k]});
+    snap={qs:hall.qs.slice(),ans:ans,name:(hall.exam&&hall.exam.name)||"Exam Hall",
+     pos:(hall.exam&&hall.exam.pos)||1,neg:(hall.exam&&hall.exam.neg)||0};
+   }
+  }catch(e){}
+  if(!snap){
+   if(visible($("hallResultWrap")))scrollToEl($("hallResultWrap"));
+   return;
+  }
+  submitting.hall=true;setYesState("hallConfirm",true);
+  var r,failed=false;
+  try{r=prevSubmitHall.call(this,auto)}catch(e2){failed=true}
+  if(failed||!visible($("hallResultWrap"))){
+   try{hallFallbackResult(snap,auto)}catch(e3){}
+  }else{
+   var bar=$("hallConfirm");if(bar)bar.classList.add("hidden");
+   syncConfirmOverlay();scrollToEl($("hallResultWrap"));
+  }
+  setYesState("hallConfirm",false);
+  setTimeout(function(){submitting.hall=false},400);
+  return r;
+ };
+ window.submitHall._epFix=true;
+}
+
+/* ---------- explicit capture binding: inline onclick fail ho to bhi ---------- */
+document.addEventListener("click",function(ev){
+ var t=ev.target;
+ if(!t||!t.closest)return;
+ var yesMock=t.closest("#mockConfirm .btn-primary");
+ var yesPm=t.closest("#pmConfirm .btn-primary");
+ var yesHall=t.closest("#hallConfirmYes");
+ if(!yesMock&&!yesPm&&!yesHall)return;
+ ev.preventDefault();ev.stopPropagation();
+ if(yesMock)window.submitMock(false);
+ else if(yesPm)window.submitPyqMock(false);
+ else if(typeof window.hallConfirmAction==="function"){
+  try{window.hallConfirmAction()}catch(e){
+   if(typeof window.submitHall==="function")window.submitHall(false);
+  }
+ }
+},true);
+/* No / cancel dabane par overlay wapas */
+document.addEventListener("click",function(ev){
+ var t=ev.target;
+ if(t&&t.closest&&t.closest("#mockConfirm .btn-soft,#pmConfirm .btn-soft,#hallConfirm .btn-soft"))
+  setTimeout(syncConfirmOverlay,30);
+},true);
+syncConfirmOverlay();
+})();
+</script>
+
 </body>
 
 </html>
