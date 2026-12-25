@@ -9055,7 +9055,7 @@ function setSession(u){
   var exam=Object.prototype.hasOwnProperty.call(EXAM_NAMES,u.exam)?u.exam:"ssc";
   currentUser={name:String(u.name||"Student").slice(0,60),email:String(u.email||"").slice(0,254),exam:exam,lang:(u.lang==="hi"?"hi":"en"),target:(u.target||10),photo:(u.photo||"")};
   if(typeof setLang==="function"&&u.lang&&(typeof state==="undefined"||state.lang!==u.lang)){try{setLang(u.lang)}catch(e){}}
-  try{sessionStorage.removeItem("exampilot_goal_v1")}catch(e){}
+  try{sessionStorage.removeItem("exampilot_goal_v1");localStorage.removeItem("exampilot_goal_v1")}catch(e){}
   try{localStorage.setItem(AUTH_SESSION_KEY,JSON.stringify({email:currentUser.email,ts:Date.now()}))}catch(e){}
   applyAuthUI();
 }
@@ -9063,7 +9063,7 @@ function logoutUser(){
   var name=currentUser?currentUser.name:"";
   currentUser=null;authClearPw();
   try{localStorage.removeItem(AUTH_SESSION_KEY)}catch(e){}
-  try{sessionStorage.removeItem(AUTH_GUEST_KEY);sessionStorage.removeItem("exampilot_goal_v1")}catch(e){}
+  try{sessionStorage.removeItem(AUTH_GUEST_KEY);sessionStorage.removeItem("exampilot_goal_v1");localStorage.removeItem("exampilot_goal_v1")}catch(e){}
   applyAuthUI();
   showGate();
   toast(authL("Logged out"+(name?", "+name:"")+" — cloud progress stays saved in your cloud account; guest progress stays on this phone.","लॉगआउट हो गया"+(name?", "+name:"")+" — क्लाउड प्रगति तुम्हारे क्लाउड खाते में सुरक्षित है; अतिथि प्रगति इस फ़ोन पर रहती है।"));
@@ -10905,12 +10905,14 @@ var GOAL_INFO={
 };
 function getGoal(){
  try{var g=sessionStorage.getItem(GOAL_KEY);if(g&&GOAL_INFO[g])return g}catch(e){}
+ try{var g2=localStorage.getItem(GOAL_KEY);if(g2&&GOAL_INFO[g2])return g2}catch(e){}
  if(typeof currentUser!=="undefined"&&currentUser&&GOAL_INFO[currentUser.exam])return currentUser.exam;
  return null;
 }
 function setGoal(v,quiet){
  if(!GOAL_INFO[v])return;
  try{sessionStorage.setItem(GOAL_KEY,v)}catch(e){}
+ try{localStorage.setItem(GOAL_KEY,v)}catch(e){}
  if(typeof currentUser!=="undefined"&&currentUser){
   currentUser.exam=v;
   /* CUET account ke exam list me nahi hai, wo sirf session goal rahega */
@@ -10923,10 +10925,18 @@ function setGoal(v,quiet){
   var el=document.getElementById(id);
   if(el&&el.querySelector('option[value="'+v+'"]')&&el.value!==v)el.value=v;
  });
- if(typeof gateSyncGoal==="function")gateSyncGoal(v);
+ if(typeof gateSyncGoal==="function")try{gateSyncGoal(v)}catch(e){}
  if(typeof restartPractice==="function")try{restartPractice()}catch(e){}
  if(typeof mockInfo==="function")try{mockInfo()}catch(e){}
- if(window.renderHomeDash)renderHomeDash();
+ /* Home turant nayi exam dikhaye: ek hissa fail ho to bhi picker/tick na atke */
+ if(window.renderHomeDash)try{renderHomeDash()}catch(e){}
+ if(window.renderHomePath)try{renderHomePath()}catch(e){}
+ /* cloud account hai to nayi exam profile me bhi save ho (guest par no-op) */
+ if(typeof epCloudSync==="function"){
+  clearTimeout(window._epGoalSyncT);
+  window._epGoalSyncT=setTimeout(function(){try{epCloudSync(true)}catch(e){}},700);
+  setTimeout(function(){try{epCloudSync(true)}catch(e){}},4500);
+ }
  if(!quiet&&typeof toast==="function"){
   var hi=(typeof state!=="undefined"&&state.lang==="hi");
   toast(hi?("हो गया — होम पर अब सिर्फ़ "+GOAL_INFO[v].hi+" दिखेगा।")
@@ -10953,22 +10963,23 @@ function setGoal(v,quiet){
   var _g=(typeof getGoal==="function")?getGoal():null;
   var exam=_g?GOAL_INFO[_g][hi?"hi":"en"]:(currentUser?(EXAM_NAMES[currentUser.exam]||currentUser.exam):"");
   var day=new Date().toLocaleDateString(hi?"hi-IN":"en-IN",{weekday:"long",day:"numeric",month:"long"});
-  $("homeGreet").innerHTML=(hi?"नमस्ते, ":"Hello, ")+"<span>"+escHtml(name)+"</span>";
-  $("homeSub").textContent=day+(exam?(hi?" • "+exam+" की तैयारी":" • "+exam+" preparation"):(hi?" • आज की पढ़ाई शुरू करें?":" • Shall we start today's study?"));
-  $("homeAvatar").textContent=currentUser?name.charAt(0).toUpperCase():"🎓";
+  var _hg=$("homeGreet");if(_hg)_hg.innerHTML=(hi?"नमस्ते, ":"Hello, ")+"<span>"+escHtml(name)+"</span>";
+  var _hs=$("homeSub");if(_hs)_hs.textContent=day+(exam?(hi?" • "+exam+" की तैयारी":" • "+exam+" preparation"):(hi?" • आज की पढ़ाई शुरू करें?":" • Shall we start today's study?"));
+  var _ha=$("homeAvatar");if(_ha)_ha.textContent=currentUser?name.charAt(0).toUpperCase():"🎓";
   var goal=Math.min(state.attempted,10);
-  $("homeGoal").textContent=goal+" / 10";
-  $("homeGoalSub").textContent=state.attempted>=10?(hi?"लक्ष्य पूरा":"Goal complete"):(hi?"आज का लक्ष्य":"Today’s goal");
-  $("homeGoalBar").style.width=(goal*10)+"%";
-  $("homeStreak").textContent=(hi?"दिन ":"Day ")+state.streak;
-  $("homeStreakSub").textContent=state.dailyDone?(hi?"आज हो गया":"Done today"):(hi?"स्ट्रीक":"Streak");
-  $("homeCoins").textContent=state.coins;
+  var _set=function(id,txt){var el=$(id);if(el)el.textContent=txt};
+  _set("homeGoal",goal+" / 10");
+  _set("homeGoalSub",state.attempted>=10?(hi?"लक्ष्य पूरा":"Goal complete"):(hi?"आज का लक्ष्य":"Today’s goal"));
+  var _hb=$("homeGoalBar");if(_hb)_hb.style.width=(goal*10)+"%";
+  _set("homeStreak",(hi?"दिन ":"Day ")+state.streak);
+  _set("homeStreakSub",state.dailyDone?(hi?"आज हो गया":"Done today"):(hi?"स्ट्रीक":"Streak"));
+  _set("homeCoins",state.coins);
   if(typeof TRACKS!=="undefined")document.querySelectorAll("#homeTracks .home-track small").forEach(function(el,i){if(TRACKS[i])el.textContent=TRACKS[i].qs.length+(hi?" सवाल":" questions")});
   var cont=$("homeContinue");
-  if(state.attempted>0){
+  if(cont&&state.attempted>0){
    cont.classList.remove("hidden");
-   $("homeRecent").textContent=hi?(state.attempted+" सवाल किए • "+Math.round(state.correct/state.attempted*100)+"% सटीकता"+(state.dailyDone?" • आज का Daily Quiz पूरा":"")):(state.attempted+" questions attempted • "+Math.round(state.correct/state.attempted*100)+"% accuracy"+(state.dailyDone?" • Today’s Daily Quiz complete":""));
-  }else cont.classList.add("hidden");
+   var _hr=$("homeRecent");if(_hr)_hr.textContent=hi?(state.attempted+" सवाल किए • "+Math.round(state.correct/state.attempted*100)+"% सटीकता"+(state.dailyDone?" • आज का Daily Quiz पूरा":"")):(state.attempted+" questions attempted • "+Math.round(state.correct/state.attempted*100)+"% accuracy"+(state.dailyDone?" • Today’s Daily Quiz complete":""));
+  }else if(cont)cont.classList.add("hidden");
  };
  if(typeof updateStats==="function"){var _us=updateStats;updateStats=function(){_us();renderHomeDash()}}
  if(typeof updateRewards==="function"){var _ur=updateRewards;updateRewards=function(){_ur();renderHomeDash()}}
@@ -11171,10 +11182,20 @@ function setGoal(v,quiet){
     GOAL_ORDER.forEach(function(v){
      var b=document.createElement("button");b.type="button";
      b.className="goal-chip"+(v===goal?" on":"");
+     b.setAttribute("data-goal",v);
      b.setAttribute("aria-pressed",v===goal?"true":"false");
      b.innerHTML="<b>"+escHtml(hi?GOAL_INFO[v].hi:GOAL_INFO[v].en)+"</b><small>"
        +escHtml(hi?GOAL_INFO[v].subHi:GOAL_INFO[v].subEn)+"</small>";
-     b.onclick=function(){goalPickerOpen=false;showAllExams=false;goalFocus="change";setGoal(v)};
+     b.onclick=function(){
+      /* tick turant isi exam par, Keep button bhi isi ka naam le */
+      grid.querySelectorAll(".goal-chip").forEach(function(c){
+       var on=c.getAttribute("data-goal")===v;
+       c.classList.toggle("on",on);c.setAttribute("aria-pressed",on?"true":"false");
+      });
+      var keep=wrap.querySelector(".goal-close");
+      if(keep)keep.textContent=homeL("Keep "+GOAL_INFO[v].en,""+GOAL_INFO[v].hi+" ही रखो");
+      goalPickerOpen=false;showAllExams=false;goalFocus="change";setGoal(v)
+     };
      grid.appendChild(b);
     });
     wrap.appendChild(grid);
@@ -11272,9 +11293,9 @@ function setGoal(v,quiet){
    else if(hasActivity&&!allDone)
     cand={icon:snap.steps[curIdx].icon,title:homeL("Continue: ","जारी रखो: ")+snap.steps[curIdx].title,sub:snap.steps[curIdx].sub,go:snap.steps[curIdx].go};
    if(cand&&!allDone){
-    $("homeContinueIcon").textContent=cand.icon;
-    $("homeContinueTitle").textContent=cand.title;
-    $("homeRecent").textContent=cand.sub;
+    var _ci=$("homeContinueIcon");if(_ci)_ci.textContent=cand.icon;
+    var _ct=$("homeContinueTitle");if(_ct)_ct.textContent=cand.title;
+    var _cr=$("homeRecent");if(_cr)_cr.textContent=cand.sub;
     cont.onclick=cand.go;
     cont.classList.remove("hidden");
    }else cont.classList.add("hidden");
@@ -20687,7 +20708,8 @@ renderCard();
  document.addEventListener("click",function(e){
   var chipEl=e.target&&e.target.closest?e.target.closest(".goal-chip"):null;
   if(chipEl&&chipEl.parentNode){
-   homeChipBoard=[].indexOf.call(chipEl.parentNode.children,chipEl)===0;
+   homeChipBoard=chipEl.getAttribute("data-goal")?chipEl.getAttribute("data-goal")==="board"
+    :[].indexOf.call(chipEl.parentNode.children,chipEl)===0;
   }
  },true);
  if(typeof setGoal==="function"&&!setGoal._bpWrapped){
@@ -21161,7 +21183,8 @@ renderCard();
  document.addEventListener("click",function(e){
   var chipEl=e.target&&e.target.closest?e.target.closest(".goal-chip"):null;
   if(chipEl&&chipEl.parentNode&&typeof GOAL_ORDER!=="undefined"){
-   homeChipGoal=GOAL_ORDER[[].indexOf.call(chipEl.parentNode.children,chipEl)]||null;
+   homeChipGoal=chipEl.getAttribute("data-goal")
+    ||GOAL_ORDER[[].indexOf.call(chipEl.parentNode.children,chipEl)]||null;
   }
  },true);
  if(typeof setGoal==="function"&&!setGoal._dpWrapped){
